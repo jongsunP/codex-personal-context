@@ -1,5 +1,10 @@
 # Dentlink Frontend Coordination
 
+## 치과 웹 병원 전환 오류 조사 접수 · 2026-11-30
+
+- [DL-17683](https://innovaid.atlassian.net/browse/DL-17683) 스테이징 `/office/managed`에서 병원 변경 시 새로고침 후 선택이 유지되지 않는다는 제보. 상위 Frankie 담당, [하위 DL-17684](https://innovaid.atlassian.net/browse/DL-17684)는 Tom 담당이다.
+- 같은 프로젝트에 조사 세션 `01a22a86-3720-7cf0-8c40-08dc30afd893`을 만들고 제품 워크트리 준비와 첨부 로그·스크린샷·스테이징 배포 소스 대조를 인계했다. 원인·수정 범위 미확정. 조사 결과는 담당 세션에서 보고한다.
+
 ## DL-17665 주문 PVS·픽업 변경과 TAT 요구 조사 인계 — 2026-11-27
 
 - 사용자가 [DL-17665](https://innovaid.atlassian.net/browse/DL-17665)의 의미부터 이해하고 싶다며 별도 세션·worktree 조사만 요청했다. 대상 본문/댓글0개와 상위 DL-17654 본문/댓글1개를 읽었다. 하위는 주문4단계 PVS 추가·해제 시 기존 TAT를 초기화하고 서버의 가능한 가장 빠른 날짜를 선택할 UI를 요구한다.
