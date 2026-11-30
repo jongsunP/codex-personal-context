@@ -1243,6 +1243,17 @@ update in **Branch Naming And Draft PR Metadata**; the base policy is unchanged.
   new release every time. Verify live releases, app versions, and task context.
   Old `release/office/*` or `release/lab/*` monorepo refs are not automatically
   current delivery targets. Version/release creation remains a separate decision.
+- When the app PR target is unclear, cross-check each product's Jira release
+  and the app owner's latest Slack announcement and thread for the planned date,
+  environment, and delivery method (store binary or CodePush). An existing
+  release already merged to main can receive another CodePush for that binary.
+  Compare the intended binary with the iOS TestFlight and Android Firebase App
+  Distribution build lists, and Revopush target ranges and labels separately
+  for iOS/Android and Staging/Production. For a store rollout, distinguish
+  review approval, pending manual release, and public availability. Test builds
+  show what QA can install, and OTA history shows what was targeted previously.
+  Report the supported branch and any remaining discrepancy; ask before
+  retargeting or deploying when the intended recipient version remains unclear.
 - Keep already-completed release deliveries and current PRs unless the user
   specifically requests another change. Prepare the authorized `release -> main`
   delivery/integration PR when needed. PR creation does not authorize merge
