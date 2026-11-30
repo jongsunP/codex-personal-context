@@ -291,12 +291,17 @@ responsibilities rather than forcing the whole product into one checkout.
   its sidebar project grouping, stays physically under the device's existing
   Repository/repository root. Do not create additional project folders solely
   to permit this setup. Preserve each feature's single-writer ownership.
-- For future Dentlink FE cleanup, use the owning chat's Codex project membership.
-  Limit session archiving and local worktree/branch cleanup to work owned by
-  `프로젝트 폴더`. Preserve `일반` chats and their resources, including anything
-  shared with them. Both projects can point to the same Repository directory.
-  If ownership is unclear, leave the item in place. This applies prospectively
-  from 2026-11-30; the user accepted the cleanup already performed.
+- The Dentlink coordinator and its new feature chats belong to `작업 폴더`.
+  At chat creation, select the coordinating chat's Codex project ID and verify
+  the new chat belongs to it. The user manages `일반 폴더` for personal and
+  saved chats. Scope FE cleanup to resources owned by `작업 폴더`; preserve
+  anything shared with `일반 폴더` or whose ownership is unclear. Both projects
+  may use the same Repository root. The 2026-11-30 change is prospective.
+- A phone or supported desktop remotely connected to the same Mac can use its
+  saved projects and chats. On an independent execution host, recover the two
+  project roles from personal Git context, use that host's actual repository
+  root, and resolve its own project IDs. Pulling context alone does not create
+  sidebar entries or transfer chats. See [OpenAI remote connections](https://learn.chatgpt.com/docs/remote-connections).
 - The main session maintains the Git-backed personal context and, when needed,
   sets up or organizes project folders and sessions. Verify actual folders,
   registered project paths, session membership, and execution directories

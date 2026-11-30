@@ -270,8 +270,9 @@
   or hand it off. Once session registration and prompt delivery are confirmed,
   stop automatic progress reads, polling and duplicate supervision. Let the
   assigned session execute and report; check again only when the user asks.
-- For Dentlink FE cleanup, use the Codex project membership rule in that
-  section: clean only work owned by `프로젝트 폴더` and preserve `일반`.
+- Route new Dentlink FE work chats to `작업 폴더`, the same Codex project as
+  the coordinating main chat. Limit FE cleanup to that project's work.
+  The user manages `일반 폴더` for personal and saved chats.
 - Across every project and session, follow **Tool Scope And Polling** in
   `SESSION_WORKFLOW.md`: make only calls needed for the authorized request.
   Do not add repetitive checks, monitoring or unrelated investigation. If the
