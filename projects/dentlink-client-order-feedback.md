@@ -5,6 +5,15 @@
 보존했다. 2026-09-28 구현·배포 이력과 아래 후속 코드 검토는 구분한다.
 재개 시 live Git과 필요한 Jira·Figma·Swagger를 우선하고, 기획·구현·검증·병합·배포를 구분한다.
 
+## 다른 치과의 담당 주문 평가 시 치과앱 로그아웃 · DL-17688 · 2026-11-30
+
+- 초기 인계와 작업 세션 등록은 [FE 메인 체크포인트](dentlink-fe.md#1130-치과앱-피드백-로그아웃-조사-접수--dl-17688)에 기록했다. 작업 세션의 저장된 cwd, 실제 폴더와 Git 등록이 일치하고, Office 앱은 원격 `release/v2.2.6@27581a1a`의 detached HEAD다. 메인 앱의 Git 무시 대상 로컬 env 한 개를 상속하고 내용 일치와 추적 제외를 확인했다. 웹은 원격 `release/v1.95.0@21eeae7e`를 읽었다.
+- [QA 원문](https://innovaid.atlassian.net/browse/DL-17663?focusedCommentId=45413)은 다른 치과 주문 클릭 시 앱 로그아웃·웹 정상으로 보고했다. 클릭한 버튼, 미작성·기작성 상태, 요청 URL·응답 코드와 실제 저장 결과를 알 수 있는 로그는 첨부되지 않았다.
+- 웹과 앱 모두 목록은 `/office/orders/feedbacks/to-review`와 `/office/orders/feedbacks/own`으로 조회한다. 미작성 카드는 Good/Bad로 첫 저장하고 평가 후 Tell Us Why/Edit로 상세를 연다. 웹은 피드백 전용 `/office/orders/{id}/feedback`에서 상세 GET·신규 POST·기존 PUT을 처리한다. [웹 조회·저장](https://github.com/Innvoaid/dentlink-client/blob/21eeae7ee52aa93453d466d5f74bc622b19ee455/clinic/src/services/feedback/feedback.query.ts#L108-L148)
+- 치과앱의 미작성 목록 평가는 POST 전에 일반 주문 GET을 호출한다. 미작성 상세 직접 진입 시에는 피드백 GET 후 일반 주문 GET의 `isReviewable`을 확인하고, 상세 저장 시 다시 같은 일반 GET을 한다. 기작성 여부는 서버의 `firstReviewedAt`에서 계산하며, 기작성 상세·수정은 이 두 일반 조회를 건너뛰고 피드백 GET·PUT으로 처리한다. [상세 화면](https://github.com/Innvoaid/dentlink-app/blob/27581a1aab7ac252ec411e1fa4656a61bb4933cc/src/features/feedback/screens/FeedbackDetailsScreen.tsx#L127-L146) · [저장 전 검사](https://github.com/Innvoaid/dentlink-app/blob/27581a1aab7ac252ec411e1fa4656a61bb4933cc/src/queries/useFeedbackQueries.ts#L147-L168)
+- BE PR #2776의 develop 병합본 `1515597d`에서 피드백 신규 조회·생성은 로그인 사용자의 전체 치과의사 ID와 주문 담당자를 대조하고, 기작성 조회·수정은 주문 ID와 작성자 userId로 확인한다. 일반 주문 GET에는 별도 소속 검사가 있다. 현재 A치과, 주문 B치과, 로그인 사용자에게 B치과 소속도 있으면 403/2131(병원 전환 필요), 소속이 없으면 403/2005다. 앱의 현재 계정 요청에서 2005는 로그인 유지 분기로, 2131은 토큰 삭제·`loggedIn=false` 분기로 들어간다. 2131이면 첫 POST가 전송되기 전에 중단된다. 이번 QA에서 이 코드가 수신됐다는 실측은 없다. [피드백 권한 변경](https://github.com/Innvoaid/dentlink-backend/pull/2776) · [일반 주문의 치과 검사](https://github.com/Innvoaid/dentlink-backend/blob/1515597d8424ac96f094d44555284e21420d5a8a/src/main/java/com/innovaid/dentlink/order/adapter/in/aop/OfficeSwitchScopeAspect.java#L68-L81) · [앱 403 처리](https://github.com/Innvoaid/dentlink-app/blob/27581a1aab7ac252ec411e1fa4656a61bb4933cc/src/configs/utils/fetcher.ts#L157-L172)
+- 제안은 치과앱 피드백 화면과 신규 저장의 일반 주문 조회 두 곳을 제거하고 피드백 전용 조회·저장의 서버 판정을 따르는 것이다. 현재 계정 확인, 요청 중 계정·병원 변경 차단, 일반 주문 접근 및 공통 인증 처리는 보존한다. 구현 승인 후 A치과 세션에서 B치과 담당 주문의 첫 평가가 기작성 목록에 남는지, 상세 수정 후 재조회에 반영되는지, 권한 없는 요청은 거절되는지 확인한다. 현재는 소스 조사 완료·사용자 지시 대기이며 제품 코드·실행 검증·배포·Jira 변경은 없다.
+
 ## 관리자 피드백 썸네일 QA — DL-17615 / 2026-11-25
 
 - **2026-11-26 스테이징 반영 사용자 확인, 대기.** 사용자가 DL-17615 작업이 스테이징에 올라갔다고 알리고 메모리 후 대기를 요청했다. 사용자 확인과 에이전트 검증을 구분한다. 이번에는 PR 병합 상태·배포 SHA/Actions·실제 STG 화면/배포 후 QA를 추가 조회하지 않았다. 기존 구현·로컬 검증 기록은 유지하고, 별도 요청 전까지 추가 작업·조회·자동 폴링 없이 대기한다.
