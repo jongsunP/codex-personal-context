@@ -1,5 +1,12 @@
 # Dentlink Frontend Coordination
 
+## 11/30 FE 작업 종료 건 재개 기준
+
+- 사용자가 오늘 배포 대상과 QA 대기 건도 현재 FE가 할 일을 끝냈으면 작업 세션을 보관하고 불필요한 로컬 작업본을 정리하도록 요청했다. 추가 수정은 메인에서 아래 기록과 원격 PR을 기준으로 접수한다. 이 정리는 운영 배포나 QA 완료 판정이 아니다.
+- **치과앱 DL-17688**은 조사 후 구현까지 마쳤다. [PR #371](https://github.com/Innvoaid/dentlink-app/pull/371)이 앱 2.2.6에 병합됐고 스테이징 iOS v366·Android v365, 개발 양 OS v163에 반영됐다. Jira는 READY FOR QA이며 재확인 대상은 다른 치과의 본인 담당 주문에서 로그인 유지·평가 저장·Reviewed 재조회다. [상세 기록](dentlink-client-order-feedback.md)
+- **웹·앱 구현 건**은 아래 11/30 릴리즈 점검을 기준으로 한다. [주문 납기 재선택](dentlink-order-pvs-tat-dl-17665.md), [라벨 출력](dentlink-lab-batch-label-print.md), [배송 패널](dentlink-lab-shipment-panel-visibility.md), [관리자 앱 랜딩·읽음 표시](dentlink-admin-app-landing-url-dl-17643.md), [관리자 피드백 썸네일](dentlink-client-order-feedback.md), [알림 이력·푸시](dentlink-unified-notification-center.md), [주문 이벤트](dentlink-feedback-amplitude-audit.md)에서 재개한다.
+- **조사 건**은 [해외 접속](dentlink-overseas-api-access-investigation.md), [앱 미지원 기능 우선순위](dentlink-mobile-web-app-parity.md), [병원 전환](dentlink-office-switch-dl-17683.md), [E2E 알림 정책](dentlink-e2e-workflow-dl-17636.md)에 남아 있다. LBX 운영 전환 보류와 상시 API 사용처 확인은 각각 기존 세션을 유지한다.
+
 ## 11/30 치과앱 피드백 로그아웃 조사 접수 · DL-17688
 
 - [DL-17688](https://innovaid.atlassian.net/browse/DL-17688)은 다른 소속 치과에서 본인이 담당한 주문을 평가할 때 치과앱에서 로그아웃된다는 후속 QA다. 작업 세션 `01a22b0c-1beb-77e3-9183-765cf96cea8e`에 인계했고 세션 경로와 Git 워크트리 `~/Repository/dentlink-app-dl-17688/dentlink-app`이 일치한다. 치과앱 2.2.6 기준으로 웹 1.95.0과 비교해 원인과 수정 방향을 먼저 보고한다.
