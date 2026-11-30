@@ -12,7 +12,7 @@
 
 | 항목 | 마지막으로 확인·기록한 상태 | 다음 시작점 |
 | --- | --- | --- |
-| Production 2.2.6 / CodePush v90 | 11/30 iOS·Android 모두 활성·필수·100%. 스테이징 iOS v366·Android v365와 동일한 릴리즈 소스 `7dcfcaf1` | [PR #372](https://github.com/Innvoaid/dentlink-app/pull/372) 열림. 실기기 전체 적용이나 운영 무크래시는 미확인. |
+| Production 2.2.6 / CodePush v90 | 11/30 iOS·Android 모두 활성·필수·100%. 스테이징 iOS v366·Android v365와 동일한 릴리즈 소스 `7dcfcaf1` | [PR #372](https://github.com/Innvoaid/dentlink-app/pull/372) main 병합, Git 태그 v2.2.6.1 확인. 실기기 전체 적용이나 운영 무크래시는 미확인. |
 | Staging·Development 2.2.6 (11/30) | #369와 #371 병합. 스테이징 iOS v366·Android v365, 개발 양 OS v163. | [릴리즈 기록](dentlink-fe.md) |
 | Production 2.2.5 / CodePush v89 | 11/23 iOS·Android v89 게시·활성·100% 완료 기록. PR361 main 병합. 사용자는 iOS 재설치 후 적용 확인 | 이번 릴리즈 마감·세션 보관. [알림센터 정본](dentlink-unified-notification-center.md). 기존 설치 미적용 원인은 미확정이며 재발/새 요청 시에만 조사 |
 | LinkTalk 운영 iOS SIGSEGV | 10/27 확보 가능한 범위 조사 마감. dSYM 누락으로 정확 원인 미확정 | 일치하는 archive/dSYM 또는 새 재현 증거와 별도 재개 요청이 있을 때 [조사 정본](dentlink-app-linktalk-sigsegv-investigation.md)부터 확인 |
@@ -25,8 +25,8 @@
 ## 11/30 치과앱 2.2.6 상용 CodePush 및 릴리즈 PR
 
 - [PR #372](https://github.com/Innvoaid/dentlink-app/pull/372) 헤드 `7dcfcaf168530020c3c32612f27905dd136193cf`에서 상용 환경으로 플랫폼별 번들을 생성했다. 이전 main 대비 두 커밋·JS/TS와 테스트 10파일, 네이티브 변경 없음. 소스맵에서 양 OS 모두 변경된 앱 소스 6개가 릴리즈와 일치했다. 비활성 업로드 후 특정 v90 라벨을 활성화했고, Revopush 서버에서 필수·100% 및 해시를 다시 확인했다.
-- Production 해시: iOS `3f5b9c3b6dbee469050c11c8024f80423adc635ff54974ae6ed13afb5ccc7f44`, Android `00e3921de3ef3853a8ccfa77b6230fe0e6188eba56ce73334a7112971ed25147`. 기공소 배포, PR 머지, 제품 코드·리뷰 스레드 변경은 없었다.
-- #372 CodeRabbit 3건에 기존 결정과 코드 근거를 각각 답변하고 Resolve했다. GitHub에서 답글 3개와 미해결 0건, PR 열림, 기존 HEAD 유지까지 확인했다. [날짜 선택](https://github.com/Innvoaid/dentlink-app/pull/372#discussion_r4737273339) · [재시도](https://github.com/Innvoaid/dentlink-app/pull/372#discussion_r4737274050) · [피드백 권한](https://github.com/Innvoaid/dentlink-app/pull/372#discussion_r4737274742). 납기 시트 완료와 재조회가 겹치면 선택을 저장하지 않는 조건이 있다. 포커스 복귀만으로 발생하거나 운영에서 재현된 것은 확인되지 않았다. 납기 조회 실패의 화면 내 Retry는 [#368](https://github.com/Innvoaid/dentlink-app/pull/368)에서 보류한 항목이다. 피드백 저장의 담당자 불일치는 BE release/261130에서 403/2005를 반환하고 앱은 로그인을 유지한다. 비대상 주문은 400/4901이다. 알려진 업무 거절 경로에서 로그아웃 회귀 근거는 없다. [BE 권한 검사](https://github.com/Innvoaid/dentlink-backend/blob/33de7dc96869632b2fe731725598fc2dfb74bc4d/src/main/java/com/innovaid/dentlink/order/domain/feedback/ReviewableOrder.java#L45)
+- Production 해시: iOS `3f5b9c3b6dbee469050c11c8024f80423adc635ff54974ae6ed13afb5ccc7f44`, Android `00e3921de3ef3853a8ccfa77b6230fe0e6188eba56ce73334a7112971ed25147`. 후속으로 사용자가 18:40 KST에 PR #372를 병합했다. main의 병합 커밋과 Git 태그 v2.2.6.1의 대상은 모두 `1a5e6b46`이다.
+- #372 CodeRabbit 3건에 기존 결정과 코드 근거를 각각 답변하고 Resolve했다. 병합 전 GitHub에서 답글 3개, 미해결 0건과 기존 HEAD 유지를 확인했다. [날짜 선택](https://github.com/Innvoaid/dentlink-app/pull/372#discussion_r4737273339) · [재시도](https://github.com/Innvoaid/dentlink-app/pull/372#discussion_r4737274050) · [피드백 권한](https://github.com/Innvoaid/dentlink-app/pull/372#discussion_r4737274742). 납기 시트 완료와 재조회가 겹치면 선택을 저장하지 않는 조건이 있다. 포커스 복귀만으로 발생하거나 운영에서 재현된 것은 확인되지 않았다. 납기 조회 실패의 화면 내 Retry는 [#368](https://github.com/Innvoaid/dentlink-app/pull/368)에서 보류한 항목이다. 피드백 저장의 담당자 불일치는 BE release/261130에서 403/2005를 반환하고 앱은 로그인을 유지한다. 비대상 주문은 400/4901이다. 알려진 업무 거절 경로에서 로그아웃 회귀 근거는 없다. [BE 권한 검사](https://github.com/Innvoaid/dentlink-backend/blob/33de7dc96869632b2fe731725598fc2dfb74bc4d/src/main/java/com/innovaid/dentlink/order/domain/feedback/ReviewableOrder.java#L45)
 
 ## iOS 푸시 탭 직후 상단 배너 재표시 관찰 — 2026-11-10
 

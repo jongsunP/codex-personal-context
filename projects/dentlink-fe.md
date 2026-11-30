@@ -6,11 +6,12 @@
 - **일반 폴더**(이전 표시명 일반)는 사용자가 직접 필요한 세션이나 나중에 볼 대화를 모아두는 곳이다. 이 Mac의 데스크톱 프로젝트 ID는 `d330efea-adf4-4dd9-9516-c055f14531ce`다. 기본 경로는 두 프로젝트 모두 `~/Repository`이고 새 세션 배정과 정리는 프로젝트 소속으로 판단한다.
 - 다른 기기에서 같은 세션을 계속 쓸 때는 기존 Mac에 원격으로 연결한다. 독립 기기에서는 이 기준으로 그 기기의 로컬 프로젝트를 구성할 수 있다. 아래 과거 기록의 폴더명·소속표는 기록 당시의 상태다.
 
-## 11/30 최종 대조 · 17:09 KST
+## 11/30 배포 및 정리 · 18:43 KST
 
 - **Jira:** 담당 카드 DL-17582·17583·17604·17615·17625·17635·17644·17645·17650·17665·17671·17688 모두 완료. 실제 웹 릴리즈 PR과 대조해 DL-17582·17583·17604·17625·17665에 빠진 웹 v1.95.0만 추가했다. 치과앱의 Jira 2.2.6은 11/25 바이너리 출시 건이며 오늘 OTA용 별도 버전은 조회되지 않았다. [웹 릴리즈](https://innovaid.atlassian.net/projects/DL/versions/15340/tab/release-report-all-issues)
-- **18시대 치과앱 후속:** 2.2.6 iOS·Android Production v90 활성·필수·100% 확인. release → main PR #372는 열려 있다. CodeRabbit 3건에 근거를 답변하고 모두 해결 처리했다. [배포·리뷰 근거](dentlink-app.md)
-- **17:09 당시 배포:** 웹 release/v1.95.0 최신은 `1faf06ff`, stage `c2767fd7`에서 치과·기공소·어드민 배포 워크플로우 성공. 조회 시 1.95.0 운영 태그 및 해당 운영 Actions 실행은 확인되지 않았다. Revopush Production 최신은 치과 양 OS 2.2.5(v89), 기공소 양 OS 1.0.6(v22). 이번 치과 2.2.6·기공소 1.1.0 상용 OTA는 확인되지 않았다. 스토어 바이너리 출시와는 별개다. [웹 Actions](https://github.com/Innvoaid/dentlink-client/actions)
+- **치과앱:** 2.2.6 iOS·Android 상용 CodePush v90 활성·필수·100%. 리뷰 3건 정리 후 사용자가 18:40 KST에 PR #372를 main에 병합했고 Git 태그 v2.2.6.1이 병합 커밋을 가리킨다. [배포·리뷰 근거](dentlink-app.md)
+- **웹:** release/v1.95.0의 `1faf06ff`에서 clinic·clinic-ohio·lab·admin 운영 태그를 생성했다. 기공소·어드민 배포 성공. 18:43 KST에 치과 웹은 빌드 성공, 서울·오하이오 배포 진행 중이었다. [치과](https://github.com/Innvoaid/dentlink-client/actions/runs/46390685108) · [기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/46390864388) · [어드민](https://github.com/Innvoaid/dentlink-client/actions/runs/46390952820)
+- **인계:** 웹 [PR #5001](https://github.com/Innvoaid/dentlink-client/pull/5001)은 release/v1.95.0 → master 충돌로 미병합이다. 사용자가 담당자에게 확인을 맡겼다. 운영 태그 배포는 독립적으로 진행되며 메인세션은 추가 요청까지 대기한다. 기공소앱은 이번 확인 대상에서 제외했다.
 - **로컬:** 아래 기존 정리를 확인하고, 검사 결과가 기록된 치과앱 릴리즈 테스트 임시 폴더와 빈 병원 전환 조사 폴더를 제거했다. 9/7 웹 Playwright 실행 보고서(약 39 MB)는 휴지통으로 옮겼다. 제품 checkout은 clean, 로컬 env는 파일 존재·ignore만 확인했다. 개인 컨텍스트 정본은 Repository 바로 아래 main이다. 후속 요청으로 Orca가 11/27 만든 준비용 워크트리도 정리했다. 이 Mac의 생성 프로세스 종료, 열린 파일 없음, 미커밋·미추적·ignored 파일 없음, HEAD의 원격 main 포함을 확인한 뒤 잠금을 풀고 Git으로 제거했다. 개인 컨텍스트의 등록된 작업본은 Repository 바로 아래 main 하나다.
 - **재개:** 완료된 FE 건은 새 QA나 변경 요청이 오면 상세 기록에서 재개한다. [미완료 업무 목록](work-todo-checkpoint.md)과 [LBX 스테이징 상태](dentlink-client-lbx.md)를 따른다. 설치 앱의 ‘작업 폴더’와 ‘일반 폴더’는 앱 도구에 로컬 프로젝트로 등록돼 있다. ‘차량관리’는 이 Mac의 사용자 지정 섹션 설정에서 확인했다. [OpenAI 용어와 확인 범위](../SESSION_WORKFLOW.md#openai-대화프로젝트사이드바-용어)
 
