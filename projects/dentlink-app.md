@@ -1,19 +1,19 @@
 # Dentlink Office App — 현재 체크포인트와 작업 기준
 
-> **현재 로컬(2026-11-23):** 기본 checkout의 `main@8d620786`만 남아 있고 원격과 일치·clean입니다. 이번 릴리즈 작업 branch/worktree와 로컬 release는 정리했습니다. [메인 정리](dentlink-fe.md) · [11/16 과거 정리 이력](dentlink-local-cleanup-20261116.md).
+> **11/23 당시 로컬:** 기본 checkout의 `main@8d620786`만 남아 있고 원격과 일치·clean입니다. 이번 릴리즈 작업 branch/worktree와 로컬 release는 정리했습니다. [메인 정리](dentlink-fe.md) · [11/16 과거 정리 이력](dentlink-local-cleanup-20261116.md).
 
 > **팀 PR 규칙(2026-11-10, 다니엘 요청):** PR 제목은 `[DL-xxxxx] 제목`, 티켓 없는 release 수정은 `[QA] 제목`; 스쿼시 머지는 PR 제목으로; release 대상 네이티브 PR은 머지 전 PR 브랜치 `yarn install` 재설치→Android 빌드→실기기 확인. 정본 [DEVELOPMENT_STYLE.md](../DEVELOPMENT_STYLE.md).
 
 이 문서는 **치과 앱 `Innvoaid/dentlink-app`**의 개인 체크포인트다.
-기공소 앱은 [별도 정본](dentlink-lab-app.md)을 따른다. 문서 정리는
-최신 요약은 2026-11-23에 갱신했으며, 아래 날짜별 관찰은 당시 이력이다.
+기공소 앱은 [별도 정본](dentlink-lab-app.md)을 따른다. 아래 날짜별 관찰은 당시 이력이다.
 재개 전 정확한 저장소·branch·HEAD·worktree와 최신 사용자 지시를 확인한다.
 
 ## 현재 상태와 재개점
 
 | 항목 | 마지막으로 확인·기록한 상태 | 다음 시작점 |
 | --- | --- | --- |
-| Staging·Development 2.2.6 (11/30) | #369 머지 `27581a1a`. 스테이징 iOS v365·Android v364 → 개발 양 OS v162 활성, 필수, 100% | 스테이징에서 푸시 전체 탭·주문 상세 이벤트·픽업 변경 후 납기 재선택 QA. 상용 별도 요청 대기. [릴리즈 기록](dentlink-fe.md) |
+| Production 2.2.6 / CodePush v90 | 11/30 iOS·Android 모두 활성·필수·100%. 스테이징 iOS v366·Android v365와 동일한 릴리즈 소스 `7dcfcaf1` | [PR #372](https://github.com/Innvoaid/dentlink-app/pull/372) 열림. 실기기 전체 적용이나 운영 무크래시는 미확인. |
+| Staging·Development 2.2.6 (11/30) | #369와 #371 병합. 스테이징 iOS v366·Android v365, 개발 양 OS v163. | [릴리즈 기록](dentlink-fe.md) |
 | Production 2.2.5 / CodePush v89 | 11/23 iOS·Android v89 게시·활성·100% 완료 기록. PR361 main 병합. 사용자는 iOS 재설치 후 적용 확인 | 이번 릴리즈 마감·세션 보관. [알림센터 정본](dentlink-unified-notification-center.md). 기존 설치 미적용 원인은 미확정이며 재발/새 요청 시에만 조사 |
 | LinkTalk 운영 iOS SIGSEGV | 10/27 확보 가능한 범위 조사 마감. dSYM 누락으로 정확 원인 미확정 | 일치하는 archive/dSYM 또는 새 재현 증거와 별도 재개 요청이 있을 때 [조사 정본](dentlink-app-linktalk-sigsegv-investigation.md)부터 확인 |
 | DL-17038 디자인 컨펌 Render Error | 수정 전 재현, PR338 수정 포함 main의 제한된 실화면 확인 완료. 테스트용 branch·실행 환경 정리 완료 | 새 결함/요청 없으면 대기. 아래 검증 범위를 전체 앱 QA로 확대하지 않음 |
@@ -21,6 +21,12 @@
 | 피드백 DL-15828 / DL-16061 | PR286의 9/11 develop squash 병합·동일 tree 확인은 완료된 이력 | [피드백 정본](dentlink-client-order-feedback.md) 및 아래 이력. 과거 PR286 리뷰·BE 대기 문구를 현재 미완료로 재사용하지 않음 |
 
 > 이하 날짜별 내용은 진행 이력입니다. 예전 PR345 머지 대기·작업 경로·배포 라벨을 현재 상태로 사용하지 않습니다.
+
+## 11/30 치과앱 2.2.6 상용 CodePush 및 릴리즈 PR
+
+- [PR #372](https://github.com/Innvoaid/dentlink-app/pull/372) 헤드 `7dcfcaf168530020c3c32612f27905dd136193cf`에서 상용 환경으로 플랫폼별 번들을 생성했다. 이전 main 대비 두 커밋·JS/TS와 테스트 10파일, 네이티브 변경 없음. 소스맵에서 양 OS 모두 변경된 앱 소스 6개가 릴리즈와 일치했다. 비활성 업로드 후 특정 v90 라벨을 활성화했고, Revopush 서버에서 필수·100% 및 해시를 다시 확인했다.
+- Production 해시: iOS `3f5b9c3b6dbee469050c11c8024f80423adc635ff54974ae6ed13afb5ccc7f44`, Android `00e3921de3ef3853a8ccfa77b6230fe0e6188eba56ce73334a7112971ed25147`. 기공소 배포, PR 머지, 제품 코드·리뷰 스레드 변경은 없었다.
+- #372 CodeRabbit 3건을 읽기 전용으로 검토했다. 납기 시트 완료와 재조회가 겹치면 선택을 저장하지 않는 조건이 있다. 포커스 복귀만으로 발생하거나 운영에서 재현된 것은 확인되지 않았다. 납기 조회 실패의 화면 내 Retry는 [#368](https://github.com/Innvoaid/dentlink-app/pull/368)에서 보류한 항목이다. 피드백 저장의 담당자 불일치는 BE release/261130에서 403/2005를 반환하고 앱은 로그인을 유지한다. 비대상 주문은 400/4901이다. 알려진 업무 거절 경로에서 로그아웃 회귀 근거는 없다. [BE 권한 검사](https://github.com/Innvoaid/dentlink-backend/blob/33de7dc96869632b2fe731725598fc2dfb74bc4d/src/main/java/com/innovaid/dentlink/order/domain/feedback/ReviewableOrder.java#L45)
 
 ## iOS 푸시 탭 직후 상단 배너 재표시 관찰 — 2026-11-10
 
