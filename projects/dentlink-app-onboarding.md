@@ -22,6 +22,8 @@
 
 ## 최신 브랜치 전략 — 2026-10-29 사용자 확정
 
+- **릴리즈 대상 선택(2026-11-30):** 같은 배포의 대상이 검증됐으면 그 결정을 재사용한다. 계획이 바뀌거나 자료가 어긋날 때만 [앱 릴리즈 대상 판단 지침](../SESSION_WORKFLOW.md#dentlink-app-release-and-delivery-policy)에 따라 필요한 근거를 추가 확인한다.
+
 - **병원 Office와 기공소 Lab 앱 모두** 최신 `origin/main`에서 `feat/<Jira>`를 만들고, 해당 release에 통합한 뒤 release를 `main`에 병합한다. 웹과 같은 release-train 개념이며 웹의 안정 브랜치명 `master`와 앱의 `main`은 구분한다.
 - **11/4 명명 갱신:** 팀 공지에 따라 신규 브랜치의 `feature/`를 `feat/`로 줄인다. PR 제목 prefix 변경은 아니며 기존 branch/PR을 자동 rename하지 않는다. 적용 정본은 [Branch Naming And Draft PR Metadata](../DEVELOPMENT_STYLE.md#branch-naming-and-draft-pr-metadata)다. 시작 기준·release 대상·검증/배포 권한은 유지한다.
 - `develop`은 더 이상 운용하지 않는다. 신규 작업 기준·PR 대상·release 이후 동기화 대상으로 사용하지 않는다. 남아 있는 develop은 점진적으로 없애는 방향이며, 기존 ref가 남아 있다는 이유로 과거 전략을 다시 적용하지 않는다.

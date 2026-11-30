@@ -1,5 +1,10 @@
 # Dentlink Frontend Coordination
 
+## 앱 릴리즈 대상 판단 · 2026-11-30
+
+- 치과앱은 기존 상용 2.2.6용 CodePush가 목적이다. iOS 상용·양 플랫폼 스테이징 설치 빌드가 2.2.6이고 스테이징 OTA만 2.2.7이었다. 대상은 `release/v2.2.6`. 남은 일은 [#366](https://github.com/Innvoaid/dentlink-app/pull/366)·[#367](https://github.com/Innvoaid/dentlink-app/pull/367)·[#368](https://github.com/Innvoaid/dentlink-app/pull/368)의 세 변경만 반영·검증한 뒤, 2.2.7에서 그 변경만 되돌리고 동료의 #365를 유지하는 것이다. 사용자 요청으로 실행은 보류했다.
+- 기공소앱은 [앱 담당자의 11/30 배포 공지](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1795654972291649)와 양 플랫폼 설치 빌드가 1.1.0으로 일치한다. 확인 당시 iOS 1.1.0은 수동 출시 대기였다. `release/v1.1.0`에 있는 #56·#58을 유지한다. 배포·Git·Jira 상태를 변경한 기록이 아니다.
+
 ## 치과 웹 병원 전환 오류 조사 접수 · 2026-11-30
 
 - [DL-17683](https://innovaid.atlassian.net/browse/DL-17683) 스테이징 `/office/managed`에서 병원 변경 시 새로고침 후 선택이 유지되지 않는다는 제보. 상위 Frankie 담당, [하위 DL-17684](https://innovaid.atlassian.net/browse/DL-17684)는 Tom 담당이다.

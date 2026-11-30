@@ -1243,17 +1243,24 @@ update in **Branch Naming And Draft PR Metadata**; the base policy is unchanged.
   new release every time. Verify live releases, app versions, and task context.
   Old `release/office/*` or `release/lab/*` monorepo refs are not automatically
   current delivery targets. Version/release creation remains a separate decision.
-- When the app PR target is unclear, cross-check each product's Jira release
-  and the app owner's latest Slack announcement and thread for the planned date,
-  environment, and delivery method (store binary or CodePush). An existing
-  release already merged to main can receive another CodePush for that binary.
-  Compare the intended binary with the iOS TestFlight and Android Firebase App
-  Distribution build lists, and Revopush target ranges and labels separately
-  for iOS/Android and Staging/Production. For a store rollout, distinguish
-  review approval, pending manual release, and public availability. Test builds
-  show what QA can install, and OTA history shows what was targeted previously.
-  Report the supported branch and any remaining discrepancy; ask before
-  retargeting or deploying when the intended recipient version remains unclear.
+- Select the PR target for this product, delivery (store binary or CodePush)
+  and recipient app version. A release previously merged to main can receive
+  another CodePush for the same binary. Record the branch and decisive evidence.
+- **Stop when the target is established.** Reuse a verified decision for the
+  same delivery while its assumptions hold. A current, explicit target from the
+  user or release owner and a matching Git release are sufficient when no known
+  evidence conflicts. Reopen the question if the plan, binary compatibility or
+  relevant evidence changes. Selecting a branch does not establish which tasks
+  are approved for delivery or replace pre-deployment checks.
+- If the plan is unclear, compare the Jira release with the app owner's latest
+  Slack announcement and replies for that product/date. If a discrepancy remains,
+  check only the evidence that can settle it: TestFlight or Firebase App
+  Distribution for a testable build, the relevant store's status for approval,
+  manual release or public availability, or Revopush for the platform and
+  environment's previous OTA target. A staging upload, latest branch number or
+  previous production label alone does not determine the upcoming production
+  target. Stop as soon as the evidence resolves the question. If ambiguity
+  remains, present the competing targets and ask before changing Git or deploying.
 - Keep already-completed release deliveries and current PRs unless the user
   specifically requests another change. Prepare the authorized `release -> main`
   delivery/integration PR when needed. PR creation does not authorize merge
