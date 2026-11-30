@@ -1,6 +1,6 @@
 interface:
   display_name: "내가 챙길 일"
-  short_description: "여러 업무 채널에서 내게 온 요청과 기다리던 답을 한 번에 확인합니다"
-  default_prompt: "$work-todo 내가 챙길 일과 기다리던 답을 확인해줘."
+  short_description: "현재 챙기는 미완료 업무와 새 요청, 기다리던 답을 한 표로 확인합니다"
+  default_prompt: "$work-todo 현재 챙길 미완료 업무와 새로 온 답을 함께 보여줘."
 policy:
   allow_implicit_invocation: false

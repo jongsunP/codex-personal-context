@@ -58,7 +58,7 @@
 
 ## Communication
 
-- “내가 챙길 일 있어?”처럼 여러 업무 채널의 새 요청이나 기다리던 답을 확인해 달라고 할 때는
+- “내가 챙길 일 있어?”처럼 현재 미완료 업무에 여러 채널의 새 요청과 기다리던 답을 합쳐 확인할 때는
   [work-todo](skills/work-todo/SKILL.md)를 한 번 실행한다. 일일 보고나 일반 업무 진행 중에는 자동 실행하지 않는다.
 
 - Always answer this user in Korean.
