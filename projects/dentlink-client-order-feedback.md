@@ -7,6 +7,7 @@
 
 ## 다른 치과의 담당 주문 평가 시 치과앱 로그아웃 · DL-17688 · 2026-11-30
 
+- 구조가 달라진 시점도 확인했다. [9/11 앱 피드백 최초 구현](https://github.com/Innvoaid/dentlink-app/pull/286)부터 주문 상세 WebView에서 네이티브 피드백으로 연결했고, 당시 피드백 저장은 전용 API를 바로 호출했다. [10/19 앱 Member 권한 PR](https://github.com/Innvoaid/dentlink-app/pull/329)에서 미작성 피드백에 일반 주문의 최신 `isReviewable`을 확인하는 두 검사를 추가했다. [11/27 BE 변경](https://github.com/Innvoaid/dentlink-backend/pull/2776)이 피드백을 여러 치과의 동일 사용자 기준으로 확장하면서 일반 주문 조회 가능 여부가 피드백 권한과 달라졌다. 주문 상세 배너의 노출 기준은 해당 주문 화면에서 계속 사용한다. 네이티브 피드백은 전용 API가 권한을 거절하면 이전 캐시로 편집·첨부·제출을 재개하지 않는 기존 의도를 보존한다.
 - 초기 인계와 작업 세션 등록은 [FE 메인 체크포인트](dentlink-fe.md#1130-치과앱-피드백-로그아웃-조사-접수--dl-17688)에 기록했다. 작업 세션의 저장된 cwd, 실제 폴더와 Git 등록이 일치하고, Office 앱은 원격 `release/v2.2.6@27581a1a`의 detached HEAD다. 메인 앱의 Git 무시 대상 로컬 env 한 개를 상속하고 내용 일치와 추적 제외를 확인했다. 웹은 원격 `release/v1.95.0@21eeae7e`를 읽었다.
 - [QA 원문](https://innovaid.atlassian.net/browse/DL-17663?focusedCommentId=45413)은 다른 치과 주문 클릭 시 앱 로그아웃·웹 정상으로 보고했다. 클릭한 버튼, 미작성·기작성 상태, 요청 URL·응답 코드와 실제 저장 결과를 알 수 있는 로그는 첨부되지 않았다.
 - 웹과 앱 모두 목록은 `/office/orders/feedbacks/to-review`와 `/office/orders/feedbacks/own`으로 조회한다. 미작성 카드는 Good/Bad로 첫 저장하고 평가 후 Tell Us Why/Edit로 상세를 연다. 웹은 피드백 전용 `/office/orders/{id}/feedback`에서 상세 GET·신규 POST·기존 PUT을 처리한다. [웹 조회·저장](https://github.com/Innvoaid/dentlink-client/blob/21eeae7ee52aa93453d466d5f74bc622b19ee455/clinic/src/services/feedback/feedback.query.ts#L108-L148)
