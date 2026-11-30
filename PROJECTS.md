@@ -44,7 +44,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink Amplitude 이벤트 확인 — DL-17604
 
-- Frankie 담당 이벤트의 웹·치과앱·기공소앱 코드 선언 및 실제 호출 여부를 별도 조사 세션에서 확인한다. 현재는 제품 코드와 Jira/Notion 변경 없이 읽기 전용이다.
+- Frankie 담당 이벤트 코드 조사와 치과 웹 주문 클릭 속성 후속을 마쳤다. PR #4945는 웹 v1.95.0에 병합됐고 DL-17604는 완료됐다.
 - [조사 체크포인트](projects/dentlink-amplitude-event-audit-dl17604.md)
 
 ### Dentlink 주문 상태 표시 정합성 — DL-17303
@@ -230,7 +230,7 @@ For detailed current state, read:
 ### Dentlink 통합알림센터 — 11/23 상용 반영·정리 완료
 
 - 웹 v1.94.0·Office v2.2.5·Lab v1.0.6의 master/main 통합 완료. 앱 Production Office 양OS v89·Lab 양OS v22 활성 완료, 기능 세션 보관·로컬 작업 정리 완료. [현재 상태와 검증·배포 이력](projects/dentlink-unified-notification-center.md).
-- 11/25 발송 이력 추가 정보·랜딩 없는 푸시 후속은 별도 세션에서 준비한다. PM 정책 대기, 웹 PR 예정 대상 v1.95.0이며 기존 배포 완료/보관 상태와 구분한다. 준비 범위와 다음 시작점은 동일 정본 최상단을 따른다.
+- 11/25 발송 이력·랜딩 없는 푸시 후속은 웹·양앱 릴리즈에 병합했고 담당 Jira DL-17645는 완료됐다. [11/30 FE 최종 대조](projects/dentlink-fe.md)
 - DL-17533은 보류에서 구현·배포 완료로 변경됐다. DL-17535·DL-17469 등 의도적 보류와 치과 기존 설치 OTA 미적용 원인 미확정은 별도 요청 시에만 재개한다.
 - 웹·양앱 알림함/설정·푸시 랜딩·합의된 앱 조회 목록이 범위다. 이메일 CTA/SES는 별도 작업이다. 과거 STG·QA 대기 기록을 현재 미완료로 재사용하거나 자동 폴링하지 않는다.
 

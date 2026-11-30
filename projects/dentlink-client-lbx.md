@@ -1,6 +1,10 @@
 # Dentlink Admin LBX — DL-16279 / DL-16387
 
-## 현재 체크포인트 — 2026-11-30 LBX 어드민 스테이징 PR #4998
+## 현재 체크포인트 — 2026-11-30 LBX 어드민 스테이징 반영
+
+[PR #4998](https://github.com/Innvoaid/dentlink-client/pull/4998)은 14:17 KST에 stage로 병합됐다. 병합 커밋 `466563e6`의 Admin Stage 배포 워크플로우가 성공했다. 원본 브랜치·워크트리는 유지하며 운영 전환은 계속 보류한다.
+
+### PR 준비 당시
 
 [PR #4998](https://github.com/Innvoaid/dentlink-client/pull/4998)은 원본 `feature/DL-16387@5237f2c6d`에서 `stage@ed26d6059`로 직접 열었다. GitHub에서 OPEN·MERGEABLE, Admin 11개와 공용 9개를 확인했다. 기존 stage에 LBX 변경만 적용되는 것을 검증했고, 원본 자동 삭제 설정은 꺼져 있다. 별도 브랜치나 stage 초기화 없이 준비했다. 어드민 자동 배포 조건과 E2E 정적 가드를 통과했다. 다음 단계는 사용자 병합·배포이며 운영 릴리즈는 보류한다.
 

@@ -1,6 +1,10 @@
 # Dentlink 피드백 Amplitude 코드 조사
 
-## 현재 상태 — 2026-11-26 FE 완료·사용자 CodePush 완료 보고 후 대기
+## 2026-11-30 최종 상태
+
+DL-17635 완료. 치과앱 2.2.6과 기공소앱 1.1.0에 병합됐고 치과 스테이징에서는 사용자가 주문 상세 이벤트 중복 해소를 확인했다. [배포·로컬 정리 기록](dentlink-fe.md)
+
+## 당시 상태 — 2026-11-26 FE 완료·사용자 CodePush 완료 보고 후 대기
 
 - 사용자: “앱 다 코드푸쉬했음. 일단 Fe는 다 됬다고 생각함. 맞으면 메모리하고 대기. 뭐 있으면 바로 지금 말해줘”. **합의한 FE 수정 범위 완료**로 정리하고 대기한다. 추가 코드 작업·조사·배포·모니터링·worktree 정리는 시작하지 않는다.
 - GitHub 실조회로 Office PR367과 Lab PR58가 모두 MERGED임을 확인했다. Office `release/v2.2.7`에 2026-11-26 14:54:16 KST 병합, merge commit `0317f39ce85234c46826b2807dfc0ec41f250a7a`, PR head d3c0aa86. Lab `release/v1.1.0`에 14:55:11 KST 병합, merge commit `f06cd25b1b065d14dc566340311810a5aacabf56`, PR head 525b493.
@@ -10,7 +14,7 @@
 - 최초 review_feeback_click 미표시 보고의 원인은 여전히 미확정이다. DEV iOS/Android에서 실제 정상 수집을 확인한 상태이며, 이번 두 이벤트 보완이 과거 누락 원인을 해결했다고 주장하지 않는다. 이 미확정 사항을 이유로 요청 없는 추가 조사를 하지 않는다.
 - 개인 정본·Claude memory·Codex 메모리 노트에 동기화하고 개인 컨텍스트 commit/push. Jira 상태 변경/댓글·Notion·제품 코드 변경 없음. 다음 시작점은 새 사용자 요청이 있을 때 이 최신 기록과 DL-17635의 요청 범위를 확인하는 것이다.
 
-## 현재 상태 — 2026-11-26 Lab 동일 범위 수정 PR 완료
+## 당시 상태 — 2026-11-26 Lab 동일 범위 수정 PR 완료
 
 - 사용자 후속 `기공소앱도 작업해`로 Office와 같은 두 이벤트 보완을 Lab에 적용하고 별도 PR까지 진행했다. 기공소에 피드백 작성 기능이 없다는 사실과, 일반 주문 상세 공통 이벤트 문제가 있다는 사실은 구분한다.
 - **[Lab PR #58](https://github.com/Innvoaid/dentlink-lab-app/pull/58)**: `[DL-17635] 주문 상세 조회 중복과 컨펌 이벤트 오수집 수정`, `feat/DL-17635` → `release/v1.1.0`. 최신 origin/main `12cd290e4344065ac030f6a64696df4426a8b59c`에서 분기했고 기존 Lab PR56 및 원격 release `7768a098a1790ca9dcbfab92be673e3218d98556`를 대조했다.
@@ -21,7 +25,7 @@
 - PR 실물 base release/v1.1.0, head 525b493, 파일 2개 +15/-3, MERGEABLE 확인. commit/push 완료, 작업트리 clean. 최신 릴리스의 별도 라이브러리 변경은 덮어쓰지 않는다. Auto PR Title/Body SUCCESS, labels SKIPPED 후 실제 title/base/diff 유지까지 마지막 확인했다.
 - 기존 Office PR367(release/v2.2.7, d3c0aa86)과 Lab PR58는 독립 저장소의 별도 전달이다. 이번 turn Jira·Notion 변경 없음. merge·배포 및 추가 리뷰/모니터링은 다음 요청 전까지 하지 않는다.
 
-## 현재 상태 — 2026-11-26 앱 주문 상세 조회 중복 제외 추가 반영
+## 당시 상태 — 2026-11-26 앱 주문 상세 조회 중복 제외 추가 반영
 
 - 사용자 추가 승인: 앱의 OrderDetailScreen 자동 조회 이벤트만 제외하고, 향후 네이티브 화면 전환 시 복원 주석을 남긴다. 웹 이벤트와 다른 앱 이벤트는 유지하며 기존 PR에 함께 반영한다.
 - **Office PR #367 갱신 완료:** https://github.com/Innvoaid/dentlink-app/pull/367 — 제목 `[DL-17635] 주문 상세 조회 중복과 컨펌 이벤트 오수집 수정`, head `feat/DL-17635` @ `d3c0aa866418311f67cc297a8dff8c54a91dc352`, base `release/v2.2.7`. 커밋 `fix: 웹뷰 주문 상세의 앱 조회 이벤트 제외` push 완료, PR 본문을 최종 두 변경 기준으로 갱신했다. 실제 base/head/파일 2개 diff/MERGEABLE 확인, 작업트리 clean. merge·배포 없음.
@@ -31,7 +35,7 @@
 - 사용자 제공 관측: 문제의 confirmation_order_detail_click library가 amplitude-react-native-ts/1.13.0임을 확인했다고 했다. 해당 기록이 앱 SDK 발신이라는 해석을 설명했다. 앱의 orderdetail_view 역시 같은 native library로 기록되어 웹 이벤트 수집 증거로 오인할 수 있다는 구분을 공유했다. 원래 피드백 미표시 원인을 확정한 것은 아니다.
 - 다음 시작점: 이 PR의 요청된 리뷰·병합·배포만 별도 승인 후 진행한다. 두 이벤트 외 범위 확대나 자동 모니터링을 하지 않는다.
 
-## 현재 상태 — 2026-11-26 Office 컨펌 이벤트 수정 PR 완료
+## 당시 상태 — 2026-11-26 Office 컨펌 이벤트 수정 PR 완료
 
 - 사용자가 이후 명시적으로 `confirmation_order_detail_click`만 실제 컨펌 화면 이동 때 호출하도록 수정하고 최신 Office 릴리스에 PR을 올리도록 승인했다. 아래 이전의 코드 작업 보류는 이 좁은 범위에 한해 해제됐다. 다른 이벤트·웹 수정·merge·배포는 범위 밖이다.
 - **[Office PR #367](https://github.com/Innvoaid/dentlink-app/pull/367)**: `[DL-17635] 컨펌 화면 이동에만 클릭 이벤트 전송`, head `feat/DL-17635` @ `655ec74c62d937a441479693b51e6638f80945e1`, base `release/v2.2.7` @ `a5e24166041fa49052a1cf29189981c9bd86a76d`. 기존 Office PR366의 base와 최신 릴리스 원격 ref를 대조했다. 최신 origin/main `dd9fc9a2812b1eb98866b97a5f38451e1a546fd5`에서 분기했다.
@@ -42,7 +46,7 @@
 - **최종 PR 확인:** ready PR, MERGEABLE, 실제 base release/v2.2.7·제목·파일 1개 diff 유지. Auto PR Title/Body/Assign SUCCESS, 라벨 자동화 SKIPPED. CodeRabbit PENDING을 확인했으나 리뷰 확인 요청은 없어 기다리거나 추가 폴링하지 않았다. 작업트리 clean, commit/push 완료. 이번 turn Jira에는 추가 쓰기 없음.
 - **다음 시작점:** PR 리뷰/merge/배포는 사용자 후속 요청을 기다린다. DEV 최초 Good/Bad 실수집 정상 및 과거 누락 원인 미확정이라는 조사 결론은 유지한다. 이 수정이 과거 review_feeback_click 미표시를 해결했다고 주장하지 않는다.
 
-## 현재 상태 — 2026-11-26 실수집 확인 후 대기
+## 당시 상태 — 2026-11-26 실수집 확인 후 대기
 
 - 사용자 최종 지시: **지금은 코드 수정 없이 현황만 정리하고 대기**. 로컬에서 직접 전송을 관찰하는 준비 요청은 철회했다. 앱/에뮬레이터/Metro 실행과 이벤트 로직 변경은 하지 않았다. 사전 확인 중 adb daemon만 시작됐고 Terminal UI 제어 제한으로 실행 준비는 중단됐다. 추가 조사·실행·구현·모니터링은 새 요청 전까지 하지 않는다.
 - [사용자 댓글 45351](https://innovaid.atlassian.net/browse/DL-17635?focusedCommentId=45351)의 DEV iOS/Android 정상 확인 보고를 읽고, 사용자가 열어준 Chrome의 [연결된 Amplitude 사용자 활동](https://app.amplitude.com/analytics/innovaid/project/719548/search/amplitude_id%3D1610244535676/activity?_source=live%20events)을 직접 읽었다. 새 제품 이벤트를 직접 발생시키지 않았다.
@@ -69,7 +73,7 @@
 - 최초 Good/Bad 이벤트가 실제로 왜 안 보였는지는 미확정이다. 캡처만으로 최초 클릭 수행/웹 이벤트 전송 실패/조회 필터를 판별할 수 없다. 웹 SDK와 native SDK는 구분하되 필터 원인으로 확정하지 않는다. 앞서 “동일한 흐름”이라고 간략화한 설명은 Good/Bad·Submit 시점에 한정하며, 앱 상세 전환의 잘못된 추가 이벤트까지 동일하다는 뜻이 아니다.
 - 이번 후속에서 Jira·Notion·제품 코드 수정이나 실제 이벤트 발송은 하지 않았다. 조사 근거를 양쪽 개인 기록에 보존하고, 코드 작업 없이 다음 사용자 요청을 기다린다.
 
-## 현재 상태 — 2026-11-25
+## 당시 상태 — 2026-11-25
 
 - **정리 완료 후 대기.** 사용자가 5행짜리 `사용자 행동 / 수집 여부` 표를 직접 전달했다고 확인했고, Jira를 간단히 정리한 뒤 메모리 저장·대기를 요청했다. **당분간 코드 작업은 하지 않는다.** 추가 조사·구현·실수집 확인·모니터링·타 세션 연락은 다음 사용자 요청 전까지 시작하지 않는다.
 - DL-17635 설명을 조사·공유 범위로 짧게 정리하고 기존 본인 댓글 `45341`을 사용자가 선택한 2열 표와 핵심 차이·Notion 대조·검증 한계로 축약했다. 새 중복 댓글은 만들지 않았다. Jira 상태는 기존 **해야 할 일**을 유지했으며, 이는 이 세션의 조사·정리 완료 및 대기 결정과 구분한다.

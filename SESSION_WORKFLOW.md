@@ -1578,6 +1578,12 @@ Preserve one logical feature scope across devices; do not create separate
 office/home responsibilities merely because the user changes devices. Apply
 the distinction below before deciding whether environment recovery is needed.
 
+## OpenAI 대화·프로젝트·사이드바 용어
+
+- 사용자가 말하는 ‘세션’은 대화(chat)다. ‘폴더’는 화면에서 무엇을 묶었는지 보고 구분한다. 데스크톱의 사용자 지정 **섹션**은 대화나 프로젝트를 정리하는 목록이다. **로컬 프로젝트**는 작업할 컴퓨터의 소스 폴더를 연결하는 단위다. **ChatGPT 프로젝트**는 대화·파일·지침을 함께 보관하며 다른 기기에서도 이어갈 수 있다. [프로젝트 안내](https://learn.chatgpt.com/docs/projects) · [ChatGPT 프로젝트 안내](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+- 일반 ChatGPT 대화는 웹과 설치 앱에서 동기화된다. Codex Cloud 작업도 여러 기기에서 이어갈 수 있다. 지원되는 로컬 Codex 대화는 호스트에 원격 연결해 열 수 있고, 그 동작으로 일반 웹 대화 목록에 추가되지는 않는다. [공식 대화·원격 안내](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
+- OpenAI는 데스크톱의 사용자 지정 섹션 동작을 문서화했다. 2026-11-30 기준 섹션 이름·소속·순서가 일반 웹이나 별도 기기에 동기화되는지 명시한 공식 문서는 찾지 못했다. 이 Mac에는 사용자 지정 섹션 설정이 실제로 저장되어 있었고 사용자는 웹에서 같은 분류가 보이지 않는다고 확인했다. 이 관찰로 서버 저장 방식이나 웹 미표시 원인까지 단정하지 않는다. [데스크톱 변경 기록](https://learn.chatgpt.com/docs/changelog?type=chatgpt-desktop-app)
+
 ## Phone Remote Continuity
 
 This is the user's standing preference, clarified on 2026-10-27 and
