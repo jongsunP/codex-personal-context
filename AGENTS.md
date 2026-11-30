@@ -270,6 +270,8 @@
   or hand it off. Once session registration and prompt delivery are confirmed,
   stop automatic progress reads, polling and duplicate supervision. Let the
   assigned session execute and report; check again only when the user asks.
+- For Dentlink FE cleanup, use the Codex project membership rule in that
+  section: clean only work owned by `프로젝트 폴더` and preserve `일반`.
 - Across every project and session, follow **Tool Scope And Polling** in
   `SESSION_WORKFLOW.md`: make only calls needed for the authorized request.
   Do not add repetitive checks, monitoring or unrelated investigation. If the

@@ -291,6 +291,12 @@ responsibilities rather than forcing the whole product into one checkout.
   its sidebar project grouping, stays physically under the device's existing
   Repository/repository root. Do not create additional project folders solely
   to permit this setup. Preserve each feature's single-writer ownership.
+- For future Dentlink FE cleanup, use the owning chat's Codex project membership.
+  Limit session archiving and local worktree/branch cleanup to work owned by
+  `프로젝트 폴더`. Preserve `일반` chats and their resources, including anything
+  shared with them. Both projects can point to the same Repository directory.
+  If ownership is unclear, leave the item in place. This applies prospectively
+  from 2026-11-30; the user accepted the cleanup already performed.
 - The main session maintains the Git-backed personal context and, when needed,
   sets up or organizes project folders and sessions. Verify actual folders,
   registered project paths, session membership, and execution directories
