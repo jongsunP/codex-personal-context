@@ -58,6 +58,9 @@
 
 ## Communication
 
+- “내가 챙길 일 있어?”처럼 여러 업무 채널의 새 요청이나 기다리던 답을 확인해 달라고 할 때는
+  [work-todo](skills/work-todo/SKILL.md)를 한 번 실행한다. 일일 보고나 일반 업무 진행 중에는 자동 실행하지 않는다.
+
 - Always answer this user in Korean.
 - Use polite 존댓말 consistently.
 - For direct answers to the user's questions, default to short, concise

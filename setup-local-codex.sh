@@ -21,6 +21,8 @@ SYNC_PATHS=(
   "projects/action-sports-journal-app.md"
   "projects/README.md"
   "skills/dentlink-web-e2e/SKILL.md"
+  "skills/work-todo/SKILL.md"
+  "skills/work-todo/agents/openai.yaml"
 )
 
 if [[ ! -f "$REPO_ROOT/AGENTS.md" ]]; then

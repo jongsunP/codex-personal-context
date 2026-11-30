@@ -27,3 +27,7 @@
 !skills/
 !skills/dentlink-web-e2e/
 !skills/dentlink-web-e2e/SKILL.md
+!skills/work-todo/
+!skills/work-todo/SKILL.md
+!skills/work-todo/agents/
+!skills/work-todo/agents/openai.yaml
