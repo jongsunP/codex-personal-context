@@ -1845,6 +1845,13 @@ personal context, and local setup within the authorized scope.
   items actually removed from items already clean, and preserve unrelated or
   active work, needed development setup, and recovery evidence. Do not restore
   completed work from an old cross-device setup list.
+- For authorized local cleanup after production delivery, remove unused clean
+  worktrees and local task branches once all their changes are in the deployed
+  revision. If squash or cherry-pick changed the commit IDs, verify the patches.
+  An unused local release branch can also go when it equals the remote, even
+  with an open release-to-default PR. Keep active checkouts and unshipped or
+  unique work. Skip backup branches or pushes for already shipped changes;
+  changes to remote refs require separate authorization.
 - Inspect configuration changes included in the release as well as Git
   remnants: env key additions/removals, examples, consumers and build wiring,
   required local file presence/ignore state, and obsolete generated/auth

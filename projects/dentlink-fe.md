@@ -19,7 +19,7 @@
 ## 11/30 FE 작업 종료 건 재개 기준
 
 - **로컬 정리 완료** — FE 작업 세션 10개를 보관하고 워크트리 12개(웹 8·치과앱 3·기공소앱 1), 동일한 원격 커밋이 확인된 로컬 브랜치 21개(웹 13·치과앱 6·기공소앱 2)를 정리했다. E2E·병원 전환에서 먼저 정리된 것까지 포함해 비어 있던 관리 폴더도 제거했다. 현재 작업 폴더에는 메인세션만 있다. 일반 폴더의 기존 대화는 사용자가 관리하며, 제품 추가 워크트리는 LBX 하나다. 이전 세션·워크트리 정리 단계에서는 원격 브랜치·Jira·배포를 변경하지 않았다.
-- 웹 `feat/DL-16140-history-followup@8f9d5c751`과 `feat/DL-17625@0e9041aa4`는 반영된 패치와 동등하지만 해당 원본 커밋은 원격 ref에 없어 로컬 브랜치로 보존했다. 출력 기능의 기존 복구 stash `545ea5c86`도 보존했다. 원격 출력 브랜치 이력에서 23개 파일 중 16개의 당시 파일 내용과 정확히 일치하는 Git 객체를 확인하지 못했다. 기본 저장소와 메인·릴리즈 브랜치는 계속 사용한다.
+- 웹 로컬은 `master`와 LBX(`feature/DL-16387`) 브랜치·워크트리만 남겼다. `feat/DL-16140-history-followup`과 `feat/DL-17625`의 유일한 로컬 커밋은 각각 배포된 PR #4953·#4951과 패치가 일치해 정리했다. 원격과 동일한 로컬 `release/v1.95.0`도 삭제했다. 원격 릴리즈와 PR #5001은 담당자가 이어서 쓸 수 있다. 출력 작업의 기존 복구 stash `545ea5c86`는 별도다.
 - 사용자가 오늘 배포 대상과 QA 대기 건도 현재 FE가 할 일을 끝냈으면 작업 세션을 보관하고 불필요한 로컬 작업본을 정리하도록 요청했다. 추가 수정은 메인에서 아래 기록과 원격 PR을 기준으로 접수한다. 이 정리는 운영 배포나 QA 완료 판정이 아니다.
 - **치과앱 DL-17688**은 조사 후 구현까지 마쳤다. [PR #371](https://github.com/Innvoaid/dentlink-app/pull/371)이 앱 2.2.6에 병합됐고 스테이징 iOS v366·Android v365, 개발 양 OS v163에 반영됐다. 당시 QA 인계 항목은 다른 치과의 본인 담당 주문에서 로그인 유지·평가 저장·Reviewed 재조회다. [상세 기록](dentlink-client-order-feedback.md)
 - **웹·앱 구현 건**은 아래 11/30 릴리즈 점검을 기준으로 한다. [주문 납기 재선택](dentlink-order-pvs-tat-dl-17665.md), [라벨 출력](dentlink-lab-batch-label-print.md), [배송 패널](dentlink-lab-shipment-panel-visibility.md), [관리자 앱 랜딩·읽음 표시](dentlink-admin-app-landing-url-dl-17643.md), [관리자 피드백 썸네일](dentlink-client-order-feedback.md), [알림 이력·푸시](dentlink-unified-notification-center.md), [주문 이벤트](dentlink-feedback-amplitude-audit.md)에서 재개한다.
