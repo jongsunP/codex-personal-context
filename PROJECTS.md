@@ -27,7 +27,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 피드백 Amplitude 코드 조사
 
-- 주문 상세·피드백 목록/상세의 전체 피드백 이벤트를 웹·모바일웹·앱 네이티브·WebView 경로별로 읽기 전용 조사한다. 별도 세션/worktree, 후속 Jira DL-17635. [조사 체크포인트](projects/dentlink-feedback-amplitude-audit.md)
+- 웹·모바일웹·양 앱의 주문 및 피드백 이벤트 조사와 DL-17635 후속은 마감했다. [조사 체크포인트](projects/dentlink-feedback-amplitude-audit.md)
 
 ### Dentlink 웹 E2E 실행·알림 정책 — DL-17636
 
@@ -35,11 +35,11 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 기공소 배송 업데이트 패널 노출 — DL-17625
 
-- 배송·픽업 페이지에서만 업데이트 내역 패널을 표시하도록 제한한다. 출력 작업과 분리된 세션/worktree에서 진행하며 웹 release/v1.95.0 대상으로 준비한다. [작업 체크포인트](projects/dentlink-lab-shipment-panel-visibility.md)
+- 배송·픽업 페이지에서만 업데이트 패널을 표시하는 변경은 웹 1.95.0에 병합됐다. 추가 QA 요청 시 기록에서 재개한다. [작업 체크포인트](projects/dentlink-lab-shipment-panel-visibility.md)
 
 ### Dentlink 기공소 목록 라벨·스티커 출력 — DL-17549·DL-17565
 
-- **일단락·대기:** 2026-11-27 사용자 보고로 병합 및 개발·스테이징 서버 배포 완료. 현장 포스터도 사용자가 직접 제작 완료했다. 최종 PR [#4983](https://github.com/Innvoaid/dentlink-client/pull/4983), 마지막 구현 확인 `feat/DL-17583@325837f33`(리뷰 success·미해결0). 배포를 에이전트가 재검증하거나 상용/현장 QA 완료로 확대하지 않는다. 5/7은 재개 메모만 보관하며 포스터 작업도 남지 않았다. 로컬 branch/worktree/세션은 유지하고 별도 지시까지 구현·폴링·정리 없이 대기한다.
+- 개발·스테이징 반영과 현장 포스터 제작은 사용자가 확인했다. FE 작업 세션을 보관했으며 후속은 메인에서 재개한다. [최종 PR #4983](https://github.com/Innvoaid/dentlink-client/pull/4983)
 - [작업 체크포인트](projects/dentlink-lab-batch-label-print.md)
 
 ### Dentlink Amplitude 이벤트 확인 — DL-17604
