@@ -21,6 +21,10 @@ Check this folder first when finding or continuing local projects.
 
 ## Projects
 
+### Dentlink 치과 웹 병원 전환 — DL-17683
+
+- 스테이징 Office 관리에서 병원 선택 후 기존 병원이 보인다는 제보. [조사 체크포인트](projects/dentlink-office-switch-dl-17683.md)
+
 ### Dentlink 피드백 Amplitude 코드 조사
 
 - 주문 상세·피드백 목록/상세의 전체 피드백 이벤트를 웹·모바일웹·앱 네이티브·WebView 경로별로 읽기 전용 조사한다. 별도 세션/worktree, 후속 Jira DL-17635. [조사 체크포인트](projects/dentlink-feedback-amplitude-audit.md)
