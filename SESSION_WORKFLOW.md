@@ -1243,6 +1243,11 @@ update in **Branch Naming And Draft PR Metadata**; the base policy is unchanged.
   new release every time. Verify live releases, app versions, and task context.
   Old `release/office/*` or `release/lab/*` monorepo refs are not automatically
   current delivery targets. Version/release creation remains a separate decision.
+- Before publishing any CodePush, require the user to name the target environment(s)
+  for this deployment: Development, Staging, or Production. If omitted, ask and
+  wait before uploading anything, including a disabled bundle. A release branch,
+  merged PR, previous deployment, or a suggested sequence does not select an
+  environment. Publish only to the named environments in the requested order.
 - Select the PR target for this product, delivery (store binary or CodePush)
   and recipient app version. A release previously merged to main can receive
   another CodePush for the same binary. Record the branch and decisive evidence.

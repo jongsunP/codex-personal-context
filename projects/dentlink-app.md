@@ -13,6 +13,7 @@
 
 | 항목 | 마지막으로 확인·기록한 상태 | 다음 시작점 |
 | --- | --- | --- |
+| Staging·Development 2.2.6 (11/30) | #369 머지 `27581a1a`. 스테이징 iOS v365·Android v364 → 개발 양 OS v162 활성, 필수, 100% | 스테이징에서 푸시 전체 탭·주문 상세 이벤트·픽업 변경 후 납기 재선택 QA. 상용 별도 요청 대기. [릴리즈 기록](dentlink-fe.md) |
 | Production 2.2.5 / CodePush v89 | 11/23 iOS·Android v89 게시·활성·100% 완료 기록. PR361 main 병합. 사용자는 iOS 재설치 후 적용 확인 | 이번 릴리즈 마감·세션 보관. [알림센터 정본](dentlink-unified-notification-center.md). 기존 설치 미적용 원인은 미확정이며 재발/새 요청 시에만 조사 |
 | LinkTalk 운영 iOS SIGSEGV | 10/27 확보 가능한 범위 조사 마감. dSYM 누락으로 정확 원인 미확정 | 일치하는 archive/dSYM 또는 새 재현 증거와 별도 재개 요청이 있을 때 [조사 정본](dentlink-app-linktalk-sigsegv-investigation.md)부터 확인 |
 | DL-17038 디자인 컨펌 Render Error | 수정 전 재현, PR338 수정 포함 main의 제한된 실화면 확인 완료. 테스트용 branch·실행 환경 정리 완료 | 새 결함/요청 없으면 대기. 아래 검증 범위를 전체 앱 QA로 확대하지 않음 |

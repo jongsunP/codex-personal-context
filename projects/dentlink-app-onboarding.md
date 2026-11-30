@@ -112,6 +112,7 @@ main 병합으로 OTA가 자동 실행·활성화된다는 증거가 아니다. 
 | CodePush 라벨 | Revopush의 앱·플랫폼·deployment별 실제 라벨. Git 태그 접미사와 숫자가 같다고 가정하지 않음 |
 | 실행 증거 | 제품·repo/HEAD·OS·환경·기기·바이너리 버전/빌드·설치 방식·실제 적용 라벨 |
 
+- CodePush를 요청할 때 대상 환경이 빠져 있으면 업로드 전에 개발·스테이징·상용 중 어디인지 먼저 묻는다. 여러 환경을 지정하면 요청한 순서로 진행한다.
 - `targetBinaryVersion`은 checkout의 앱 package 버전을 사용한다. 다른 설치 버전까지 자동 지원하지 않는다.
 - Development/Staging 업로드, Production disabled 업로드, 활성화·rollout·기기 적용을 별도 상태로 확인한다.
   현재 tag workflow는 Git 태그·GitHub Release만 만들며 OTA 업로드나 스토어 출시를 수행하지 않는다.
