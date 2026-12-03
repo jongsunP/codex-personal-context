@@ -31,7 +31,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 관리자 기공소 리메이크 통계 · DL-17588
 
-- 하단 주문 표와 CSV의 회차별 스캔 정보·리메이크 사유 기준 및 API 계약을 확인했다. [조사 체크포인트](projects/dentlink-admin-remake-statistics-dl-17588.md)
+- 관리자 웹 하단 주문 표와 CSV에 회차별 스캔 정보와 리메이크 사유를 표시한다. [작업 체크포인트](projects/dentlink-admin-remake-statistics-dl-17588.md)
 
 ### Dentlink 치과 웹 병원 전환 — DL-17683
 

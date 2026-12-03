@@ -1,5 +1,14 @@
 # 관리자 웹 기공소 리메이크 통계 · DL-17588
 
+## 2026-12-03 관리자 웹 구현 및 검증
+
+- `feat/DL-17588`의 [웹 커밋 aa5d092d34](https://github.com/Innvoaid/dentlink-client/commit/aa5d092d34a9b724acd85fb75886cfab30cd5605)를 푸시했고 원격 HEAD 일치 및 로컬 clean을 확인했다. 요청한 단계 완료. PR 생성·배포는 별도 지시 대기.
+- 저장소 훅에서 웹 3개 서비스 타입 검사와 lint, Admin DLOS 가드 및 가드 테스트, 공통 패키지 테스트와 커버리지 비교를 통과했다. 신규 워크트리에 필요한 Next 타입은 각 앱의 typegen으로 생성했고, 커버리지 기준은 같은 경로에서 변경 전 master로 측정했다. 공통 패키지 커버리지 증감은 0이다.
+- 사용자가 권장 표시안을 안내받고 커밋·푸시까지 구현을 요청했다. 관리자 웹 ‘리메이크율 관리’ 하단 표와 CSV에 같은 ‘리메이크 히스토리’ 열을 추가했다. PVS 단독은 `PVS`, 둘 다 없으면 `스캐너 미입력`, 둘 다 있으면 스캐너 표시명과 PVS를 함께 출력한다.
+- 회차별 줄바꿈과 복수 사유의 쉼표 구분을 표와 CSV에 같이 적용했다. 취소 회차를 건너뛴 서버 번호를 유지하고, 빈 이력·기존 응답의 누락 필드는 `-`로 표시한다. 현재 회차의 사유·자유 입력은 기존 열에서 계속 확인할 수 있다.
+- 작업 파일은 관리자 웹의 통계 행 변환 `toRemakeOrderRow.ts`, 열 정의 `useStatisticsRemakeRateFields.tsx`, 페이지 `remake-rate.tsx`, 소비 타입 `statistics.types.ts`다.
+- 전용 로컬 서버와 headless Chromium에서 모의 API 응답 7행으로 실제 관리자 페이지와 Export를 실행했다. 내려받은 CSV를 파싱해 표와 7행 전체가 일치함을 확인했다. 큰따옴표·쉼표·줄바꿈, PVS 단독·동시 선택·미선택, 회차 누락과 빈 이력, 현재 사유 분리, 읽기 권한이 없는 역할의 미노출을 확인했다. 실제 DEV 계정의 주문 데이터나 배포 환경은 이번 검증 범위에 포함하지 않았다.
+
 ## 2026-12-03 조사 결과
 
 대상은 관리자 웹 ‘리메이크율 관리’ 하단 주문 표와 Export CSV다. 상위 카드는 진행 중이며 수정 버전은 v1.96.0이다. Frankie의 FE 카드는 해야 할 일, Leo의 BE 카드는 Ready for Deploy였다. 이번 요청 범위는 조사와 전용 세션 준비다. [상위 DL-17205](https://innovaid.atlassian.net/browse/DL-17205) · [FE DL-17588](https://innovaid.atlassian.net/browse/DL-17588) · [BE DL-17587](https://innovaid.atlassian.net/browse/DL-17587)
@@ -16,4 +25,3 @@
 - 소유 채팅 `DL-17588 기공소 리메이크 통계 표·CSV 개선` (`01a2399f-b342-7011-ba0e-ce5e3ba6b2a5`), 기존 프로젝트 `4a13e754-960d-4ca3-b716-8f7a19311b64`, 사무실 Mac local 호스트. 첫 요청 수신 및 등록 확인.
 - 최신 웹 `origin/master@023057ab6109e54d263079a6c64c139407f02a6b`에서 detached HEAD로 전용 워크트리를 생성했다. 메인 checkout에서 Git-ignored 로컬 env 6개를 값 노출 없이 상속하고 동일성·ignore·작업 트리 clean을 확인했다.
 - 웹 워크트리는 `/Users/parkjongsun/Repository/dentlink-client-dl-17588/dentlink-client`다. 12/3 채팅에 저장된 경로와 실제 Git 워크트리가 일치하는 것을 확인했다.
-- 다음 작업은 사용자가 구현을 요청할 때 PVS 단독 표기를 정한 뒤 DEV 계약을 소비 타입과 표·CSV에 연결하는 것이다.
