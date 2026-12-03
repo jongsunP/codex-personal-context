@@ -186,7 +186,10 @@
   work need not reproduce them. During live web or mobile verification,
   keep the active browser or device view available on demand, even when the
   user is not watching. Identify how to open that session’s view when the
-  check starts. Preserve foreground focus until the user asks to see it.
+  check starts. For live web verification, use the actual project URL on a
+  session-specific local port directly in the owning chat’s in-app browser tab.
+  Perform the checks there. Disclose mocked responses before testing and
+  distinguish them from actual DEV integration. Preserve foreground focus.
   Direct app preview must verify both iOS and Android debugger/Reactotron
   connections, not merely a running debugger window or one connected device.
   Leave Reactotron's device connection selector expanded for direct user

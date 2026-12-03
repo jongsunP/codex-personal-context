@@ -631,9 +631,15 @@ the required implementation or verification quality.
 **On-demand view during verification (2026-12-03).** For a live web or app
 check, choose a setup that the user can inspect while the check is running,
 even in solo mode. Keep the checking session's current state accessible:
-- On web, keep an inspectable tab or browser context. Give its local address
-  when that suffices. If sign-in or transient state matters, expose the same
-  tab/context so the user can see the step being checked.
+- For live web verification, run the actual project from the owning session's
+  worktree on a local port distinct from other sessions. Open its URL directly
+  in that session’s Codex in-app browser and perform the checks in that same
+  tab. Keep it available during verification and share its URL and the check
+  at the start. A separate relay, recording or demonstration page does not
+  provide this direct view. If the tab cannot be used, explain the limitation
+  before choosing a different setup.
+- If using mock API responses, say so before testing. Report UI or export
+  results against those responses separately from actual DEV API verification.
 - On mobile, identify the booted iOS simulator or Android emulator. Keep a
   way to show that same device (Simulator, emulator window or a supported
   live mirror). If a headless setup cannot expose its live state, choose a
