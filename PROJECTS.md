@@ -21,6 +21,10 @@ Check this folder first when finding or continuing local projects.
 
 ## Projects
 
+### Dentlink 기공소 회원가입 주소 검색 · DL-17594
+
+- 국내 주소 검색 스크립트의 도메인과 기공소 웹·앱 적용 범위는 [조사 체크포인트](projects/dentlink-lab-signup-postcode-dl-17594.md)에 기록했다.
+
 ### Dentlink 관리자 Urgent 조회 조건 — DL-17713
 
 - 관리자 주문 목록과 대시보드의 예상출고일 조건은 [조사 체크포인트](projects/dentlink-admin-urgent-dl-17713.md)를 따른다.
