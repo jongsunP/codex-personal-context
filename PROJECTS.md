@@ -21,6 +21,14 @@ Check this folder first when finding or continuing local projects.
 
 ## Projects
 
+### Dentlink 관리자 Urgent 조회 조건 — DL-17713
+
+- 관리자 주문 목록과 대시보드의 예상출고일 조건은 [조사 체크포인트](projects/dentlink-admin-urgent-dl-17713.md)를 따른다.
+
+### Dentlink 치과 피드백 알림 설정 · DL-17674
+
+- 치과 웹·앱의 사용자 단위 설정과 주간 발송의 BE 연동을 확인한다. [조사 체크포인트](projects/dentlink-feedback-notification-dl-17674.md)
+
 ### Dentlink 관리자 기공소 리메이크 통계 · DL-17588
 
 - 하단 주문 표와 CSV의 회차별 스캔 정보·리메이크 사유 기준 및 API 계약을 확인했다. [조사 체크포인트](projects/dentlink-admin-remake-statistics-dl-17588.md)
