@@ -446,15 +446,18 @@ including “다음도 마찬가지” referring to it, already answers that que
    the user chooses a different one. A second product checkout is needed
    only when the confirmed scope calls for it.
 3. The owner investigates the card, relevant comments, code and available
-   design/API evidence. Its first report goes directly to the user in that
-   chat: what was requested, which products are affected, and what change or
-   decision is needed. Ask about unresolved points before acting on them.
+   design/API evidence. In the first reply to the user, summarize the card's
+   request and the main finding in one or two short sentences. Mention the
+   product when it clarifies the answer. Ask a question only if a decision
+   or missing information is needed. Save technical detail for follow-up.
    Wait after the report for the user's instruction to implement or take
    action. Intake and setup approval covers investigation and setup only.
 4. Include this instruction in the new session's startup prompt:
    “생성 도구가 Repository 아래에 반환한 실제 경로를 그대로 사용하세요.
    채팅에 저장된 경로에서 Git 최상위 경로를 읽어 두 경로가 일치하는지 확인하세요.
-   먼저 이 채팅에서 조사 결과와 확인할 점을 보고하고 다음 지시를 기다리세요.”
+   이 채팅의 첫 답변은 ‘카드가 무엇을 요청하는지’와 ‘확인한 결론’을 한두 문장으로
+   쉽게 알려주세요. 조사 단계라는 설명은 생략하고, 사용자 결정이 필요할 때만
+   질문하세요. 다음 지시를 기다리고, 자세한 설명은 요청받으면 해주세요.”
    Pass the source repository and permitted root. When the managed path is
    still unknown, leave the checkout path to the creator instead of prescribing
    a flat destination. If the saved and actual paths differ, pause setup and
@@ -1989,6 +1992,8 @@ a briefing, or an easy explanation of progress, use this default order:
 **완료한 것 → 현재 영향 → 남은 일** (completed work → current impact →
 remaining work). Keep the answer short. The user confirmed this as a common
 working instruction on 2026-10-16, not a rule limited to one feature session.
+For a new Jira investigation's first reply, use **New Work Intake And Session
+Routing** above. Apply the progress format when the user asks for progress.
 
 - Say what is complete and where it exists: separate branch, master, external
   settings, or the deployed service. Do not collapse these into "done."

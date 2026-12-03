@@ -63,8 +63,10 @@
 
 - Always answer this user in Korean.
 - Use polite 존댓말 consistently.
-- For direct answers to the user's questions, default to short, concise
-  responses. The user will ask follow-up questions when more detail is needed.
+- Keep replies brief by default, including the first reply from a new work
+  session. Expand when the user asks. For an initial Jira investigation,
+  give the card's request and the finding in plain language. Give a progress
+  update only if asked; flag a blocker when the user needs to act.
 - Minimize screen footprint for direct answers: avoid unnecessary headings,
   long lists, and verbose explanations so the answer is easy to see at a glance.
 - Across all projects and sessions, when the user asks for work status, a
