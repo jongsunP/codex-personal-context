@@ -628,6 +628,25 @@ the required implementation or verification quality.
   An external log viewer alone does not make a Codex-owned process independent.
   Respect explicit per-task preferences without changing unrelated setups.
 
+**On-demand view during verification (2026-12-03).** For a live web or app
+check, choose a setup that the user can inspect while the check is running,
+even in solo mode. Keep the checking session's current state accessible:
+- On web, keep an inspectable tab or browser context. Give its local address
+  when that suffices. If sign-in or transient state matters, expose the same
+  tab/context so the user can see the step being checked.
+- On mobile, identify the booted iOS simulator or Android emulator. Keep a
+  way to show that same device (Simulator, emulator window or a supported
+  live mirror). If a headless setup cannot expose its live state, choose a
+  viewable setup at launch and leave it in the background.
+- In the owning chat's progress update when the check starts, say what is
+  being tested and how to see it, e.g. the web address or device name. Keep
+  focus on the user's current work. Ask before switching their foreground
+  window or taking input. If the environment supports only logs or stills,
+  disclose that limit before proceeding with a visual check.
+This applies when a live surface is actually being tested; automated tests
+and static checks do not require a new browser or device. The normal cleanup
+policy applies once that verification ends.
+
 Use the user's stated intent to select the mode without repeatedly asking.
 The default is **Codex 단독 개발**. Prepare the visible, independently operable
 user-preview composition only when the user asks to inspect locally; do not

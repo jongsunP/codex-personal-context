@@ -183,7 +183,10 @@
   processes/ports. This is the user's 2026-11-06 clarification. Preserve existing
   web/app arrangements and explicit service exceptions. These are readable
   preview compositions, not exact window coordinates; Codex-only internal
-  work need not reproduce them.
+  work need not reproduce them. During live web or mobile verification,
+  keep the active browser or device view available on demand, even when the
+  user is not watching. Identify how to open that session’s view when the
+  check starts. Preserve foreground focus until the user asks to see it.
   Direct app preview must verify both iOS and Android debugger/Reactotron
   connections, not merely a running debugger window or one connected device.
   Leave Reactotron's device connection selector expanded for direct user
