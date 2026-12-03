@@ -5,7 +5,9 @@
 - [PR #5004](https://github.com/Innvoaid/dentlink-client/pull/5004)는 `release/v1.96.0`에 병합됐다. 같은 작업본에서 사용자 요청으로 릴리즈 커밋 `e6c1de077` 기준 `feat/DL-17594-certification-postcode` 브랜치를 만들었다.
 - 웹과 Office·Lab 앱의 기본 브랜치 및 최신 릴리즈 코드에서 구 CDN과 우편번호 이미지 경로를 직접 참조하는 곳은 없었다. 웹에서는 가입 화면과 현재 열 수 없는 기공소 정보 수정 모달이 같은 라이브러리를 쓰며, 기존 버전의 기본 로더가 이전 주소를 가리켰다.
 - 후속 브랜치의 `lab/package.json`, `pnpm-lock.yaml`에서 `react-daum-postcode`를 3.1.3에서 4.0.0으로 갱신했다. 설치한 라이브러리의 두 실행 번들에서 구 CDN 참조 0건, 두 호출부의 새 URL, Lab 타입 검사 통과를 확인했다.
-- 인앱 브라우저의 실제 로컬 가입 화면에서 4.0.0 로더가 `t1.kakaocdn.net` 스크립트를 불러왔다. 서울시청 도로명 주소 선택 후 영문 표시 `04524, Sejong-daero, Seoul`과 우편번호 `04524`를 확인하고 제출 전에 마쳤다. 정보 수정 모달은 호출 설정과 기본 로더로 검증했다. 후속 변경은 로컬 미커밋 상태다.
+- 인앱 브라우저의 실제 로컬 가입 화면에서 4.0.0 로더가 `t1.kakaocdn.net` 스크립트를 불러왔다. 서울시청 도로명 주소 선택 후 영문 표시 `04524, Sejong-daero, Seoul`과 우편번호 `04524`를 확인하고 제출 전에 마쳤다. 정보 수정 모달은 호출 설정과 기본 로더로 검증했다. 후속 커밋 `2e67399ef`를 푸시하고 `release/v1.96.0` 대상 일반 [PR #5008](https://github.com/Innvoaid/dentlink-client/pull/5008)을 열었다.
+- E2E 가드는 `NO_IMPACT`로 통과했다. 치과·기공소·관리자 타입 검사, 푸시 전 린트와 커버리지 검사를 통과했으며 기존 린트 경고가 있다. [CodeRabbit 자동 리뷰](https://github.com/Innvoaid/dentlink-client/pull/5008#issuecomment-7368932651)는 최신 커밋에서 수정 요청과 미해결 스레드 0건으로 완료됐다. 패키지 선언을 검토했고 잠금 파일은 봇 필터에서 제외됐다.
+- 본인 담당 하위 카드 DL-17594는 `Ready for Deploy`이며 [댓글 45472](https://innovaid.atlassian.net/browse/DL-17594?focusedCommentId=45472)에 검증 결과와 후속 PR을 기록했다. 병합 대기 중이다.
 
 ## 2026-12-03 Draft PR
 
