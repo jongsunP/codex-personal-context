@@ -1,6 +1,14 @@
 # 치과 웹 픽업 생성 확인 팝업 · DL-17727
 
-## 2026-12-03 조사 완료 · 구현 승인 대기
+## 현재 상태 · 2026-12-03 구현 및 PR 완료
+
+- 치과 웹 New Pickup에서 유효한 날짜와 주문을 선택하고 Create를 누르면 납기 안내를 항상 표시한다. 비용 대상 주문이 하나라도 있으면 기존 통화·단가로 주문당 PVS 비용을 추가한다. 검색으로 가려진 선택 주문도 비용 판단에 포함한다. Cancel은 선택을 유지하고 최종 Create에서 예약한다. 이번 FE 변경에 필요한 BE 요청은 없다.
+- 웹 `feat/DL-17727` 커밋 `40af40e74`을 푸시하고 [PR #5009](https://github.com/Innvoaid/dentlink-client/pull/5009)를 `release/v1.96.0` 대상으로 열었다. 치과 페이지와 신규 생성 폼 두 파일만 변경했다.
+- 로컬 치과 웹 `/pickup/create`에서 모의 API로 비용 대상 없음·단독·혼합, 검색으로 숨은 대상, 취소 후 선택 유지, 최종 확인 시 두 주문에 대해 생성 요청 한 번 및 목록 복귀를 확인했다. 실서비스 예약과 DEV/STG 통합 QA는 미실행이다.
+- 세 웹 서비스 타입 검사와 push 훅을 통과했다. 서비스 lint는 경고만 있었고 shared/configs·hooks 커버리지 변화는 없었다. E2E 가드 NO_IMPACT. 기존 주문 4단계·기공소 픽업 시나리오는 이 화면을 사용하지 않는다.
+- 사용자 요청에 따라 [FE 카드](https://innovaid.atlassian.net/browse/DL-17727)의 제목·본문을 보완했다. Ready for Deploy로 이동하고 [검증·PR 댓글](https://innovaid.atlassian.net/browse/DL-17727?focusedCommentId=45475)을 남겼다. 재개 시 PR 리뷰·병합과 배포 후 실제 환경 QA 상태를 확인한다.
+
+## 초기 조사 · 2026-12-03
 
 - [FE DL-17727](https://innovaid.atlassian.net/browse/DL-17727)과 [BE DL-17726](https://innovaid.atlassian.net/browse/DL-17726)은 [상위 DL-17705](https://innovaid.atlassian.net/browse/DL-17705)의 하위 작업이다. FE·BE 카드 상태는 모두 해야 할 일이다.
 - 사무실 Mac 작업 폴더의 전담 채팅 `01a23a74-d477-7ca0-ab92-a5acf7c2f1a7`. 채팅에 저장된 cwd, 연결된 워크트리, Git 최상위 경로와 등록 경로가 모두 `/Users/parkjongsun/Repository/dentlink-client-dl-17727/dentlink-client`로 일치한다. 브랜치 `feat/DL-17727`, 최신 `origin/master`와 HEAD `63be5b99e88a2bf51127d7b488b72a9184e79452` 일치. 원본의 로컬 env 6개를 계승했다.

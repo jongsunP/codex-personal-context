@@ -10,7 +10,7 @@
 
 - [Slack 문의](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1796278152397349) 확인은 작업 폴더의 조사 세션 `01a23a89-9d0f-7380-be6a-5f8857fb0379`에 인계했다. 담당 세션이 원문·답글 확인 후 사용자에게 보고한다.
 
-- DL-17727 치과 웹 픽업 생성 확인 팝업 조사 완료. 전용 워크트리를 준비했다. 최신 Jira 본문과 이전 일정 변경 표의 차이를 확인하고 구현 승인 대기 중이다. [전담 세션·조사·재개 지점](dentlink-pickup-confirmation-dl-17727.md)
+- DL-17727 치과 웹 신규 픽업 확인 구현과 로컬 모의 검증 완료. [PR #5009](https://github.com/Innvoaid/dentlink-client/pull/5009)는 웹 1.96.0 리뷰 대기, 담당 Jira는 Ready for Deploy다. [전담 세션·검증·재개 기록](dentlink-pickup-confirmation-dl-17727.md)
 
 - **접수와 인계** — Jira 링크만 받으면 새 세션·전용 워크트리로 조사할지 먼저 확인한다. 같은 방식으로 해 달라는 요청은 바로 배정한다. 메인은 전달 후 대기하고, 요청받으면 담당 세션의 Git 기록으로 현황을 종합한다. [접수 기준](../SESSION_WORKFLOW.md#new-work-intake-and-session-routing)
 - **워크트리** — 초기 세 세션에서 생성 경로를 한 단계 옮긴 탓에 채팅 경로가 어긋났고, 기존 워크트리를 원래 위치로 복구했다. 앞으로는 Repository 아래 생성된 전체 경로를 유지하고 채팅의 저장 경로와 Git 최상위 경로가 일치하는지 확인한다. [경로 기준](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)
