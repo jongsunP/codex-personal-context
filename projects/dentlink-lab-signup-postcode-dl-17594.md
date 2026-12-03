@@ -2,6 +2,7 @@
 
 ## 2026-12-03 Draft PR
 
+- 본인 담당 하위 작업 DL-17594를 개발 완료 상태인 `Ready for Deploy`로 전환했다. [진행 댓글 45462](https://innovaid.atlassian.net/browse/DL-17594?focusedCommentId=45462)에 검증 결과, Draft PR과 남은 병합·배포 단계를 멘션 없이 기록했다. 상위 DL-17589는 수정하지 않았다.
 - 기공소 웹 [PR #5004](https://github.com/Innvoaid/dentlink-client/pull/5004)를 `feat/DL-17594` → `master`로 열었다. HEAD `a4a45228d`, 가입 페이지 한 파일, GitHub Draft 상태·`[WIP] ` 접두사·`DRAFT` 라벨을 확인했다. 기존 치과 E2E에 영향이 없어 가드를 통과했다.
 - [CodeRabbit 응답](https://github.com/Innvoaid/dentlink-client/pull/5004#issuecomment-7366377683)에서 전체 리뷰가 시작된 것을 확인했다. 앱 변경은 없고, 웹 리뷰 결과와 병합·배포는 후속이다.
 
