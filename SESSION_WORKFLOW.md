@@ -463,7 +463,8 @@ including “다음도 마찬가지” referring to it, already answers that que
    첫 답변은 카드 요청과 조사 결론을 쉽게 요약하고, 작업 범위(치과·기공소·어드민
    웹, 치과앱, 기공소앱 중 해당 대상), 바로 착수 가능한지, 예상 난이도를 짧게
    알려주세요. 확인할 점이 있으면 누구에게 무엇을 물어야 하는지 적어주세요.
-   그 뒤 사용자의 지시를 기다리고 상세 설명은 요청받으면 해주세요.”
+   조사 후 다음 지시를 기다리세요. 구현을 요청받으면 이 세션에서 진행 중인 일을
+   짧게 알리고, 마무리할 때는 아래 Concise Status Briefings에 따라 보고하세요.”
    Pass the source repository and permitted root. When the managed path is
    still unknown, leave the checkout path to the creator instead of prescribing
    a flat destination. If the saved and actual paths differ, pause setup and
@@ -1999,7 +2000,24 @@ a briefing, or an easy explanation of progress, use this default order:
 remaining work). Keep the answer short. The user confirmed this as a common
 working instruction on 2026-10-16, not a rule limited to one feature session.
 For a new Jira investigation's first reply, use **New Work Intake And Session
-Routing** above. Apply the progress format when the user asks for progress.
+Routing** above.
+
+Once implementation is authorized, the owning work chat gives short updates
+at meaningful points: what it is doing now, when it moves to verification,
+and any blocker or decision that needs attention. Keep updates in that chat;
+the main session still stops monitoring after handoff.
+
+At implementation closeout, report these items briefly without waiting to be
+asked. Group them when a short line suffices:
+- What changed, the implementation difficulty, and the affected web surface
+  (Office, Lab or Admin) or apps (Office or Lab).
+- Actual commit, push and PR state per affected repo. Link a PR if created.
+  These are reporting fields; each Git action keeps its existing approval rule.
+- What was verified and the result: web screen/browser, iOS simulator,
+  Android emulator or automated/static checks, as applicable. Distinguish
+  checks run from checks pending or skipped.
+- Current problems or missing inputs (say who can answer and what to ask,
+  or say none), then the conclusion and any next step.
 
 - Say what is complete and where it exists: separate branch, master, external
   settings, or the deployed service. Do not collapse these into "done."

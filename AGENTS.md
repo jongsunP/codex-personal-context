@@ -67,7 +67,10 @@
   session. Expand when the user asks. For an initial Jira investigation,
   briefly state the request, finding, affected surfaces, readiness to start and
   estimated implementation difficulty. If clarification is needed, give the
-  specific question and who can answer it. Give progress updates when asked.
+  specific question and who can answer it. Once implementation is authorized,
+  the owning session briefly reports what it is doing as work progresses and
+  gives the implementation closeout in **Concise Status Briefings** without
+  waiting for a follow-up question.
 - Minimize screen footprint for direct answers: avoid unnecessary headings,
   long lists, and verbose explanations so the answer is easy to see at a glance.
 - Across all projects and sessions, when the user asks for work status, a
