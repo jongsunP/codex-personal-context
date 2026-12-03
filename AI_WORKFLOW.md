@@ -365,9 +365,14 @@ Dentlink-specific intake rules remain limited to Dentlink.
 - Apply this rule to new intake and resumed work when needed. A request to
   save the policy is not authorization to bulk rewrite existing Jira issues,
   rename existing branches/PRs, or mutate a product repository.
-- When a task has parent and child issues, organize work updates on the child
-  issue assigned to the user. Do not comment on a parent issue unless the user
-  explicitly requests it.
+- For routine implementation updates, use only the relevant child issue assigned
+  to the user. Leave the parent and other assignees' cards untouched and omit
+  @mentions. If the intended child or assignee is unclear, ask before writing.
+- In a new work session, investigation alone leaves the issue as it is. When
+  authorized implementation actually starts, the owner moves the child to the
+  workflow's In Progress (작업 중) state at that point. Fill in the description
+  only if the agreed purpose or scope is missing. These routine updates are
+  part of implementation and need no separate prompt.
 - Give the user's child issue a concrete title that identifies the work;
   a title containing only `FE` or `[FE]` is not sufficient.
 - Use the description for the stable definition of the work: purpose, scope,
@@ -386,8 +391,10 @@ Dentlink-specific intake rules remain limited to Dentlink.
   Also explain the concrete before/after behavior, verification, and remaining
   unapplied steps in the chat; a Jira-write confirmation or vague status labels
   do not substitute for that report (2026-11-25 clarification). Follow the
-  child-card rule above; this does not authorize status changes, merging, or
-  deployment.
+  child-card rule above. At PR creation, also align the child's status with
+  the actual stage using an available workflow transition. An open PR alone
+  does not establish completed QA, merge or deployment. If the status and PR
+  comment already reflect the work, skip duplicate updates.
 - Keep shared document links and the document index on the parent card.
   Child cards do not need repeated document lists, a manual parent link, or
   a duplicate child list already available through the tracker hierarchy.

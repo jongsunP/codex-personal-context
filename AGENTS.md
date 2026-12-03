@@ -117,9 +117,10 @@
   Dentlink's authorized site is `innovaid.atlassian.net`.
 - For Jira work updates, follow **Jira Work Updates** in `AI_WORKFLOW.md`:
   across all projects, keep the work definition in the description, subsequent
-  progress in the user's child-issue comments when needed, and shared document
-  links on the parent. Comment on a parent only when the user explicitly
-  requests it. For authorized Dentlink work intake, reuse or
+  progress in the user's child-issue comments, and shared document links on
+  the parent. New work sessions move the user's assigned child to In Progress
+  when implementation starts and update its status and comment at PR creation.
+  Omit @mentions and leave the parent untouched during these routine updates. For authorized Dentlink work intake, reuse or
   create separate product cards for affected Web, Office app, and Lab app
   scope; do not create empty cards for unaffected products.
 - For names and terminology, follow **Project-Aligned Naming** in
