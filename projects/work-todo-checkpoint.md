@@ -9,7 +9,7 @@ Jira에서 완료된 FE 업무는 [배포 전 최종 대조](dentlink-fe.md)에 
 | 기능과 Jira | 서비스 | 현재 단계와 남은 일 |
 |---|---|---|
 | 피드백 알림 설정 사용자 단위 전환 · [DL-17674](https://innovaid.atlassian.net/browse/DL-17674) | 치과, 웹·앱 범위 미확정 | 착수 대기. 상위 DL-17672 v1.96.0, 디자인 DL-17673 완료, BE DL-17675 할 일. FE 범위와 [12/7 포함 가능 여부 검토](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1795766683311269). |
-| 리메이크 통계 표·CSV에 이전 회차 주문 스캐너 표시 · [DL-17588](https://innovaid.atlassian.net/browse/DL-17588) | 어드민 웹 | 착수 대기. 상위 DL-17205 v1.96.0, [기획 확정 댓글](https://innovaid.atlassian.net/browse/DL-17205?focusedCommentId=45267). |
+| 리메이크 통계 표·CSV의 회차별 스캐너·사유 표시 · [DL-17588](https://innovaid.atlassian.net/browse/DL-17588) | 어드민 웹 | 12/3 전용 작업 세션에 조사 배정. 상위 [DL-17205](https://innovaid.atlassian.net/browse/DL-17205) v1.96.0. 최신 댓글·첨부·API를 대조하고 구현 범위를 정리한다. |
 | 회원가입 국내 주소 검색 API 도메인 변경 · [DL-17594](https://innovaid.atlassian.net/browse/DL-17594) | 기공소 웹 | 착수 대기, 상위·하위 카드 수정 버전 미지정. |
 | LBX 운영 전환 · [DL-16279](https://innovaid.atlassian.net/browse/DL-16279) · DL-16387 · [DL-17121](https://innovaid.atlassian.net/browse/DL-17121) | 어드민 웹 | [PR 4998](https://github.com/Innvoaid/dentlink-client/pull/4998) stage 병합, 스테이징 반영. 운영 전환 보류, 전환 시 기공소 고정. |
 | 알림센터 후속 정리 · [DL-17469](https://innovaid.atlassian.net/browse/DL-17469) | 웹·치과앱·기공소앱 | 후속 카드·우선순위 관리 중. 개발 재개는 별도 결정. |
