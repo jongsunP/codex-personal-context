@@ -12,6 +12,11 @@
 
 **2026-12-03 치과 앱 태그·RevoPush 조사** · 채팅 `01a23a89-9d0f-7380-be6a-5f8857fb0379`, 작업 위치 `~/Repository`.
 
+- 12/3 사용자 지시로 치과·기공소 앱의 종선님 원격 작업 브랜치를 정리했다. 치과 앱 24개(최초 feat 16개와 추가 8개), 기공소 앱 10개 삭제 후 원격에서 확인했다. 열려 있는 PR, 작업 중인 브랜치, 공용·릴리스 및 동료 브랜치는 보존했다. 종선님 작업 브랜치는 치과 `feat/DL-17535`(작업 폴더), `feat/DL-17674`(열린 PR #374) 두 개이고 기공소는 0개다. #370 되돌림은 `release/v2.2.7`에 병합된 것을 확인했다.
+- RevoPush는 사용자 요청으로 중단했다. 서버 조회에서 Android Development의 v139·v161·v162 삭제와 v159·v163 잔존을 확인했다. Android Staging은 7개 그대로이고 일부 삭제 시 다른 릴리스가 의존하는 기반 릴리스라 삭제할 수 없다는 응답을 받았다. iOS 세 환경과 Android Production은 변경하지 않았다. 사용자가 직접 이어갈 수 있으며 보존 목표는 개발 양 OS v163, 스테이징 iOS v366·Android v365, 상용 양 OS v88·v89·v90이다. Git 태그 정정은 별도 논의 대기다.
+
+아래는 정리 전 조사 기록이다.
+
 - 실행 경로 확인(12/3). GitHub 쓰기 권한과 RevoPush 치과 iOS·Android 두 앱의 현재 CLI 계정 Owner 권한을 확인했다. [팀 가이드](https://app.notion.com/p/23ace072e82f80a88079fd00af3f1548)에 따르면 버전별 삭제는 Owner 웹 화면에서 한다. 웹 로그인 상태는 미검증이다. 대상 확정·승인 후 Git 정리와 RevoPush 웹 처리를 위임할 수 있고 Slack 게시와 필요한 본인 인증은 종선님이 한다.
 - 11/30 PR #372 병합 커밋 `1a5e6b46`의 GitHub Release는 `v2.2.6.1`, 치과 앱 iOS·Android Production은 2.2.6용 `v90` 활성이다. [실행 로그](https://github.com/Innvoaid/dentlink-app/actions/runs/46392722153)에서 2.2.6의 기존 Git 후속 번호를 0으로 취급해 `.1`을 생성했다. [태그 수정 PR #345](https://github.com/Innvoaid/dentlink-app/pull/345)는 이미 main에 병합됐고 이 로직은 RevoPush 라벨을 조회하지 않는다. Daniel에게 이번 수동 정정명이 `v2.2.6.90`인지, 별도로 지칭한 Actions 수정이 있는지 확인한다.
 - [Daniel의 요청과 답글](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1796278152397349)에서 release 브랜치 보존, 완료·병합된 원격 feat 브랜치 정리, 치과 앱만 Development·Staging·Production 구버전 정리를 요청했다. Joy는 본인 브랜치 정리 완료, Frankie는 RevoPush 이전 정리를 보고했다. Frankie의 [PR #371](https://github.com/Innvoaid/dentlink-app/pull/371)은 병합됐고 원격 `feat/DL-17688` HEAD가 PR 최종 커밋과 같아 정리 후보다.
