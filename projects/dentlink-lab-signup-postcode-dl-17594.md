@@ -1,5 +1,13 @@
 # DL-17594 기공소 회원가입 국내 주소 검색
 
+## 2026-12-03 구현·검증
+
+- 기공소 웹 일반 회원가입에서 우편번호 스크립트를 `t1.kakaocdn.net`에서 불러오도록 변경했다. `feat/DL-17594`에 [a4a45228d](https://github.com/Innvoaid/dentlink-client/commit/a4a45228d524fca04d3c3821c75073ef68050741)를 푸시하고 원격 SHA를 확인했다. PR·배포는 대기 중이다.
+- 실제 카카오 검색에서 ‘서울 중구 세종대로 110 (서울특별시청)’을 선택했다. 이 채팅의 인앱 브라우저에서 로컬 `/auth/signup`을 직접 열어 화면의 영문 `04524, Sejong-daero, Seoul`과 우편번호 `04524`를 확인했다. 같은 작업본의 폼 값으로 `localCity=중구`, `localAddress1=세종대로 110`도 확인했다. 영문 필드는 기존 도로명 표시 방식에 따라 건물번호를 포함하지 않는다. 가입 제출 전까지 검증했다.
+- Clinic·Lab·Admin 타입 검사와 푸시 훅을 통과했다. 새 작업본에 필요한 Next 타입 선언은 생성했고, 커버리지 비교에는 기본 작업본의 기존 기준 파일을 사용했다.
+
+## 최초 조사
+
 2026-12-03 사무실 Mac에서 전용 작업본을 준비하고 사용처를 조사했다. [Jira 댓글](https://innovaid.atlassian.net/browse/DL-17594?focusedCommentId=45458)
 
 - 기공소 웹에서 초대 없이 가입할 때 공통 `SignupForm`의 주소 돋보기가 `lab/src/pages/auth/signup.tsx`의 모달을 연다. `react-daum-postcode@3.1.3`의 기본값이 `t1.daumcdn.net`을 가리키고 라이브러리가 script를 삽입한다. 같은 패키지를 쓰는 `Certification.tsx`의 기공소 정보 수정 모달에는 여는 동작이 연결되어 있지 않다.
