@@ -417,6 +417,12 @@ link, default to a new work session in 작업 폴더 and a dedicated product
 worktree, including small tasks. For a bare link, ask “새 세션과 새 워크트리에서
 먼저 조사할까요?” and wait for the answer. An explicit request for this setup,
 including “다음도 마찬가지” referring to it, already answers that question.
+When implementation is still being discussed in the main chat, “진행해줘”
+advances the agreed next step. If setup and investigation are agreed but
+implementation is ambiguous, hand off that scope explicitly: the owner reports
+its findings and asks whether to implement. A discussion of QA, the base
+branch or release timing does not expand that scope. An explicit request to
+implement needs no second approval.
 
 **Session scope follows the feature or bug (2026-11-09):**
 
@@ -463,7 +469,8 @@ including “다음도 마찬가지” referring to it, already answers that que
    첫 답변은 카드 요청과 조사 결론을 쉽게 요약하고, 작업 범위(치과·기공소·어드민
    웹, 치과앱, 기공소앱 중 해당 대상), 바로 착수 가능한지, 예상 난이도를 짧게
    알려주세요. 확인할 점이 있으면 누구에게 무엇을 물어야 하는지 적어주세요.
-   조사 후 다음 지시를 기다리세요. 승인된 구현을 시작할 때 사용자 담당 하위
+   구현 승인 여부가 불분명하면 조사 결과를 먼저 보고하고 “이제 구현할까요?”라고
+   확인하세요. 승인된 구현을 시작할 때 사용자 담당 하위
    Jira 카드를 ‘작업 중’으로 옮기고, 작업 범위가 빠졌으면 본문을 보완하세요.
    PR 생성 후에는 같은 카드의 상태를 실제 단계에 맞추고 변경 내용·검증 결과·
    PR 링크·남은 일을 짧게 댓글로 남기세요. 다른 사람을 태그하거나 상위 카드를

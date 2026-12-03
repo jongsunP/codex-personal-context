@@ -262,7 +262,9 @@
   link arrives alone, confirm a new session and a dedicated worktree before
   creating either. An explicit same-setup request counts as confirmation.
   Preserve the generated worktree path under the approved root. The owner
-  reports its investigation in the new chat and waits for further instructions.
+  reports its investigation in the new chat. If “진행” could mean either setup
+  or implementation, hand off setup and investigation, then ask whether to
+  implement after reporting. Carry forward any explicit implementation approval.
   Ask the user before proceeding on unclear requirements or actions. Split only when
   product-specific purpose, requirements, timing, or independent ownership
   justifies it, not merely because devices, repositories, or Jira cards differ.
