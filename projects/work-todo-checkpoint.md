@@ -11,7 +11,7 @@ Jira에서 완료된 FE 업무는 [배포 전 최종 대조](dentlink-fe.md)에 
 | Urgent 탭 예상출고일 조회 범위 확대 · [DL-17713](https://innovaid.atlassian.net/browse/DL-17713) | 어드민 웹 | 12/3 전용 세션에 조사 배정. [상위 DL-17707](https://innovaid.atlassian.net/browse/DL-17707) 댓글과 조회 코드를 대조한다. |
 | 피드백 알림 설정 사용자 단위 전환 · [DL-17674](https://innovaid.atlassian.net/browse/DL-17674) | 치과, 웹·앱 범위 미확정 | 12/3 전용 세션에 웹·앱 영향 범위 조사 배정. 상위 [DL-17672](https://innovaid.atlassian.net/browse/DL-17672) v1.96.0, 디자인 DL-17673 완료, BE DL-17675 진행 중. FE 범위와 [12/7 포함 가능 여부 검토](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1795766683311269). |
 | 리메이크 통계 표·CSV의 회차별 스캐너·사유 표시 · [DL-17588](https://innovaid.atlassian.net/browse/DL-17588) | 어드민 웹 | 12/3 구현·웹 검증·푸시 완료. PR 생성 대기. [작업 체크포인트](dentlink-admin-remake-statistics-dl-17588.md) |
-| 회원가입 국내 주소 검색 API 도메인 변경 · [DL-17594](https://innovaid.atlassian.net/browse/DL-17594) | 기공소 웹 | 착수 대기, 상위·하위 카드 수정 버전 미지정. |
+| 회원가입 국내 주소 검색 도메인 변경 · [DL-17594](https://innovaid.atlassian.net/browse/DL-17594) | 기공소 회원가입, 웹·앱 범위 조사 | 12/3 전용 세션에 코드 조사 배정. [댓글 사진](https://innovaid.atlassian.net/browse/DL-17594?focusedCommentId=45458)에 따라 주소 검색 호출과 웹뷰 재사용 여부를 확인한다. |
 | LBX 운영 전환 · [DL-16279](https://innovaid.atlassian.net/browse/DL-16279) · DL-16387 · [DL-17121](https://innovaid.atlassian.net/browse/DL-17121) | 어드민 웹 | [PR 4998](https://github.com/Innvoaid/dentlink-client/pull/4998) stage 병합, 스테이징 반영. 운영 전환 보류, 전환 시 기공소 고정. |
 | 알림센터 후속 정리 · [DL-17469](https://innovaid.atlassian.net/browse/DL-17469) | 웹·치과앱·기공소앱 | 후속 카드·우선순위 관리 중. 개발 재개는 별도 결정. |
 
