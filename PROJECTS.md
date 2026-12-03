@@ -21,6 +21,10 @@ Check this folder first when finding or continuing local projects.
 
 ## Projects
 
+### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
+
+- 기공소 웹과 앱의 주문 상세 개편 범위 및 검토 순서는 [전담 세션 체크포인트](projects/dentlink-lab-order-detail-dl-17717.md)에 기록한다.
+
 ### Dentlink 치과 웹 픽업 생성 확인 · DL-17727
 
 - 신규 픽업의 납기·PVS 비용 안내와 일정 변경의 범위는 [조사 체크포인트](projects/dentlink-pickup-confirmation-dl-17727.md)를 따른다.
