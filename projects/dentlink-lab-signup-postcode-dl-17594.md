@@ -1,5 +1,10 @@
 # DL-17594 기공소 회원가입 국내 주소 검색
 
+## 2026-12-03 Draft PR
+
+- 기공소 웹 [PR #5004](https://github.com/Innvoaid/dentlink-client/pull/5004)를 `feat/DL-17594` → `master`로 열었다. HEAD `a4a45228d`, 가입 페이지 한 파일, GitHub Draft 상태·`[WIP] ` 접두사·`DRAFT` 라벨을 확인했다. 기존 치과 E2E에 영향이 없어 가드를 통과했다.
+- [CodeRabbit 응답](https://github.com/Innvoaid/dentlink-client/pull/5004#issuecomment-7366377683)에서 전체 리뷰가 시작된 것을 확인했다. 앱 변경은 없고, 웹 리뷰 결과와 병합·배포는 후속이다.
+
 ## 2026-12-03 구현·검증
 
 - 기공소 웹 일반 회원가입에서 우편번호 스크립트를 `t1.kakaocdn.net`에서 불러오도록 변경했다. `feat/DL-17594`에 [a4a45228d](https://github.com/Innvoaid/dentlink-client/commit/a4a45228d524fca04d3c3821c75073ef68050741)를 푸시하고 원격 SHA를 확인했다. PR·배포는 대기 중이다.
