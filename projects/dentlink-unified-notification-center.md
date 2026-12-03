@@ -1,5 +1,11 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-03 · DL-17535 보류 주문 수정 구현 착수
+
+- 작업 채팅 `01a23a50-f4eb-7850-a2eb-8e9bbf7ba980`, 사무실 Mac. 다음 릴리즈 대상이며 제품 커밋·PR·배포는 별도 결정.
+- 양쪽 브랜치는 `feat/DL-17535`. 웹 `/Users/parkjongsun/Repository/dentlink-client-dl-17535/dentlink-client` (master `63be5b99e`), 치과앱 `/Users/parkjongsun/Repository/dentlink-app-dl-17535/dentlink-app` (main `1a5e6b46`). 두 checkout 연결, 채팅 기본 경로는 치과앱. 허용된 로컬 env 계승 확인.
+- Frankie 하위 카드 DL-17535 진행 중. 다음 시작점은 일반 보류 주문의 WebView → 앱 옵션 단계, 기존 주문 데이터 보존과 DEV 교차 검증.
+
 ## 2026-12-03 · DL-17535 별도 후속 조사
 
 11/19 치과앱 보류 주문 상세에서 상단 Edit는 앱 주문 수정으로 열리고 본문의 Review Order는 웹 수정 경로로 가는 기존 차이를 기록한 뒤 보류했다. 11/26 상위 카드 댓글에 v1.96·12/7 연결 계획이 있었으나, 12/3 사용자 기준은 이번 배포 제외·다음 릴리즈 목표다. 이번에는 이력과 웹 master·치과앱 main 코드만 확인했다. 후속 검토는 일반·리메이크 주문 분기와 기존 권한·모바일 제한을 보존하면서 앱의 OrderScreen 진입을 재사용하는 범위다. Jira 하위 카드는 해야 할 일이며 구현 및 기기 재현 전이다. [담당 카드](https://innovaid.atlassian.net/browse/DL-17535) · [이전 일정 논의](https://innovaid.atlassian.net/browse/DL-17527?focusedCommentId=45356)
