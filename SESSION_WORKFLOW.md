@@ -412,10 +412,11 @@ section applies to each of them.
 
 ### New Work Intake And Session Routing
 
-This is the user's standing Dentlink routing preference, clarified on
-2026-10-06 and 2026-11-09. It replaces the older default of handling small
-changes in the main session or asking about checkout separation for every
-small task.
+User clarification, 2026-12-03: when the main session receives a new Jira
+link, default to a new work session in 작업 폴더 and a dedicated product
+worktree, including small tasks. For a bare link, ask “새 세션과 새 워크트리에서
+먼저 조사할까요?” and wait for the answer. An explicit request for this setup,
+including “다음도 마찬가지” referring to it, already answers that question.
 
 **Session scope follows the feature or bug (2026-11-09):**
 
@@ -437,26 +438,27 @@ small task.
 - Apply this default to new intake. Preserve existing sessions and their
   histories unless the user requests reorganization.
 
-1. When the user submits a new work link to the main session, inspect the
-   linked requirements, relevant comments, and necessary current code/Git
-   state. Classify the product scope, expected continuation, dependencies,
-   and checkout ownership before choosing the working arrangement. For
-   authorized work intake, reuse or prepare separate cards for affected Web,
-   Office app, and Lab app scope under Jira Work Updates in `AI_WORKFLOW.md`.
-2. For a small, bounded task expected to finish in one focused work cycle,
-   create a separate feature session in the existing main project folder.
-   Use a suitable existing product checkout; a new project folder or worktree
-   is not the default. Complete and close out the work in that feature session.
-3. For a substantial task expected to continue across multiple work cycles,
-   plan a dedicated project folder, product worktree, and feature session.
-   Sustained implementation, design/API dependencies, and ongoing parallel
-   ownership justify this separation. A single extra message, test rerun, or
-   ordinary PR wait does not by itself turn a small task into a large project.
-4. Explain the selected arrangement briefly and proceed within the user's
-   authorization. Ask only when scope, duration, checkout conflicts, or a
-   required product Git decision is unclear. Do not ask the user to choose
-   the same already-established small-task arrangement each time. If scope
-   grows, reassess the arrangement and preserve the existing session history.
+1. Check the card just enough to identify the task and any existing owner.
+   A follow-up on the same task continues in its existing work session and
+   checkout. If ownership, scope or the user's intent is unclear, ask first.
+2. After confirmation, create the work session in 작업 폴더 and have the owner
+   create its dedicated worktree. Keep the existing project grouping unless
+   the user chooses a different one. A second product checkout is needed
+   only when the confirmed scope calls for it.
+3. The owner investigates the card, relevant comments, code and available
+   design/API evidence. Its first report goes directly to the user in that
+   chat: what was requested, which products are affected, and what change or
+   decision is needed. Ask about unresolved points before acting on them.
+   Wait after the report for the user's instruction to implement or take
+   action. Intake and setup approval covers investigation and setup only.
+4. Include this instruction in the new session's startup prompt:
+   “생성 도구가 Repository 아래에 반환한 실제 경로를 그대로 사용하세요.
+   채팅에 저장된 경로에서 Git 최상위 경로를 읽어 두 경로가 일치하는지 확인하세요.
+   먼저 이 채팅에서 조사 결과와 확인할 점을 보고하고 다음 지시를 기다리세요.”
+   Pass the source repository and permitted root. When the managed path is
+   still unknown, leave the checkout path to the creator instead of prescribing
+   a flat destination. If the saved and actual paths differ, pause setup and
+   ask before any speculative relocation. The owning chat reports the result.
 5. A project folder organizes sessions and personal materials; a product
    worktree isolates code and Git state. They are separate concepts. Keep one
    active writing session per product worktree, and keep web/app Git histories
@@ -1032,11 +1034,8 @@ test session can be reused.
 
 ## Main Worktree And Feature Session Model
 
-For Dentlink, apply New Work Intake And Session Routing above: prefer a
-suitable existing checkout for short tasks and a dedicated worktree for
-substantial continuing work. Outside Dentlink, follow the recorded project
-preference and actual isolation needs. A new Jira ticket alone is not a reason
-to create a worktree; check existing ownership before assigning a writer.
+For Dentlink Jira intake, follow **New Work Intake And Session Routing** above.
+For other projects, follow their recorded preferences and isolation needs.
 
 For repositories where the user keeps a long-lived main worktree, treat its
 Codex session as the repository administrator and `master` management session
@@ -1044,20 +1043,15 @@ when that role is needed. For Dentlink this is subordinate to the frontend
 top-level coordination model above.
 That session may keep `master` synchronized, inspect repository-wide state,
 create and remove worktrees and branches, prepare new feature environments,
-and handle work that explicitly belongs to the main worktree. A small feature
-session may use that checkout when it has sole writing ownership and an
-approved task branch. Do not mix independent active implementations there.
+and handle work that explicitly belongs to the main worktree. A Dentlink
+feature session uses the main checkout only if the user chooses that exception
+and the checkout is available.
 
 Apply **Local Env Inheritance** above when preparing a new feature checkout
 for local execution. Creating a worktree alone does not prepare its runtime.
 
-For each substantial new feature, use this flow when the user requests it:
-
-First assess the verified scope using the routing rule above. A small task
-does not require a repeated folder/worktree preference question. If its
-existing checkout is unavailable or shared with an active writer, resolve
-that conflict before writing. Preserve existing worktrees and session history
-unless their move or cleanup is authorized.
+After investigation, use the following implementation flow when the user asks
+to proceed. Reuse the already prepared session and checkout where applicable.
 
 1. Verify that the assigned checkout is clean and fetch the remote. For
    ordinary new `dentlink-client` work, use the latest `origin/master` under
@@ -1141,7 +1135,7 @@ The current operating model is intentional and valid:
 
 - Map each Dentlink implementation task to a feature-session scope by default,
   with a separate branch for each affected repository. Choose project folders
-  and worktrees using the size/continuation rule above.
+  and worktrees under **New Work Intake And Session Routing** above.
 - Keep long-lived main checkouts available for repository administration,
   shared branch synchronization, release ownership when appropriate, and
   requested worktree lifecycle management; they are not permanent session

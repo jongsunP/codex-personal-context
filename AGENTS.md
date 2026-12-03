@@ -241,7 +241,12 @@
   required. This is the user's 2026-11-13 clarification of the 2026-11-06 rule.
 - For new Dentlink work, follow **New Work Intake And Session Routing** in
   `SESSION_WORKFLOW.md`: use one session per logical feature or bug by default,
-  including coordinated Web, Office app, and Lab app work. Split only when
+  including coordinated Web, Office app, and Lab app work. When a new Jira
+  link arrives alone, confirm a new session and a dedicated worktree before
+  creating either. An explicit same-setup request counts as confirmation.
+  Preserve the generated worktree path under the approved root. The owner
+  reports its investigation in the new chat and waits for further instructions.
+  Ask the user before proceeding on unclear requirements or actions. Split only when
   product-specific purpose, requirements, timing, or independent ownership
   justifies it, not merely because devices, repositories, or Jira cards differ.
   Keep each repository's Git, validation, PR, and delivery boundaries separate.

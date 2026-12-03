@@ -514,12 +514,7 @@
 - Every code or Git mutation must still name and confirm the exact product
   repository, branch, and worktree. A shared feature scope does not combine Git
   histories or permit writing from an ambiguous directory.
-- 2026-10-06 사용자 지침: 구현은 작은 작업도 별도 기능 세션이 기본이며,
-  메인세션은 접수·분류·조율·마감을 맡는다. 짧은 작업은 현재 폴더에서 세션만,
-  규모가 있고 여러 차례 이어갈 작업은 전용 폴더·worktree·세션으로 분리한다.
-  판단이 불명확하거나 작업 충돌·필수 결정이 있을 때만 사용자에게 확인한다.
-  상세 운영 정본은 [SESSION_WORKFLOW.md](../SESSION_WORKFLOW.md#new-work-intake-and-session-routing)이며,
-  메인세션 직접 구현은 사용자가 선택하는 예외다. 기존 작업 이력은 이 지침으로 재배치하지 않는다.
+- 2026-12-03 신규 Jira 접수 기본은 작업 폴더의 새 세션과 전용 워크트리다. 링크만 받으면 먼저 확인하고, 이미 같은 방식으로 요청했으면 바로 준비한다. 담당 세션은 생성된 실제 경로와 채팅 경로를 대조하고 조사 결과부터 사용자에게 보고한 뒤 다음 지시를 기다린다. [신규 업무 접수 지침](../SESSION_WORKFLOW.md#new-work-intake-and-session-routing)
 - 2026-10-06 사용자 추가 지침: 새 작업 세션은 별도 지정이 없으면 메인세션과 같은
   모델·추론 수준을 명시하고 실제 적용값도 확인한다. 같은 설정을 사용할 수 없으면
   사용 가능한 최고 등급을 선택하며, 상세 정본은
@@ -541,10 +536,9 @@
    then verify exact path, branch, HEAD, upstream, dirty state, and worktree.
 4. Classify each new request as web, app, or shared before deciding the owning
    implementation session and release target.
-5. Apply the canonical size/continuation routing rule: separate feature session
-   by default, with a dedicated folder/worktree for substantial continuing
-   work. Resolve unclear scope or ownership only when necessary, and do not
-   reuse a completed feature branch.
+5. Follow **New Work Intake And Session Routing**. Confirm a bare Jira link,
+   then hand off investigation to its dedicated session and worktree. Continue
+   same-task follow-ups with the existing owner.
 6. Reconcile Jira, Notion, Figma, Swagger, and live code when the new request
    depends on them; do not re-fetch every external source without a task-driven
    reason.

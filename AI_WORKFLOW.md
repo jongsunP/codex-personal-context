@@ -40,8 +40,8 @@ Use multiple Codex sessions when separation improves ownership and context:
 
 - A top-level management session coordinates a product area across separate
   repositories. For Dentlink, actual implementation belongs in feature
-  sessions by default, including small tasks. Follow the size/continuation
-  routing rule in `SESSION_WORKFLOW.md`; direct main-session implementation
+  sessions by default, including small tasks. Follow the Jira intake and
+  investigation-first routing rule in `SESSION_WORKFLOW.md`; direct main-session implementation
   is an exception when the user chooses it.
 - Default to one session per logical feature or bug, including coordinated web
   and app work across repositories. Separate sessions only when product-specific
@@ -195,7 +195,7 @@ scratch details.
 ## Preferred AI Behavior
 
 - Be proactive once context is clear.
-- Ask questions only when assumptions would be risky.
+- When the user’s intent, a requirement or the next action is unclear, ask the user before proceeding on an assumption. Reuse answers already given.
 - Explain important tradeoffs.
 - Follow [Local Development And User Preview](SESSION_WORKFLOW.md#local-development-and-user-preview):
   agent-only development, research and automation default to internal/in-app
