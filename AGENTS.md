@@ -189,7 +189,11 @@
   check starts. For live web verification, use the actual project URL on a
   session-specific local port directly in the owning chat’s in-app browser tab.
   Perform the checks there. Disclose mocked responses before testing and
-  distinguish them from actual DEV integration. Preserve foreground focus.
+  distinguish them from actual DEV integration. For apps, prefer a supported
+  in-chat live view of the actual native device. Otherwise use the external
+  Simulator or Android Emulator with a viewable window in the background.
+  Concurrent app sessions use distinct device IDs and Metro ports per worktree.
+  Preserve foreground focus.
   Direct app preview must verify both iOS and Android debugger/Reactotron
   connections, not merely a running debugger window or one connected device.
   Leave Reactotron's device connection selector expanded for direct user

@@ -640,10 +640,12 @@ even in solo mode. Keep the checking session's current state accessible:
   before choosing a different setup.
 - If using mock API responses, say so before testing. Report UI or export
   results against those responses separately from actual DEV API verification.
-- On mobile, identify the booted iOS simulator or Android emulator. Keep a
-  way to show that same device (Simulator, emulator window or a supported
-  live mirror). If a headless setup cannot expose its live state, choose a
-  viewable setup at launch and leave it in the background.
+- For a native app check, use a supported in-chat live device view when it
+  shows the actual running app and can be opened on demand. Otherwise launch
+  the external iOS Simulator or Android Emulator independently of the chat,
+  with a viewable window in the background. Identify the device to the user
+  and preserve their focus. A mobile web page, screenshot or recording does
+  not provide live native preview.
 - In the owning chat's progress update when the check starts, say what is
   being tested and how to see it, e.g. the web address or device name. Keep
   focus on the user's current work. Ask before switching their foreground
@@ -815,13 +817,19 @@ parallel work and in both local execution modes.
   actual app/server connections and visible screens. A branch name, running
   Metro process or matching app name alone does not prove the pair is aligned.
   Do not leave one device connected to the previous task after a handoff.
-- Products such as Clinic/Office and Lab may have separate work streams and
-  device pairs. When sessions share one pair, coordinate its use and switch it
-  as a unit; do not assign iOS to one task and Android to another merely to
-  parallelize verification. Device-specific work splitting requires the user's
-  explicit instruction. If alignment is blocked, report it rather than silently
-  treating a mixed pair as ready. This rule does not authorize extra devices or
-  unrelated environment changes.
+- For concurrent app tasks, including two branches of the same app, reserve
+  resources by session and worktree when runtime verification is needed.
+  Check existing ownership and reuse idle compatible devices. Each worktree
+  runs its own Metro on a free port; iOS and Android for the same worktree
+  share that Metro. Allocate a distinct iOS simulator UDID or Android AVD
+  and ADB serial per active session and platform. Record the IDs and port
+  in the owning chat. Target install, launch, port mapping and cleanup to
+  those devices, and verify the app loads from that worktree's Metro and
+  uses the intended backend environment.
+- If device slots or host resources are insufficient, coordinate sequential
+  use. Leave another session's active devices and ports alone. Hand over a
+  shared pair as a unit. The existing risk-based rules determine which
+  platforms actually need to run.
 - Preserve existing windows, login state and task boundaries. Pair alignment
   is an execution rule, not a requirement to repeat unrelated QA: keep runtime
   verification proportional to actual code impact under DEVELOPMENT_STYLE.md.
