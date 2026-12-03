@@ -1,5 +1,9 @@
 # DL-17674 치과 피드백 알림 설정
 
+## 2026-12-03 CodeRabbit 리뷰 결과
+
+[웹 #5003 리뷰](https://github.com/Innvoaid/dentlink-client/pull/5003#issuecomment-7366371720)와 [치과앱 #374 리뷰](https://github.com/Innvoaid/dentlink-app/pull/374#issuecomment-7366379452) 모두 수정 요청과 미해결 스레드가 0건이었다. 웹에는 기존 master의 .coderabbit.yml에서 reviews.guidelines 키가 무시된다는 저장소 설정 경고가 있었다. 두 제품의 추가 커밋 없이 리뷰 확인을 마치고 대기한다.
+
 ## 2026-12-03 DL-17674 FE 검증 마무리 · 대기
 
 - 치과 웹·치과앱의 기존 알림 설정은 서버가 내려준 employee/user 목록과 순서를 따라 항목을 표시한다. 토글 변경 시 최신 설정에서 해당 영역의 값을 바꿔 저장 요청을 만든다. 기존 형식의 항목 이동·순서 변경에는 FE 추가 작업이 필요 없다. 새 표시명이나 조작 UI가 필요하면 별도 FE 작업이다.
