@@ -446,18 +446,24 @@ including “다음도 마찬가지” referring to it, already answers that que
    the user chooses a different one. A second product checkout is needed
    only when the confirmed scope calls for it.
 3. The owner investigates the card, relevant comments, code and available
-   design/API evidence. In the first reply to the user, summarize the card's
-   request and the main finding in one or two short sentences. Mention the
-   product when it clarifies the answer. Ask a question only if a decision
-   or missing information is needed. Save technical detail for follow-up.
+   design/API evidence. In the first reply, give the request and the main
+   finding, then a short line with affected surfaces, readiness to start and
+   estimated implementation difficulty (low, medium or high). Identify the
+   web surface (Office, Lab or Admin) or the Office/Lab app as applicable.
+   Distinguish confirmed changes from scope that still needs verification.
+   If work is partly ready, say what can start and give the concrete question
+   and its owner (e.g. backend, PM or user) for the blocked part. If evidence
+   is insufficient to judge difficulty, say what would resolve it. Keep
+   detail for follow-up.
    Wait after the report for the user's instruction to implement or take
    action. Intake and setup approval covers investigation and setup only.
 4. Include this instruction in the new session's startup prompt:
    “생성 도구가 Repository 아래에 반환한 실제 경로를 그대로 사용하세요.
    채팅에 저장된 경로에서 Git 최상위 경로를 읽어 두 경로가 일치하는지 확인하세요.
-   이 채팅의 첫 답변은 ‘카드가 무엇을 요청하는지’와 ‘확인한 결론’을 한두 문장으로
-   쉽게 알려주세요. 조사 단계라는 설명은 생략하고, 사용자 결정이 필요할 때만
-   질문하세요. 다음 지시를 기다리고, 자세한 설명은 요청받으면 해주세요.”
+   첫 답변은 카드 요청과 조사 결론을 쉽게 요약하고, 작업 범위(치과·기공소·어드민
+   웹, 치과앱, 기공소앱 중 해당 대상), 바로 착수 가능한지, 예상 난이도를 짧게
+   알려주세요. 확인할 점이 있으면 누구에게 무엇을 물어야 하는지 적어주세요.
+   그 뒤 사용자의 지시를 기다리고 상세 설명은 요청받으면 해주세요.”
    Pass the source repository and permitted root. When the managed path is
    still unknown, leave the checkout path to the creator instead of prescribing
    a flat destination. If the saved and actual paths differ, pause setup and

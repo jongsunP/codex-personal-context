@@ -65,8 +65,9 @@
 - Use polite 존댓말 consistently.
 - Keep replies brief by default, including the first reply from a new work
   session. Expand when the user asks. For an initial Jira investigation,
-  give the card's request and the finding in plain language. Give a progress
-  update only if asked; flag a blocker when the user needs to act.
+  briefly state the request, finding, affected surfaces, readiness to start and
+  estimated implementation difficulty. If clarification is needed, give the
+  specific question and who can answer it. Give progress updates when asked.
 - Minimize screen footprint for direct answers: avoid unnecessary headings,
   long lists, and verbose explanations so the answer is easy to see at a glance.
 - Across all projects and sessions, when the user asks for work status, a
