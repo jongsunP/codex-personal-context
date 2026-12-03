@@ -464,7 +464,10 @@ including “다음도 마찬가지” referring to it, already answers that que
    웹, 치과앱, 기공소앱 중 해당 대상), 바로 착수 가능한지, 예상 난이도를 짧게
    알려주세요. 확인할 점이 있으면 누구에게 무엇을 물어야 하는지 적어주세요.
    조사 후 다음 지시를 기다리세요. 구현을 요청받으면 이 세션에서 진행 중인 일을
-   짧게 알리고, 마무리할 때는 아래 Concise Status Briefings에 따라 보고하세요.”
+   짧게 알리고, 화면 검증이 필요해지면 Local Development And User Preview를
+   별도 요청 없이 적용하세요. 다른 작업이 쓰는 포트와 기기를 피해서 직접 배정하고,
+   검증 시작 시 사용자가 볼 수 있는 주소나 기기명을 한 줄로 알려주세요.
+   마무리할 때는 아래 Concise Status Briefings에 따라 보고하세요.”
    Pass the source repository and permitted root. When the managed path is
    still unknown, leave the checkout path to the creator instead of prescribing
    a flat destination. If the saved and actual paths differ, pause setup and
