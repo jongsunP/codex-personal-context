@@ -1,0 +1,79 @@
+# 기공소 전용 주문 상세 개발 가이드
+
+2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
+
+## 작업 범위와 난이도
+
+기공소가 치과와 독립적으로 주문 상세를 운영하고, 기공소 사용자가 주문 내용·상태·링크톡·파일에 바로 접근하게 하는 작업이다. 인터뷰 8명 중 6명은 제품 정보를 보고 싶다고 했고 5명은 링크톡을 먼저 확인했다. 제작 전담자와 태블릿 사용성은 이번 인터뷰로 검증되지 않았다. 웹에서는 주문 목록·링크톡 양쪽에서 들어오는 동선을 유지한다. [PM 조사·기획 원문](https://app.notion.com/p/41ace072e82f809cbd49cb1460ad44a5) · [11월 3일 논의](https://app.notion.com/p/409ce072e82f8044bf1ec99ff8567924)
+
+| 대상 | 구현 승인 후 할 일 | 예비 난이도와 근거 |
+|---|---|---|
+| 기공소 웹 | 공용 상세에서 기공소 화면을 분리하고 주문 카드, 제품·배송·링크톡, 오른쪽 레일을 DLOS로 구성 | **중상**. 주문 조회·변경 로직은 재사용할 수 있다. 상태·권한·화면 폭에 따라 같은 영역의 동작이 달라진다. |
+| 기공소앱 iOS·Android | 현재 주문 상세 WebView를 앱 자체 화면으로 전환. 현재 주문·권한·파일·링크톡·딥링크 연결을 앱에서 소유 | **상**. 웹 레이아웃을 재사용할 수 없고, 기존 앱에서 웹과 나눠 처리하던 동작을 두 OS에서 검증해야 한다. 공유 파일에서 휴대폰 전체 상세 시안은 식별되지 않았다. |
+| 피드백 | 현재 주문 피드백과 같은 의사의 이전 주문 피드백을 표시 | **계약 대기**. 백엔드는 Leo 담당. 그 밖의 기능은 현행 정책과 API를 유지하며 디자인을 바꾸는 것이 기본이다. |
+
+두 카드는 상위의 직속 하위이고 조회 당시 모두 **해야 할 일**, 본문·댓글·첨부가 비어 있었다. 상위 댓글에서 Frankie의 범위와 Leo의 피드백 담당을 확인했다. 기공소 홈·대시보드, 치과 웹·앱, 밀링센터 상세는 다른 작업이다. 전체 앱 자체 구현 방향은 배경이며 이번 구현 승인은 별도다. 관련 디자인 카드와 이전 VOC는 참고 자료다. 다른 주문을 확인해야 한다는 VOC를 근거로 모든 케이스를 상시 펼치지는 않는다. [상위 역할 분담](https://innovaid.atlassian.net/browse/DL-17321?focusedCommentId=45455) · [피드백 담당 답글](https://innovaid.atlassian.net/browse/DL-17321?focusedCommentId=45457) · [관련 디자인](https://innovaid.atlassian.net/browse/DL-17432) · [관련 디자인 완료 카드](https://innovaid.atlassian.net/browse/DL-17494) · [다른 주문 VOC와 PM 답변](https://innovaid.atlassian.net/browse/DL-17362?focusedCommentId=44977) · [이전 앱 지원 범위](https://app.notion.com/p/405ce072e82f81258a94efb5735b8086)
+
+## 웹 화면별 구현 기준
+
+| 영역 | 화면에서 해야 할 일과 지킬 조건 |
+|---|---|
+| 첫 화면 | 왼쪽은 평소의 글로벌 메뉴다. 기존 상세 전용 자동 접힘·왼쪽 케이스 목록을 제거한다. 가운데는 환자·주문 상태와 담당자 → 제품 요약·주문 요청 사항 → 주문 의사 정보 순이다. 옆 열은 배송 정보 아래 링크톡, 맨 오른쪽은 레일이다. 주문 상태가 달라져도 상태·담당자·출고일을 찾는 위치를 유지한다. [1920 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104884) · [1440 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-106487) · [Frankie 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033083224) |
+| 환자의 다른 주문 | 상단 주문 건수를 누르면 배경 위에 DLOS 사이드패널을 연다. 케이스별 목록에서 현재 주문을 구분하고 다른 주문으로 이동한다. 환자 메모는 값이 있을 때만 보인다. 뒤로가기·닫기, 주문 전환 후 데이터와 링크톡 대상이 함께 바뀌는지 본다. [다른 주문 패널](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=806-73717) · [DLOS 지시](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033079890) |
+| 출력·주문 헤더 | 프린트 메뉴의 주문 출력·주문 스티커 출력, 라벨 메뉴의 QR 라벨 출력·QR 라벨+스티커 출력을 구분한다. 기존 출력 양식과 권한을 유지한다. 주문 이력은 지난 단계와 현재까지만 표시한다. 공유 기공소는 현행 담당자 기능 대상에서 빠진다. ‘나한테 할당하기’·정렬 동작이 오래 걸린다는 댓글은 관찰 사항이다. [헤더와 메뉴](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=792-54218) · [담당 관련 의견](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030794154) · [웹 상세 진입점](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/src/pages/orders/%5Border_id%5D/index.tsx) |
+| 제품·의사 | 제품별 치식·재료·옵션·주문 요청 사항을 확인한다. 치식도는 기존 scale 기능을 쓰고 반응형 배경 너비를 247~420px로 맞춘다. 치식 표기 체계를 유지한다. 의사 변경 진입점을 보존한다. 디자인 승인 ‘항상 요청’은 펼침 없음, ‘필요할 때 요청’은 조건을 펼친다. 선호 사항은 시안의 미입력·부분 입력 처리, 직접 입력 우선과 주문 제품 기준 탭을 확인한다. [치식 최소](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-91134) · [치식 최대](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-92767) · [치식 확대](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033078373) · [의사 정보](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-94282) · [기존 치식도](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/shared/ui/src/OrderUI/TeethLayer/TeethLayer.tsx) |
+| 링크톡 | 배송 옆에서 대화, 번역, 입력, 첨부, 시스템 메시지의 기존 연결을 유지한다. 현행 첨부 안내는 최대 10개·파일당 128MB다. 메모의 한도와 다르다. 일부 시안은 임시 주문서에도 대화를 채웠지만 현행 웹·앱은 DRAFT에서 링크톡을 숨긴다. 타 기공소 주문의 입력 제한도 유지한다. [기본 화면](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104884) · [웹 상세 진입점](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/src/pages/orders/%5Border_id%5D/index.tsx) · [앱 상세 진입점](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/features/orderList/screens/OrderDetailScreen.tsx) |
+| 상태·디자인·CAD | 디자인 요청 배너와 주문 상태는 별개다. 승인 대기·디자인 업로드 직후는 상태 변경 비활성, 승인·자동 진행 후 활성이다. 일부 버튼의 어두운 색보다 시안의 상태 설명과 기존 전환 조건을 우선한다. 업로드 후 자동 진행까지의 시간은 서버 계약을 따른다. 거절 후 검토 중으로 돌아가도 디자인·거절 사유에 재진입할 수 있어야 한다. 보류·취소 사유를 기공소에 표시한다. CAD 원본은 업로드 전 버튼 → 업로드 후 개수·기본 접힘 → 펼치면 파일명·치식·다운로드다. 리메이크 구역은 제목만 확인돼 기존 흐름을 유지한다. [상태별 설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=713-15290) · [승인 대기 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-110334) · [보류 사유](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030788799) |
+| 배송 | 일정 미등록·출고 전·지연·출고 완료·배송 완료와 PVS 유무가 있다. 요약은 기본 접힘이다. PVS 픽업일 → 출고 예정일 → 배송 예정일 순, 희망 배송일은 진행 마커 없는 기준일이다. 당일은 ‘오늘 출고’, 미출고 지연은 경과 일수, 연말에도 실제 날짜 차이를 표시한다. 배송 중·완료는 운송장 추적에 연결한다. 출고 예정일 편집·날짜 정렬·기공소 배지 댓글을 함께 본다. 동시 배송 사례가 없어 보인다는 답변을 단건 보장으로 사용하지 않는다. 시안은 YYYY/MM/DD 고정, 현행은 직원 날짜 형식을 받으므로 정책 확인이 필요하다. [36가지 배송 조합](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-21651) · [일정 미등록](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-97853) · [편집·날짜](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030778680) · [배지 답변](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030776098) · [현행 날짜 처리](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/shared/ui/src/OrderDetailUI/parts/BoxComponent/OrderDetailBoxDeliverySchedule.tsx) |
+
+### 오른쪽 레일
+
+**콘텐츠 영역** 1,670px 이상은 펼침, 미만은 접힘이 기본이다. 좁은 상태에서도 다섯 메뉴를 유지하고 클릭한 패널을 연다. 글로벌 메뉴 폭까지 포함한 브라우저 너비로 판정하면 경계가 달라진다. 시안에는 접힘 포함 패널 6상태와 메뉴 5종×3상태가 있다. 숫자는 실제 응답으로 표시한다. 샘플에는 레일과 패널 내부 개수가 다른 예가 있다. 탭별 최소·최대 화면을 모아 달라는 댓글은 디자인 요청으로 남아 있다. [레일 전체](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-27942) · [레일 제안](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033081022) · [탭별 상태 요청](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033063373)
+
+| 패널 | 상태와 동작 |
+|---|---|
+| 파일 | 빈 목록·목록·선택 상태, 전체·개별 선택, 지원 형식별 미리보기와 다운로드를 유지한다. 파일, CAD 원본, 메모 첨부, 링크톡 첨부는 각각의 정책을 따른다. [파일 패널](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104884) |
+| 추가금 | 내역 없음, 등록·승인 요청, 만료·승인·거절 및 관리자 거절 사유, 출고 후 허용 동작을 구분한다. 표기된 안내처럼 치과 사전 안내와 관리자 승인을 구분한다. 알림의 `tab=EXTRA_FEE`는 해당 패널을 연다. [추가금 패널](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-31448) |
+| 메모 | 기공소 내부 비공개, 최대 500자, 첨부 한 개. 입력 전·포커스·작성·등록, 첨부 미리보기, 취소·수정·삭제·페이지 이동을 보존한다. **첨부 상한은 현행 500MB**다. Figma 10MB 표기는 이전 값이다. 완료된 Jira, 백엔드 스테이징 반영 답글, Lab에서 실제 전달하는 업로드 한도가 일치한다. [메모 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=618-6499) · [500MB 변경·반영](https://innovaid.atlassian.net/browse/DL-17569?focusedCommentId=45396) · [관련 BE](https://innovaid.atlassian.net/browse/DL-17640) · [Lab 업로드 제한](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/src/lib/useFileUpload/useFileUpload.tsx#L91) |
+| 타임라인 | 최신순 이력과 사건별 아이콘을 표시한다. 주문 변경 후 이전 주문의 이력이 남지 않게 한다. [타임라인](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-34084) |
+| 추가 정보 | 치과 정보, 업로드 플랫폼, 주소·전화번호, 주문 가격을 표시한다. 직원 가격 조회 권한과 주문 상태에 따른 기존 노출 조건을 보존한다. [추가 정보](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-36755) · [공용 상세의 가격 조건](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/shared/ui/src/OrderDetailUI/OrderDetailLayout/OrderDetailLayout.tsx#L247) |
+
+### 피드백과 새 API
+
+- **이 주문**은 완료 화면에서 주문 헤더와 제품 요약 사이에 놓인다. Good·Bad 건수, 키워드·설명, 본문·작성 시점, 사진 썸네일과 초과 개수를 구분한다. 내용이 적거나 사진만 있는 조합도 있다. 데스크톱 사진 뷰어에는 확대·이동·다운로드가 있다. 뷰어의 레이어 이름만으로 휴대폰 화면 규격을 확정하지 않는다. [완료 화면](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-100934) · [사진 뷰어](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104573) · [키워드 제목·배치 논의](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030772309)
+- **연관 주문 피드백**은 같은 의사가 이전 주문에 남긴 피드백이다. 최신 댓글에서 제목을 확정했다. 검토 중에는 기본 펼침, 제작 중·완료에는 기본 접힘이다. 완료인데 과거 피드백이 없으면 현재 주문 영역만 보인다. 현재 피드백 없음과 과거 피드백 있음 조합도 시안에 있다. 주문번호·제품·안내 문구가 논의됐고 카테고리 포함 여부는 Mimi 결정에 맡겼다. [검토 중 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=662-5141) · [최종 제목](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033005275) · [카테고리 결정](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033003013)
+- **Leo와 계약 확인 후 연결**한다. 현재·연관 조회 단위, 동일 의사 필터와 조회 기간·정렬·페이지 단위, 집계와 항목의 관계, 사진·키워드·시간·주문/제품 식별값, 빈 목록·권한 거절·오류 응답을 확인한다. DEV 공개 명세에서 기공소 피드백 전용 경로를 식별하지 못했고 STG의 같은 명세 주소는 404였다. 기존 치과·관리자 API를 기공소 계약으로 간주할 근거는 없다. 엔드포인트·배포 시점은 미확정이다. [Leo 담당](https://innovaid.atlassian.net/browse/DL-17321?focusedCommentId=45457) · [DEV API 명세](https://dev-api.dentlink.io/v3/api-docs)
+
+## DLOS 검토 결과
+
+공식 DLOS·DLDS 라이브러리의 발행 컴포넌트 키를 시안의 원본 키와 대조했다. 조사한 주문 상세 페이지에서 **DLDS 원본 최소 23종**이 일치했다. 구성 요소와 아이콘의 서로 다른 원본 수이며 반복 배치의 수와는 다르다. DLOS 원본 Button 등도 함께 쓰였다. **Frankie 지침은 DLOS 전용이며, 발견한 DLDS를 적용하려면 먼저 Frankie 확인을 받는다.** [DLOS 원본](https://www.figma.com/design/apteYeX90bCNnU95XwflLv/) · [DLDS 원본](https://www.figma.com/design/syQbfe4vTWUz87SYqa5Kvx/)
+
+| DLDS 원본이 연결된 예 | 확인 위치 |
+|---|---|
+| `M.ButtonTuch`, `button-box` | 기본 헤더 내부와 링크톡 전송 영역. 화면에 보이는 구성 안에서 원본 키가 일치했다. [헤더](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104889) · [링크톡 포함 화면](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104884) |
+| `Stepper`, `Avatar`, 소문자 `checkbox` | 피드백 사진 뷰어 아래, 메모 패널, 파일 선택 구성. 조사한 파일 체크박스 예는 숨겨진 레이어 안에 있고 DLOS `Checkbox` 원본도 함께 있다. [뷰어](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104573) · [메모 Avatar](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-35565) · [파일 checkbox](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104955) |
+| 아이콘·치식 표기 자산 18종 | 화살표·달력·검색·상태·파일·다운로드·번역·FDI 표기 등. 라이브러리에서 일치한 원본 기준이다. DLOS 대체 가능 여부를 구현 전에 구분한다. [기본 화면](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104884) |
+
+웹 DLOS 공개 내보내기에서 Modal, Overlay, Tabs, Tooltip 등을 확인했다. 이 기준 커밋에서 주문 레일·SidePanel 이름의 공개 컴포넌트는 확인되지 않았다. 공용으로 추가할 UI와 주문 전용 조합의 경계를 지킨다. 앱은 기존 RN 디자인 컴포넌트가 있고 웹 DLOS는 React DOM 의존성이 있다. iOS·Android에서는 DLOS 모습·상태에 맞는 RN 구성으로 검토한다. [DLOS exports](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/shared/dlos/src/index.ts) · [웹 패키지 의존성](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/shared/dlos/package.json) · [앱 디자인 컴포넌트](https://github.com/Innvoaid/dentlink-lab-app/tree/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/components/design-system)
+
+## 현재 코드와 구현 후 검증할 경로
+
+앱에는 주문 목록·상세 조회, 링크톡 메시지·번역, 디자인 승인 이력 조회, 직원 파일 업로드·취소 API가 이미 있다. 확인한 앱 서비스·쿼리에서 상세 메모·추가금·타임라인 전용 호출은 식별되지 않았다. 이 영역은 웹에서 쓰는 요청·응답과 권한 조건을 따라 앱 연결을 준비할 수 있다. 피드백만 신규 백엔드 계약 대상으로 잡는다. [앱 주문 서비스](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/services/lab.service.ts) · [링크톡](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/services/linktalk.service.ts) · [승인 이력](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/services/confirm.service.ts) · [파일](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/services/file.service.ts)
+
+| 경로 | 지켜야 할 기존 동작 |
+|---|---|
+| 웹 상세 분리 | Lab과 Clinic이 같은 `OrderDetailLayout`을 호출한다. Lab 진입점에서 전용 화면으로 연결하고 공통 코드를 바꿀 때 치과 호출부를 확인한다. Lab 주문 조회·수정, 승인·CAD·배송, 메모·파일·타임라인의 기존 호출을 재사용한다. Lab 정적 문구는 en·ko locale을 함께 관리한다. [웹 상세 진입점](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/src/pages/orders/%5Border_id%5D/index.tsx) · [치과 상세](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/clinic/src/pages/orders/%5Border_id%5D/index.tsx) · [Lab 상세 훅](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/src/lib/Order/useOrderDetail.ts) · [Lab i18n](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/i18n/catalog/README.md) |
+| 앱 진입과 복귀 | 현재 앱은 주문을 조회한 뒤 WebView로 열고 링크톡은 별도 앱 화면으로 연다. 목록·환자·QR·알림·배송 딥링크의 주문 ID, 지정 탭, 소속 전환 후 랜딩, 다른 주문 선택 후 채팅 대상을 유지한다. 통화별 정산 정책 화면 및 Denture·ISV 편집 제한도 보존한다. 기존 앱 버전이 이용하는 웹 경로·브리지는 전환 기간에 필요하다. [앱 상세 진입점](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/features/orderList/screens/OrderDetailScreen.tsx) · [딥링크 설정](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/libs/useNavigationConfig.ts) · [앱 주문 API](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/services/lab.service.ts#L94) |
+| 권한·빈 상태 | 본인 기공소, 타 기공소, 가격 제한 직원, 공유 기공소를 나눠 본다. 403/1018이면 이전 조회 데이터가 있어도 주문·링크톡을 노출하지 않는다. 웹 404, 앱 일반 조회 실패의 안내·복귀는 별도다. 실제로 내역 없음, 로딩, 오류, 권한 거절을 같은 화면으로 처리하지 않는다. [웹 상세 진입점](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/src/pages/orders/%5Border_id%5D/index.tsx) · [앱 상세 진입점](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/features/orderList/screens/OrderDetailScreen.tsx) |
+| 앱 조작·파일 | 오른쪽 다섯 기능, 환자 다른 주문, 피드백 사진, 상태 변경을 작은 화면에서 어떻게 여는지는 승인 대상이다. 모바일에서 hover에만 의존하지 않는다. iOS·Android 각각에서 안전 영역·키보드·뒤로가기, 시트와 이미지 뷰어 닫기, 파일 선택·미리보기·저장 권한, 원래 목록으로의 복귀를 본다. 웹용 출력의 앱 제공 여부는 별도 결정이다. [파일 다운로드](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/hooks/useFileDownload.ts) · [파일 업로드](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/libs/useFileUpload.ts) |
+| 분석 이벤트 | 현재 웹은 실제 주문 ID를 받은 뒤 `orderdetail_view`를 한 번 기록한다. 앱 내비게이터는 WebView와 중복되지 않게 상세를 명시적으로 제외한다. 자체 구현 후 조회 성공 주문별로 한 번 기록하고 주문 ID·상태·카테고리·리메이크 횟수·디자인 여부·상세 상태·요청 유형을 보존한다. 실패·재렌더·다른 주문 전환에서 누락·중복을 확인한다. [웹 이벤트](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/src/pages/orders/%5Border_id%5D/index.tsx#L358) · [앱 제외 조건](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/navigations/RootNavigator.tsx#L184) |
+
+**검증할 조합.** 웹은 1440·1920 예시와 콘텐츠 폭 1669/1670 경계, 레일을 열고 닫은 뒤 치식도·채팅 폭, 환자 주문 전환을 본다. 상태는 임시·검토·승인 대기/거절·제작·보류/취소·출고 전/지연·배송·완료, 데이터는 PVS 유무·희망일만 있음·피드백 현재/과거 유무·첨부 유무를 대상으로 한다. 앱은 기본 진입과 특정 패널 딥링크, 권한 거절, 원래 주문 목록 복귀를 iOS·Android에서 확인한다. 이는 구현 뒤 수행할 검증 항목이다.
+
+## 조사 증거와 남은 결정
+
+- **디자인.** 공유 파일에서 주문 상세 페이지의 최상위 19개 항목, 캔버스 문구와 해당 페이지 댓글 원글 17건·답글 16건을 확인했다. 실제 화면은 서로 다른 대표 노드 17개를 렌더링해 대조했다. 페이지 목록·프레임 탐색에서 휴대폰 전용 전체 주문 상세는 식별되지 않았다. 작은 패널·이미지 뷰어의 존재는 확인했다. [디자이너 작업 원본](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
+- **현행 제품.** 웹 전용 워크트리 `feat/DL-17717`·`63be5b99e`에서 로컬 DEV를 실행했다. 채팅 브라우저는 로그인 화면까지, 별도 전용 테스트 계정의 브라우저에서는 실제 주문 목록에서 상세 한 건을 열어 DEV 주문 상세 API 성공과 링크톡·파일·메모·추가금·환자·담당자·배송·제품·출력 문구를 확인했다. 주문 변경, 출력 실행, 전체 상태별 실사용 검증은 조사 범위에 포함하지 않았다. 앱은 기존 저장소 `origin/main b1ece9e99`의 코드 기준으로 확인했다. [워크트리와 세션 기록](dentlink-lab-order-detail-dl-17717.md)
+- **Frankie·Mimi.** DLDS 연결 23종은 DLOS 대응 요소로 교체하는 방향과, 대체가 없는 항목의 처리 방식을 결정한다. 앱은 제공된 웹 정보 구조를 바탕으로 모바일 배치 초안을 먼저 만들지, 디자이너의 모바일 배치를 기다릴지 정한다. 웹 출력·QR을 앱에서도 제공할지 함께 결정한다.
+- **Mimi·PM.** 배송 날짜를 직원 설정 대신 새 표기로 고정할지, 연관 피드백에 카테고리를 포함할지 결정한다. 메모 500MB와 임시 주문 링크톡 숨김은 현행 근거가 있어 유지 기준으로 정리했다.
+- **Leo.** 피드백 조회 계약과 적용 환경이 나오면 실제 응답으로 웹·앱 공통 표시 조건을 확정한다. **다음 단계는 위 결정 반영이며 제품 구현은 Frankie의 별도 승인 후 시작한다.**
