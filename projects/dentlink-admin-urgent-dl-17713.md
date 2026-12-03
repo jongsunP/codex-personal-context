@@ -10,4 +10,4 @@
 ## 세션과 작업 위치
 
 - 사무실 Mac 전용 채팅 `01a239a2-3f62-7792-9ddb-1c646ff2056c`. 조회 당시 FE `origin/master`는 `023057ab6109e54d263079a6c64c139407f02a6b`, BE `master`는 `33de7dc96869632b2fe731725598fc2dfb74bc4d`이다. 제품 코드·Jira·PR·배포 변경 없이 조사했다.
-- Git이 등록한 실제 전용 워크트리는 `/Users/parkjongsun/Repository/dentlink-client-dl-17713`이며 detached HEAD다. 메인 워크트리에서 ignored env 6개를 값 노출 없이 상속하고 동일성을 확인했다. 직접 경로를 Codex가 관리 워크트리로 인식하지 않아 채팅의 저장된 작업 경로 연결은 보류 중이다.
+- 전용 워크트리는 `/Users/parkjongsun/Repository/dentlink-dl-17713/dentlink-client`이며 detached HEAD다. 메인 워크트리의 ignored env 6개를 상속했다. 12/3 채팅에 저장된 경로와 실제 Git 워크트리의 일치를 확인했다.

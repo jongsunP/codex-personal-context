@@ -15,5 +15,5 @@
 
 - 소유 채팅 `DL-17588 기공소 리메이크 통계 표·CSV 개선` (`01a2399f-b342-7011-ba0e-ce5e3ba6b2a5`), 기존 프로젝트 `4a13e754-960d-4ca3-b716-8f7a19311b64`, 사무실 Mac local 호스트. 첫 요청 수신 및 등록 확인.
 - 최신 웹 `origin/master@023057ab6109e54d263079a6c64c139407f02a6b`에서 detached HEAD로 전용 워크트리를 생성했다. 메인 checkout에서 Git-ignored 로컬 env 6개를 값 노출 없이 상속하고 동일성·ignore·작업 트리 clean을 확인했다.
-- 지정 경로 `/Users/parkjongsun/Repository/dentlink-client-dl-17588`로 Git 이동 완료. 앱이 옮긴 체크아웃에 대해 “The checkout exists but is not a managed worktree.”를 반환해 채팅에 저장된 기본 경로가 기존 하위 `dentlink-client`를 가리킨다. 지정 경로를 보존할지 앱 기본 배치로 되돌려 채팅 연결을 맞출지 사용자 선택 대기.
+- 웹 워크트리는 `/Users/parkjongsun/Repository/dentlink-client-dl-17588/dentlink-client`다. 12/3 채팅에 저장된 경로와 실제 Git 워크트리가 일치하는 것을 확인했다.
 - 다음 작업은 사용자가 구현을 요청할 때 PVS 단독 표기를 정한 뒤 DEV 계약을 소비 타입과 표·CSV에 연결하는 것이다.

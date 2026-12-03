@@ -11,5 +11,5 @@
 
 ## 전용 세션
 
-- 사무실 Mac local, 프로젝트 `4a13e754-960d-4ca3-b716-8f7a19311b64`, 채팅 `01a239a1-158c-79b3-8e99-0c2579548312`. 웹 워크트리 `/Users/parkjongsun/Repository/dentlink-client-dl-17674`, detached `023057ab6109e54d263079a6c64c139407f02a6b` = 조회한 최신 origin/master. ignored env 6개 상속·동일성 확인, 제품 변경 없음.
-- 지정 경로로 Git 이전 후 Codex가 관리형 워크트리로 인식하지 않아 attach_worktree가 거절됐다. 채팅의 저장 cwd는 이전 하위 경로를 가리킨다. 지정 경로 유지 또는 기존 관리형 배치 복귀 선택을 이 채팅에서 요청했다.
+- 사무실 Mac local, 프로젝트 `4a13e754-960d-4ca3-b716-8f7a19311b64`, 채팅 `01a239a1-158c-79b3-8e99-0c2579548312`. 웹 워크트리 `/Users/parkjongsun/Repository/dentlink-client-dl-17674/dentlink-client`, detached `023057ab6109e54d263079a6c64c139407f02a6b` = 조회한 최신 origin/master. ignored env 6개 상속·동일성 확인, 제품 변경 없음.
+- 12/3 관리형 워크트리의 원래 위치를 복원하고 채팅에 저장된 경로와 실제 Git 워크트리가 일치하는 것을 확인했다.

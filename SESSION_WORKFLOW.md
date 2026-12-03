@@ -870,6 +870,9 @@ recovery and cleanup, not only to where folders are displayed.
   `/Users/parkjongsun/Repository` on 2026-11-25 and the management-worktree
   creation subsequently verified the root and persisted cwd. Verify the
   returned path on every new setup; a saved setting alone is insufficient.
+  Keep the full generated path when it is already under the approved root,
+  including the repository folder inside the named task folder. Use that path
+  for handoff and file links; flattening it breaks the saved chat directory.
   Create/attach the checkout in its owning work chat, not in the general main
   chat for later transfer: `create_worktree` changes the caller's persisted
   cwd, and moving/removing its attachment may leave that cwd invalid. Do not
