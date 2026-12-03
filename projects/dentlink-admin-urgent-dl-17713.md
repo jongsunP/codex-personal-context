@@ -1,5 +1,11 @@
 # Dentlink 관리자 Urgent 조회 조건 · DL-17713
 
+## 2026-12-03 Draft PR 및 CodeRabbit 리뷰 요청
+
+- [웹 PR #5002](https://github.com/Innvoaid/dentlink-client/pull/5002)를 `feat/DL-17713` → `master`로 열었다. GitHub Draft 상태, `DRAFT` 라벨, `[WIP] ` 제목 접두사, head `3d5fe3726`와 관리자 웹 5개 파일을 확인했다.
+- 기존 웹 E2E는 관리자 주문 화면과 해당 조회 API에 의존하지 않아 영향 없음으로 기록하고 PR 가드를 통과했다. 앞선 모의 API 기반 웹 검증 결과를 PR 본문에 포함했다.
+- 자동 리뷰가 생략되는 Draft에서 [CodeRabbit 수동 리뷰 요청](https://github.com/Innvoaid/dentlink-client/pull/5002#issuecomment-7366367807)을 남겼다. [봇 응답](https://github.com/Innvoaid/dentlink-client/pull/5002#issuecomment-7366374281)과 커밋 상태에서 head `3d5fe3726` 리뷰가 시작된 것을 확인했다.
+
 ## 2026-12-03 구현·검증·푸시 완료
 
 - 관리자 웹의 주문 목록과 대시보드에서 Urgent 조회와 표시 건수에 같은 예상출고일 상한을 적용했다. 기존 대상에 오늘부터 이틀 뒤인 주문까지 포함한다. Delay, Action Required의 날짜 기준은 유지했다. 난이도는 낮으며 추가 질의나 BE·앱 변경은 필요하지 않다.
