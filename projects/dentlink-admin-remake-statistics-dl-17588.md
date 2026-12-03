@@ -2,6 +2,8 @@
 
 ## 2026-12-03 master 대상 Draft PR
 
+- 담당 하위 카드 DL-17588을 개발 완료 상태인 Ready for Deploy로 전환했다. [Jira 댓글 45460](https://innovaid.atlassian.net/browse/DL-17588?focusedCommentId=45460)에 회차별 표시 예시, 모의 주문 7건의 표·CSV 일치, 실제 DEV 검증과 PR 병합·배포가 남았음을 기록했다.
+
 - 관리자 웹 [Draft PR #5005](https://github.com/Innvoaid/dentlink-client/pull/5005)를 `feat/DL-17588@aa5d092d34`에서 `master`로 열었다. GitHub Draft 상태·`DRAFT` 라벨·`[WIP] ` 제목을 확인했다. [CodeRabbit 리뷰 시작 응답](https://github.com/Innvoaid/dentlink-client/pull/5005#issuecomment-7366374538)을 확인했다.
 - 기존 웹 E2E는 관리자 통계 표나 Export를 사용하지 않아 영향 없음으로 판정했고 PR 생성 전 가드를 통과했다. 모의 응답 7행의 표·CSV 대조는 통과했다. 실제 DEV 주문은 로그인한 탭에 다시 연결하지 못해 대조가 남아 있다.
 
