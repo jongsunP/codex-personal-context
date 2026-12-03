@@ -1,5 +1,9 @@
 # DL-17674 치과 피드백 알림 설정
 
+## 2026-12-03 PR 생성 및 리뷰 요청
+
+웹은 `master` 대상 [Draft PR #5003](https://github.com/Innvoaid/dentlink-client/pull/5003), 치과앱은 최신 `release/v2.2.7` 대상 [일반 PR #374](https://github.com/Innvoaid/dentlink-app/pull/374)를 열었다. 양쪽 모두 기존 피드백 알림 회귀 테스트 파일 한 개만 포함한다. 웹 E2E 가드는 영향 없음으로 통과했다. 웹은 수동 요청, 앱은 자동으로 CodeRabbit 리뷰 시작을 확인했다.
+
 ## 2026-12-03 실시간 기기 시연
 
 - 사용자 요청으로 Device Hub의 iPhone 17 Pro(iOS 26.5)와 Android Emulator의 Dentlink_API_36에서 치과앱을 다시 검증했다. 두 기기에서 모의 설정으로 User의 Feedback·App Push가 ON/ON → ON/OFF → OFF/OFF로 바뀌었고, 재조회와 탭 왕복 후 상태도 확인했다. 실제 계정 설정은 변경하지 않았다.
