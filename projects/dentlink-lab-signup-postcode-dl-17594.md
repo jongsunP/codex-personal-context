@@ -1,5 +1,12 @@
 # DL-17594 기공소 회원가입 국내 주소 검색
 
+## 2026-12-03 릴리즈 후속 작업
+
+- [PR #5004](https://github.com/Innvoaid/dentlink-client/pull/5004)는 `release/v1.96.0`에 병합됐다. 같은 작업본에서 사용자 요청으로 릴리즈 커밋 `e6c1de077` 기준 `feat/DL-17594-certification-postcode` 브랜치를 만들었다.
+- 웹과 Office·Lab 앱의 기본 브랜치 및 최신 릴리즈 코드에서 구 CDN과 우편번호 이미지 경로를 직접 참조하는 곳은 없었다. 웹에서는 가입 화면과 현재 열 수 없는 기공소 정보 수정 모달이 같은 라이브러리를 쓰며, 기존 버전의 기본 로더가 이전 주소를 가리켰다.
+- 후속 브랜치의 `lab/package.json`, `pnpm-lock.yaml`에서 `react-daum-postcode`를 3.1.3에서 4.0.0으로 갱신했다. 설치한 라이브러리의 두 실행 번들에서 구 CDN 참조 0건, 두 호출부의 새 URL, Lab 타입 검사 통과를 확인했다.
+- 인앱 브라우저의 실제 로컬 가입 화면에서 4.0.0 로더가 `t1.kakaocdn.net` 스크립트를 불러왔다. 서울시청 도로명 주소 선택 후 영문 표시 `04524, Sejong-daero, Seoul`과 우편번호 `04524`를 확인하고 제출 전에 마쳤다. 정보 수정 모달은 호출 설정과 기본 로더로 검증했다. 후속 변경은 로컬 미커밋 상태다.
+
 ## 2026-12-03 Draft PR
 
 - 본인 담당 하위 작업 DL-17594를 개발 완료 상태인 `Ready for Deploy`로 전환했다. [진행 댓글 45462](https://innovaid.atlassian.net/browse/DL-17594?focusedCommentId=45462)에 검증 결과, Draft PR과 남은 병합·배포 단계를 멘션 없이 기록했다. 상위 DL-17589는 수정하지 않았다.
