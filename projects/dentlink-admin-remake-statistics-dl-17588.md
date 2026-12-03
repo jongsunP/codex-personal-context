@@ -2,6 +2,8 @@
 
 ## 2026-12-03 master 대상 Draft PR
 
+- CodeRabbit의 표시명 우선 제안 1건은 Jira의 플랫폼 코드 미입력 규칙과 충돌해 기존 동작을 유지했다. 표에 전달되는 이력 값과 CSV 직렬화·재파싱 결과를 입력 8건에서 대조했다. [판정 근거와 답변](https://github.com/Innvoaid/dentlink-client/pull/5005#discussion_r4780006857)을 남겨 해결했고 최종 미해결 0건을 확인했다. 추가 제품 커밋 없이 Draft 상태다.
+
 - 담당 하위 카드 DL-17588을 개발 완료 상태인 Ready for Deploy로 전환했다. [Jira 댓글 45460](https://innovaid.atlassian.net/browse/DL-17588?focusedCommentId=45460)에 회차별 표시 예시, 모의 주문 7건의 표·CSV 일치, 실제 DEV 검증과 PR 병합·배포가 남았음을 기록했다.
 
 - 관리자 웹 [Draft PR #5005](https://github.com/Innvoaid/dentlink-client/pull/5005)를 `feat/DL-17588@aa5d092d34`에서 `master`로 열었다. GitHub Draft 상태·`DRAFT` 라벨·`[WIP] ` 제목을 확인했다. [CodeRabbit 리뷰 시작 응답](https://github.com/Innvoaid/dentlink-client/pull/5005#issuecomment-7366374538)을 확인했다.
