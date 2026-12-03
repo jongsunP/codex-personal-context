@@ -1,6 +1,11 @@
 # 치과 웹 픽업 생성 확인 팝업 · DL-17727
 
-## 현재 상태 · 2026-12-03 구현 및 PR 완료
+## 현재 상태 · 2026-12-03 CodeRabbit 리뷰 반영
+
+- 신규 픽업 확인 팝업에 대화상자 역할과 포커스 관리를 활성화한 `5b3c7f628`을 PR #5009에 푸시했다. [CodeRabbit 지적 1건에 답변하고 해결했다.](https://github.com/Innvoaid/dentlink-client/pull/5009#discussion_r4780863236) 최종 확인 시 미해결 스레드 0건, PR 승인 대기.
+- 로컬 모의 화면에서 팝업의 접근성 이름·설명 연결, Cancel의 첫 포커스, Tab·Shift+Tab 순환, Escape·Cancel 후 원래 버튼으로 복귀, 최종 Create의 예약 요청 1회와 목록 복귀를 검증했다. 타입 검사·push 훅 통과, E2E 가드 NO_IMPACT. CodeRabbit Verify의 두 시나리오는 인증된 치과 세션과 주문을 준비하지 못해 차단됐다. 실제 환경 QA는 남아 있다.
+
+## 구현 및 PR · 2026-12-03
 
 - 치과 웹 New Pickup에서 유효한 날짜와 주문을 선택하고 Create를 누르면 납기 안내를 항상 표시한다. 비용 대상 주문이 하나라도 있으면 기존 통화·단가로 주문당 PVS 비용을 추가한다. 검색으로 가려진 선택 주문도 비용 판단에 포함한다. Cancel은 선택을 유지하고 최종 Create에서 예약한다. 이번 FE 변경에 필요한 BE 요청은 없다.
 - 웹 `feat/DL-17727` 커밋 `40af40e74`을 푸시하고 [PR #5009](https://github.com/Innvoaid/dentlink-client/pull/5009)를 `release/v1.96.0` 대상으로 열었다. 치과 페이지와 신규 생성 폼 두 파일만 변경했다.
