@@ -8,6 +8,8 @@
 
 ## 2026-12-03 작업 세션 운영 정리
 
+- [DL-17321 기공소 주문 상세](https://innovaid.atlassian.net/browse/DL-17321) 중 Frankie 담당 [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717)·[기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718)만 전담 세션 `01a23b6d-e06a-78f3-8fb3-203cb52d1506`에 배정했다. 현재 범위는 웹 전용 워크트리 1개 준비와 기본 조사다. 다음 1순위는 사용자 승인 후 [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360) 검토다. 개발은 별도 승인 후 진행한다.
+
 - [Slack 문의](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1796278152397349) 확인은 작업 폴더의 조사 세션 `01a23a89-9d0f-7380-be6a-5f8857fb0379`에 인계했다. 담당 세션이 원문·답글 확인 후 사용자에게 보고한다.
 
 - DL-17727 치과 웹 신규 픽업 및 확정 안내 문구 [후속 PR #5013](https://github.com/Innvoaid/dentlink-client/pull/5013)까지 웹 1.96.0에 병합됐다. 사용자 배포 완료 보고, Jira READY FOR QA 확인. [전담 세션·검증·재개 기록](dentlink-pickup-confirmation-dl-17727.md)
