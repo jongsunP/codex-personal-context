@@ -2,6 +2,7 @@
 
 ## 2026-12-03 Draft PR 및 CodeRabbit 리뷰 요청
 
+- [CodeRabbit 리뷰 결과](https://github.com/Innvoaid/dentlink-client/pull/5002#issuecomment-7366369294)에서 현재 커밋의 수정 지적과 미해결 스레드는 0건이었다. 추가 코드 수정 없이 Draft로 대기한다. 병합 전 실제 서버 데이터에서 이틀 뒤 마지막 시각 포함과 사흘 뒤 0시 제외를 확인하는 QA가 남았다.
 - Frankie 담당 하위 카드 DL-17713을 `Ready for Deploy`로 변경했다. 본문에 예상출고일 범위를 명시하고 [댓글 45459](https://innovaid.atlassian.net/browse/DL-17713?focusedCommentId=45459)에 모의 주문 검증 결과와 Draft PR을 기록했다.
 - [웹 PR #5002](https://github.com/Innvoaid/dentlink-client/pull/5002)를 `feat/DL-17713` → `master`로 열었다. GitHub Draft 상태, `DRAFT` 라벨, `[WIP] ` 제목 접두사, head `3d5fe3726`와 관리자 웹 5개 파일을 확인했다.
 - 기존 웹 E2E는 관리자 주문 화면과 해당 조회 API에 의존하지 않아 영향 없음으로 기록하고 PR 가드를 통과했다. 앞선 모의 API 기반 웹 검증 결과를 PR 본문에 포함했다.
