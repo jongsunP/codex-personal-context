@@ -1,5 +1,11 @@
 # DL-17674 치과 피드백 알림 설정
 
+## 2026-12-03 DL-17674 FE 검증 마무리 · 대기
+
+- 치과 웹·치과앱의 기존 알림 설정은 서버가 내려준 employee/user 목록과 순서를 따라 항목을 표시한다. 토글 변경 시 최신 설정에서 해당 영역의 값을 바꿔 저장 요청을 만든다. 기존 형식의 항목 이동·순서 변경에는 FE 추가 작업이 필요 없다. 새 표시명이나 조작 UI가 필요하면 별도 FE 작업이다.
+- 제품 코드 변경 없이 테스트만 추가했다. 웹 58개·앱 44개 통과, 치과 웹 PC·모바일과 iOS·Android에서 모의 설정 조회·저장을 검증했다. [웹 Draft PR #5003](https://github.com/Innvoaid/dentlink-client/pull/5003)은 master, [치과앱 일반 PR #374](https://github.com/Innvoaid/dentlink-app/pull/374)는 release/v2.2.7 대상으로 열려 있다. DL-17674는 Ready for Deploy이며 검증 결과는 [하위 카드 댓글](https://innovaid.atlassian.net/browse/DL-17674?focusedCommentId=45461)에 있다.
+- BE 반영 후 기존 수신 거부의 이관, 같은 사용자의 치과 전환 후 설정 유지, 실제 주간 발송을 확인한다. 전용 Metro와 iOS 시뮬레이터를 종료했고 Android 에뮬레이터도 종료 상태였다. PR 후속 작업을 위해 두 워크트리를 보존하고 사용자 요청까지 대기한다.
+
 ## 2026-12-03 PR 생성 및 리뷰 요청
 
 웹은 `master` 대상 [Draft PR #5003](https://github.com/Innvoaid/dentlink-client/pull/5003), 치과앱은 최신 `release/v2.2.7` 대상 [일반 PR #374](https://github.com/Innvoaid/dentlink-app/pull/374)를 열었다. 양쪽 모두 기존 피드백 알림 회귀 테스트 파일 한 개만 포함한다. 웹 E2E 가드는 영향 없음으로 통과했다. 웹은 수동 요청, 앱은 자동으로 CodeRabbit 리뷰 시작을 확인했다.
