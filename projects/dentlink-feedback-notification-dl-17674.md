@@ -6,6 +6,8 @@
 - DEV 전용 치과 계정으로 설정을 조회했다. 응답은 200·0000, 직원 영역에 ORDERS / FEEDBACK이 있고 사용자 영역에는 CREDITS만 있었다. 현재 사용자 영역 이관은 이 계정의 DEV 응답에 적용되기 전이다.
 - PC(1365px)·모바일(390px) Chromium에서 DEV 치과 웹에 로그인하고 설정 API에서만 사용자 FEEDBACK 응답과 저장을 모의 처리했다. User 탭에 단독 토글이 보이고 PUSH 하위 토글은 숨겨지며, 부모 토글을 바꾼 뒤 GET·PUT·재조회 값이 맞았다. 웹 관련 테스트 58개 통과.
 - 다른 활성 채팅과 부팅 기기·Metro를 확인한 뒤 비어 있던 Android API 36 에뮬레이터에서 치과앱을 실행했다. DEV Debug 바이너리(2.2.4)에 앱 main 기준 JS를 전용 Metro로 연결했다. 알림 종 → 설정 → User의 Feedback 및 App Push를 조작했다. 앱푸시만 OFF, Feedback 전체 OFF, 탭 왕복 후 유지, 모의 PUT·재조회를 확인했다. 앱 관련 테스트 44개 통과. 실행 중 앱 프로세스의 Android 치명 오류 로그 0건. 이번 기기 검증은 Android에서 수행했다. 테스트용 API 처리는 실제 계정 설정을 변경하지 않았다. 임시 모듈과 Metro·에뮬레이터를 정리했다.
+- 후속 요청으로 iPhone 17 Pro(iOS 26.5)에서도 확인했다. 알림 종에서 설정에 진입해 Office와 User 탭을 비교했다. 모의 응답에서 Feedback과 App Push가 ON/ON으로 표시되고 푸시를 끄면 PUT·GET이 ON/OFF, 상위 토글까지 끄면 OFF/OFF였다. 탭을 왕복해도 OFF를 유지했다. 양 기기를 창 없이 실행하고 검증 후 종료했다. [iOS 확인 화면](/Users/parkjongsun/.local/share/codex-test-sessions/dentlink/development/feedback-notification-dl-17674/ios-feedback.png)
+- 양 저장소 모두 `feat/DL-17674` 커밋·푸시 완료, PR·배포 없음. [웹 8ce02f4](https://github.com/Innvoaid/dentlink-client/commit/8ce02f4d70ef316d8465e176bd85ea7507ad5587), [치과앱 68c3666](https://github.com/Innvoaid/dentlink-app/commit/68c3666f6c4ca46e240326ce49af20e15c93c863). 앱 전용 워크트리는 `/Users/parkjongsun/Repository/dentlink-app-dl-17674/dentlink-app`이고 채팅 기본 경로는 웹 워크트리로 복귀했다.
 - 남은 일은 DL-17675 반영 후 기존 수신 거부의 이관 기준과 여러 치과에 소속된 실제 계정의 설정 유지 확인이다. 주간 발송은 BE·QA 범위다.
 
 ## 2026-12-03 조사
