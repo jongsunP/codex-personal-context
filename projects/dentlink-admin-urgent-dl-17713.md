@@ -1,5 +1,12 @@
 # Dentlink 관리자 Urgent 조회 조건 · DL-17713
 
+## 2026-12-03 구현·검증·푸시 완료
+
+- 관리자 웹의 주문 목록과 대시보드에서 Urgent 조회와 표시 건수에 같은 예상출고일 상한을 적용했다. 기존 대상에 오늘부터 이틀 뒤인 주문까지 포함한다. Delay, Action Required의 날짜 기준은 유지했다. 난이도는 낮으며 추가 질의나 BE·앱 변경은 필요하지 않다.
+- 로컬 관리자 웹을 실행해 헤드리스 Chromium에서 모의 API와 주문 데이터로 서울 월말·연말 및 뉴욕 서머타임 시작·종료 4건을 검증했다. 대시보드에서 목록 이동, 주문 포함·제외, 건수 일치, Urgent 해제·재선택, Delay 전환과 Action Required 조회 날짜가 통과했다. 실제 서버 데이터 통합 QA와 배포는 별도다.
+- 웹 3종 타입 검사, lint, Admin DLOS 검사, 공유 패키지 테스트 169개 통과. 새 워크트리의 로컬 커버리지 비교 기준을 원본 커밋에서 생성해 정상 pre-push 훅에서 변화 없음을 확인했다.
+- 전용 워크트리의 `feat/DL-17713`과 원격 브랜치가 [3d5fe3726](https://github.com/Innvoaid/dentlink-client/commit/3d5fe3726b9b0f6db678eaf9cf4772ce5cd9e35c)로 일치하고 작업 트리가 깨끗하다. 요청한 푸시까지 완료했으며 PR·배포는 진행하지 않았다.
+
 ## 2026-12-03 조사 결과
 
 - [상위 DL-17707의 최종 댓글](https://innovaid.atlassian.net/browse/DL-17707?focusedCommentId=45445)은 관리자 주문 목록에서 기공소 예상출고일이 오늘부터 이틀 뒤인 날까지 포함되도록 요청한다. 이미 지난 날짜도 유지한다. 나머지 세 댓글은 운영 확인·담당자 배정이며, [Frankie 담당 하위 카드](https://innovaid.atlassian.net/browse/DL-17713)는 본문과 댓글이 비어 있다.
@@ -10,4 +17,4 @@
 ## 세션과 작업 위치
 
 - 사무실 Mac 전용 채팅 `01a239a2-3f62-7792-9ddb-1c646ff2056c`. 조회 당시 FE `origin/master`는 `023057ab6109e54d263079a6c64c139407f02a6b`, BE `master`는 `33de7dc96869632b2fe731725598fc2dfb74bc4d`이다. 제품 코드·Jira·PR·배포 변경 없이 조사했다.
-- 전용 워크트리는 `/Users/parkjongsun/Repository/dentlink-dl-17713/dentlink-client`이며 detached HEAD다. 메인 워크트리의 ignored env 6개를 상속했다. 12/3 채팅에 저장된 경로와 실제 Git 워크트리의 일치를 확인했다.
+- 전용 워크트리는 `/Users/parkjongsun/Repository/dentlink-dl-17713/dentlink-client`이다. 최초 조사 시 detached HEAD였다. 메인 워크트리의 ignored env 6개를 상속했다. 12/3 채팅에 저장된 경로와 실제 Git 워크트리의 일치를 확인했다.
