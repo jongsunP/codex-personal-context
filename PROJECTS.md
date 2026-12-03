@@ -21,6 +21,10 @@ Check this folder first when finding or continuing local projects.
 
 ## Projects
 
+### Dentlink 치과 웹 픽업 생성 확인 · DL-17727
+
+- 신규 픽업의 납기·PVS 비용 안내와 일정 변경의 범위는 [조사 체크포인트](projects/dentlink-pickup-confirmation-dl-17727.md)를 따른다.
+
 ### Dentlink 기공소 회원가입 주소 검색 · DL-17594
 
 - 국내 주소 검색 스크립트의 도메인과 기공소 웹·앱 적용 범위는 [조사 체크포인트](projects/dentlink-lab-signup-postcode-dl-17594.md)에 기록했다.
