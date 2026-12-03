@@ -2,6 +2,9 @@
 
 ## 2026-12-03 · DL-17535 보류 주문 수정 구현·DEV 검증
 
+- **대기 결정(12/3)** 사용자가 재개를 요청할 때까지 코드 확인용 Draft PR을 유지한다. 현시점에 추가 코드 재검토·전수조사는 계획하지 않는다. 기공소는 DEV에서 주문을 보류하는 테스트 역할이다.
+- **재개 지점** 단일 디지털 크라운 주문의 옵션 수정·재제출과 웹↔치과앱 재조회는 DEV에서 확인했다. 다음 릴리즈 전 iOS·Android 실기기로 핵심 경로를 확인하고, PVS 픽업과 복수 상품·케이스 주문에서 변경한 옵션과 기존 값 보존을 검증한다.
+
 - 작업 채팅 `01a23a50-f4eb-7850-a2eb-8e9bbf7ba980`, 사무실 Mac. 다음 릴리즈 대상. 현재 PR은 코드 확인용 Draft이며 릴리즈 통합과 배포는 별도 결정.
 - 양쪽 브랜치는 `feat/DL-17535`. 웹 `/Users/parkjongsun/Repository/dentlink-client-dl-17535/dentlink-client` (master `63be5b99e`), 치과앱 `/Users/parkjongsun/Repository/dentlink-app-dl-17535/dentlink-app` (main `1a5e6b46`). 두 checkout 연결, 채팅 기본 경로는 치과앱. 허용된 로컬 env 계승 확인.
 - Frankie 하위 DL-17535 진행 중. 상위 DL-17527에는 변경 없음. 양쪽 제품 변경은 각 원격 작업 브랜치에 보관.
