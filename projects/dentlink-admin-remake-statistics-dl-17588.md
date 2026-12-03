@@ -1,5 +1,10 @@
 # 관리자 웹 기공소 리메이크 통계 · DL-17588
 
+## 2026-12-03 master 대상 Draft PR
+
+- 관리자 웹 [Draft PR #5005](https://github.com/Innvoaid/dentlink-client/pull/5005)를 `feat/DL-17588@aa5d092d34`에서 `master`로 열었다. GitHub Draft 상태·`DRAFT` 라벨·`[WIP] ` 제목을 확인했다. [CodeRabbit 리뷰 시작 응답](https://github.com/Innvoaid/dentlink-client/pull/5005#issuecomment-7366374538)을 확인했다.
+- 기존 웹 E2E는 관리자 통계 표나 Export를 사용하지 않아 영향 없음으로 판정했고 PR 생성 전 가드를 통과했다. 모의 응답 7행의 표·CSV 대조는 통과했다. 실제 DEV 주문은 로그인한 탭에 다시 연결하지 못해 대조가 남아 있다.
+
 ## 2026-12-03 관리자 웹 구현 및 검증
 
 - 같은 커밋에서 사용자가 검증 과정을 볼 수 있도록 브라우저를 실시간으로 공유하고 별도 재검증했다. 로컬 테스트 주문의 2차·3차 행을 확인한 뒤 실제 Export로 내려받은 CSV 7행을 읽어 표와 일치함을 재확인했다.
