@@ -1,6 +1,12 @@
 # 치과 웹 픽업 생성 확인 팝업 · DL-17727
 
-## 현재 상태 · 2026-12-03 CodeRabbit 리뷰 반영
+## 현재 상태 · 2026-12-03 후속 문구 변경
+
+- [PR #5009](https://github.com/Innvoaid/dentlink-client/pull/5009)는 웹 `release/v1.96.0`에 `d4512d195`로 병합됐다. [기획 댓글 45479](https://innovaid.atlassian.net/browse/DL-17727?focusedCommentId=45479)에 따라 같은 워크트리에서 이 릴리스 기준으로 `feat/DL-17727-pickup-copy`를 만들었다. 이전 브랜치도 보존했다.
+- 커밋 `5b0bbd9e8`과 [후속 PR #5013](https://github.com/Innvoaid/dentlink-client/pull/5013)은 치과 웹 신규 픽업 팝업의 영문 납기 및 PVS 안내 두 문장을 변경한다. 로컬 모의 API로 비용 대상 없음과 혼합 선택에서 본문과 줄바꿈, 제목과 버튼을 확인했다. 세 웹 타입 검사와 push 훅 통과, E2E 영향 없음. 실제 환경 QA는 남아 있다.
+- 담당 카드의 본문을 확정된 납기 안내에 맞게 수정했다. Ready for Deploy로 이동하고 [검증 및 PR 댓글](https://innovaid.atlassian.net/browse/DL-17727?focusedCommentId=45480)을 남겼다. 재개 지점은 후속 PR 리뷰 및 병합이다.
+
+## CodeRabbit 리뷰 반영 · 2026-12-03
 
 - 신규 픽업 확인 팝업에 대화상자 역할과 포커스 관리를 활성화한 `5b3c7f628`을 PR #5009에 푸시했다. [CodeRabbit 지적 1건에 답변하고 해결했다.](https://github.com/Innvoaid/dentlink-client/pull/5009#discussion_r4780863236) 최종 확인 시 미해결 스레드 0건, PR 승인 대기.
 - 로컬 모의 화면에서 팝업의 접근성 이름·설명 연결, Cancel의 첫 포커스, Tab·Shift+Tab 순환, Escape·Cancel 후 원래 버튼으로 복귀, 최종 Create의 예약 요청 1회와 목록 복귀를 검증했다. 타입 검사·push 훅 통과, E2E 가드 NO_IMPACT. CodeRabbit Verify의 두 시나리오는 인증된 치과 세션과 주문을 준비하지 못해 차단됐다. 실제 환경 QA는 남아 있다.
