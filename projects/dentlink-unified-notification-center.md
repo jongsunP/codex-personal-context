@@ -1,5 +1,11 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-04 · 푸시 수신 계정과 로그인 계정 불일치 검토 · 보류
+
+- **현재 동작.** 치과앱·기공소앱은 푸시를 누르면 현재 로그인 계정으로 읽음 처리와 화면 이동을 시도한다. 푸시 수신자의 계정 ID를 대조하지 않아, 두 사용자가 그룹 B에 함께 속한 경우 사용자 2에게 온 푸시가 사용자 1의 로그인 상태에서 열릴 수 있다. 서버에 두 계정이 같은 기기로 등록됐는지, 실제 오수신이 있었는지는 미확인이다. [치과앱](https://github.com/Innvoaid/dentlink-app/blob/1a5e6b463213c9518a8b796c945b69780a25cc87/src/configs/utils/fcmHandler.ts#L825-L839) · [기공소앱](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/configs/utils/fcmHandler.ts#L848-L863)
+- **추후 대응안.** BE가 푸시 데이터에 수신자 ID(예: `recipientUserId`)를 보내고 양앱이 읽음 처리·이동 전에 로그인 ID와 비교한다. 불일치하면 둘 다 건너뛴다. 구현 범위는 작은 편이며, 재개 시 기존 ID 없는 푸시의 호환성과 앱 실행·백그라운드·종료 상태를 확인한다. 기기에 알림이 도착하는 것 자체를 막으려면 서버의 기기·계정 등록 및 해제 정책도 별도로 확인한다.
+- **결정.** 검토 내용만 보존한다. 구현과 후속 조사는 사용자 재개 요청까지 보류한다.
+
 ## 2026-12-04 · DL-17535 CodeRabbit 리뷰 처리 후 대기
 
 - 12/4 최종 확인. 웹 `2fdc52167`과 치과앱 `0358e1ab` 모두 CodeRabbit의 검토 완료 커밋이 현재 PR head와 일치했다. 신규 수정 요청 및 미해결 의견은 양쪽 모두 0건이다. 치과앱의 기존 세 스레드는 모두 해결됐다. [웹 리뷰](https://github.com/Innvoaid/dentlink-client/pull/5012#issuecomment-7371911405) · [치과앱 재리뷰](https://github.com/Innvoaid/dentlink-app/pull/375#issuecomment-7399738938)
