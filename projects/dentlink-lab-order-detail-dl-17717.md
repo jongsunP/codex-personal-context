@@ -1,5 +1,12 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-04 마감 · Figma와 Jira 재점검
+
+- Figma 주문 상세 원글 26개·답글 19개와 페이지 레이어 목록을 이전 점검과 대조했다. 새 댓글은 없었다. 리메이크 첨부 건수 배너에는 클릭 목적지가 없고, 회색 만료·빨간 거절 변형의 본문은 같은 거절 문구다. 환자 정보·중복 PVS는 제안·재검토 단계다. 결정이 필요한 질문과 현재 웹 동작을 [개발 가이드](dentlink-lab-order-detail-development-guide.md) 첫 표에 모았다.
+- 관련 VOC [DL-17362](https://innovaid.atlassian.net/browse/DL-17362)는 주문 내비게이션바 기본 표시 요청으로, 이번 개선에 필수로 포함할 필요가 없다는 PM 댓글을 확인했다. 적용 중인 환자 케이스·레일의 기본 개폐 정책을 변경할 근거는 없다.
+- [웹 진행 중](https://innovaid.atlassian.net/browse/DL-17717?focusedCommentId=45497)에는 브랜치의 기능·검증·잔여 QA를, [앱 해야 할 일](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45498)에는 자체 구현 범위·시안 대기를 기록하고 양쪽 등록을 확인했다.
+- 제품은 원격과 같은 `bd4acf827`, 작업 트리는 깨끗하고 열린 PR은 없다. 이번 정리에서 추가한 UX 결정은 없다. 다음은 테스트 주문·역할별 계정·프린터를 이용한 통합 QA 또는 디자인 답변·피드백 계약·기공소앱 시안 수신에 따른 후속 작업이다.
+
 ## 2026-12-04 로컬 동작 검증 완료 · 대기
 
 - `feat/DL-17717`의 [bd4acf827](https://github.com/Innvoaid/dentlink-client/commit/bd4acf827b0ea144e072117c121b544ee756e704)를 푸시했고 원격 SHA 일치와 깨끗한 작업 트리를 확인했다. 직전 제품 구현은 `d3da49af7`이고 이번 커밋은 원주문에만 파일이 있을 때 현재 회차 기본 선택과 수동 전환을 지키는 Jest 테스트 1건이다.
