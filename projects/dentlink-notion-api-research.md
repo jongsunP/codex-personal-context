@@ -12,6 +12,8 @@ DL-17765를 진행 중으로 전환했다. `feat/DL-17765`의 미커밋 변경�
 
 Admin 타입, 변경 파일 ESLint, DLOS 가드, 모의 API 12개 케이스, React StrictMode·리렌더·창 포커스·재연결에서 자동 요청 1회를 확인했다. 로컬 서버에서 미인증 API 401과 원래 링크를 보존한 로그인 화면까지 확인했다. 실제 Admin 토큰을 사용한 결과는 사용자 로그인 후 화면에서 확인해야 한다.
 
+사용자가 Admin 로그인 후 테스트 링크로 진입했다. 화면에 “Admin 서버에 NOTION_API_TOKEN이 설정되어 있지 않습니다.”가 표시돼 Notion 호출 전 중단됐다. 현재 워크트리의 admin/.env.development에 담당자가 같은 이름으로 값을 설정한 뒤 재조회한다. 실제 값·다른 서비스의 env는 열어보지 않았다.
+
 ## 조사 세션 개설 당시
 
 2026-12-04 사무실 Mac에서 조사 전용 대화 `01a24052-ec82-7011-8e21-6896946b7c1e`를 등록했다. 웹 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-notion-api-research/dentlink-client`와 대화의 기본 경로가 일치한다. 기준은 `origin/master`의 `63be5b99e`이며 detached HEAD다. 로컬 env 6개를 상속하고 일치를 확인했다.
