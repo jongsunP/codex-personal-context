@@ -8,7 +8,7 @@
 
 ## 2026-12-04 신규 워크트리 배치
 
-사무실 Mac의 Codex Worktree root를 `/Users/parkjongsun/Repository/worktrees`로 설정했다. 기존 세션과 워크트리는 각자 현재 경로에서 마무리한다. 다음 전용 세션 생성 시 담당 세션이 설정 경로 아래의 실제 Git 최상위와 채팅 경로를 대조한다. [공통 생성 지침](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)
+사무실 Mac의 Codex Worktree root는 `/Users/parkjongsun/Repository/worktrees`다. 앞으로 메인은 세션에 `worktrees/<저장소명>-<작업명>`까지의 정확한 목적지를 지정한다. 담당 세션은 그 폴더 바로 아래에 소스가 있고, Git 최상위·등록 경로·채팅 기본 경로가 모두 지정 경로와 일치하는지 확인한다. 기존 워크트리(DL-17765 포함)는 현 위치에서 마무리한다. [공통 생성 지침](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)
 
 ## 2026-12-04 · Notion 페이지 조회 사전조사 인계
 

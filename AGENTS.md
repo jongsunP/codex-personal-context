@@ -216,9 +216,10 @@
   `SESSION_WORKFLOW.md`: keep actual checkouts together under the device's
   existing repository root (`~/Repository` on the office Mac, `~/repository`
   where that is the existing home-PC root). Verify and reuse its actual path
-  and casing. Original checkouts stay directly under that root. Create new
-  linked worktrees under its `worktrees/` directory. Keep a managed inner
-  repository folder when generated. Existing worktree and chat paths stay
+  and casing. Original checkouts stay directly under that root. Create
+  each new linked checkout exactly at `<repository-root>/worktrees/<repo>-<task>`.
+  The task folder itself is the Git root and directly contains the source.
+  Existing worktree and chat paths stay
   in place (2026-12-04). Do not leave working copies in `~/.codex/worktrees`, hidden
   folders, temporary folders, Documents, or another invented root; tool
   defaults are not exceptions. This is the user's mandatory 2026-11-25 rule.
@@ -264,8 +265,9 @@
   including coordinated Web, Office app, and Lab app work. When a new Jira
   link arrives alone, confirm a new session and a dedicated worktree before
   creating either. An explicit same-setup request counts as confirmation.
-  Pass `<repository-root>/worktrees/` in each new worktree handoff and use
-  the generated Git path inside it. The owner
+  Pass the exact final path `<repository-root>/worktrees/<repo>-<task>` in
+  each new worktree handoff. The owner verifies that the checkout's Git root
+  and the chat's saved directory both equal that path, then
   reports its investigation in the new chat. If “진행” could mean either setup
   or implementation, hand off setup and investigation, then ask whether to
   implement after reporting. Carry forward any explicit implementation approval.
