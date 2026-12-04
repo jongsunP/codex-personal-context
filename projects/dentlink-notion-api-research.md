@@ -1,4 +1,12 @@
-# Dentlink FE 기존 Notion 페이지 조회 사전조사
+# DL-17765 관리자 VOC 등록
+
+## 2026-12-04 현재 상태
+
+[DL-17765](https://innovaid.atlassian.net/browse/DL-17765)와 연결된 와이어프레임에서 ‘VOC 등록 (관리자) · 진입 · 모두 불러옴’을 확인했다. 피드백 정보를 자동으로 채우고 관리자가 확인·수정 후 확정하는 화면이다. 사용자가 설명한 진입점은 외부 링크의 `notionPageId`이며, 조회·전달이 반복되지 않아야 한다. 조회 직후 호출할 백엔드 API의 계약과 최종 등록 시점은 미확정이다.
+
+사무실 Mac의 기존 대화 `01a24052-ec82-7011-8e21-6896946b7c1e`의 이름은 `[DL-17765] 관리자 VOC 등록`, 워크트리는 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`이다. 기존 체크아웃을 옮겨 로컬 env를 보존했다. 로컬 브랜치 `feat/DL-17765`의 HEAD는 `63be5b99e`다. 제품 구현은 착수 전이다.
+
+## 조사 세션 개설 당시
 
 2026-12-04 사무실 Mac에서 조사 전용 대화 `01a24052-ec82-7011-8e21-6896946b7c1e`를 등록했다. 웹 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-notion-api-research/dentlink-client`와 대화의 기본 경로가 일치한다. 기준은 `origin/master`의 `63be5b99e`이며 detached HEAD다. 로컬 env 6개를 상속하고 일치를 확인했다.
 
