@@ -2,7 +2,7 @@
 
 ## 2026-12-04 FE 제출 미리보기 인계
 
-- `feat/DL-17765`에 노션 본문을 편집하고 이미지 업로드 후 예상 제출 데이터를 확인하는 흐름까지 푸시했다. PR·배포 전이며 Jira는 진행 중이다. [제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/0bf1bcade317a0422ab42a152e8701f30567becc) · [Jira 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45501)
+- `feat/DL-17765`에 노션 본문을 편집하고 이미지 업로드 후 예상 제출 데이터를 확인하는 흐름까지 푸시했다. 원작업 브랜치에서 [개발 서버용 PR #5027](https://github.com/Innvoaid/dentlink-client/pull/5027)을 열었다. 대상은 `develop`이고 병합 전이며 Jira는 진행 중이다. [제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/0bf1bcade317a0422ab42a152e8701f30567becc) · [Jira 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45502)
 - 사무실 Mac 워크트리는 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`, 작업 대화는 `01a24052-ec82-7011-8e21-6896946b7c1e`다.
 - 해당 워크트리에서 `pnpm --filter dentlink-admin-web dev`를 실행하고 어드민에 로그인한다. [예시 노션으로 열기](http://localhost:3002/feedbacks/create?notionPageId=422ce072e82f815aa214ce26b7a513a3) · [빈 폼 열기](http://localhost:3002/feedbacks/create)
 
@@ -18,6 +18,7 @@
 
 - 실제 예시 페이지의 PNG 596,491바이트가 새 이미지 경로를 통과하는 것을 확인했다. 이때 어드민 권한은 모의 응답을 사용했다. 실제 어드민의 노션 페이지 조회는 이전 단계에서 사용자가 확인했다.
 - 실제 폼·DLOS 컴포넌트를 사용한 모의 DOM 테스트로 진입 1회, 늦은 응답 병합, 원본 JSON, 로컬·노션 첨부 자동 업로드, 순서대로 조각 전송, 삭제·교체 중 완료, 실패·재시도, 팝업의 최신 텍스트·파일 ID와 반복 제출 시 재업로드 방지를 검증했다. Clinic·Lab·Admin 타입 검사와 푸시 훅, DLOS 가드 및 커버리지 검사를 통과했다. 실제 Dentlink 파일 서버 쓰기는 미검증이다.
+- PR 생성 시 Admin 변경 11개, 기능 커밋 4개, 충돌 없음과 Admin DEV 배포 경로 조건을 확인했다. 사용자 요청으로 E2E 가드를 생략했다. DEV 워크플로는 기존 `NOTION_API_KEY`를 전달한다. 예시 페이지 조회에 필요한 서버 런타임 `NOTION_API_TOKEN` 제공 여부는 확인이 필요하다.
 - 어드민 로그인 상태에서 예시 페이지를 열고 파일 영역의 ‘업로드 완료’, ‘제출하기’의 파일 ID, 삭제·교체 후 변경된 값을 대조한다. 이후 백엔드가 확정한 DTO에 맞춰 실제 등록·성공 처리와 등록 완료 파일의 보존을 연결한다.
 
 ## 이전 단계
