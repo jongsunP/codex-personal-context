@@ -16,12 +16,12 @@
 
 | 항목 | 현재 동작과 근거 |
 |---|---|
-| 치료 계획·승인색 | 두 거절 시안의 서버 상태 구분이 없다. 실제 거절은 빨강, 만료는 회색으로 연결했다. 승인 배경은 DLOS의 `#EEFEF3`을 적용했다. Figma의 같은 토큰은 `#E8FFF2`다. |
+| 치료 계획·승인색 | 일반 배너 두 변형은 모두 ‘거절’이다. 리메이크 배너는 빨강 변형명이 ‘거절’, 회색 변형명이 ‘만료’인데 본문은 둘 다 ‘거절’이다. 실제 거절은 빨강, 만료는 회색·만료 문구로 연결했다. 승인 배경은 DLOS `#EEFEF3`, Figma의 같은 토큰은 `#E8FFF2`다. [리메이크 승인 배너](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50243) |
 | 링크톡 | 나란히 놓으면 옆 정보 열의 남은 높이를 채우고 최대 1,020px이다. 현재 CSS는 펼침·접힘으로 높이가 바뀔 때도 계속 맞춘다. 이 동작에 관한 Frankie의 후속 질문에는 확인 시점에 답글이 없었다. 데스크톱이 한 열이 되는 경우에는 694px을 기준으로 잡았다. [기준 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034511688) · [후속 질문](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034530786) |
 | 레일·직접 링크 | 본문 1,670px 경계, URL 선택과 열림 분리는 확정이다. 수동 열기 시 두 고정 열과 치식도 최소 폭이 함께 들어가지 않으면 패널을 본문 위에 겹친다. 좁은 화면에서 `?tab=EXTRA_FEE` 등으로 진입해도 선택만 복원하고 패널은 닫혀 있다. 배송 스캔에서 추가금으로 들어와도 같다. |
 | 헤더 지난 단계 | 현재 주문 상태와 배송 여부로 앞 단계를 구성한다. 레일의 타임라인은 실제 사건을 조회한다. 상단에 보류·재진행 등 실제 경로까지 재현할지는 별도 확인이 필요하다. |
 | 환자 케이스·빈 데이터 | 다른 주문 패널은 현재 케이스를 처음 펼친다. 타임라인 전용 빈 시안은 확인하지 못해 기존 빈 안내를 사용한다. 사진·부서가 없는 담당자/메모는 이름 첫 글자로 표시한다. |
-| 배송·기존 액션 | 시안에 보이지 않는 시간대 안내는 보조기기용 설명으로 남겼다. 실제 복수 운송장은 기존 개별 추적 버튼을 유지한다. 리메이크·의치 워크플로는 상세 시안이 부족해 기존 내역·단계 이동을 유지한다. |
+| 배송·기존 액션 | 시안에 보이지 않는 시간대 안내는 보조기기용 설명으로 남겼다. 복수 운송장은 배송 일정을 펼쳐 각각 조회한다. 리메이크 신청·의치 다음 단계는 기존 상단 액션과 노출 조건을 유지했다. 리메이크 이력 자체에는 별도 시안이 있다. |
 | 그림과 서비스 정책 | 메모 500자·첨부 1개 500MB, 직원별 날짜 형식, 실제 가격·수량·권한을 적용한다. 추가금 필수값 입력 전 요청 비활성, 승인 대기 중 상태 변경 제한, 임시 주문 링크톡 숨김, 한국어 ‘전송’은 기존 동작·번역이다. 배송 단계 점과 문구색, 의사 3열은 실제 그림·수정 안내로 결정됐다. |
 | 디자인 시스템 | DLOS Rail·SidePanel 신규. ActionMenu 제목, Popover 위치, Switch 중립색, Checkbox 표시, EmptyState 간격 확장. 빈 메모 SVG는 공용 아이콘에 추가했다. 기존 DLDS 잔존 위치는 아래 표에 있다. |
 
@@ -32,6 +32,13 @@
 3. 디자인 시스템 담당과 승인색 토큰의 기준, Frankie와 공용 링크톡·파일 뷰어·상태/승인 모달·리메이크/의치의 DLOS 전환 범위를 확인한다.
 4. PM·디자이너와 좁은 화면에서 배송 스캔 등 지정 패널 링크를 바로 펼칠지, 헤더의 지난 단계가 표준 순서인지 실제 이력인지, 배송 시간대 안내를 눈으로 읽을 위치도 필요한지 확인한다. 현재 동작은 위 표와 같다.
 5. 후속 구현용으로 Mimi와 피드백 카테고리·표시 항목, Leo와 현재/연관 주문의 선정·응답·권한·사진·빈 상태를 확인한다. 기공소 앱은 전용 시안과 출력·파일 조작 방식이 필요하다. 앱으로 옮길 웹 기능과 치과 WebView 사용 경로를 보존한다.
+6. 디자이너·PM에게 리메이크 신청과 의치 다음 단계의 버튼 위치, 여러 운송장 중 하나를 선택하는 위치를 확인한다. 수정·취소는 상단 더보기 시안에 있고 임시 주문 삭제는 이전 웹도 같은 메뉴에 있다. [더보기](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=722-17248)
+
+**상단 액션·운송장 추가 대조**
+
+- 더보기의 수정·취소는 그림과 이전 웹의 메뉴가 일치한다. 삭제·리메이크 수정은 이전부터 같은 메뉴에 있으며 각각 임시 주문·수정 가능한 리메이크에서 제공한다. 이번에는 40px였던 더보기 버튼을 24px로 맞췄다. 그림은 기본 회색에서 호버 시 진한 회색으로 바뀌며 배경이 투명하다. 안내는 배경색만 바뀐다고 적혀 있어 그림을 따랐다. DLOS IconButton을 재사용했다. 기존 공용 세로 점은 너비 4px이고 원본은 3px여서 공용 아이콘에 Figma의 가는 점 변형 `SvgObjectDots3Small`을 추가했다.
+- 출고·완료 후의 리메이크 신청 버튼과 의치 다음 단계 버튼은 이전 웹에서도 상단에 있었다. 의치는 다음 단계가 있고 해당 주문이 미생성인 경우 제공한다. Figma에서 확인한 주문번호 옆 ‘리메이크’는 상태 표시다. 이력 원본에는 차수별 승인·사유·파일·CAD가 있다. 현재 웹은 기존 공용 이력 카드를 사용하며 카드 전체 접기 등 차이가 있다. [상단 카드](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-46147) · [이력 카드 원본](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51328)
+- 배송 중·완료의 단건 추적은 요약에서 연다. 복수 운송장의 선택 UI는 원본에서 특정할 수 없고 동시 배송 댓글은 사례에 관한 답변이다. 현재는 펼친 일정의 PVS 행과 개별 운송장 버튼을 쓴다. 보류·취소 주문의 남은 운송장이 노출되던 문제를 재현한 뒤 기존 웹과 같이 모든 추적 진입점을 숨겼다. [배송 원본](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-20699) · [동시 배송 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030782896)
 
 **Frankie의 로컬 최종 점검 순서**
 
@@ -118,7 +125,7 @@ DLOS 신규·확장 내역, 시안의 DLOS 토큰 값 차이, 치과와 함께 �
 | 출력·주문 헤더 | 프린트 메뉴의 주문 출력·주문 스티커 출력, 라벨 메뉴의 QR 라벨 출력·QR 라벨+스티커 출력을 구분한다. 기존 출력 양식과 권한을 유지한다. 주문 이력은 지난 단계와 현재까지만 표시한다. 공유 기공소는 현행 담당자 기능 대상에서 빠진다. ‘나한테 할당하기’·정렬 동작이 오래 걸린다는 댓글은 관찰 사항이다. [헤더와 메뉴](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=792-54218) · [담당 관련 의견](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030794154) · [웹 상세 진입점](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/src/pages/orders/%5Border_id%5D/index.tsx) |
 | 제품·의사 | 제품별 치식·재료·옵션·주문 요청 사항을 확인한다. 치식도는 기존 scale 기능을 쓰고 반응형 배경 너비를 247~420px로 맞춘다. 치식 표기 체계를 유지한다. 의사 변경 진입점을 보존한다. 디자인 승인 ‘항상 요청’은 문구만, ‘필요할 때 요청’은 코멘트가 있으면 바로 표시한다. 완료한 선호사항 탭과 3열 목록은 즉시 표시하고, 완료 그룹이 없으면 입력 안 함을 표시한다. [치식 최소](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-91134) · [치식 최대](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-92767) · [치식 확대](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033078373) · [의사 정보](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-94282) · [기존 치식도](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/shared/ui/src/OrderUI/TeethLayer/TeethLayer.tsx) |
 | 링크톡 | 배송 옆에서 대화, 번역, 입력, 첨부, 시스템 메시지의 기존 연결을 유지한다. 현행 첨부 안내는 최대 10개·파일당 128MB다. 메모의 한도와 다르다. 일부 시안은 임시 주문서에도 대화를 채웠지만 현행 웹·앱은 DRAFT에서 링크톡을 숨긴다. 타 기공소 주문의 입력 제한도 유지한다. [기본 화면](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104884) · [웹 상세 진입점](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/lab/src/pages/orders/%5Border_id%5D/index.tsx) · [앱 상세 진입점](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/features/orderList/screens/OrderDetailScreen.tsx) |
-| 상태·디자인·CAD | 디자인 요청 배너와 주문 상태는 별개다. 승인 대기·디자인 업로드 직후는 상태 변경 비활성, 승인·자동 진행 후 활성이다. 일부 버튼의 어두운 색보다 시안의 상태 설명과 기존 전환 조건을 우선한다. 업로드 후 자동 진행까지의 시간은 서버 계약을 따른다. 거절 후 검토 중으로 돌아가도 디자인·거절 사유에 재진입할 수 있어야 한다. 보류·취소 사유를 기공소에 표시한다. CAD 원본은 업로드 전 버튼 → 업로드 후 개수·기본 접힘 → 펼치면 파일명·치식·다운로드다. 리메이크 구역은 제목만 확인돼 기존 흐름을 유지한다. [상태별 설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=713-15290) · [승인 대기 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-110334) · [보류 사유](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030788799) |
+| 상태·디자인·CAD | 디자인 요청 배너와 주문 상태는 별개다. 승인 대기·디자인 업로드 직후는 상태 변경 비활성, 승인·자동 진행 후 활성이다. 일부 버튼의 어두운 색보다 시안의 상태 설명과 기존 전환 조건을 우선한다. 업로드 후 자동 진행까지의 시간은 서버 계약을 따른다. 거절 후 검토 중으로 돌아가도 디자인·거절 사유에 재진입할 수 있어야 한다. 보류·취소 사유를 기공소에 표시한다. CAD 원본은 업로드 전 버튼 → 업로드 후 개수·기본 접힘 → 펼치면 파일명·치식·다운로드다. 리메이크 이력·승인 배너·CAD 시안은 위 추가 대조에 반영했다. 리메이크 신청 버튼의 위치는 확인할 사항이다. [상태별 설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=713-15290) · [승인 대기 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-110334) · [보류 사유](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030788799) |
 | 배송 | 일정 미등록·출고 전·지연·출고 완료·배송 완료와 PVS 유무가 있다. 요약은 기본 접힘이다. PVS 픽업일 → 출고 예정일 → 배송 예정일 순, 희망 배송일은 진행 마커 없는 기준일이다. 당일은 ‘오늘 출고’, 미출고 지연은 경과 일수, 연말에도 실제 날짜 차이를 표시한다. 배송 중·완료는 운송장 추적에 연결한다. 출고 예정일 편집·날짜 정렬·기공소 배지 댓글을 함께 본다. 동시 배송 사례가 없어 보인다는 답변을 단건 보장으로 사용하지 않는다. 날짜 계산·판정·표기 형식은 직원별 날짜 설정을 포함해 기존 로직을 따른다. 날짜의 위치·정렬·강조는 시안을 따른다. 시안의 YYYY/MM/DD를 고정 형식으로 적용하지 않는다. [36가지 배송 조합](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-21651) · [일정 미등록](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-97853) · [편집·날짜](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030778680) · [배지 답변](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030776098) · [현행 날짜 처리](https://github.com/Innvoaid/dentlink-client/blob/63be5b99e88a2bf51127d7b488b72a9184e79452/shared/ui/src/OrderDetailUI/parts/BoxComponent/OrderDetailBoxDeliverySchedule.tsx) |
 
 ### 오른쪽 레일
