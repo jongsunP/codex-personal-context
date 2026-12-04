@@ -4,7 +4,13 @@
 
 [DL-17765](https://innovaid.atlassian.net/browse/DL-17765)와 연결된 와이어프레임에서 ‘VOC 등록 (관리자) · 진입 · 모두 불러옴’을 확인했다. 피드백 정보를 자동으로 채우고 관리자가 확인·수정 후 확정하는 화면이다. 사용자가 설명한 진입점은 외부 링크의 `notionPageId`이며, 조회·전달이 반복되지 않아야 한다. 조회 직후 호출할 백엔드 API의 계약과 최종 등록 시점은 미확정이다.
 
-사무실 Mac의 기존 대화 `01a24052-ec82-7011-8e21-6896946b7c1e`의 이름은 `[DL-17765] 관리자 VOC 등록`, 워크트리는 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`이다. 기존 체크아웃을 옮겨 로컬 env를 보존했다. 로컬 브랜치 `feat/DL-17765`의 HEAD는 `63be5b99e`다. 제품 구현은 착수 전이다.
+사무실 Mac의 기존 대화 `01a24052-ec82-7011-8e21-6896946b7c1e`의 이름은 `[DL-17765] 관리자 VOC 등록`, 워크트리는 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`이다. 기존 체크아웃을 옮겨 로컬 env를 보존했다. 로컬 브랜치 `feat/DL-17765`의 HEAD는 `63be5b99e`다. 워크트리를 정리한 시점은 구현 착수 전이었다.
+
+## 2026-12-04 Admin 조회 테스트 구현
+
+DL-17765를 진행 중으로 전환했다. `feat/DL-17765`의 미커밋 변경은 Admin의 생성 테스트 페이지, 조회 라우트, 값 없는 `.env.example`이다. 테스트 진입 주소는 `http://127.0.0.1:37765/feedbacks/create?notionPageId=422ce072e82f815aa214ce26b7a513a3`이다. 관리자 주문 읽기 권한과 ‘고객의 소리’ 데이터 소스 소속을 확인한 뒤, 서버 전용 `NOTION_API_TOKEN`으로 Notion의 페이지 속성 JSON을 조회한다. 백엔드 등록은 후속 범위다.
+
+Admin 타입, 변경 파일 ESLint, DLOS 가드, 모의 API 12개 케이스, React StrictMode·리렌더·창 포커스·재연결에서 자동 요청 1회를 확인했다. 로컬 서버에서 미인증 API 401과 원래 링크를 보존한 로그인 화면까지 확인했다. 실제 Admin 토큰을 사용한 결과는 사용자 로그인 후 화면에서 확인해야 한다.
 
 ## 조사 세션 개설 당시
 
