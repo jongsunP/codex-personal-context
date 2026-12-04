@@ -25,3 +25,9 @@ Admin 타입, 변경 파일 ESLint, DLOS 가드, 모의 API 12개 케이스, Rea
 회사 워크스페이스의 정해진 페이지 본문은 `GET /v1/pages/{page_id}/markdown`으로 조회할 수 있다. 페이지 링크의 ID, 내부 연결 토큰, 연결의 Read content 권한과 해당 페이지에 대한 접근 권한이 필요하다. 워크스페이스 소유자가 내부 연결을 만들 수 있다. [본문 조회](https://developers.notion.com/reference/retrieve-page-markdown) · [인증과 페이지 공유](https://developers.notion.com/guides/authorization/overview)
 
 Clinic·Lab·Admin 모두 `src/pages/api`를 사용하고, Clinic의 `qa-users.ts`는 서버 설정으로 외부 Jira 조회를 수행한다. FE 소유의 Next.js API 라우트에 서버 전용 토큰과 대상 페이지 매핑을 두고, 공개 범위에 맞게 사용자 권한을 확인한 뒤 필요한 내용만 전달하는 방식이 가능하다. 문서·저장소 기준 검토이며 대상 페이지, 실제 API 응답 및 운영 권한은 미확인이다.
+
+## 2026-12-04 본문 블록 조회
+
+사용자가 localhost:3002에서 기존 페이지 속성 조회 성공을 확인했다. 같은 페이지의 글과 이미지를 백엔드에서 구분해 사용할 수 있도록 Admin 조회 API 응답에 `blocks`를 추가했다. 문단·이미지 원본 필드와 순서를 보존하고, 페이지네이션과 중첩 블록을 처리한다. 별도 하위 페이지와 데이터베이스는 항목 정보만 포함한다. Notion 업로드 이미지 URL은 임시 주소다.
+
+Admin 타입 검사, 변경 경로 ESLint, 모의 라우트 8건을 통과했다. 실제 본문과 이미지 표시 확인은 사용자 로컬 조회에 남아 있다. 제품 변경은 미커밋 상태이며 백엔드 등록 계약은 미확정이다.
