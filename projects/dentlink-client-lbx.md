@@ -1,6 +1,12 @@
 # Dentlink Admin LBX — DL-16279 / DL-16387
 
-## 현재 체크포인트 — 2026-11-30 LBX 어드민 스테이징 반영
+## 현재 체크포인트 — 2026-12-04 LBX 픽업 DLOS 적용 및 스테이징 PR 준비
+
+원본 `feature/DL-16387@0b8405672`에 최신 `origin/master@63be5b99e`를 병합하고 푸시했다. 배송 목록의 표와 LBX Baby·Mother 모달은 기존부터 DLOS를 사용한다. 픽업 모달에 남아 있던 기공소용 날짜·시간, 위치, 연락처, 이메일 입력을 어드민 DLOS로 교체했다. 기공소 공용 UI에는 최종 변경이 없다.
+
+[스테이징 PR #5021](https://github.com/Innvoaid/dentlink-client/pull/5021)은 원본에서 `stage@26060ab44`로 직접 열었다. OPEN·MERGEABLE이며 예상 병합 결과의 변경이 원본의 master 대비 변경과 같다. Admin 11개 파일이 stage push의 어드민 배포 경로 조건을 충족하며 나머지는 공용 모델 5개다. Clinic·Lab·Admin 타입 검사와 모의 데이터 테스트 8개 통과, E2E 정적 가드 NO_IMPACT. 실제 업무 API 생성 요청과 브라우저 E2E는 수행하지 않았다. 다음 단계는 사용자 병합과 스테이징 배포이며 운영 적용은 보류 중이다.
+
+## 이전 체크포인트 — 2026-11-30 LBX 어드민 스테이징 반영
 
 [PR #4998](https://github.com/Innvoaid/dentlink-client/pull/4998)은 14:17 KST에 stage로 병합됐다. 병합 커밋 `466563e6`의 Admin Stage 배포 워크플로우가 성공했다. 원본 브랜치·워크트리는 유지하며 운영 전환은 계속 보류한다.
 
