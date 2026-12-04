@@ -2,6 +2,24 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
+## 2026-12-04 디자이너 전달용 DLOS 적용 내역
+
+기공소 웹 DL-17717의 미커밋 구현 기준이다. 아래 표는 디자인 파일에서 연결한 원본과 실제 FE 적용 결과를 함께 확인할 때 사용한다. 앱·피드백은 각각 시안과 API가 확정될 때 같은 방식으로 추가한다.
+
+| 화면·요소 | FE 적용 및 디자이너에게 전달할 점 |
+|---|---|
+| 오른쪽 레일 | DLOS에 `Rail`을 새로 추가했다. 75px 메뉴 영역, 54×58px 메뉴 항목의 기본·호버·선택과 수량, 32px 열기·닫기 버튼을 제공한다. 파일·메모 등의 실제 권한과 수량, 400px 패널과 자동 열림 기준은 기공소 웹에서 조합한다. [레일](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-27942) |
+| 환자의 다른 주문 | DLOS에 `SidePanel`을 새로 추가했다. 주문 수를 누르면 500px 패널에 환자명·주문 수, 값이 있는 환자 메모, 케이스별 주문을 표시한다. 키보드 포커스·닫기는 공용 패널이 담당한다. [환자 주문 패널](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=806-73717) |
+| 상단·제품·의사·배송 카드 | DLOS `Card`와 색 토큰을 재사용했다. 제목 아래 선을 일괄 적용하던 기본 카드와 달라, 주문 전용 조합에서 환자·상태 사이, 요청 사항 위, 의사 정보의 두 행 사이에 필요한 선을 배치했다. 의사 변경은 DLOS 아이콘 버튼·선택·모달을 사용한다. 배경은 #F9F9F9, 배송 폭은 396px이다. [기본 화면](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104884) |
+| 제품 치식도 | 디자이너 댓글과 Frankie 지시에 따라 공용 `TeethLayer`와 기존 번호·선택·스플린트 표시를 재사용했다. `scale`로 치열을 확대하고 고정했다. 배경만 247~420px로 변하며 높이는 344px다. `TeethLayer`의 DLDS 전체 선택 버튼은 이 화면의 표시 모드에서 그리지 않는다. 공용 제품 옵션 텍스트 `CaseOptionDisplayUI`는 DLDS Typography를 사용한다. [제품 요약](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-55197) |
+| 파일·메모·추가금·타임라인 | 기공소 전용 화면은 DLOS Checkbox, ChipItem, Button, 입력·선택 필드, Modal, EmptyState와 토큰을 조합했다. 파일 선택과 원주문·리메이크 차수, 메모 포커스·작성, 추가금 입력·상태와 요청 목록, 타임라인 날짜·연결선이 주문 전용 조합이다. 기존 DLDS 파일 미리보기 뷰어가 열리는 경로가 있다. 기존 추가금 공용 컴포넌트의 웹 패널 분기는 DLOS로 그리며 기존 호출자의 분기는 따로 유지한다. [패널 상태](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-27942) |
+| 링크톡 | 기공소 상세 헤더는 DLOS Switch, IconButton, Popover와 공용 아이콘을 사용한다. 레일 개폐로 열 너비만 변해도 번역 안내가 버튼에 붙도록 DLOS Popover를 보완했다. 폭은 398px, 최대 높이는 1,020px다. 메시지·첨부·입력은 기존 공용 링크톡 내부의 DLDS 구현을 사용한다. 모바일 오버레이에도 기존 DLDS Backdrop이 있다. [배치 설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=846-27586) |
+| 주문 상태·CAD·출력 | 상단 상태·승인 배너와 출력 메뉴는 DLOS 토큰·버튼·ActionMenu를 사용한다. 기존 Lab CAD 원본 업로드·파일 카드와 QR 인쇄 설정은 DLOS다. 상태 변경·승인 상세 모달, 리메이크 이력과 의치 워크플로 카드에는 기존 공용 DLDS UI가 있다. 디자이너와 Frankie가 공용 화면 전환 범위를 확인할 대상이다. [상태 배너](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=698-24564) |
+
+**확인할 사항.** 의사 선호사항의 설명에는 고정폭 라벨 2열이 적혀 있고, 1920px·1440px 대표 화면은 한 행에 항목 카드 3개를 배치했다. 웹은 대표 화면의 3열을 적용했다. 최종 열 수는 디자이너 확인이 필요하다. 좁은 창에서 레일을 수동으로 열어 배송·링크톡 고정 폭과 치식도 최소 폭을 동시에 확보할 수 없으면 기존 겹침 패널 처리를 사용한다. [주문 의사 설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-57442) · [1440px 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-106487)
+
+피드백 관련 새 댓글의 긴 코멘트는 웹·앱 모두 두 줄 후 ‘더보기’로 펼치는 지시다. 구현은 피드백 정책과 새 API 확정 후 진행한다. 날짜 표시·계산은 Frankie가 정한 기존 서비스 규칙을 사용한다. 헤더와 레일 사이가 벌어지는 현상은 기공소 웹의 페이지 스크롤 기준과 헤더 높이를 맞춰 수정했다. 이후 추가·대체·유지되는 요소와 디자인 간 불일치는 이 표에 화면, 근거, 조치 및 미확정 사항을 함께 기록한다.
+
 ## 2026-12-04 검증 업데이트
 
 브라우저 모의 주문으로 CAD·메모 파일 업로드와 저장, CAD 등록 실패 후 재시도, 디자인 승인과 거절 사유 재진입, 1440·1920px 배치, 주문서·QR·QR+스티커 인쇄 레이아웃을 확인했다. 새 메모는 첨부가 준비·업로드 중이면 등록을 막고, 취소는 진행 중인 업로드를 중단한다. 실제 서비스 간 통합과 실물 출력은 별도다. [마감 기록](dentlink-lab-order-detail-dl-17717.md)
