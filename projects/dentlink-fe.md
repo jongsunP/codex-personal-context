@@ -10,6 +10,10 @@
 
 사무실 Mac의 Codex Worktree root를 `/Users/parkjongsun/Repository/worktrees`로 설정했다. 기존 세션과 워크트리는 각자 현재 경로에서 마무리한다. 다음 전용 세션 생성 시 담당 세션이 설정 경로 아래의 실제 Git 최상위와 채팅 경로를 대조한다. [공통 생성 지침](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)
 
+## 2026-12-04 · Notion 페이지 조회 사전조사 인계
+
+Notion API로 기존 페이지를 조회하는 FE 사전조사를 작업 폴더의 전용 대화 `01a24052-ec82-7011-8e21-6896946b7c1e`에 인계했다. 웹 `origin/master@63be5b99` 기준 전용 워크트리 `worktrees/dentlink-client-notion-api-research/dentlink-client`와 대화 기본 경로가 일치한다. Jira·구현 단계 전이며 대상 Notion 페이지 주소와 필요한 내용을 해당 대화에서 확인한다.
+
 ## 2026-12-03 작업 세션 운영 정리
 
 - [DL-17321 기공소 주문 상세](https://innovaid.atlassian.net/browse/DL-17321) 중 Frankie 담당 [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717)·[기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718)은 전담 세션 `01a23b6d-e06a-78f3-8fb3-203cb52d1506`이 소유한다. [구현 전 개발 가이드](dentlink-lab-order-detail-development-guide.md)에 디자인·댓글·현행 제품 대조와 미결정을 정리했다. 구현은 별도 승인 대기다.
