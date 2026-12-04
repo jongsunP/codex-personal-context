@@ -2,6 +2,20 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
+## 디자이너 공유용 특이사항 · 2026-12-04
+
+보이는 문구·아이콘·배치·색은 실제 그림을 우선한다. 동작·권한·표시 조건은 설명과 확인된 제품 정책을 따른다.
+
+| 위치 | 차이와 조치 |
+|---|---|
+| 주문 의사 정보 | 이전 설명에는 카드 헤더에도 의사명과 연필이 있었다. 1440·1920px 그림과 카드 원본에는 제목만 있다. 중복 이름·연필을 제거하고, 상단 주문 카드의 ‘의사’ 행에 편집을 한 번만 둔다. 입력 완료는 3열, 미입력은 회색 ‘입력 안함’이다. [의사 카드](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-57468) · [상단 주문 카드](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104884) |
+| 배송 | 안내의 회색 체크·초록 문구와 그림의 회색 점·보라/회색 문구가 달랐다. 그림대로 적용했다. 배송 중·완료의 요약 행에는 트럭과 상태를, 펼친 일정에는 날짜를 표시한다. 기존 시간대 안내는 보조기기용 일정 설명에 남긴다. 출고 전 요약 날짜, 직원별 날짜 형식, 단건·복수 운송장 조회 권한과 동작은 유지한다. [배송 중](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-20699) · [배송 완료](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-21175) |
+| 추가 정보·제품 | 치과명은 상단에 있고 추가 정보 시안의 치과 정보에는 업로드 플랫폼·주소·전화번호 세 행만 있다. 레일에 중복 표시했던 치과명을 제거했다. 제품 요약의 ‘주문 요청 사항’도 원본 표기로 맞췄다. [추가 정보](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-36755) |
+| 디자인과 제품 규칙 | 메모 첨부는 이전 시안의 10MB와 달리 확정된 500MB다. 추가금 빈 양식 시안은 요청 버튼이 진하지만 필수 입력 전에는 기존 검증에 따라 비활성이다. 링크톡 시안의 Send는 한국어 서비스에서 ‘전송’으로 번역한다. 파일 수·가격·날짜는 실제 데이터와 권한에 따른다. [추가금](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=718-17810) |
+| 확인 대기 | 치료 계획 빨강·회색 배너가 모두 ‘거절’로 그려져 회색의 서버 상태를 그림만으로 구분할 수 없다. 현재 실제 거절은 빨강, 실제 만료는 회색이다. [두 배너](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=698-24564) |
+
+DLOS 신규·확장 내역, 시안의 DLOS 토큰 값 차이, 치과와 함께 쓰는 기존 DLDS 경로는 아래 표에 기록한다. 공용 경로 전환 범위는 별도 확인 사항이다.
+
 ## 2026-12-04 디자이너 전달용 DLOS 적용 내역
 
 기공소 웹 DL-17717의 미커밋 구현 기준이다. 아래 표는 디자인 파일에서 연결한 원본과 실제 FE 적용 결과를 함께 확인할 때 사용한다. 앱·피드백은 각각 시안과 API가 확정될 때 같은 방식으로 추가한다.
@@ -17,7 +31,7 @@
 | 링크톡 | 기공소 상세 헤더는 DLOS Switch, IconButton, Popover와 공용 아이콘을 사용한다. 레일 개폐로 열 너비만 변해도 번역 안내가 버튼에 붙도록 DLOS Popover를 보완했다. 나란히 배치할 때 폭은 398px이며 높이는 배송 카드 아래부터 왼쪽 정보 열 하단까지 채우되 최대 1,020px이다. [높이 확인 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034511688) 번역 스위치에는 DLOS Switch 중립 색상을 추가했다. 데스크톱 상세의 첨부는 원형 +, 전송은 DLOS 72×40px 버튼을 사용한다. 메시지·입력창·템플릿·메시지 수정에는 공용 링크톡 내부의 기존 DLDS 구현이 남는다. 모바일 오버레이에도 기존 DLDS Backdrop이 있다. [배치 설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=846-27586) |
 | 주문 상태·CAD·출력 | 상단 상태·승인 배너와 출력 메뉴는 DLOS 토큰·버튼·ActionMenu를 사용한다. 기존 Lab CAD 원본 업로드·파일 카드와 QR 인쇄 설정은 DLOS다. 상태 변경·승인 상세 모달, 리메이크 이력과 의치 워크플로 카드에는 기존 공용 DLDS UI가 있다. 디자이너와 Frankie가 공용 화면 전환 범위를 확인할 대상이다. [상태 배너](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=698-24564) |
 
-**배송 상태별 대조.** 펼친 배송 카드의 완료 상태에서 배송 예정일에 보라색 현재 단계가 남던 문제를 수정했다. 완료 시 일정은 모두 지난 단계이고 희망 배송일은 기준일로 남는다. 원본 세 상태는 지난 단계를 회색 점으로 그리지만 디자이너 설명은 회색 체크를 지정한다. 배송 중·완료의 요약 문구도 원본의 보라·회색과 설명의 초록이 다르다. 기호와 색상의 최종 기준은 확인 대상이다. [출고 전](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-18763) · [배송 중](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-20699) · [배송 완료](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-21175) · [설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-60459)
+**배송 상태별 대조.** 펼친 배송 카드의 완료 상태에서 배송 예정일에 보라색 현재 단계가 남던 문제를 수정했다. 완료 시 일정은 모두 지난 단계이고 희망 배송일은 기준일로 남는다. 원본 세 상태는 지난 단계를 회색 점으로 그리지만 디자이너 설명은 회색 체크를 지정한다. 배송 중·완료의 요약 문구도 원본의 보라·회색과 설명의 초록이 다르다. Frankie가 지정한 그림 우선 원칙에 따라 지난 단계는 회색 점, 배송 중은 보라, 배송 완료는 회색으로 확정했다. [출고 전](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-18763) · [배송 중](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-20699) · [배송 완료](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-21175) · [설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-60459)
 
 **의사 정보·좁은 화면.** 12월 4일 수정된 디자이너 설명에서 의사 선호사항 3열이 확정됐다. 완료한 선호사항은 처음부터 보이고, 필요한 경우의 디자인 승인 코멘트도 회색 상자에 바로 표시된다. 좁은 창에서 레일을 수동으로 열어 배송·링크톡 고정 폭과 치식도 최소 폭을 동시에 확보할 수 없으면 기존 겹침 패널 처리를 사용한다. [주문 의사 설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-57442) · [1440px 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-106487)
 
@@ -28,7 +42,7 @@
 - **승인·보류 배너**. 디자인·치료 계획·자동 업로드의 아이콘, 문구, 여백과 테두리를 원본에 맞췄다. 한 줄 배너 높이는 51px이고 보류·취소 사유는 줄 수에 따라 높아진다. 거절 배너를 누르면 해당 승인 상세에서 실제 사유를 읽는다. 승인 배경의 Figma `green/100`은 `#E8FFF2`, 현행 DLOS `green[100]`은 `#EEFEF3`다. 웹은 DLOS 값을 사용한다. [배너 원본](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=698-24564)
 - **레일**. DLOS `EmptyState`에 작은 간격 옵션, `Checkbox`에 미선택 체크 표시 옵션을 추가했다. 파일·메모 패널에서 사용하고 빈 메모 그림은 Figma의 SVG를 공용 아이콘에 추가했다. 목록에는 DLOS Avatar·ActionMenu를 사용한다. 메모 작성자 응답에는 이름만 있어 목록 사진 자리에 이니셜을 표시한다. 추가금은 관리자 안내·요청 양식·승인/요청 내역을 구분하고 기존 취소 권한과 확인창을 유지한다. 타임라인 정렬은 패널 제목 오른쪽에 있다. 추가 정보는 업로드 플랫폼을 먼저 표시한다. 전용 빈 타임라인 시안은 찾지 못해 기존 빈 안내를 유지했다. [패널별 원본](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-27942)
 - **의사 선호 사항**. 수정된 설명과 원본의 입력 완료 상태에 따라 Universal 6개와 Implant Restoration 7개 항목을 접기 없이 3열로 표시한다. 분류 안의 항목은 시안과 같은 기존 제품 순서를 사용한다. 주문 제품에 따른 기본 탭, 미입력 처리를 유지한다. [수정 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034510764) [의사 정보](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-57442)
-- **남은 결정**. 배송의 지난 단계 점·체크와 배송 중·완료 문구 색상, 치료 계획의 빨간색·회색 거절 변형이 각각 어떤 상태인지 확인한다. 치료 계획은 현재 서버의 거절은 빨간색, 만료는 회색과 기존 만료 문구를 쓴다. [빨간 거절](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=852-41590) · [회색 거절](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-48069)
+- **남은 결정**. 치료 계획의 빨간색·회색 거절 변형이 각각 어떤 서버 상태인지 확인한다. 치료 계획은 현재 서버의 거절은 빨간색, 만료는 회색과 기존 만료 문구를 쓴다. [빨간 거절](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=852-41590) · [회색 거절](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-48069)
 
 ## 2026-12-04 검증 업데이트
 
