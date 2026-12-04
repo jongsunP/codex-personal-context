@@ -2,6 +2,7 @@
 
 ## 2026-12-04 · DL-17535 CodeRabbit 리뷰 처리 후 대기
 
+- 치과앱 Draft 수정 커밋 `0358e1ab`에 [CodeRabbit 재리뷰를 수동 요청](https://github.com/Innvoaid/dentlink-app/pull/375#issuecomment-7399738938)했고 봇의 요청 접수를 확인했다. 사용자가 추가 요청을 줄 때까지 대기한다. 재개 시 이 커밋의 리뷰 결과부터 확인한다.
 - 웹 [#5012](https://github.com/Innvoaid/dentlink-client/pull/5012)은 수정 지적 0건, master 기준 Draft이며 head는 `2fdc52167`이다.
 - 치과앱 [#375](https://github.com/Innvoaid/dentlink-app/pull/375)은 지적 3건을 수정해 같은 브랜치에 푸시했다. `9d95f1d2`에서 선택된 분기의 누락된 필수 옵션만 복원한다. `0358e1ab`에서 옵션 편집 중 보류가 풀리면 상세로 복귀하고, 픽업 예약 변경·취소 후 추가정보로 재진입하면 납기를 다시 선택하게 했다. 각 스레드에 근거를 답변했고 최종 조회 시 미해결 0건, main 기준 Draft다.
 - 주문 화면·옵션·권한 관련 Jest 62개 통과. 별도 컴포넌트 검사에서 API 응답을 모의해 픽업 유지·변경·취소 3개 시나리오를 통과했다. 변경 파일 ESLint 오류 0건, 앱 전체 타입 검사는 기존 7건으로 실패했다.
