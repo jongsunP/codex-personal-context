@@ -216,7 +216,10 @@
   `SESSION_WORKFLOW.md`: keep actual checkouts together under the device's
   existing repository root (`~/Repository` on the office Mac, `~/repository`
   where that is the existing home-PC root). Verify and reuse its actual path
-  and casing. Do not leave working copies in `~/.codex/worktrees`, hidden
+  and casing. Original checkouts stay directly under that root. Create new
+  linked worktrees under its `worktrees/` directory. Keep a managed inner
+  repository folder when generated. Existing worktree and chat paths stay
+  in place (2026-12-04). Do not leave working copies in `~/.codex/worktrees`, hidden
   folders, temporary folders, Documents, or another invented root; tool
   defaults are not exceptions. This is the user's mandatory 2026-11-25 rule.
   An unavoidable tool-created staging path must be relocated and the chat
@@ -261,7 +264,8 @@
   including coordinated Web, Office app, and Lab app work. When a new Jira
   link arrives alone, confirm a new session and a dedicated worktree before
   creating either. An explicit same-setup request counts as confirmation.
-  Preserve the generated worktree path under the approved root. The owner
+  Pass `<repository-root>/worktrees/` in each new worktree handoff and use
+  the generated Git path inside it. The owner
   reports its investigation in the new chat. If “진행” could mean either setup
   or implementation, hand off setup and investigation, then ask whether to
   implement after reporting. Carry forward any explicit implementation approval.

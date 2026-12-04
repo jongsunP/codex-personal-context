@@ -6,6 +6,10 @@
 - **일반 폴더**(이전 표시명 일반)는 사용자가 직접 필요한 세션이나 나중에 볼 대화를 모아두는 곳이다. 이 Mac의 데스크톱 프로젝트 ID는 `d330efea-adf4-4dd9-9516-c055f14531ce`다. 기본 경로는 두 프로젝트 모두 `~/Repository`이고 새 세션 배정과 정리는 프로젝트 소속으로 판단한다.
 - 다른 기기에서 같은 세션을 계속 쓸 때는 기존 Mac에 원격으로 연결한다. 독립 기기에서는 이 기준으로 그 기기의 로컬 프로젝트를 구성할 수 있다. 아래 과거 기록의 폴더명·소속표는 기록 당시의 상태다.
 
+## 2026-12-04 신규 워크트리 배치
+
+사무실 Mac의 Codex Worktree root를 `/Users/parkjongsun/Repository/worktrees`로 설정했다. 기존 세션과 워크트리는 각자 현재 경로에서 마무리한다. 다음 전용 세션 생성 시 담당 세션이 설정 경로 아래의 실제 Git 최상위와 채팅 경로를 대조한다. [공통 생성 지침](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)
+
 ## 2026-12-03 작업 세션 운영 정리
 
 - [DL-17321 기공소 주문 상세](https://innovaid.atlassian.net/browse/DL-17321) 중 Frankie 담당 [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717)·[기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718)은 전담 세션 `01a23b6d-e06a-78f3-8fb3-203cb52d1506`이 소유한다. [구현 전 개발 가이드](dentlink-lab-order-detail-development-guide.md)에 디자인·댓글·현행 제품 대조와 미결정을 정리했다. 구현은 별도 승인 대기다.

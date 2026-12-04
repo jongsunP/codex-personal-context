@@ -464,7 +464,8 @@ implement needs no second approval.
    Wait after the report for the user's instruction to implement or take
    action. Intake and setup approval covers investigation and setup only.
 4. Include this instruction in the new session's startup prompt:
-   “생성 도구가 Repository 아래에 반환한 실제 경로를 그대로 사용하세요.
+   “원본은 이 기기의 Repository(또는 repository) 바로 아래에 두세요. 새 워크트리는
+   그 안의 worktrees/에 만들고 도구가 반환한 실제 Git 경로를 그대로 사용하세요.
    채팅에 저장된 경로에서 Git 최상위 경로를 읽어 두 경로가 일치하는지 확인하세요.
    첫 답변은 카드 요청과 조사 결론을 쉽게 요약하고, 작업 범위(치과·기공소·어드민
    웹, 치과앱, 기공소앱 중 해당 대상), 바로 착수 가능한지, 예상 난이도를 짧게
@@ -478,7 +479,8 @@ implement needs no second approval.
    별도 요청 없이 적용하세요. 다른 작업이 쓰는 포트와 기기를 피해서 직접 배정하고,
    검증 시작 시 사용자가 볼 수 있는 주소나 기기명을 한 줄로 알려주세요.
    마무리할 때는 아래 Concise Status Briefings에 따라 보고하세요.”
-   Pass the source repository and permitted root. When the managed path is
+   Pass the source repository and the device’s `<repository-root>/worktrees/`
+   as the destination root. When the managed path is
    still unknown, leave the checkout path to the creator instead of prescribing
    a flat destination. If the saved and actual paths differ, pause setup and
    ask before any speculative relocation. The owning chat reports the result.
@@ -905,9 +907,14 @@ recovery and cleanup, not only to where folders are displayed.
   use `~/repository`. Preserve its actual path and casing rather than making
   a second root. If there is no identifiable existing root, ask once instead
   of choosing an arbitrary location.
-- Put product repositories and their linked worktrees under that root,
-  normally as clearly named sibling directories such as
-  `dentlink-client-dl-17615`. Keep personal context there too. Never treat
+- From 2026-12-04, keep original checkouts, including the single
+  `codex-personal-context`, directly under the repository root. Place every
+  **new linked worktree** in its visible `worktrees/` subdirectory. Prefer
+  `<repository-root>/worktrees/<repo>-<task>/` when the tool creates the
+  checkout there directly. For a managed layout such as
+  `worktrees/<repo>-<task>/<repo>/`, use the inner Git root as generated.
+  Existing worktrees and their chats keep their current paths through their
+  normal lifecycle. Do not move them just to adopt this layout. Never treat
   `~/.codex/worktrees`, another hidden directory, temporary paths, Documents
   or Downloads as an acceptable ongoing Git work location. An application
   project/session grouping is separate from the code checkout location.
@@ -917,18 +924,18 @@ recovery and cleanup, not only to where folders are displayed.
 - A tool default does not change this rule. Prefer a creation method that
   supports the approved root while obeying required tool usage. If a required
   managed-worktree tool can only allocate a staging path elsewhere, relocate
-  it into the approved root immediately with Git-aware worktree movement,
+  the new worktree under `<repository-root>/worktrees/` with Git-aware movement,
   attach the real destination to its owner chat, verify its actual cwd, and
   remove the stale attachment before code editing or execution. Do not leave
   an active or duplicate checkout at the staging path. A symlink or Finder
   shortcut in Repository does not satisfy the location requirement.
 - For Codex managed worktrees, configure **Settings > Worktrees > Worktree
-  root** to the device's approved root before creating new work. On the office
-  Mac this was saved through the supported UI as
-  `/Users/parkjongsun/Repository` on 2026-11-25 and the management-worktree
-  creation subsequently verified the root and persisted cwd. Verify the
-  returned path on every new setup; a saved setting alone is insufficient.
-  Keep the full generated path when it is already under the approved root,
+  root** to the device's `<repository-root>/worktrees/` before creating new
+  work. The office Mac uses `/Users/parkjongsun/Repository/worktrees`. On a
+  different host, verify that host's configuration before its first new
+  worktree. The main session passes this destination to the owner. Verify the
+  returned checkout is physically inside it on every new setup.
+  Keep the full generated path when it is already under that directory,
   including the repository folder inside the named task folder. Use that path
   for handoff and file links; flattening it breaks the saved chat directory.
   Create/attach the checkout in its owning work chat, not in the general main
@@ -1121,9 +1128,9 @@ to proceed. Reuse the already prepared session and checkout where applicable.
    current production code. Report the understood scope, evidence gaps, and
    only the questions that materially affect implementation.
 4. In each affected repository, create the dedicated `feat/<Jira>` branch
-   and sibling worktree needed for that repository from the requested or
-   default base, physically under the device's existing Repository/repository
-   root under **Git Repository And Worktree Location**. Push and set upstream
+   and its worktree from the requested or default base under the device’s
+   `<repository-root>/worktrees/`, following **Git Repository And Worktree
+   Location**. Push and set upstream
    only when the user requests remote setup.
 5. Create or open one Codex session for the logical feature and explicitly
    assign every affected repository/worktree to it. Keep coordinated web and

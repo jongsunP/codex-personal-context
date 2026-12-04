@@ -55,7 +55,8 @@ Use multiple Codex sessions when separation improves ownership and context:
   coordinates otherwise. A feature session may own several product worktrees.
 - Every actual Git repository and worktree belongs under the device's one
   existing `Repository`/`repository` root, during creation, relocation and
-  cleanup. Apply **Git Repository And Worktree Location** in
+  cleanup. Original checkouts are direct children of the root. New linked
+  worktrees go in its `worktrees/` directory. Apply **Git Repository And Worktree Location** in
   `SESSION_WORKFLOW.md`; a tool's hidden/default path is not an exception.
 - Durable continuity remains Git-backed in `codex-personal-context`; chat and
   device-local session history are supplementary.
