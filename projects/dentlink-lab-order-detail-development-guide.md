@@ -2,15 +2,16 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
-**현재 저장 지점 · 2026-12-04.** `feat/DL-17717`의 웹 구현과 파일 회차 회귀 테스트를 원격에 저장했다. 실제 DEV 주문 상세 진입과 아래 세 가지 로컬 동작 검증을 마쳤다. [bd4acf827](https://github.com/Innvoaid/dentlink-client/commit/bd4acf827b0ea144e072117c121b544ee756e704) · [체크포인트](dentlink-lab-order-detail-dl-17717.md)
+**현재 저장 지점 · 2026-12-04.** `feat/DL-17717`의 리메이크 첨부 건수 배너에서 해당 회차의 파일 레일을 여는 동작까지 반영했다. 앞선 DEV 진입·모의 주문 브라우저 검증에 더해 이번 배너 연결은 컴포넌트 회귀 테스트로 확인했다. [afb22178b](https://github.com/Innvoaid/dentlink-client/commit/afb22178bf47e5b9beb037b17e41e5a7a0b7b017) · [체크포인트](dentlink-lab-order-detail-dl-17717.md)
 
 ## 다음 확인과 재개 기준
 
 12월 4일 마감에 주문 상세 원글 26개·답글 19개를 다시 읽었다. 마지막 댓글은 17:23(KST)의 환자 정보 제안이다. 앞선 점검과 페이지 레이어의 이름·위치·크기도 같았다. 추가로 확정된 웹 변경은 없다. [웹 진행 기록](https://innovaid.atlassian.net/browse/DL-17717?focusedCommentId=45497) · [앱 준비 범위](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45498)
 
+**확정된 첨부 안내 동작.** 리메이크 이력의 첨부 건수를 누르면 선택한 이력 회차의 파일 레일이 열린다. 다른 도구를 보거나 레일이 닫힌 상태에서도 같은 동작이다. 이미 파일 레일이 열려 있으면 해당 회차로 전환한다. 이력 회차 칩만 바꿀 때는 파일 레일을 움직이지 않는다. 일반 파일 진입은 주문의 현재 회차가 기본이다. [첨부 안내 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51216)
+
 | 디자이너·PM에게 확인할 내용 | 지금 웹에서 보이는 동작 |
 |---|---|
-| 리메이크 첨부 건수 안내를 누르면 어디로 이동하는가? 레일이라면 해당 회차까지 열어야 하는가? [시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51216) | 연결과 주석에서 목적지를 확인할 수 없다. 이력 카드의 회차별 목록에서 미리보기·다운로드한다. |
 | 회색 치료 계획 배너는 만료가 맞는가? 만료라면 어떤 문구를 쓰는가? [상태별 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50243) | 회색 변형명은 만료지만 그림의 본문은 빨간 거절과 같다. 실제 주문의 거절은 빨강, 만료는 회색과 기존 만료 문구다. |
 | ‘추가 정보’를 ‘환자 정보’로 바꿀 경우 어떤 항목을 보여주며 기존 치과 정보·주문 가격은 어디에 두는가? [제안](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034656037) | 추가 정보에서 치과 정보와 주문 가격을 제공한다. |
 | PVS 운송장이 둘일 때 최신 건만 보여주는가, 운송장만 생성된 건과 실제 배송 건을 구분하는가? [마지막 답글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034646481) | 마지막 답글은 재검토다. 배송을 펼쳐 개별 운송장을 조회한다. |
@@ -49,9 +50,9 @@ Frankie가 공유할 요약은 글로벌 메뉴, 레일 메뉴, 내용 패널 �
 
 - **파일 레일**은 원주문에선 원주문, 리메이크 주문에선 주문의 현재 회차로 시작한다. 현재 회차에 파일이 없어도 빈 상태를 표시한다. 열려 있는 주문에서 직접 회차를 바꿀 수 있고 이력 카드 회차와 독립이다. [디자이너 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034637088)
 - **배송 달력**은 시안의 아이콘 크기 18px와 DLOS cool 700을 적용한다. 출고 예정일을 바꿀 수 있는 상태·소속 조건과 날짜 계산은 기존 로직을 쓴다. [디자이너 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034646902)
-- **리메이크 이력**은 기공소 웹 전용으로 분리했다. 카드 전체 접기를 제거하고 보라색 테두리, 회차 칩, 선택 회차 승인 배너, 리메이크 정보 → 주문 정보 → 첨부 → CAD 순서를 맞췄다. 담당자·사유·조건부 승인 상세·첨부·CAD는 선택한 회차의 응답을 쓴다. 승인 상세, 기존 첨부 목록·다운로드, CAD 다운로드·최신 회차 원본 등록의 기존 진입과 권한을 유지한다. [이력 카드](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51328) · [승인 상태](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50243) · [승인 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-49115) · [CAD](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50636)
-- **DLOS와 FE 판단**. DLOS ChipItem에 Figma Primary 변형을 추가했다. 선택은 primary 600, 미선택 호버는 primary 700이다. 기공소 전용 배지는 기존 DLOS Badge를 사용한다. 좁은 이력 카드의 라벨은 기존 제품 요약 표처럼 40% 이내로 줄이고 큰 화면에서는 시안의 200px를 사용한다. 이력의 첫 선택은 기존 최신 회차이며 단일 이력에서는 기존처럼 회차 선택기를 생략한다. 그림의 예시 1st를 고정 기본값으로 삼지 않았다. 기존 공용 승인 처리와 첨부 목록·뷰어 내부에 DLDS가 남는다.
-- **확인할 UX**. 첨부 파일 개수 배너와 화살표는 그림에 있으나 레일·모달·카드 내 목록 중 클릭 목적지는 연결·주석에서 확인되지 않았다. 임의 이동을 추가하지 않고 기존 회차별 목록을 유지했다. 회색 치료 계획 만료 변형의 거절 문구와 DLOS 승인색 차이는 아래 기존 확인 사항에 있다. 환자 정보 레일·중복 PVS·새 피드백·앱 시안은 대기한다. [첨부 배너](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51216)
+- **리메이크 이력**은 기공소 웹 전용으로 분리했다. 카드 전체 접기를 제거하고 보라색 테두리, 회차 칩, 선택 회차 승인 배너, 리메이크 정보 → 주문 정보 → 첨부 → CAD 순서를 맞췄다. 담당자·사유·조건부 승인 상세·첨부·CAD는 선택한 회차의 응답을 쓴다. 첨부는 건수 안내에서 해당 회차의 파일 레일로 이동해 미리보기·다운로드한다. 승인 상세와 CAD 다운로드·최신 회차 원본 등록은 기존 진입과 권한을 유지한다. [이력 카드](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51328) · [승인 상태](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50243) · [승인 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-49115) · [CAD](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50636)
+- **DLOS와 FE 판단**. DLOS ChipItem에 Figma Primary 변형을 추가했다. 선택은 primary 600, 미선택 호버는 primary 700이다. 기공소 전용 배지는 기존 DLOS Badge를 사용한다. 좁은 이력 카드의 라벨은 기존 제품 요약 표처럼 40% 이내로 줄이고 큰 화면에서는 시안의 200px를 사용한다. 이력의 첫 선택은 기존 최신 회차이며 단일 이력에서는 기존처럼 회차 선택기를 생략한다. 그림의 예시 1st를 고정 기본값으로 삼지 않았다. 이력의 공용 첨부 목록을 DLOS 토큰과 공용 클립·화살표 아이콘으로 구성한 배너로 교체했다. 공용 승인 처리와 레일에서 여는 기존 파일 뷰어 내부에는 DLDS가 남는다.
+- **확인할 UX**. 첨부 배너 목적지는 Frankie가 해당 회차의 파일 레일로 확인해 반영했다. 회색 치료 계획 만료 변형의 거절 문구와 DLOS 승인색 차이는 아래 기존 확인 사항에 있다. 환자 정보 레일·중복 PVS·새 피드백·앱 시안은 대기한다. [첨부 배너](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51216)
 
 **로컬 검증 완료 · 12월 4일 재개분**
 
@@ -63,7 +64,7 @@ Frankie가 공유할 요약은 글로벌 메뉴, 레일 메뉴, 내용 패널 �
 | 배송 달력 | 제작 중 편집 가능 주문에서 실제 아이콘은 18px·cool 700이며 누르면 출고 예정일 편집 창이 열린다. 다른 기공소의 조회 전용 주문에서는 편집 버튼이 사라진다. |
 | 리메이크 이력 | 파일 레일과 독립적으로 회차를 바꾸면 담당자·사유·코멘트·첨부가 해당 회차로 바뀐다. 첨부 PDF의 미리보기와 닫기, 과거 회차의 승인 상세 이동, 검증용 CAD 다운로드 파일명, 원본이 없는 최신 회차의 등록 창을 확인했다. 과거 회차와 조회 전용에서는 등록 버튼이 숨겨진다. |
 
-현재 회차에 파일이 없고 원주문에만 파일이 있는 조건을 Jest 회귀 테스트로 추가했다. 브라우저 런타임 예외는 0건이었다. 실제 주문의 배송일 저장, CAD 업로드, 권한별 실제 승인 왕복과 실물 출력은 별도 QA다. 첨부 개수 배너의 클릭 목적지와 다른 미정 정책은 위 확인 사항에 남긴다.
+현재 회차에 파일이 없고 원주문에만 파일이 있는 조건을 Jest 회귀 테스트로 추가했다. 브라우저 런타임 예외는 0건이었다. 실제 주문의 배송일 저장, CAD 업로드, 권한별 실제 승인 왕복과 실물 출력은 별도 QA다. 이후 확정된 첨부 배너 이동은 파일 레일의 개폐·다른 도구·회차 전환을 포함한 컴포넌트 테스트로 검증했다.
 
 ## 12월 4일 오후 Figma 댓글 재점검
 
@@ -151,7 +152,7 @@ DLOS 신규·확장 내역, 시안의 DLOS 토큰 값 차이, 치과와 함께 �
 | 제품 치식도 | 디자이너 댓글과 Frankie 지시에 따라 공용 `TeethLayer`와 기존 번호·선택·스플린트 표시를 재사용했다. `scale`로 치열을 확대하고 고정했다. 배경만 247~420px로 변하며 높이는 344px다. `TeethLayer`의 DLDS 전체 선택 버튼은 이 화면의 표시 모드에서 그리지 않는다. 제품 옵션은 공용 값 계산을 재사용하되 기공소 웹 전용 행과 DLOS 색 토큰으로 표시한다. 제품명과 치식 번호는 서로 다른 열이며 배지는 13px/20px다. [제품 요약](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-55197) |
 | 파일·메모·추가금·타임라인 | 기공소 전용 화면은 DLOS Checkbox, ChipItem, Button, 입력·선택 필드, Modal, EmptyState와 토큰을 조합했다. 파일 행은 67px, 체크박스는 18px다. 빈 메모 및 안내는 시안 원문을 반영했다. 파일 선택과 원주문·리메이크 차수, 메모 포커스·작성, 추가금 입력·상태와 요청 목록, 타임라인 날짜·연결선이 주문 전용 조합이다. 기존 DLDS 파일 미리보기 뷰어가 열리는 경로가 있다. 기존 추가금 공용 컴포넌트의 웹 패널 분기는 DLOS로 그리며 기존 호출자의 분기는 따로 유지한다. [패널 상태](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-27942) |
 | 링크톡 | 기공소 상세 헤더는 DLOS Switch, IconButton, Popover와 공용 아이콘을 사용한다. 레일 개폐로 열 너비만 변해도 번역 안내가 버튼에 붙도록 DLOS Popover를 보완했다. 두 열에서 링크톡은 배송과 같은 열을 사용한다. 높이는 배송 카드 아래부터 왼쪽 정보 열 하단까지 채우되 최대 1,020px이다. [높이 확인 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034511688) 번역 스위치에는 DLOS Switch 중립 색상을 추가했다. 데스크톱 상세의 첨부는 원형 +, 전송은 DLOS 72×40px 버튼을 사용한다. 메시지·입력창·템플릿·메시지 수정에는 공용 링크톡 내부의 기존 DLDS 구현이 남는다. 모바일 오버레이에도 기존 DLDS Backdrop이 있다. [배치 설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=846-27586) |
-| 주문 상태·CAD·출력 | 상단 상태·승인 배너와 출력 메뉴는 DLOS 토큰·버튼·ActionMenu를 사용한다. 기존 Lab CAD 원본 업로드·파일 카드와 QR 인쇄 설정은 DLOS다. 상태 변경·승인 상세 모달, 리메이크 이력의 기존 첨부 목록과 의치 워크플로 카드에는 공용 DLDS UI가 있다. 디자이너와 Frankie가 공용 화면 전환 범위를 확인할 대상이다. [상태 배너](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=698-24564) |
+| 주문 상태·CAD·출력 | 상단 상태·승인 배너와 출력 메뉴는 DLOS 토큰·버튼·ActionMenu를 사용한다. 기존 Lab CAD 원본 업로드·파일 카드와 QR 인쇄 설정은 DLOS다. 상태 변경·승인 상세 모달, 파일 레일의 기존 미리보기와 의치 워크플로 카드에는 공용 DLDS UI가 있다. 디자이너와 Frankie가 공용 화면 전환 범위를 확인할 대상이다. [상태 배너](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=698-24564) |
 
 **배송 상태별 대조.** 펼친 배송 카드의 완료 상태에서 배송 예정일에 보라색 현재 단계가 남던 문제를 수정했다. 완료 시 일정은 모두 지난 단계이고 희망 배송일은 기준일로 남는다. 원본 세 상태는 지난 단계를 회색 점으로 그리지만 디자이너 설명은 회색 체크를 지정한다. 배송 중·완료의 요약 문구도 원본의 보라·회색과 설명의 초록이 다르다. Frankie가 지정한 그림 우선 원칙에 따라 지난 단계는 회색 점, 배송 중은 보라, 배송 완료는 회색으로 확정했다. [출고 전](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-18763) · [배송 중](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-20699) · [배송 완료](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=760-21175) · [설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-60459)
 
