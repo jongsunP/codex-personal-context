@@ -21,6 +21,10 @@ Check this folder first when finding or continuing local projects.
 
 ## Projects
 
+### Dentlink 관리자 VOC 등록 · DL-17765
+
+- 노션 본문 초안, 첨부 업로드와 제출 미리보기는 [작업 체크포인트](projects/dentlink-notion-api-research.md)에 기록한다.
+
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
 - 기공소 웹과 앱의 주문 상세 개편 범위 및 검토 순서는 [전담 세션 체크포인트](projects/dentlink-lab-order-detail-dl-17717.md)에 기록한다.

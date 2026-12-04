@@ -1,8 +1,10 @@
 # DL-17765 관리자 VOC 등록
 
-## 2026-12-04 FE 제출 미리보기 인계
+## 2026-12-04 Admin DEV 배포 및 사용자 검증 인계
 
-- `feat/DL-17765`에 노션 본문을 편집하고 이미지 업로드 후 예상 제출 데이터를 확인하는 흐름까지 푸시했다. 원작업 브랜치에서 [개발 서버용 PR #5027](https://github.com/Innvoaid/dentlink-client/pull/5027)을 열었다. 대상은 `develop`이고 병합 전이며 Jira는 진행 중이다. [제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/0bf1bcade317a0422ab42a152e8701f30567becc) · [Jira 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45502)
+- 원작업 브랜치 `feat/DL-17765`의 `00467e436`에 VOC 폼과 DEV용 노션 토큰 연결이 함께 있다. [PR #5029](https://github.com/Innvoaid/dentlink-client/pull/5029)가 22:44 KST에 `develop`으로 병합됐다. 병합 커밋은 `3a9348589`다.
+- 같은 커밋의 [Admin DEV 배포](https://github.com/Innvoaid/dentlink-client/actions/runs/47346711046)가 시작됐으며 마지막 확인 상태는 진행 중이었다. 배포 완료와 실제 DEV 결과는 사용자가 직접 확인한다. 재개는 사용자 피드백부터다.
+- 로그인 후 노션 본문과 이미지가 나타나는지, 첨부가 ‘업로드 완료’된 뒤 ‘제출하기’에서 편집한 글과 현재 파일 ID가 보이는지 확인한다. [DEV 테스트 페이지](https://dev-admin.dentlink.io/feedbacks/create?notionPageId=422ce072e82f815aa214ce26b7a513a3) · [빈 폼](https://dev-admin.dentlink.io/feedbacks/create)
 - 사무실 Mac 워크트리는 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`, 작업 대화는 `01a24052-ec82-7011-8e21-6896946b7c1e`다.
 - 해당 워크트리에서 `pnpm --filter dentlink-admin-web dev`를 실행하고 어드민에 로그인한다. [예시 노션으로 열기](http://localhost:3002/feedbacks/create?notionPageId=422ce072e82f815aa214ce26b7a513a3) · [빈 폼 열기](http://localhost:3002/feedbacks/create)
 
@@ -18,9 +20,11 @@
 
 - 실제 예시 페이지의 PNG 596,491바이트가 새 이미지 경로를 통과하는 것을 확인했다. 이때 어드민 권한은 모의 응답을 사용했다. 실제 어드민의 노션 페이지 조회는 이전 단계에서 사용자가 확인했다.
 - 실제 폼·DLOS 컴포넌트를 사용한 모의 DOM 테스트로 진입 1회, 늦은 응답 병합, 원본 JSON, 로컬·노션 첨부 자동 업로드, 순서대로 조각 전송, 삭제·교체 중 완료, 실패·재시도, 팝업의 최신 텍스트·파일 ID와 반복 제출 시 재업로드 방지를 검증했다. Clinic·Lab·Admin 타입 검사와 푸시 훅, DLOS 가드 및 커버리지 검사를 통과했다. 실제 Dentlink 파일 서버 쓰기는 미검증이다.
-- PR 생성 시 Admin 변경 11개, 기능 커밋 4개, 충돌 없음과 Admin DEV 배포 경로 조건을 확인했다. 사용자 요청으로 E2E 가드를 생략했다. DEV 워크플로는 기존 `NOTION_API_KEY`를 전달한다. 예시 페이지 조회에 필요한 서버 런타임 `NOTION_API_TOKEN` 제공 여부는 확인이 필요하다.
-- 어드민 로그인 상태에서 예시 페이지를 열고 파일 영역의 ‘업로드 완료’, ‘제출하기’의 파일 ID, 삭제·교체 후 변경된 값을 대조한다. 이후 백엔드가 확정한 DTO에 맞춰 실제 등록·성공 처리와 등록 완료 파일의 보존을 연결한다.
+- 최종 PR에는 기능과 배포 설정을 합한 5개 커밋, 12개 파일이 포함됐다. 사용자 요청으로 E2E 가드를 생략했다. DEV 워크플로가 별도의 `NOTION_API_TOKEN`을 Admin ECS 컨테이너에 공급하도록 설정한 것을 YAML로 검증했다. GitHub Secret 추가는 사용자 확인 사항이다.
+- 다음 개발 단계는 백엔드가 확정한 DTO에 맞춰 VOC 등록 요청과 성공 응답을 연결하고, 등록된 첨부 파일을 보존하는 것이다.
 
 ## 이전 단계
 
 `63be5b99e`에서 시작해 `c96db3376`에 서버 측 Notion 조회, `11fcfcd1f`에 편집 초안, `ad15d4944`에 빈 폼과 늦은 조회 결과 병합을 구현했다. `POST /api/feedbacks/notion-page`는 관리자 `ORDER` 읽기 권한과 ‘고객의 소리’ 데이터 소스 소속을 확인한다. 서버 전용 변수는 `NOTION_API_TOKEN`이며 기존 `NOTION_API_KEY`는 별도 용도다. 하위 페이지·데이터베이스는 항목만 표시한다. [이전 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45500) · [Notion 블록 조회](https://developers.notion.com/reference/get-block-children)
+
+[기능 PR #5027](https://github.com/Innvoaid/dentlink-client/pull/5027)은 처음 구성한 `develop`에 병합됐다. 이후 사용자가 `develop`을 재구성하면서 [토큰 전용 PR #5028](https://github.com/Innvoaid/dentlink-client/pull/5028)은 닫혔고, 별도 브랜치는 로컬과 원격에서 삭제했다. 기능과 토큰 설정을 함께 반영한 PR은 #5029다.
