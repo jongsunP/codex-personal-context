@@ -1,8 +1,9 @@
 # DL-17765 관리자 VOC 등록
 
-## 2026-12-07 개발 배포 PR 준비 · 백엔드 연동 대기
+## 2026-12-07 develop 병합 · 다음 요구사항과 백엔드 API 대기
 
-- 원본 `feat/DL-17765`에 `e4566b33e`를 푸시했다. 기존 [master Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)을 유지하고 같은 브랜치에서 [develop Draft PR #5036](https://github.com/Innvoaid/dentlink-client/pull/5036)을 열었다. 재생성된 `develop`의 `d55ad8dd4` 기준으로 충돌이 없고, `admin/**` 변경이 Admin DEV 배포 조건에 해당한다. 인계 시점은 머지 전이다.
+- 같은 작업 브랜치 `feat/DL-17765`의 `e4566b33e`로 올린 [개발 배포 PR #5036](https://github.com/Innvoaid/dentlink-client/pull/5036)이 12월 7일 18:47 KST에 `develop`으로 병합됐다. 병합 커밋은 `b0301a916`이다. [master 원본 PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)은 Draft로 열려 있다.
+- 사용자가 DEV 배포까지 진행했다고 알려주었다. 인계 시점에 GitHub에서 같은 커밋의 [Admin DEV 배포 실행](https://github.com/Innvoaid/dentlink-client/actions/runs/47793569199)이 시작되어 진행 중임을 확인했다. 다음 요구사항 또는 백엔드 API 소식을 받으면 이 작업 브랜치에서 재개한다.
 - 주문번호·의사명·조회는 한쪽에 모으고 결과 건수와 주문 선택을 아래에 배치했다. 번호가 정확히 일치할 때 자동 선택하고, 의사명이나 일치하지 않는 번호는 직접 선택한다. 목업 주문·피드백·문항에 `(목업)`을 표시한다. 확정 시 파일 ID가 포함된 예상 JSON을 확인할 수 있다.
 - 타입·린트·DLOS 검사와 푸시 훅을 통과했다. 전체 린트에는 기존 경고가 있다. 목업으로 주문 자동·수동 선택, 빈 결과·재조회, 좁은 화면 줄바꿈을 검증했다. 사용자 요청에 따라 E2E 가드는 생략했다.
 - 다음 작업은 전용 API가 제공되면 `feedbackDraftSource.ts`의 주문 탐색·문항 조회를 연결하고, 등록 성공 시 첨부 보존 및 실제 주문 이력을 DEV에서 검증하는 것이다. Jira는 API 대기로 ‘해야 할 일’에 두었다. [Jira 인계 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45526)
