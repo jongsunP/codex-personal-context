@@ -1,5 +1,13 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-07 기본 모의 주문 조회와 노션 재작성
+
+- `feat/DL-17765`의 `fd3a1f82f`, `d3ee2ea9a`, `c718ab4eb`를 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 푸시했다. DEV 배포 전이다. [Jira 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45525)
+- [일반 생성 폼](http://localhost:3002/feedbacks/create)에서 별도 플래그 없이 주문 탐색과 작성 문항의 모의 응답을 사용한다. 빈 폼, 노션 URL·ID 진입과 수동 재작성에 동일하게 적용한다. 드롭다운은 주문번호만 표시한다. 9001001은 이력 2건과 상세, 9001002는 이력이 없고 문항 선택지가 다른 예시다. 임의 주문번호와 원장명으로도 확인할 수 있다. 노션·첨부 업로드는 기존 연동이다.
+- 수동 조회는 초안 전체 재작성으로 확정했다. 취소 시 편집·첨부가 보존된다. 확인 시 선택 주문·평가·키워드·내용·첨부·원본 JSON을 초기화하고, URL에 페이지 ID를 반영한 뒤 같은 ID도 한 번 새로 조회한다. 실패 시 빈 폼으로 작성한다. 늦게 도착한 이전 응답은 새 초안에 영향을 주지 않는다.
+- 타입·린트·DLOS 및 푸시 훅 통과. 실제 컴포넌트와 모의 통신으로 주문 선택·이력 상세, 문항 제한·재시도, 취소·동일 페이지 재작성·이전 첨부 정리·원본 교체·조회 실패를 검증했다. E2E 가드는 사용자 요청으로 생략했다.
+- 다음 단계는 전용 탐색·문항 API가 제공되면 `feedbackDraftSource.ts`의 응답 공급자를 교체하고 등록 계약으로 제출을 연결하는 것이다. [로컬 노션 진입](http://localhost:3002/feedbacks/create?notionPageId=422ce072e82f815aa214ce26b7a513a3)
+
 ## 2026-12-07 고정 VOC 폼과 주문 검색 안의 기존 이력
 
 - `feat/DL-17765`의 [고정 폼 변경](https://github.com/Innvoaid/dentlink-client/commit/6bba2bf42)과 [공용 폼·주문 검색 보완](https://github.com/Innvoaid/dentlink-client/commit/ab9ddcdf3)을 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 반영했다. 와이어프레임은 구조와 순서의 참고 자료다. 실제 UI는 어드민의 BaseForm·BaseShow와 DLOS를 사용한다.
