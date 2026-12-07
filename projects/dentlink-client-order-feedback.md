@@ -8,7 +8,8 @@
 ## 2026-12-07 · 클리닉 입력 안내를 FE에서 관리
 
 - 서버가 피드백 문항의 `placeholder`를 제거할 계획이라고 사용자가 확인했다. 제공된 응답에는 COMMENT와 FILE 모두 해당 필드가 있었다. 클리닉 웹의 빈 코멘트 입력란에는 제공된 기존 예시를 그대로 표시하고, 화면용 모델과 변환에서 서버 필드를 제거했다. 파일 업로드 안내는 기존 FE 문구를 쓰며 어드민은 빈 답변·첨부에 계속 `-`를 표시한다.
-- 기존 조사 워크트리에서 `feat/feedback-comment-placeholder@8f0fd51be` 커밋·푸시, [웹 PR #5033](https://github.com/Innvoaid/dentlink-client/pull/5033)을 `master` 대상으로 열고 3개 파일 diff를 확인했다. 클리닉·어드민·랩 타입 검사, 클리닉·어드민 패널 모의 응답 렌더링 5건 통과. E2E 가드는 NO_IMPACT, 실제 서버 E2E는 미실행. PR 병합·배포 전이다.
+- 기존 조사 워크트리에서 `feat/feedback-comment-placeholder@8f0fd51be` 커밋·푸시, [웹 PR #5033](https://github.com/Innvoaid/dentlink-client/pull/5033)을 `master` 대상으로 열고 3개 파일 diff를 확인했다. 클리닉·어드민·랩 타입 검사, 클리닉·어드민 패널 모의 응답 렌더링 5건 통과. E2E 가드는 NO_IMPACT, 실제 서버 E2E는 미실행.
+- **완료.** PR #5033의 최종 병합 대상은 `release/v1.96.0`이며 2026-12-07 15:40 KST에 병합됐다(`1483e5bc0`). 사용자가 이 작업을 완료 처리했다. 전용 로컬 브랜치·워크트리·채팅 워크트리 연결과 임시 검증 파일을 정리했다.
 
 ## 2026-12-07 · 관리자 피드백 상세의 빈 답변
 
