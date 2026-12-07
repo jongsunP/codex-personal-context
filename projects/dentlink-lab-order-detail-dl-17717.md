@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-07 · 새 댓글과 배송 v2 반영
+
+- 12월 4일 점검 뒤 새 원글 2개와 답글 1개를 확인했다. 환자 정보 버튼·패널, 링크톡 최소 760px·최대 1,020px를 반영했다. 회차 첨부 배너 → 해당 회차 파일 레일은 기존 커밋에 있다. [환자 정보](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=955-77090#2036230096) · [링크톡](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=846-27631)
+- 12월 6일자 배송 v2에서 조회용 DLOS 달력·범례, 출고일 편집 진입, 일정 행·단건 추적을 반영했다. 원주문 이력만 있는 단건은 요약에서, 리메이크·여러 운송장은 기존 개별 경로에서 조회한다. [배송 v2](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=985-29812)
+- 로컬 3005에서 전용 로그인 세션으로 실제 DEV 목록 → 상세 → 환자 패널(500px), 일정 달력(280px), Esc 닫기 확인. 창 너비 1920·1440·980px에서 링크톡 실측 874·874·840px, CSS 상·하한 1,020·760px 확인. 980px에서 달력 포인터 접근도 확인했다. 실제 한글 환자 버튼은 68×22px(내용 18px)였다. 제작 중 모의 응답에서 출고 예정일 옆 연필을 눌러 기존 편집 창이 열리고 가려지지 않는 것을 확인했다. Lab 주문 상세 Jest 20건, DLOS 달력 Vitest 26건과 DLOS·웹 3개 서비스 타입 검사를 통과했다. 실제 배송일 저장·역할별 승인 왕복·실물 출력은 별도 QA다.
+- 제품은 `feat/DL-17717`에 푸시했다. [환자·배송·링크톡](https://github.com/Innvoaid/dentlink-client/commit/a18ea4221b116c9ea2cb18b6eeb87ed8e0c83a78) · [원주문 이력 회귀 보완](https://github.com/Innvoaid/dentlink-client/commit/38dc67180b2acb358e76918882aca275f70e056e) · [최종 HEAD · 버튼 실측 보정](https://github.com/Innvoaid/dentlink-client/commit/88f0de0a41c63d2438de0fbdc8e079aaf869e036)
+- 다음 시작점은 배송 요약의 날짜(그림과 문구 상충), 날짜 고정 형식(직원 설정과 상충), BE의 회차별 운송장 구분이다. 회색 치료 계획 문구·중복 PVS·피드백 정책/API도 결정 대기다. 시안에는 앱 기본 화면이 생겼다. 하단 도구의 상태별 설계와 native 구현 승인을 따로 확인한다. DLOS 확장·FE 선택·현재 적용 기준은 [개발 가이드](dentlink-lab-order-detail-development-guide.md) 맨 위에 있다.
+
 ## 2026-12-04 후속 확정 · 리메이크 첨부 배너
 
 - Frankie가 디자이너 전달 목록 1번을 확정했다. 이력의 첨부 건수를 누르면 해당 회차 파일 레일을 연다. 이력 회차만 선택하면 레일은 그대로이며, 파일 메뉴 일반 진입은 현재 회차로 시작한다. [시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51216)
