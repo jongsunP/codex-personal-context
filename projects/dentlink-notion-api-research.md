@@ -1,5 +1,10 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-07 master 대상 Draft PR
+
+- 기존 `feat/DL-17765`의 `00467e436`로 [Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)을 열었다. 대상은 `master`이며 GitHub Draft 상태, `[WIP]` 제목 및 `DRAFT` 라벨을 확인했다. 추가 코드 변경은 없다. [Jira 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45510)
+- 제출 팝업은 예상 데이터를 표시한다. 실제 등록은 백엔드 API 확정 후 이어간다.
+
 ## 2026-12-04 Admin DEV 배포 및 사용자 검증 인계
 
 - 원작업 브랜치 `feat/DL-17765`의 `00467e436`에 VOC 폼과 DEV용 노션 토큰 연결이 함께 있다. [PR #5029](https://github.com/Innvoaid/dentlink-client/pull/5029)가 22:44 KST에 `develop`으로 병합됐다. 병합 커밋은 `3a9348589`다.
