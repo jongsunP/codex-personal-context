@@ -2,7 +2,7 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
-**현재 저장 지점 · 2026-12-07.** 기공소 웹의 환자 정보, 링크톡 높이, 배송 정보 v2를 반영했다. 기본 앱 프레임을 확인했다. 환자 패널 개폐 시 본문 폭을 유지하는 후속 수정은 로컬 미커밋이다. 이 절이 아래 12월 3~4일의 조사·검증 기록보다 우선한다. [제품 변경](https://github.com/Innvoaid/dentlink-client/compare/afb22178bf47e5b9beb037b17e41e5a7a0b7b017...88f0de0a41c63d2438de0fbdc8e079aaf869e036) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
+**현재 저장 지점 · 2026-12-07.** 기공소 웹 환자 패널 개폐 시 본문 폭 유지, 치료 계획 만료 문구, 배송 요약 전환·14px 글자와 트럭·새 달력 아이콘까지 `feat/DL-17717`에 푸시했다. [제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/7a5f3b252d3b52e50b32fdfc6e7e59c569965127) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
 ## 다음 확인과 재개 기준
 
@@ -11,18 +11,18 @@
 | 환자 정보 | 모든 주문에서 타이틀의 ‘환자 정보’ 버튼(한글 68×22px)을 누르면 배경이 어두워지고 500px 패널이 열린다. 이름, 등록된 성별·생년월일·메모, 케이스별 주문을 표시한다. 구형 주문은 저장된 환자 이름으로도 열 수 있다. 패널은 본문 위에 겹친다. 열고 닫을 때 본문 폭, 링크톡·레일 위치와 레일 개폐 상태를 유지한다. 기존 ‘주문 N건’ 안내는 새 댓글과 패널 그림으로 대체됐다. 레일 그림에는 여전히 ‘추가 정보’가 있다. [디자이너 답변과 패널](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=955-77090#2036230096) |
 | 링크톡 | 데스크톱 두 열에서는 왼쪽 정보 하단과 배송 카드 높이에 따라 760~1,020px 안에서 변한다. 한 열에서는 기존 가용 높이 계산에 같은 범위를 적용했다. 한 열의 계산 방식은 FE 결정이다. [높이 안내](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=846-27631) |
 | 배송 정보 v2 | 헤더 달력은 조회 전용이다. 펼친 출고 예정일의 연필로 기존 편집 창을 연다. 조회와 편집 권한을 구분한다. 일정 행에는 진행 단계만 표시하고, 출고·배송 완료 후에는 실제 날짜를 사용한다. 현재 건이 식별되는 단건 출고의 배송 상태 링크는 추적 상세를 연다. [배송 상태별 그림과 안내](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=985-29812) |
-| DLOS와 FE 선택 | 기존 DLOS SidePanel·Button·IconButton·Compact Calendar를 사용했다. DLOS 달력에 지정 색의 날짜 점(최대 두 개)을 추가했다. 같은 날 3개 이상이면 범례 순서인 PVS → 출고 → 배송 → 희망 중 앞선 두 점을 표시한다. 범례에는 해당 일정이 모두 남는다. 기존 날짜 변경·운송장 상세는 DLDS를 내부에서 쓰는 공용 모달을 재사용한다. 이번에 추가한 UI에는 DLDS를 도입하지 않았다. |
+| DLOS와 FE 선택 | 시안의 달력 그림을 공용 아이콘 패키지에 추가해 DLOS IconButton에 연결했다(버튼 22px, 그림 18px). 기존 DLOS SidePanel·Button·IconButton·Compact Calendar를 사용했다. DLOS 달력에 지정 색의 날짜 점(최대 두 개)을 추가했다. 같은 날 3개 이상이면 범례 순서인 PVS → 출고 → 배송 → 희망 중 앞선 두 점을 표시한다. 범례에는 해당 일정이 모두 남는다. 기존 날짜 변경·운송장 상세는 DLDS를 내부에서 쓰는 공용 모달을 재사용한다. 이번에 추가한 UI에는 DLDS를 도입하지 않았다. |
 | 기공소앱 | 375×812 기본 시안에서 환자·배송·제품·의사 정보, 하단 5개 도구, 링크톡 플로팅 버튼을 확인했다. 앱의 상태별 패널과 파일·출력 동작은 후속 검토 대상이다. 앱 구현은 별도 승인 시 시작한다. [기공소앱 기본 화면](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=990-29364) |
 
 **배송의 그림·안내와 확인할 사항**
 
-- **배송 요약 확정 · 12월 7일 12:02 KST.** Frankie의 Figma 댓글 기준으로 접힌 요약에는 출고 전 출고 예정일이 있을 때만 그 날짜를 표시한다. SHIPPING부터는 요약 날짜를 숨긴다. 기존 v2 설명과 그림의 차이에 관한 디자이너 질문은 종료했다. 웹의 배송 중·배송 완료 요약은 상태만 표시한다. 배송을 거치지 않는 제작 완료 건에는 기존 완료일 표시 분기가 따로 있다. [확정 댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-63239#2036305489) [배송 중](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=958-29317) · [배송 완료](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=958-29438)
+- **배송 요약 확정 · 12월 7일 12:21~12:25 KST.** 출고 운송장 발급 전에는 왼쪽에 출고 예정일, 오른쪽에 남은 일수 또는 지난 일수와 날짜를 표시한다. 식별 가능한 현재 출고 운송장이 먼저 발급되면 제작 중이어도 요약의 날짜 자리에 배송 조회 링크가 나타난다. 실출고 후에는 배송 중, 배송 완료 후에는 배송 완료 링크를 쓴다. 픽업 운송장은 출고 판단에서 제외하며, 실제 일정의 단계와 날짜는 기존 주문 상태를 따른다. 배송 없는 제작 완료의 완료일 표시는 유지한다. 컴포넌트 설명에 남은 출고 후 요약 날짜는 최신 그림·댓글에서 빠졌다. [요약 정책](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=958-29558#2036317567) · [아이콘 변경](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=958-29558#2036317755) · [요약 글자·트럭 14px](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=958-29558#2036319869)
 - **확정된 날짜 정책.** 주문 상세의 배송 일정·달력 범례·환자 정보·파일·메모 및 링크톡 날짜 구분선은 현재 선택한 소속 기공소의 국가코드(`activeEmployee.employer.countryCode`)로 표시 형식을 정한다. 개인이 선택한 날짜 설정을 읽는 경로는 없다. 12월 7일 예시로 한국은 2026/12/07, 미국·캐나다는 12/07/2026, 영국·호주 등은 07/12/2026이며 국가 정보가 없으면 미국식이다. 링크톡의 말풍선 시각은 기기 현지 시각 12시간제(3:05 PM), 메시지 메뉴의 발송 일시는 같은 국가 형식에 24시간제(15:05)를 붙인다. 달력 월·요일의 언어와 배송 항목 옆 치과 국가 표기는 숫자 날짜 형식과 별개다. 기존 날짜 형식과 배송 요약 줄 노출 기준 모두 확정됐다. [국가 선택](https://github.com/Innvoaid/dentlink-client/blob/88f0de0a41c63d2438de0fbdc8e079aaf869e036/lab/src/atoms/common.ts#L83) · [국가별 형식](https://github.com/Innvoaid/dentlink-client/blob/88f0de0a41c63d2438de0fbdc8e079aaf869e036/shared/configs/utils/dateFormat.ts#L41)
 - **BE.** ‘이전 배송 조회(n)’의 토글·카드 시안은 나왔다. DEV의 주문별 추적 목록·배송 상세에는 운송장과 리메이크 회차 또는 현재 배송을 연결하는 값이 없다. 여러 운송장·리메이크는 개별 조회를 유지한다. 이전 배송 카드의 분류·건수는 연결 계약 확인 후 작업한다. 마지막 배송 시각이나 배송 완료 여부로 회차를 나누지 않는다.
 
 **확정된 첨부 안내 동작.** 리메이크 이력의 첨부 건수를 누르면 선택한 이력 회차의 파일 레일이 열린다. 다른 도구를 보거나 레일이 닫힌 상태에서도 같은 동작이다. 이미 파일 레일이 열려 있으면 해당 회차로 전환한다. 이력 회차 칩만 바꿀 때는 파일 레일을 움직이지 않는다. 일반 파일 진입은 주문의 현재 회차가 기본이다. [첨부 안내 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51216)
 
-**현재 디자이너 질문은 해결됐다.** 12월 7일 12:13 KST Mimi 댓글이 붙은 리메이크 시술 배너 원본에서 만료 문구가 ‘치료 계획이 만료되었습니다.’로 바뀌었다. 거절 배너에는 기존 거절·재요청 안내가 남는다. 웹은 치료 계획 만료 때 ‘만료’로 표시하므로 새 문장 반영이 남았다. [댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50243#2036312329) · [만료 원본](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50235)
+**현재 디자이너 질문은 해결됐다.** 12월 7일 12:13 KST Mimi 댓글이 붙은 리메이크 시술 배너 원본에서 만료 문구가 ‘치료 계획이 만료되었습니다.’로 바뀌었다. 거절 배너에는 기존 거절·재요청 안내가 남는다. 웹 한·영 문구에 반영했고, 로컬에서 만료와 거절 배너가 각각 구분됨을 확인했다. [댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50243#2036312329) · [만료 원본](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=864-50235)
 
 FE 판단으로 추가 질문이 필요 없는 메모는 두 건이다. 중복 PVS는 디자이너의 재검토 메모로 두고 개별 운송장 조회를 유지한다. 환자 정보는 상단 버튼과 패널이 확정됐고 현재 오른쪽 레일 시안에 ‘추가 정보’가 있으므로 치과 정보·주문 가격을 유지한다. 별도 변경안이 나오면 다시 대조한다. [PVS 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034646481) · [레일 제안](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034656037)
 
