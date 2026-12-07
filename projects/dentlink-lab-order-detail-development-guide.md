@@ -2,13 +2,13 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
-**현재 저장 지점 · 2026-12-07.** 기공소 웹의 환자 정보, 링크톡 높이, 배송 정보 v2를 반영했다. 기본 앱 프레임을 확인했다. 이 절이 아래 12월 3~4일의 조사·검증 기록보다 우선한다. [제품 변경](https://github.com/Innvoaid/dentlink-client/compare/afb22178bf47e5b9beb037b17e41e5a7a0b7b017...88f0de0a41c63d2438de0fbdc8e079aaf869e036) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
+**현재 저장 지점 · 2026-12-07.** 기공소 웹의 환자 정보, 링크톡 높이, 배송 정보 v2를 반영했다. 기본 앱 프레임을 확인했다. 환자 패널 개폐 시 본문 폭을 유지하는 후속 수정은 로컬 미커밋이다. 이 절이 아래 12월 3~4일의 조사·검증 기록보다 우선한다. [제품 변경](https://github.com/Innvoaid/dentlink-client/compare/afb22178bf47e5b9beb037b17e41e5a7a0b7b017...88f0de0a41c63d2438de0fbdc8e079aaf869e036) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
 ## 다음 확인과 재개 기준
 
 | 새로 확인한 기준 | 적용 범위 |
 |---|---|
-| 환자 정보 | 모든 주문에서 타이틀의 ‘환자 정보’ 버튼(한글 68×22px)을 누르면 배경이 어두워지고 500px 패널이 열린다. 이름, 등록된 성별·생년월일·메모, 케이스별 주문을 표시한다. 구형 주문은 저장된 환자 이름으로도 열 수 있다. 기존 ‘주문 N건’ 안내는 새 댓글과 패널 그림으로 대체됐다. 레일 그림에는 여전히 ‘추가 정보’가 있다. [디자이너 답변과 패널](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=955-77090#2036230096) |
+| 환자 정보 | 모든 주문에서 타이틀의 ‘환자 정보’ 버튼(한글 68×22px)을 누르면 배경이 어두워지고 500px 패널이 열린다. 이름, 등록된 성별·생년월일·메모, 케이스별 주문을 표시한다. 구형 주문은 저장된 환자 이름으로도 열 수 있다. 패널은 본문 위에 겹친다. 열고 닫을 때 본문 폭, 링크톡·레일 위치와 레일 개폐 상태를 유지한다. 기존 ‘주문 N건’ 안내는 새 댓글과 패널 그림으로 대체됐다. 레일 그림에는 여전히 ‘추가 정보’가 있다. [디자이너 답변과 패널](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=955-77090#2036230096) |
 | 링크톡 | 데스크톱 두 열에서는 왼쪽 정보 하단과 배송 카드 높이에 따라 760~1,020px 안에서 변한다. 한 열에서는 기존 가용 높이 계산에 같은 범위를 적용했다. 한 열의 계산 방식은 FE 결정이다. [높이 안내](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=846-27631) |
 | 배송 정보 v2 | 헤더 달력은 조회 전용이다. 펼친 출고 예정일의 연필로 기존 편집 창을 연다. 조회와 편집 권한을 구분한다. 일정 행에는 진행 단계만 표시하고, 출고·배송 완료 후에는 실제 날짜를 사용한다. 현재 건이 식별되는 단건 출고의 배송 상태 링크는 추적 상세를 연다. [배송 상태별 그림과 안내](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=985-29812) |
 | DLOS와 FE 선택 | 기존 DLOS SidePanel·Button·IconButton·Compact Calendar를 사용했다. DLOS 달력에 지정 색의 날짜 점(최대 두 개)을 추가했다. 같은 날 3개 이상이면 범례 순서인 PVS → 출고 → 배송 → 희망 중 앞선 두 점을 표시한다. 범례에는 해당 일정이 모두 남는다. 기존 날짜 변경·운송장 상세는 DLDS를 내부에서 쓰는 공용 모달을 재사용한다. 이번에 추가한 UI에는 DLDS를 도입하지 않았다. |
