@@ -1,5 +1,11 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-07 평가와 주문번호별 사유 키워드
+
+- [커밋 b38fb1649](https://github.com/Innvoaid/dentlink-client/commit/b38fb1649)을 [기존 master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 반영했다. 평가 선택지는 좋음·나쁨 두 가지다. 긍정·부정만 자동 선택하고 나머지와 빈 폼은 모두 체크가 비어 수동으로 고를 수 있다.
+- 전용 API가 나오기 전에는 선택한 주문번호의 오피스 피드백 목록 첫 페이지에서 버전이 가장 높은 문항을 사용한다. 목록에 문항이 없고 작성자 ID가 있으면 기존 상세를 조회한다. 이력이 없는 주문은 키워드가 비어 있다. 납기·커뮤니케이션만 서버 선택지와 매칭하고, 이미 작성한 피드백의 답은 가져오지 않는다.
+- 빈 폼의 수동 선택, 노션 자동 체크와 재조회 후 수동값 보존, 주문 변경 중 늦은 응답 격리, 목록 요청 공유와 상세 보완, 오류 재시도를 모의 API로 검증했다. Clinic·Lab·Admin 타입 검사와 푸시 훅을 통과했다. 재개 지점은 DEV 확인 또는 전용 키워드·VOC 등록 API 계약 반영이다. [Jira 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45521)
+
 ## 2026-12-07 노션 VOC 속성 매핑과 주문 피드백
 
 - [작업 커밋 e2a61e787](https://github.com/Innvoaid/dentlink-client/commit/e2a61e787)과 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 반영했다. DEV 반영은 후속이다.
