@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-07 · 15:40 KST까지의 Figma 댓글 확인
+
+- 15:39 Frankie가 상단 클릭 시 최근 배송을 연다고 전달했고 15:40 Mimi가 동의했다. 직전 구현과 일치한다. [댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-63239#2036459272)
+- 배송 글자 두 건은 미반영이다. 14:19 검토 중 기본 카드의 픽업일·희망 배송일 날짜 값 16→14px, 14:20 출고 전 펼침 카드의 PVS 픽업일 행에 달린 ‘배송 조회’ 글자 14→13px 요청. 기존 트럭 아이콘 14px에 대한 추가 변경 요청은 없다. [날짜](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=958-29558#2036390979) · [조회 글자](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=958-29558#2036391258)
+- 연관 피드백 정책에 Yoonie·Leo의 검토를 요청했고, 주문 번호 클릭 시 새 창 여부는 Yoonie 답변 대기다. 현재 웹 구현은 새 탭이다. 안내에는 동일 기공소·카테고리·의사, 작성일 최신순 전체, 새 주문 출고 전까지 동기화, 별도 알림 없음과 작성·수정 시각 분리 저장 확인이 적혀 있다. [정책 검토](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-33922#2036368838) · [새 창 문의](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-33922#2036377194)
+
 ## 2026-12-07 · 최신 출고 운송장 선택 확정
 
 - 사용자가 상단 조회 대상을 주문의 최신 발급 출고 한 건으로 확정했다. 회차별 대표 ID에 관한 이전 대기 건은 종료한다. 디자이너 공유는 사용자가 맡는다.
