@@ -1,5 +1,12 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-07 VOC 생성 폼 정리 · 원본 PR 반영
+
+- `feat/DL-17765`의 `f2e9cc624`를 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 푸시했다. 개발 서버용 `develop`은 이전 배포 커밋 `b0301a916`이다.
+- 주문 이력 표에서 기존 피드백 목록 조회 훅을 직접 사용한다. VOC 생성 폼은 주문 응답의 이력을 표시하고 주문 상세는 기존 API로 조회한다. 노션 키워드와 초기 입력값은 같은 속성 변환 결과를 사용한다.
+- 모의 통신에서 VOC의 이력이 빈 배열이거나 여러 건일 때 추가 목록 요청 0회, 주문 상세 첫 페이지 요청 1회를 확인했다. 지연된 노션 응답의 요약과 키워드가 먼저 작성한 내용과 함께 유지된다. 타입·변경 파일 린트·DLOS·푸시 훅 통과. E2E 가드는 기존 요청대로 생략했다.
+- 다음 요구사항이나 백엔드 API가 도착하면 같은 브랜치에서 주문 탐색·문항 조회·실제 등록과 등록 성공 후 첨부 보존을 연결한다.
+
 ## 2026-12-07 develop 병합 · 다음 요구사항과 백엔드 API 대기
 
 - 같은 작업 브랜치 `feat/DL-17765`의 `e4566b33e`로 올린 [개발 배포 PR #5036](https://github.com/Innvoaid/dentlink-client/pull/5036)이 12월 7일 18:47 KST에 `develop`으로 병합됐다. 병합 커밋은 `b0301a916`이다. [master 원본 PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)은 Draft로 열려 있다.
