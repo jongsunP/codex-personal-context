@@ -1,5 +1,13 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-07 개발 배포 PR 준비 · 백엔드 연동 대기
+
+- 원본 `feat/DL-17765`에 `e4566b33e`를 푸시했다. 기존 [master Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)을 유지하고 같은 브랜치에서 [develop Draft PR #5036](https://github.com/Innvoaid/dentlink-client/pull/5036)을 열었다. 재생성된 `develop`의 `d55ad8dd4` 기준으로 충돌이 없고, `admin/**` 변경이 Admin DEV 배포 조건에 해당한다. 인계 시점은 머지 전이다.
+- 주문번호·의사명·조회는 한쪽에 모으고 결과 건수와 주문 선택을 아래에 배치했다. 번호가 정확히 일치할 때 자동 선택하고, 의사명이나 일치하지 않는 번호는 직접 선택한다. 목업 주문·피드백·문항에 `(목업)`을 표시한다. 확정 시 파일 ID가 포함된 예상 JSON을 확인할 수 있다.
+- 타입·린트·DLOS 검사와 푸시 훅을 통과했다. 전체 린트에는 기존 경고가 있다. 목업으로 주문 자동·수동 선택, 빈 결과·재조회, 좁은 화면 줄바꿈을 검증했다. 사용자 요청에 따라 E2E 가드는 생략했다.
+- 다음 작업은 전용 API가 제공되면 `feedbackDraftSource.ts`의 주문 탐색·문항 조회를 연결하고, 등록 성공 시 첨부 보존 및 실제 주문 이력을 DEV에서 검증하는 것이다. Jira는 API 대기로 ‘해야 할 일’에 두었다. [Jira 인계 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45526)
+- 배포 후 `9001001`을 입력하면 목업 주문과 기존 피드백 두 건이 보인다. 의사명만 입력하면 주문을 직접 고른다. [DEV 빈 폼](https://dev-admin.dentlink.io/feedbacks/create) · [노션 예시로 열기](https://dev-admin.dentlink.io/feedbacks/create?notionPageId=422ce072e82f815aa214ce26b7a513a3)
+
 ## 2026-12-07 주문 선택과 확정 조건
 
 - `08297f59a`를 기존 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 반영했다. 입력한 주문번호가 응답의 주문 목록에 있으면 원장명과 관계없이 자동 선택한다. 원장명만 검색한 경우 결과가 한 건이어도 직접 선택한다. 번호가 없거나 다른 번호만 오면 미선택 상태에서 직접 선택하거나 다시 조회한다.

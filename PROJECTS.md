@@ -23,7 +23,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 관리자 VOC 등록 · DL-17765
 
-- 노션 본문 초안, 첨부 업로드와 제출 미리보기는 [작업 체크포인트](projects/dentlink-notion-api-research.md)에 기록한다.
+- 노션 기반 관리자 VOC 폼은 DEV 배포 PR #5036을 준비했다. 주문 탐색·문항·등록 API 연동을 기다린다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
