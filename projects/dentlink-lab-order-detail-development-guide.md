@@ -2,7 +2,7 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
-**현재 저장 지점 · 2026-12-07.** 같은 워크트리에서 배송 이력·피드백 프레젠테이션과 링크톡 날짜 줄바꿈을 추가로 구현·검증했다. 이 변경은 미커밋이다. 직전 저장 지점으로 기공소 웹 환자 패널 개폐 시 본문 폭 유지, 치료 계획 만료 문구, 배송 요약 전환·14px 글자와 트럭·새 달력 아이콘까지 `feat/DL-17717`에 푸시했다. [제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/7a5f3b252d3b52e50b32fdfc6e7e59c569965127) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
+**현재 저장 지점 · 2026-12-07.** 기공소 웹의 배송 이력·최신 출고 조회·피드백 UI·링크톡 날짜 수정을 `feat/DL-17717`에 푸시했다. PR 전 브레이크포인트다. 다음 작업은 피드백 API·정책 답변 확인이며, 기공소앱 자체 구현과 실제 주문 통합 QA는 별도 단계다. [최신 제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/ebb19a802d0f2adf83fb8ca54ea8f1e1615c7f81) · [전체 잔여 범위와 검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
 ## 다음 확인과 재개 기준
 
