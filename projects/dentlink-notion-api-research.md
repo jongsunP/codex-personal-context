@@ -1,5 +1,11 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-07 주문 선택과 확정 조건
+
+- `08297f59a`를 기존 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 반영했다. 입력한 주문번호가 응답의 주문 목록에 있으면 원장명과 관계없이 자동 선택한다. 원장명만 검색한 경우 결과가 한 건이어도 직접 선택한다. 번호가 없거나 다른 번호만 오면 미선택 상태에서 직접 선택하거나 다시 조회한다.
+- 주문 선택 전에는 초안을 편집할 수 있다. 확정 미리보기에는 선택된 주문의 `orderId`와 응답에 있는 담당의 `userId`를 사용한다. 빈 결과·재조회·늦은 응답·담당의 이름 불일치·초안 보존을 모의 통신으로 검증했다.
+- FE 선행 범위 완료. 주문 탐색과 작성 문항은 목 응답이고 실제 등록은 제출 전 미리보기다. 서버가 전용 API 경로·메서드와 등록 계약을 제공하면 연결하고 실제 주문·첨부·등록 결과를 DEV에서 검증한다. [서버 계약 초안](https://innovaid.atlassian.net/browse/DL-17290?focusedCommentId=45522)
+
 ## 2026-12-07 기본 모의 주문 조회와 노션 재작성
 
 - `feat/DL-17765`의 `fd3a1f82f`, `d3ee2ea9a`, `c718ab4eb`를 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 푸시했다. DEV 배포 전이다. [Jira 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45525)
