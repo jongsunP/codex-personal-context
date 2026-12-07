@@ -1,5 +1,14 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-07 노션 VOC 속성 매핑과 주문 피드백
+
+- [작업 커밋 e2a61e787](https://github.com/Innvoaid/dentlink-client/commit/e2a61e787)과 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 반영했다. DEV 반영은 후속이다.
+- 노션 예시 데이터 소스에서 감정(select), 카테고리(multi_select), 요약·주문번호·원장명(rich_text)에 대응하는 속성을 확인했다. 폼에는 본문의 중첩 이미지와 요약만 영역으로 붙이고, 원본 속성과 전체 JSON을 별도로 볼 수 있다. 긍정·부정은 좋음·나쁨으로 채운다. 기존 편집값과 선택한 주문을 유지한다.
+- 주문번호·원장명 중 있는 값으로 기존 관리자 주문 검색 API를 사용한다. 드롭다운에서 주문을 선택하면 주문 요약과 주문 이력의 오피스 피드백 표 및 상세를 표시한다. 원장명이 선택한 주문의 담당의 이름과 일치할 때만 담당의 ID를 제출 미리보기에 담는다.
+- 자동 진입은 `notionPageId` 우선, 없으면 `notionPageUrl`에서 페이지 ID를 추출한다. 수동 추가와 같은 파서다. 완전한 노션 링크를 다른 링크의 쿼리 값으로 만들 때는 URL 인코딩한다. [로컬 예시](http://localhost:3002/feedbacks/create?notionPageUrl=https%3A%2F%2Fapp.notion.com%2Fp%2Finnovaid%2FTony-Dentlink--422ce072e82f815aa214ce26b7a513a3%3Fsource%3Dcopy_link)
+- DEV Swagger와 FE 계약에서 신규 작성용 어드민 키워드 템플릿 경로를 확인하지 못했다. 기존 피드백 질문은 작성 당시 버전의 전체 스냅샷이다. 신규 템플릿 연결 전 원본 카테고리와 빈 선택을 표시한다. 선택지 제공 시 납기 → Delivery, 커뮤니케이션 → Communication을 매칭하고 수동 변경을 보존하는 동작을 모의 입력으로 확인했다.
+- Clinic·Lab·Admin 타입, 변경 파일 린트, Admin DLOS 가드, 모의 DOM 흐름을 검증했다. 실서비스 주문/파일 요청과 최종 저장은 이번 검증 범위 밖이다. 다음 작업은 신규 템플릿과 등록 API 계약을 받아 서버 선택지 및 제출 경로를 연결하는 것이다. [Jira 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45518)
+
 ## 2026-12-07 순서형 영역과 노션 수동 추가
 
 - `feat/DL-17765`의 [커밋 63cae367b](https://github.com/Innvoaid/dentlink-client/commit/63cae367bbec5d45bc9f4a48a3c03e4b26bc11f3)을 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 푸시했다. 이 후속 변경은 작업 브랜치에 있으며 별도 DEV 배포는 진행하지 않았다.
