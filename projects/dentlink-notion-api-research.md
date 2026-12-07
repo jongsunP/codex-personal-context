@@ -1,5 +1,13 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-07 고정 VOC 폼과 주문 검색 안의 기존 이력
+
+- `feat/DL-17765`의 [고정 폼 변경](https://github.com/Innvoaid/dentlink-client/commit/6bba2bf42)과 [공용 폼·주문 검색 보완](https://github.com/Innvoaid/dentlink-client/commit/ab9ddcdf3)을 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 반영했다. 와이어프레임은 구조와 순서의 참고 자료다. 실제 UI는 어드민의 BaseForm·BaseShow와 DLOS를 사용한다.
+- 주문 검색 카드 안에서 주문번호·원장명 검색, 주문 선택, 기존 오피스 피드백 표와 상세로 이어진다. 아래에는 평가·사유 키워드·내용·첨부파일 네 필드가 있다. 긍정/부정만 Good/Bad 자동 선택하고 그 외에는 직접 선택해야 확정할 수 있다. 노션 카테고리 원문 바로 아래에 주문별 키워드 칩을 표시한다.
+- 요약은 단일 내용에, 본문의 중첩 이미지는 별도 첨부 목록에 들어간다. 이후 수동/지연 응답은 작성 내용 끝에 문단과 파일을 추가한다. 하단에서 편집 전 JSON을 보거나 예상 제출 값을 확인한다. 프리사인된 파일 ID와 `comment`, `rating`, `keywordCodes`, 선택한 주문과 일치하는 담당의 식별자만 사용한다. 실제 등록은 서버 계약 확정 후 연결한다.
+- [서버팀 API 초안](https://innovaid.atlassian.net/browse/DL-17290?focusedCommentId=45522)은 의사명 완전 일치 또는 주문번호로 탐색한다. 등록 가능 주문, 담당의, 주문별 previousFeedbacks가 함께 온다. 주문 선택 후 폼 조회의 questions에서 선택지와 작성 제약을 받는다. API 경로·메서드와 최종 등록 DTO는 미정이다. 연동 시 임시 주문 검색·기존 이력 기반 문항을 교체하고 유저 ID와 답변 코드의 최종 계약을 확인한다.
+- Clinic·Lab·Admin 타입, 변경 파일 ESLint, Admin DLOS 검사를 통과했다. 모의 API로 빈 폼, 노션 자동 1회와 지연·수동 추가, 원문 보존, 키워드 선택, 다중 파일·삭제·재시도와 페이로드를 검증했다. 채팅 브라우저에서도 선택한 주문 이력과 원문 아래 매핑된 칩을 확인했다. 이번 변경은 개발 서버 배포 전이다. [로컬 테스트](http://localhost:3002/feedbacks/create?notionPageId=422ce072e82f815aa214ce26b7a513a3) · [Jira 진행 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45524)
+
 ## 2026-12-07 평가와 주문번호별 사유 키워드
 
 - [커밋 b38fb1649](https://github.com/Innvoaid/dentlink-client/commit/b38fb1649)을 [기존 master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 반영했다. 평가 선택지는 좋음·나쁨 두 가지다. 긍정·부정만 자동 선택하고 나머지와 빈 폼은 모두 체크가 비어 수동으로 고를 수 있다.
