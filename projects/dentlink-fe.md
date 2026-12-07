@@ -6,9 +6,9 @@
 - **일반 폴더**(이전 표시명 일반)는 사용자가 직접 필요한 세션이나 나중에 볼 대화를 모아두는 곳이다. 이 Mac의 데스크톱 프로젝트 ID는 `d330efea-adf4-4dd9-9516-c055f14531ce`다. 기본 경로는 두 프로젝트 모두 `~/Repository`이고 새 세션 배정과 정리는 프로젝트 소속으로 판단한다.
 - 다른 기기에서 같은 세션을 계속 쓸 때는 기존 Mac에 원격으로 연결한다. 독립 기기에서는 이 기준으로 그 기기의 로컬 프로젝트를 구성할 수 있다. 아래 과거 기록의 폴더명·소속표는 기록 당시의 상태다.
 
-## 2026-12-04 신규 워크트리 배치
+## 2026-12-07 신규 워크트리 배치와 채팅 기본 경로
 
-사무실 Mac의 Codex Worktree root는 `/Users/parkjongsun/Repository/worktrees`다. 앞으로 메인은 세션에 `worktrees/<저장소명>-<작업명>`까지의 정확한 목적지를 지정한다. 담당 세션은 그 폴더 바로 아래에 소스가 있고, Git 최상위·등록 경로·채팅 기본 경로가 모두 지정 경로와 일치하는지 확인한다. 기존 워크트리(DL-17765 포함)는 현 위치에서 마무리한다. [공통 생성 지침](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)
+사무실 Mac의 Codex Worktree root는 `/Users/parkjongsun/Repository/worktrees`다. 앞으로 메인은 세션에 `worktrees/<저장소명>-<작업명>`까지의 정확한 목적지를 지정한다. 채팅은 `작업 폴더`에 모은다. 담당 세션은 지정 경로와 Git 최상위·등록 경로가 일치하는지 확인하고 그 워크트리에서 파일·Git·테스트·서버를 다룬다. 채팅의 기본 경로는 기존 `Repository`여도 되며 사용자가 명시적으로 요청할 때만 맞춘다. 기존 워크트리(DL-17765 포함)는 현 위치에서 마무리한다. [공통 생성 지침](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)
 
 ## 2026-12-04 · Notion 페이지 조회 사전조사 인계
 
@@ -23,7 +23,7 @@ Notion API로 기존 페이지를 조회하는 FE 사전조사를 작업 폴더�
 - DL-17727 치과 웹 신규 픽업 및 확정 안내 문구 [후속 PR #5013](https://github.com/Innvoaid/dentlink-client/pull/5013)까지 웹 1.96.0에 병합됐다. 사용자 배포 완료 보고, Jira READY FOR QA 확인. [전담 세션·검증·재개 기록](dentlink-pickup-confirmation-dl-17727.md)
 
 - **접수와 인계** — Jira 링크만 받으면 새 세션·전용 워크트리로 조사할지 먼저 확인한다. 같은 방식으로 해 달라는 요청은 바로 배정한다. 메인은 전달 후 대기하고, 요청받으면 담당 세션의 Git 기록으로 현황을 종합한다. [접수 기준](../SESSION_WORKFLOW.md#new-work-intake-and-session-routing)
-- **워크트리** — 초기 세 세션에서 생성 경로를 한 단계 옮긴 탓에 채팅 경로가 어긋났고, 기존 워크트리를 원래 위치로 복구했다. 앞으로는 Repository 아래 생성된 전체 경로를 유지하고 채팅의 저장 경로와 Git 최상위 경로가 일치하는지 확인한다. [경로 기준](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)
+- **워크트리** — 초기 세 세션에서 생성 경로를 한 단계 옮긴 탓에 채팅 경로가 어긋났고, 기존 워크트리를 원래 위치로 복구했다. 이후 신규 세팅에는 위 12/7 기준을 적용한다. [경로 기준](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)
 - **보고** — 첫 보고는 요청·조사 결론, 대상 서비스, 착수 가능 여부와 난이도를 짧게 전달한다. 확인이 필요하면 누구에게 무엇을 물을지 적고 개발 지시를 기다린다. 구현을 시작하면 주요 단계에 진행 상황을 알리고, 마무리 때 실제 커밋·푸시·PR 단계, 검증 환경과 결과, 남은 문제를 보고한다. [보고 기준](../SESSION_WORKFLOW.md#concise-status-briefings)
 - **검증 화면** — 웹·앱의 실제 화면을 확인할 때는 세션에서 확인 항목과 같은 탭·주소 또는 기기 화면을 여는 방법을 안내한다. 사용자 화면의 포커스는 유지한다. 오늘 배정한 DL-17588, DL-17674, DL-17713, DL-17594 네 세션에 전달했다. 완료된 검증은 반복하지 않고 진행 중이거나 다음에 수행할 검증부터 적용한다. DL-17588 후속 인계에 따라 웹은 각 워크트리의 실제 프로젝트 주소를 전용 포트로 열고 해당 세션의 Codex 내부 탭에서 직접 검증한다. 모의 응답은 시작 전에 밝히고 DEV 연동 결과와 구분한다. [화면 확인 기준](../SESSION_WORKFLOW.md#local-development-and-user-preview)
 
@@ -535,7 +535,7 @@ Notion API로 기존 페이지를 조회하는 FE 사전조사를 작업 폴더�
 - Every code or Git mutation must still name and confirm the exact product
   repository, branch, and worktree. A shared feature scope does not combine Git
   histories or permit writing from an ambiguous directory.
-- 2026-12-03 신규 Jira 접수 기본은 작업 폴더의 새 세션과 전용 워크트리다. 링크만 받으면 먼저 확인하고, 이미 같은 방식으로 요청했으면 바로 준비한다. 담당 세션은 생성된 실제 경로와 채팅 경로를 대조하고 조사 결과부터 사용자에게 보고한 뒤 다음 지시를 기다린다. [신규 업무 접수 지침](../SESSION_WORKFLOW.md#new-work-intake-and-session-routing)
+- 2026-12-03 신규 Jira 접수 기본은 작업 폴더의 새 세션과 전용 워크트리다. 링크만 받으면 먼저 확인하고, 이미 같은 방식으로 요청했으면 바로 준비한다. 담당 세션은 전용 워크트리의 실제 Git 최상위·등록 경로를 확인하고 조사 결과부터 사용자에게 보고한 뒤 다음 지시를 기다린다. [신규 업무 접수 지침](../SESSION_WORKFLOW.md#new-work-intake-and-session-routing)
 - 2026-10-06 사용자 추가 지침: 새 작업 세션은 별도 지정이 없으면 메인세션과 같은
   모델·추론 수준을 명시하고 실제 적용값도 확인한다. 같은 설정을 사용할 수 없으면
   사용 가능한 최고 등급을 선택하며, 상세 정본은

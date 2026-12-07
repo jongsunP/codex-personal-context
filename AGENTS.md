@@ -223,20 +223,19 @@
   in place (2026-12-04). Do not leave working copies in `~/.codex/worktrees`, hidden
   folders, temporary folders, Documents, or another invented root; tool
   defaults are not exceptions. This is the user's mandatory 2026-11-25 rule.
-  An unavoidable tool-created staging path must be relocated and the chat
-  reattached before editing/running code. Preserve active work and have its
-  owner move it safely; a symlink in Repository is not a physical relocation.
-  Before calling setup complete, verify the actual folder, Git registration,
-  and the chat's persisted cwd agree. A listed attachment or an explicit
-  command `workdir` alone does not fix a missing default chat directory.
+  Relocate any tool-created staging checkout to its agreed path before work.
+  Verify the physical Git root and worktree registration there. Anchor file
+  access, Git, tests and run commands to that checkout. A chat in 작업 폴더 may
+  keep the existing repository parent as its saved cwd. Match the chat cwd
+  to the checkout only on explicit request (2026-12-07).
 - User instruction, 2026-11-27: follow **Same-Task Worktree And Branch
   Continuity** in `SESSION_WORKFLOW.md`. Keep one existing local checkout and
   the canonical task branch through implementation, review, release-target
   changes and conflict resolution. Do not create another worktree or a
   competing release-suffixed task branch merely for integration or backup.
   Confirm an actual need and obtain approval before a same-task split. Cleanup
-  is complete only after checkout ownership, intended branch/HEAD, PR head/base
-  and the chat's persisted cwd agree; an attachment alone is not sufficient.
+  includes checking checkout ownership, the intended branch/HEAD and PR head/base.
+  Preserve a usable chat directory when removing a path used by the chat.
 - Whenever creating a new worktree, follow **Local Env Inheritance** in
   `SESSION_WORKFLOW.md`: automatically copy all eligible Git-ignored,
   untracked local `.env*` files from the same repository's verified main
@@ -266,8 +265,8 @@
   link arrives alone, confirm a new session and a dedicated worktree before
   creating either. An explicit same-setup request counts as confirmation.
   Pass the exact final path `<repository-root>/worktrees/<repo>-<task>` in
-  each new worktree handoff. The owner verifies that the checkout's Git root
-  and the chat's saved directory both equal that path, then
+  each new worktree handoff. The owner verifies the Git root and registration
+  at that exact path, uses it as the explicit working directory, then
   reports its investigation in the new chat. If “진행” could mean either setup
   or implementation, hand off setup and investigation, then ask whether to
   implement after reporting. Carry forward any explicit implementation approval.

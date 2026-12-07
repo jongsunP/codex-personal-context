@@ -466,8 +466,10 @@ implement needs no second approval.
 4. Include this instruction in the new session's startup prompt:
    “원본은 이 기기의 Repository(또는 repository) 바로 아래에 두세요. 새 워크트리는
    메인이 지정한 `<저장소 루트>/worktrees/<저장소명>-<작업명>`에 만드세요.
-   그 폴더 바로 아래에 소스가 있어야 합니다. 지정 경로와 실제 Git 최상위,
-   Git 등록 경로, 채팅에 저장된 작업 경로가 모두 일치해야 준비 완료입니다.
+   그 폴더 바로 아래에 소스가 있어야 합니다. 지정한 폴더에서 Git 최상위와
+   워크트리 등록 경로가 일치하는지 확인하세요. 파일은 그 폴더 기준으로 열고,
+   Git·테스트·서버도 그곳에서 실행하세요. 채팅은 작업 폴더에 두고, 기본 경로까지
+   일치시켜 달라는 명시적 요청이 있을 때만 채팅 경로를 별도로 설정하세요.
    첫 답변은 카드 요청과 조사 결론을 쉽게 요약하고, 작업 범위(치과·기공소·어드민
    웹, 치과앱, 기공소앱 중 해당 대상), 바로 착수 가능한지, 예상 난이도를 짧게
    알려주세요. 확인할 점이 있으면 누구에게 무엇을 물어야 하는지 적어주세요.
@@ -883,15 +885,13 @@ existing working location stable for one logical task in one repository.
   `--ignore-other-worktrees` to produce two writable copies of the same branch.
 - When consolidating an already split task, move the verified final branch and
   all required changes into the user's intended existing checkout. Verify code
-  identity and PR head/base, then update the chat's persisted cwd through a
-  supported mechanism **before** deleting the checkout it still uses. Use the
+  identity and PR head/base. If the chat's saved cwd would be deleted,
+  reconnect it to a surviving directory before removing that checkout. Use the
   required managed-worktree cleanup tool where applicable. A primary-checkout
   protection error must not be bypassed with filesystem deletion, direct
   runtime-database edits, a symlink, an empty old folder or another new worktree.
 - Report completion only when the task has one remaining local checkout, the
-  canonical branch is checked out there, and the chat's persisted cwd points to
-  that existing path. Attachments and explicit command `workdir` values alone
-  do not prove this. If tooling blocks the last step, state the exact remaining
+  canonical branch is checked out there, and the chat still has a usable directory. If tooling blocks the last step, state the exact remaining
   folder and required user action; do not claim the duplicate was removed or
   the missing-directory warning was fixed. Give the user one unambiguous
   working path and branch, and record any pending app-path cleanup separately.
@@ -926,7 +926,7 @@ recovery and cleanup, not only to where folders are displayed.
   supports the approved root while obeying required tool usage. If a required
   managed-worktree tool can only allocate a staging path elsewhere, relocate
   the newly allocated checkout to the exact agreed destination with Git-aware movement,
-  attach the real destination to its owner chat, verify its actual cwd, and
+  hand the real destination to its owner, verify its Git registration, and
   remove the stale attachment before code editing or execution. Do not leave
   an active or duplicate checkout at the staging path. A symlink or Finder
   shortcut in Repository does not satisfy the location requirement.
@@ -937,21 +937,22 @@ recovery and cleanup, not only to where folders are displayed.
   worktree. This setting selects the common parent only. When the tool generates
   a wrapper and a repository subfolder, allocate under a distinct staging name
   so the final task path is free. Use `git worktree move` on the new checkout,
-  attach the final path in its owning chat, then re-read the persisted cwd.
-  Preserve other worktrees and their tool metadata. If the supported tools
-  cannot attach the flat path, report setup as incomplete before starting work.
+  verify the final path there with Git and use it as the session's worktree.
+  Preserve other worktrees and their tool metadata.
   Create/attach the checkout in its owning work chat, not in the general main
   chat for later transfer: `create_worktree` changes the caller's persisted
   cwd, and moving/removing its attachment may leave that cwd invalid. Do not
   bind the main chat to another task's product checkout as setup scaffolding.
-- Creation/relocation is complete only when the physical checkout exists and
-  `git rev-parse --show-toplevel`, the path in `git worktree list --porcelain`,
-  and the owning chat's persisted cwd all equal the exact requested destination. An attachment being listed, a note with
-  the new path, or successful commands with an explicit `workdir` is not
-  proof that the chat's default directory changed. Read back the chat metadata
-  and verify its directory exists before declaring setup complete. For a
-  coordination-only chat, verify its approved stable directory and prefer the
-  single personal-context checkout instead of an arbitrary product worktree.
+- User decision, 2026-12-07: keep work chats grouped in 작업 폴더. For each
+  assigned repository, run `git rev-parse --show-toplevel` in the proposed
+  checkout and compare it with the registered path in `git worktree list
+  --porcelain` and the exact handoff path. Once they match, use that root for
+  file access, edits, Git, tests and servers (absolute paths or an explicit
+  command `workdir`). This completes routine setup, even when the chat's
+  saved cwd remains the existing repository parent. No routine chat rebinding,
+  screen control, CLI restart, manual setup request or follow-up polling.
+  Only an explicit request to match the saved cwd calls for separately setting
+  and reading it back. A genuinely missing directory is handled below.
 - User report, 2026-11-25: after relocation a chat may show "현재 작업
   디렉토리가 없습니다" when an old directory reference remains. Treat this
   as an incomplete chat connection to fix through supported attachment/project
@@ -965,11 +966,11 @@ recovery and cleanup, not only to where folders are displayed.
 - User's final 2026-11-25 priority: the long-lived main must have a usable
   directory without the warning. Existing feature chats may keep their warning
   until completion/archive; do not repair them en masse. New task chats must
-  start with an existing correct persisted cwd, verified by the creating agent.
+  start in a directory that exists; the shared project directory is suitable.
 - For an existing linked worktree, coordinate with its single writing owner,
   stop only its affected processes when necessary, preserve HEAD/branch/index,
   tracked/untracked/ignored files including opaque local env, then move and
-  verify Git registration and chat attachment/cwd. Do not move another
+  verify Git registration and preserve any chat directory affected by the move. Do not move another
   session's live filesystem behind its back, lose staged changes, commit
   work merely to move it, or use a destructive reset to bypass preservation.
 - A main checkout cannot be moved with `git worktree move`. When moving an
