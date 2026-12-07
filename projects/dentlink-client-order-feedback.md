@@ -11,7 +11,8 @@
 - 기존 조사 워크트리에서 `feat/feedback-comment-placeholder@8f0fd51be` 커밋·푸시, [웹 PR #5033](https://github.com/Innvoaid/dentlink-client/pull/5033)을 `master` 대상으로 열고 3개 파일 diff를 확인했다. 클리닉·어드민·랩 타입 검사, 클리닉·어드민 패널 모의 응답 렌더링 5건 통과. E2E 가드는 NO_IMPACT, 실제 서버 E2E는 미실행.
 - **완료.** PR #5033의 최종 병합 대상은 `release/v1.96.0`이며 2026-12-07 15:40 KST에 병합됐다(`1483e5bc0`). 사용자가 이 작업을 완료 처리했다. 전용 로컬 브랜치·워크트리·채팅 워크트리 연결과 임시 검증 파일을 정리했다.
 
-- 치과앱 후속으로 피드백 상세의 빈 코멘트 입력란에 웹과 같은 예시를 표시하고 서버 `placeholder` 의존을 제거했다. `feat/feedback-comment-placeholder@49c1cbb`를 푸시하고 `release/v2.2.6` 대상 [치과앱 PR #377](https://github.com/Innvoaid/dentlink-app/pull/377)을 열었다. 필드 누락 시 화면 회귀 테스트를 포함해 Jest 39건 통과, 변경 파일 ESLint 오류 0개. 시뮬레이터·에뮬레이터 육안 검증은 생략했다. 현재 리뷰·병합 대기, CodePush 전이다.
+- 치과앱 피드백 상세의 빈 코멘트 입력란에 웹과 같은 예시를 표시하도록 수정했다. 서버 `placeholder`가 없는 경우를 포함해 Jest 39건 통과, 변경 파일 ESLint 오류 0개. 기기 육안 검증은 생략했다.
+- [치과앱 PR #377](https://github.com/Innvoaid/dentlink-app/pull/377)은 12월 7일 16:09 KST `release/v2.2.6`에 병합됐다(`f70e0fb4`). 로컬 `feat/feedback-comment-placeholder`를 삭제했고 전용 워크트리는 없었다. CodePush는 사용자가 별도 진행한다.
 
 ## 2026-12-07 · 관리자 피드백 상세의 빈 답변
 
