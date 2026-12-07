@@ -13,7 +13,7 @@
 - 12월 6일자 배송 v2에서 조회용 DLOS 달력·범례, 출고일 편집 진입, 일정 행·단건 추적을 반영했다. 원주문 이력만 있는 단건은 요약에서, 리메이크·여러 운송장은 기존 개별 경로에서 조회한다. [배송 v2](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=985-29812)
 - 로컬 3005에서 전용 로그인 세션으로 실제 DEV 목록 → 상세 → 환자 패널(500px), 일정 달력(280px), Esc 닫기 확인. 창 너비 1920·1440·980px에서 링크톡 실측 874·874·840px, CSS 상·하한 1,020·760px 확인. 980px에서 달력 포인터 접근도 확인했다. 실제 한글 환자 버튼은 68×22px(내용 18px)였다. 제작 중 모의 응답에서 출고 예정일 옆 연필을 눌러 기존 편집 창이 열리고 가려지지 않는 것을 확인했다. Lab 주문 상세 Jest 20건, DLOS 달력 Vitest 26건과 DLOS·웹 3개 서비스 타입 검사를 통과했다. 실제 배송일 저장·역할별 승인 왕복·실물 출력은 별도 QA다.
 - 제품은 `feat/DL-17717`에 푸시했다. [환자·배송·링크톡](https://github.com/Innvoaid/dentlink-client/commit/a18ea4221b116c9ea2cb18b6eeb87ed8e0c83a78) · [원주문 이력 회귀 보완](https://github.com/Innvoaid/dentlink-client/commit/38dc67180b2acb358e76918882aca275f70e056e) · [최종 HEAD · 버튼 실측 보정](https://github.com/Innvoaid/dentlink-client/commit/88f0de0a41c63d2438de0fbdc8e079aaf869e036)
-- 다음 시작점은 BE의 회차별 운송장 구분이다. 회색 치료 계획 문구·중복 PVS·피드백 정책/API도 결정 대기다. 시안에는 앱 기본 화면이 생겼다. 하단 도구의 상태별 설계와 native 구현 승인을 따로 확인한다. DLOS 확장·FE 선택·현재 적용 기준은 [개발 가이드](dentlink-lab-order-detail-development-guide.md) 맨 위에 있다.
+- 다음 시작점은 BE의 회차별 운송장 구분이다. 디자이너에게 지금 확인할 것은 회색 치료 계획 배너의 상태·문구다. 중복 PVS와 환자 정보 레일 제안은 메모로 두고 현행 시안을 따른다. 피드백 정책/API는 대기다. 시안에는 앱 기본 화면이 생겼다. 하단 도구의 상태별 설계와 native 구현 승인을 따로 확인한다. DLOS 확장·FE 선택·현재 적용 기준은 [개발 가이드](dentlink-lab-order-detail-development-guide.md) 맨 위에 있다.
 
 ## 2026-12-04 후속 확정 · 리메이크 첨부 배너
 
