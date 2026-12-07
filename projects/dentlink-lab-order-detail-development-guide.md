@@ -2,7 +2,7 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
-**현재 저장 지점 · 2026-12-07.** 기공소 웹의 배송 이력·최신 출고 조회·피드백 UI·링크톡 날짜 수정을 `feat/DL-17717`에 푸시했다. PR 전 브레이크포인트다. 다음 작업은 피드백 API·정책 답변 확인이며, 기공소앱 자체 구현과 실제 주문 통합 QA는 별도 단계다. [최신 제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/ebb19a802d0f2adf83fb8ca54ea8f1e1615c7f81) · [전체 잔여 범위와 검증 기록](dentlink-lab-order-detail-dl-17717.md)
+**현재 저장 지점 · 2026-12-07.** 기공소 웹의 배송 이력·최신 출고 조회·피드백 UI·링크톡 날짜 수정을 `feat/DL-17717`에 푸시했다. PR 전 브레이크포인트다. Frankie가 피드백 API 또는 기공소앱 후속 시안을 알려주면 해당 범위부터 재개한다. 통합 QA는 미착수다. [최신 제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/ebb19a802d0f2adf83fb8ca54ea8f1e1615c7f81) · [전체 잔여 범위와 검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
 ## 다음 확인과 재개 기준
 
