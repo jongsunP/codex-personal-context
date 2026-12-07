@@ -5,6 +5,11 @@
 보존했다. 2026-09-28 구현·배포 이력과 아래 후속 코드 검토는 구분한다.
 재개 시 live Git과 필요한 Jira·Figma·Swagger를 우선하고, 기획·구현·검증·병합·배포를 구분한다.
 
+## 2026-12-07 · 관리자 피드백 상세의 빈 답변
+
+- 기존 `/feedbacks` 읽기 조사. `origin/master@63be5b99e`에서 패널은 상세 응답을 우선하고 응답 데이터가 없으면 선택한 목록 항목을 쓴다. `questions`에 문항이 있어야 해당 영역이 보인다. `FILE` 답변의 `files`가 없거나 비면 `-`, `COMMENT`의 `textValue`가 누락되거나 공백뿐이면 `-`를 표시한다. `question.placeholder`는 치과 작성 화면의 입력 힌트다. 운영 API 실응답은 미확인이다.
+- Jira 없이 읽기 전용으로 조사했으며 제품 수정은 없다. 채팅 `01a24f0f-1903-73d3-8ee7-bf023d6da008`에 `/Users/parkjongsun/Repository/worktrees/dentlink-client-admin-feedback-empty-state`를 연결했다. Git 루트·detached HEAD·env 6개 상속을 확인했다. 저장된 채팅 기본 경로는 `/Users/parkjongsun/Repository`로 남았고, 현재 채팅 경로를 바꾸는 도구와 실행 중인 CLI 제어 소켓은 확인되지 않았다.
+
 ## 2026-12-04 · 사용자 기준 피드백 목록 푸시
 
 - 사용자가 백엔드에 `appLandingUrl`을 `${scheme}://feedback/${employerId}`에서 `${scheme}://feedback`으로 변경해도 된다고 전달했다. 로그인된 치과앱은 URL에 병원 ID가 없으면 현재 소속을 유지하고 `FeedbackListScreen`을 연다. 치과 웹은 별도 경로 `/my/feedback`을 사용한다. 웹·앱 모두 추가 수정은 필요 없다.
