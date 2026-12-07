@@ -1,5 +1,9 @@
 # Dentlink 관리자 Urgent 조회 조건 · DL-17713
 
+## 2026-12-07 병합 및 채팅 보관
+
+Jira 완료. [웹 PR #5002](https://github.com/Innvoaid/dentlink-client/pull/5002)가 `release/v1.96.0`에 병합됐다.
+
 ## 2026-12-03 Draft PR 및 CodeRabbit 리뷰 요청
 
 - [CodeRabbit 리뷰 결과](https://github.com/Innvoaid/dentlink-client/pull/5002#issuecomment-7366369294)에서 현재 커밋의 수정 지적과 미해결 스레드는 0건이었다. 추가 코드 수정 없이 Draft로 대기한다. 병합 전 실제 서버 데이터에서 이틀 뒤 마지막 시각 포함과 사흘 뒤 0시 제외를 확인하는 QA가 남았다.

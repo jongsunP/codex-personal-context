@@ -1,5 +1,9 @@
 # DL-17674 치과 피드백 알림 설정
 
+## 2026-12-07 병합 및 채팅 보관
+
+Jira 완료. [웹 PR #5003](https://github.com/Innvoaid/dentlink-client/pull/5003)은 `release/v1.96.0`, [치과앱 PR #374](https://github.com/Innvoaid/dentlink-app/pull/374)는 `release/v2.2.7`에 병합됐다. 앱 변경은 회귀 테스트다.
+
 ## 2026-12-03 CodeRabbit 리뷰 결과
 
 [웹 #5003 리뷰](https://github.com/Innvoaid/dentlink-client/pull/5003#issuecomment-7366371720)와 [치과앱 #374 리뷰](https://github.com/Innvoaid/dentlink-app/pull/374#issuecomment-7366379452) 모두 수정 요청과 미해결 스레드가 0건이었다. 웹에는 기존 master의 .coderabbit.yml에서 reviews.guidelines 키가 무시된다는 저장소 설정 경고가 있었다. 두 제품의 추가 커밋 없이 리뷰 확인을 마치고 대기한다.

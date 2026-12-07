@@ -1,6 +1,10 @@
 # 치과 웹 픽업 생성 확인 팝업 · DL-17727
 
-## 현재 상태 · 2026-12-03 배포 후 QA 대기
+## 2026-12-07 병합 및 채팅 보관
+
+Jira 완료. [웹 PR #5009](https://github.com/Innvoaid/dentlink-client/pull/5009)와 [후속 #5013](https://github.com/Innvoaid/dentlink-client/pull/5013)이 `release/v1.96.0`에 병합됐다.
+
+## 2026-12-03 배포 후 QA 대기
 
 - [후속 PR #5013](https://github.com/Innvoaid/dentlink-client/pull/5013)이 18:27 KST에 `release/v1.96.0`으로 병합됐다(`70d5defa8`). 사용자가 배포를 완료했다고 전달했다. 배포 환경은 명시되지 않았다.
 - 사용자가 변경한 [DL-17727](https://innovaid.atlassian.net/browse/DL-17727)의 상태는 `READY FOR QA`로 확인했다. 다음 단계는 배포된 치과 웹의 신규 픽업에서 비용 대상 유무에 따른 안내 문구 QA다.

@@ -1,5 +1,9 @@
 # DL-17594 기공소 회원가입 국내 주소 검색
 
+## 2026-12-07 병합 및 채팅 보관
+
+[웹 PR #5004](https://github.com/Innvoaid/dentlink-client/pull/5004)와 [후속 #5008](https://github.com/Innvoaid/dentlink-client/pull/5008)이 `release/v1.96.0`에 병합됐다. Jira는 `READY FOR QA`다. 새 수정 요청이 오면 해당 PR과 이 기록에서 재개한다.
+
 ## 2026-12-03 릴리즈 후속 작업
 
 - [PR #5004](https://github.com/Innvoaid/dentlink-client/pull/5004)는 `release/v1.96.0`에 병합됐다. 같은 작업본에서 사용자 요청으로 릴리즈 커밋 `e6c1de077` 기준 `feat/DL-17594-certification-postcode` 브랜치를 만들었다.

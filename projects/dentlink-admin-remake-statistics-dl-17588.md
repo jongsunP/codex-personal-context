@@ -1,5 +1,9 @@
 # 관리자 웹 기공소 리메이크 통계 · DL-17588
 
+## 2026-12-07 병합 및 채팅 보관
+
+Jira 완료. [웹 PR #5005](https://github.com/Innvoaid/dentlink-client/pull/5005)가 `release/v1.96.0`에 병합됐다.
+
 ## 2026-12-03 master 대상 Draft PR
 
 - CodeRabbit의 표시명 우선 제안 1건은 Jira의 플랫폼 코드 미입력 규칙과 충돌해 기존 동작을 유지했다. 표에 전달되는 이력 값과 CSV 직렬화·재파싱 결과를 입력 8건에서 대조했다. [판정 근거와 답변](https://github.com/Innvoaid/dentlink-client/pull/5005#discussion_r4780006857)을 남겨 해결했고 최종 미해결 0건을 확인했다. 추가 제품 커밋 없이 Draft 상태다.
