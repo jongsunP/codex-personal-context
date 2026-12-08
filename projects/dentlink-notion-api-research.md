@@ -1,5 +1,10 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-08 VOC 최종 수정 DEV PR 준비
+
+- [DEV Draft PR #5047](https://github.com/Innvoaid/dentlink-client/pull/5047)은 `develop` 대상이며 기존 배포 브랜치 `feat/DL-17765-develop`의 `9b67cf700`이다. 이전 DEV 배포 이후의 복수 키워드 자동 선택과 재조회 시 주문 선택 유지 수정만 담았다. 변경된 Admin 폼 3개 파일은 원본 #5030의 `975474f6b`와 동일하다.
+- Admin 타입, 모의 API 폼 검증, 푸시 훅이 통과했다. E2E 가드는 사용자 지시로 생략했다. GitHub에서 병합 가능과 Admin DEV 워크플로의 경로 조건을 확인했다. 사용자가 머지할 때까지 대기한다.
+
 ## 2026-12-08 원본 PR 무한 스크롤 후속 리뷰
 
 - 원본 `feat/DL-17765`의 [Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 `975474f6b`까지 푸시했다. 텍스트형 카테고리의 복수 키워드가 자동 선택되고 원문과 수동 선택을 보존한다. 같은 조건으로 재조회하면 다음 페이지에서 고른 주문이 유지된다. 검색 조건 변경 또는 전체 결과에서 제외된 경우 선택을 해제한다.
