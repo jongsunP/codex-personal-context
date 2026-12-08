@@ -28,7 +28,7 @@ Check this folder first when finding or continuing local projects.
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
 - 기공소 웹과 앱의 주문 상세 개편 범위 및 검토 순서는 [전담 세션 체크포인트](projects/dentlink-lab-order-detail-dl-17717.md)에 기록한다.
-- 기공소앱 DL-17718: 2026-12-08 1단계(API·노출/계산 로직·진입 처리·DEV 403 확인, UI 없음) 완료·미커밋. 치과앱 #376 레퍼런스, 미지원 버튼 숨김. 2단계 UI는 시안(DL-17788) 대기. 재개 절차는 체크포인트의 “DL-17718 … 현재 상태” 절.
+- 기공소앱 DL-17718: 2026-12-09 2단계 네이티브 화면 구현(68파일, i18n 240키, 기존 WebView 화면 삭제) 완료·미커밋. tsc·eslint·Jest 통과, 기기 확인 전. 시안 미확정 부분은 웹 기준 임시 UI. 재개 절차는 체크포인트 맨 위 “현재 상태” 절.
 
 ### Dentlink 치과 웹 픽업 생성 확인 · DL-17727
 
