@@ -1,6 +1,10 @@
 # Dentlink Admin LBX — DL-16279 / DL-16387
 
-## 현재 체크포인트 — 2026-12-08 release/v1.96.1 대상 검토
+## 현재 체크포인트 — 2026-12-08 어드민 1.96.1 병합 및 배포 완료
+
+[PR #5037](https://github.com/Innvoaid/dentlink-client/pull/5037)이 12월 8일 11:54 KST에 release/v1.96.1로 병합됐다. GitHub의 병합 커밋 74efd2d7b와 동일한 원격 릴리즈 HEAD를 확인했다. 어드민 1.96.1 배포 완료는 사용자가 확인했다. 원본 feature/DL-16387은 로컬·원격 모두 aacc8c302이며 기존 워크트리는 깨끗하다. 후속 작업은 사용자가 문제를 알려주면 이 원본과 병합 커밋을 기준으로 재개한다.
+
+## 이전 체크포인트 — 2026-12-08 release/v1.96.1 대상 검토
 
 [PR #5037](https://github.com/Innvoaid/dentlink-client/pull/5037)은 사용자 retarget 및 Ready for review 후 원본 feature/DL-16387@15a54f4c3 → release/v1.96.1이다. 사용자 선택으로 Admin만 1.96.1, Clinic·Lab은 1.95.0 유지. 공용 DLOS DateField 변경에 따른 lockstep 규칙으로 icons·DLDS·DLOS 버전만 0.1.12로 함께 갱신했다. 최종 GitHub verify 및 guard 통과, publish는 PR이라 skipped. 확인 당시 CodeRabbit 재검토 진행·리뷰 승인 대기. 병합·배포는 사용자 결정.
 
