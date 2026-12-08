@@ -6,6 +6,8 @@
 
 사이드이펙트 검토: Admin·Lab의 DLOS 날짜 입력 사용처와 별도 DLDS 날짜 입력을 구분했다. 공용 DateField·Calendar·Dialog·ComboBox 51건, 어드민 날짜·시간 입력과 Lab 밀링센터 재료 입고 유효기간 셀을 포함한 실제 컴포넌트/모의 API 검사 8건을 각 환경에서 통과했다. 과거 로컬 합성 설정의 development 강제 덮어쓰기를 발견해 외부 검사 설정에서 제거하고 환경값을 대조한 뒤 개발·스테이징·운영을 각각 재검증했다. CRM 편집기 Escape 캡처는 기존 동작. 배포 화면 E2E는 수행하지 않았다.
 
+12월 8일 후속 리뷰. PR #5037의 Mother 번호 조회가 업무 오류를 빈 목록으로 표시하는 문제를 재현했다. 원본 feature/DL-16387@aacc8c302에 LBX 조회 응답 코드 검사를 추가해 푸시했다. Baby·Mother 모달의 업무/네트워크 오류, 정상 빈 목록, 재조회 성공 후 선택 복구를 검증했고, 오피스·기공소·픽업 대상 조회에도 동일한 업무 오류가 재현되어 함께 적용했다. 로컬 모의 API 테스트 17개와 타입·푸시 검사 통과. [리뷰 답변](https://github.com/Innvoaid/dentlink-client/pull/5037#discussion_r4835274155) 후 미해결 0건, PR OPEN·필수 승인 대기. 병합은 사용자가 진행한다.
+
 ## 이전 체크포인트 — 2026-12-08 운영 기공소 고정 및 master 대상 Draft PR
 
 원본 `feature/DL-16387@798cc800a`에 `origin/master@d55ad8dd4`를 병합했다. 배송 필터 충돌은 기공사 검색과 LBX 스위치의 편집 값이 모두 유지되도록 해결했다. [DL-17121](https://innovaid.atlassian.net/browse/DL-17121)에 따라 운영에서 Baby·픽업의 IDS (129) 선택을 잠그고 표시·조회·제출에 같은 고정값을 사용한다. 개발·스테이징에서는 선택한 기공소 ID를 사용한다. 세 환경 × 두 폼의 모의 API 검사, Clinic·Lab·Admin 타입 검사, push 훅과 E2E 정적 가드를 통과했다.
