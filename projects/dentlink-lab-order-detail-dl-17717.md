@@ -38,7 +38,49 @@
 - 알림 설정의 ‘주문’에 ‘치과 피드백’이 추가됐다. 구성원별 기본 켜짐, 끄면 푸시·인박스 미발송, 주문 상세 피드백 표시는 유지한다. 알림센터는 서버가 내려준 카테고리를 표시하므로 설정 응답·저장과 발송 계약을 별도로 확인한다. [알림 설정](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-35033#2038391835)
 - 책임자·담당자 변경 정책은 Mimi와 Mina가 논의를 제안했다. 댓글에는 결정된 변경 규칙이 없다. [논의](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=717-15779#2038124418)
 
-## 현재 상태 · DL-17718 재개 요약 (2026-12-08 기준, 구현 전)
+## DL-17718 기공소앱 주문 상세 네이티브 전환 — 현재 상태 (2026-12-08 플래닝 마감, 구현 전)
+
+**상태**: 플래닝 마감. 시안(DL-17788, Mimi) 작업 중이라 사전 플래닝으로 진행했다. 제품 코드 변경 없음. 구현 지시 대기.
+**재개 시점**: ① 사용자가 구현 착수를 지시하면(시안 없이 가능한 1단계부터) 또는 ② Mimi 시안 완료를 사용자가 알려주면.
+
+**위치**
+- 앱 워크트리 /Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718, 브랜치 feat/DL-17718 (origin/main@7e58ef9, upstream 없음, docs/ untracked·미커밋). 원본 dentlink-lab-app(release/v1.1.0)은 건드리지 않는다.
+- 웹 기준: /Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client feat/DL-17717@47e467915.
+- 레퍼런스: 치과앱 #376 (Innvoaid/dentlink-app, origin/release/v2.2.6, 12/7 병합, 2.2.6 CodePush). src/features/orderDetail 32파일, docs/migration/order-detail.md.
+- 정본 문서: 앱 워크트리 docs/migration/order-detail.md(Parity LOD-001~091, 전 행 Draft, 0·1·3·5·6·7·8·9·12·14·15절), README.md(규칙), _TEMPLATE.md.
+
+**목표·원칙(사용자 확정)**
+- 기공소앱 주문 상세의 WebView를 앱 화면으로 교체. 치과앱 #376을 레퍼런스로 구조·제한 처리를 같게 맞춘다. 혼합·fallback 없음.
+- 앱에서 못 하는 액션(수정·리메이크 요청·틀니 다음 단계·임시 주문 삭제)은 치과앱처럼 안내창 없이 버튼 숨김. 임시 리메이크 생성 안 함.
+- 팝업·모달은 모두 앱 자체 구현. 주문 상세에서 덴트링크 웹을 여는 곳 0.
+- 미리보기 모달·파일 뷰어(exocad HTML·외부 링크 WebView 포함)·디자인 컨펌 화면·링크톡 FAB·downloadFiles는 기공소앱 기존 공용 기능 — 호출만, 변경 없음(작업 범위 아님).
+
+**범위**
+- 새로 만듦: 진입(조회·1018 접근 불가·실패 시 토스트 후 뒤로·딥링크/푸시), 헤더(배지·주문번호·환자·치과·의사 변경·담당자/책임자·상태), 상태 변경 7종(접수·보류·보류 해제(revisions)·승인 요청/업로드/CAD·승인 회수·제작·완료), 취소, 배송(일정·출고 조회·운송장(FedEx 외부 브라우저)·이전 배송·출고일 변경), 본문(제품 요약·덴처 단계 표시·의사 정보·선호사항·리메이크 이력·CAD·승인 배너), 하단 5개(파일·추가금·메모·타임라인·추가 정보), 권한·노출 조건 전부(Jest), Amplitude(웹과 같은 이름 1회, productType "Web", 애매한 것은 백로그).
+- 숨김: 수정·리메이크 요청·틀니 다음 단계·임시 주문 삭제.
+- 원래 안 되던 것: 출력·밀링 의뢰·웹 사이드바·링크톡 템플릿에서 상태 변경 바로 열기.
+- 보류: 피드백(API 없음, BE Leo).
+- 집계: Parity 52행 중 42 네이티브(In 39·Adapt 3), Drop 9, Defer 1.
+- 범위 밖: 주문하기·주문 수정(기공소앱엔 주문 화면 없음), 보류 Review Order(DL-17535), 대시보드(DL-17719), 헬프센터·결제 등 주문 상세 밖 WebView.
+
+**치과앱에서 가져올 것**: 미지원 숨김 방식, 403(fetcher 수정 없음, 특정 코드만 접근 불가), Amplitude(RootNavigator 제외 유지+화면 1회), 타임라인 변환 parseOrderDetailTimelineDescription(orderDetailTimeline.ts), 미리보기 대상 isOrderDetailPreviewableFile(orderDetailFile.ts: 이미지·동영상·html·pdf·ply·stl, iOS webm·obj·glb 다운로드), 바텀시트·배송 추적·선호사항·케이스 주문 구현 방식.
+**치과앱과 다른 것**: 화면 기준은 새 시안, 상태 변경 7종+업로드(최대 작업), 하단 5개, 담당자·출고일 변경, 틀니 다음 단계 숨김, 피드백 보류, 접근 불가 코드 1018.
+
+**구현 메모**: 웹 노출 조건 shared/ui/.../useOrderDetailTitleButtons.ts, 상태 전환 mutation lab/src/lib/OrderDetailForm/useOrderDetailForm.ts, 페이지 lab/src/pages/orders/[order_id]/index.tsx, 컴포넌트 lab/src/components/OrderDetail/. 앱 서비스는 주문 조회·파일·승인 조회·링크톡·유저뿐 → 나머지 서비스/쿼리 신규(Api.ts 생성 그대로). 앱 fetcher.ts:169-187은 403(1018·2005·2004 외) 로그아웃 → 노출 조건 가드 후 호출, DEV 확인 필요. 날짜는 user.countryCode. 일괄 다운로드는 기존 downloadFiles(). 기존 테스트 OrderDetailScreen.test.tsx·deepLink.test.ts 갱신. 새 i18n(ko/en·textRegistry). 새 네이티브 모듈 없음 → CodePush.
+
+**진행 순서(목표 개발 4~5일 + 웹 정리 0.5~1일)**: 1 서비스·쿼리·노출 조건 Jest·골격·딥링크(시안 무관) → 2 상태 변경 시트(최고 위험) → 3 출고일·추가금·의사/담당자·취소·배송 → 4 표시 섹션·하단 5개·번역 → 5 정리, 사용자용 확인 체크리스트 전달(QA는 사용자 직접).
+
+**남은 것(작업을 막지 않음)**: Q1 시안 공백·Q8 치식도 생략(Mimi), Q4 productType(기본 "Web"). 403 로그아웃 여부는 구현 때 DEV 확인. 디자이너 요구·배포/QA 논의는 사용자가 불필요하다고 함.
+**위험**: 시안 1장·마감 12/21, 이후 웹 변경 시 앱 별도 반영, 웹 DL-17717 선배포 시 기존 앱 WebView에 새 웹이 좁게 보임, 하위 API 403 로그아웃.
+**범위 밖 관찰**: 치과 네이티브 주문 상세는 RootNavigator 제외 상태에서 orderdetail_view를 안 보내 조회 이벤트가 빠진 것으로 보임 → 사용자에게 알림 완료.
+
+**재개 절차**
+1. ~/.claude·codex-personal-context pull, 이 블록과 Claude 메모리 project_dl17717_lab_order_detail.md 확인.
+2. 앱 워크트리 git status(docs/ untracked 유지 확인)·origin/main 변화, 웹 feat/DL-17717과 치과 release/v2.2.6 이후 변경 여부 확인 → 바뀌었으면 order-detail.md 근거 줄 갱신.
+3. 시안 상태 확인(사용자 전달 기준), Parity 행 Draft → Approved 전환(사용자 결정 반영), Jira DL-17718을 작업 중으로 이동.
+4. 1단계부터 착수, 주요 단계마다 짧게 보고. 커밋·push·PR은 명시 지시 때만.
+
+## 2026-12-08 · DL-17718 플래닝 중간 기록(통합 전)
 
 **위치**: 워크트리 /Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718, 브랜치 feat/DL-17718 (origin/main@7e58ef9, upstream 없음). 원본 dentlink-lab-app(release/v1.1.0)은 건드리지 않는다. 웹 기준은 /Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client feat/DL-17717@47e467915.
 **정본 문서**: 워크트리 docs/migration/README.md(운영 규칙), _TEMPLATE.md, order-detail.md(Parity 대조표 LOD-001~091, 전 행 Draft, 웹 근거 path:line·API Api.ts 줄·이벤트·브릿지 대체·결정·Q1~Q10·웹 정리 후보). 제품 repo 미커밋(docs/ untracked). 재개 시 order-detail.md부터 읽는다.
