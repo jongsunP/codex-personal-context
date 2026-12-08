@@ -1,5 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-08 · 18:24 KST 답글까지 웹 댓글 재확인
+
+제품 브랜치는 `feat/DL-17717@47e467915`다. 이번 요청은 확인 단계다.
+
+- 연관 피드백의 최종 기준이 주문 수와 무관한 최근 피드백 5건으로 바뀌었다. 웹은 현재 최근 3개 주문의 의견을 모두 표시한다. [정책 답글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-33922#2038414212)
+- 배송 달력 새 시안은 일정 날짜 숫자 뒤에 색 원을 채운다. 현재 웹은 날짜 아래 색 점을 최대 두 개 표시한다. 월 이동과 선택값 미저장은 지원한다. 날짜 버튼에는 포커스·호버와 인접 월 날짜 클릭 시 월 이동이 남는다. 새 읽기 전용 표현은 DLOS에서 구현 가능하다. [디자이너 문의와 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=971-29439#2038330753)
+- 알림 설정의 ‘주문’에 ‘치과 피드백’이 추가됐다. 구성원별 기본 켜짐, 끄면 푸시·인박스 미발송, 주문 상세 피드백 표시는 유지한다. 알림센터는 서버가 내려준 카테고리를 표시하므로 설정 응답·저장과 발송 계약을 별도로 확인한다. [알림 설정](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-35033#2038391835)
+- 책임자·담당자 변경 정책은 Mimi와 Mina가 논의를 제안했다. 댓글에는 결정된 변경 규칙이 없다. [논의](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=717-15779#2038124418)
+
 ## 현재 상태 · DL-17718 재개 요약 (2026-12-08 기준, 구현 전)
 
 **위치**: 워크트리 /Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718, 브랜치 feat/DL-17718 (origin/main@7e58ef9, upstream 없음). 원본 dentlink-lab-app(release/v1.1.0)은 건드리지 않는다. 웹 기준은 /Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client feat/DL-17717@47e467915.
