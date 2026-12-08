@@ -6,6 +6,8 @@
 
 [Draft PR #5037](https://github.com/Innvoaid/dentlink-client/pull/5037)은 원본에서 master로 열었으며 [CodeRabbit 전체 리뷰](https://github.com/Innvoaid/dentlink-client/pull/5037#issuecomment-7502766444)를 요청했다. Jira 하위 카드는 Ready for Deploy. 이번 변경은 원본에만 푸시했고, 마지막 사용자 확인 어드민 스테이징 배포는 12월 4일 PR #5021이다. 운영 배포는 보류 중이다.
 
+2026-12-08 CodeRabbit 리뷰 후속. PR #5037의 지적 6건을 원본 feature/DL-16387@1ef6f78ee에 반영하고 푸시했다. 배송 조회 페이지 종료 조건, 배송 필터 포커스, 픽업 주말 날짜·전화번호 검증, 세 폼 제출 오류 초기화 및 DLOS 달력 Escape를 보완했다. DateField 18개, 세 환경의 모의 폼·페이지 조회 15개 및 필터 포커스 1개 통과. 세 서비스 타입 검사와 푸시 훅 통과, 린트 경고만 있음. 리뷰 댓글 6개에 답변·해결 후 미해결 0건 확인. master 대상 Draft 및 운영 보류 유지. 다음 단계는 사용자 검토 또는 별도 배포 요청이다.
+
 ## 이전 체크포인트 — 2026-12-04 LBX 픽업 DLOS 적용 및 어드민 스테이징 배포 완료
 
 원본 `feature/DL-16387@0b8405672`에 최신 `origin/master@63be5b99e`를 병합하고 푸시했다. 배송 목록의 표와 LBX Baby·Mother 모달은 기존부터 DLOS를 사용한다. 픽업 모달에 남아 있던 기공소용 날짜·시간, 위치, 연락처, 이메일 입력을 어드민 DLOS로 교체했다. 기공소 공용 UI에는 최종 변경이 없다.
