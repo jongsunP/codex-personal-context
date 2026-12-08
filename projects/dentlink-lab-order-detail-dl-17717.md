@@ -44,7 +44,7 @@
 **정본 문서**: 워크트리 docs/migration/README.md(운영 규칙), _TEMPLATE.md, order-detail.md(Parity 대조표 LOD-001~091, 전 행 Draft, 웹 근거 path:line·API Api.ts 줄·이벤트·브릿지 대체·결정·Q1~Q10·웹 정리 후보). 제품 repo 미커밋(docs/ untracked). 재개 시 order-detail.md부터 읽는다.
 
 **범위(사용자 확정)**
-- 핵심 원칙(12/8): WebView가 하던 역할만 그대로 앱으로 옮긴다. 되던 것은 되게, 안 되던 것(모바일 미지원 안내)은 안 되게. 단 안내창 포함 모든 팝업·모달은 웹 화면을 열지 않고 앱 자체 구현(디자인시스템 Modal, 웹 문구를 앱 i18n ko/en·textRegistry에 추가 — 앱엔 미지원 문구 없음). 수정 버튼은 노출 조건 그대로 + 앱 미지원 Modal.
+- WebView 사용 기준(12/8 사용자): 주문 상세에서 대체 가능한 곳은 모두 앱 구현, 정말 대체할 수 없는 곳만 WebView 유지. 해당: exocad 3D 디자인 HTML 파일 보기(DesignConfirmFileListItem file:// WebView), AUTO 디자인 승인 외부 링크(approval.url, MediaPreviewModal) — 기존 컴포넌트 재사용, 외부 링크도 앱 안 WebView 유지. 덴트링크 웹 WebView는 주문 상세에 0. 이미지·PDF·동영상은 이미 네이티브. (Eximbay 등 주문 상세 밖은 논외)\n- 핵심 원칙(12/8): WebView가 하던 역할만 그대로 앱으로 옮긴다. 되던 것은 되게, 안 되던 것(모바일 미지원 안내)은 안 되게. 단 안내창 포함 모든 팝업·모달은 웹 화면을 열지 않고 앱 자체 구현(디자인시스템 Modal, 웹 문구를 앱 i18n ko/en·textRegistry에 추가 — 앱엔 미지원 문구 없음). 수정 버튼은 노출 조건 그대로 + 앱 미지원 Modal.
 - 목표: WebView로 보이던 기공소 주문 상세 페이지(웹 주문 상세 한 장)를 앱 자체 화면으로 교체. 혼합·fallback 없음. 이후 주문 상세에서 WebView 안 씀.
 - 표시뿐 아니라 그 페이지 안의 실제 액션 전부(상태 변경 7종, 취소, 임시 삭제, 의사·담당자, 출고일, 파일, 추가금, 메모, 타임라인, 추가 정보, 승인·CAD, 배송 조회) 개발. 권한·노출 조건 전부 이식.
 - 원래 모바일 미지원(주문 수정·리메이크 작성 안내, 틀니·ISV 팝업)은 그대로 유지. 주문하기·주문 수정은 범위 아님(기공소앱엔 네이티브 OrderScreen 없음, 치과앱만 있음). 보류 Review Order는 DL-17535(웹 #5012·치과앱 #375) 별도.
