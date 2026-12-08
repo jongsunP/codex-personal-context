@@ -1,5 +1,11 @@
 # Dentlink Frontend Coordination
 
+## 2026-12-08 DL-17718 기공소앱 주문 상세 플래닝 인계 (사무실 Claude 메인)
+
+- 사용자 결정: DL-17321 중 기공소앱 DL-17718만 따로 플래닝부터 한다. 웹 DL-17717은 다른 에이전트가 진행했고 API를 기다리는 중이다. 앱 디자인은 일부 초안이다([Figma 109:13089](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=109-13089), 수정될 수 있음).
+- 메인이 전용 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718`(Git 최상위, `feat/DL-17718` ← `origin/main@7e58ef9`, upstream 없음, 로컬 env 복사)를 만들었다. Claude 작업 세션 `local_3f20a341-493d-4f8c-9d37-6e97f79d35e2`("DL-17718 기공소앱 주문 상세 개편 (작업 세션)", opus-5-5/high, top-level 분리)에 넘겼다.
+- 범위: 파악과 플래닝만 한다. 확정 / 초안 / 대기를 나누고, 웹 기록과 API·정책을 대조한다. 구현은 사용자 지시 후에 한다. 보고는 그 세션에서 직접 하고, 메인은 추적하지 않는다.
+
 ## 2026-12-07 작업 폴더 정리
 
 - DL-17588·DL-17594·DL-17674·DL-17713·DL-17727 채팅 5개를 보관하고, 전용 웹·치과앱 워크트리 6개와 로컬 작업 브랜치 8개를 정리했다. 치과앱 `release/v2.2.6`은 원격보다 두 커밋 뒤이고 고유 커밋이 없어 로컬 참조만 정리했다. 원격 릴리즈는 유지하며 CodePush는 사용자가 진행한다.
