@@ -1,6 +1,12 @@
 # Dentlink Admin LBX — DL-16279 / DL-16387
 
-## 현재 체크포인트 — 2026-12-04 LBX 픽업 DLOS 적용 및 어드민 스테이징 배포 완료
+## 현재 체크포인트 — 2026-12-08 운영 기공소 고정 및 master 대상 Draft PR
+
+원본 `feature/DL-16387@798cc800a`에 `origin/master@d55ad8dd4`를 병합했다. 배송 필터 충돌은 기공사 검색과 LBX 스위치의 편집 값이 모두 유지되도록 해결했다. [DL-17121](https://innovaid.atlassian.net/browse/DL-17121)에 따라 운영에서 Baby·픽업의 IDS (129) 선택을 잠그고 표시·조회·제출에 같은 고정값을 사용한다. 개발·스테이징에서는 선택한 기공소 ID를 사용한다. 세 환경 × 두 폼의 모의 API 검사, Clinic·Lab·Admin 타입 검사, push 훅과 E2E 정적 가드를 통과했다.
+
+[Draft PR #5037](https://github.com/Innvoaid/dentlink-client/pull/5037)은 원본에서 master로 열었으며 [CodeRabbit 전체 리뷰](https://github.com/Innvoaid/dentlink-client/pull/5037#issuecomment-7502766444)를 요청했다. Jira 하위 카드는 Ready for Deploy. 이번 변경은 원본에만 푸시했고, 마지막 사용자 확인 어드민 스테이징 배포는 12월 4일 PR #5021이다. 운영 배포는 보류 중이다.
+
+## 이전 체크포인트 — 2026-12-04 LBX 픽업 DLOS 적용 및 어드민 스테이징 배포 완료
 
 원본 `feature/DL-16387@0b8405672`에 최신 `origin/master@63be5b99e`를 병합하고 푸시했다. 배송 목록의 표와 LBX Baby·Mother 모달은 기존부터 DLOS를 사용한다. 픽업 모달에 남아 있던 기공소용 날짜·시간, 위치, 연락처, 이메일 입력을 어드민 DLOS로 교체했다. 기공소 공용 UI에는 최종 변경이 없다.
 
