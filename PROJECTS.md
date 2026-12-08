@@ -23,7 +23,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 관리자 VOC 등록 · DL-17765
 
-- 주문 탐색·문항·등록 API를 원본 Draft PR #5030에 연결했다. Jira는 Ready for Deploy이며 다음 확인은 DEV 반영 후 완료 주문 등록과 첨부 열람이다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
+- 원본 Draft PR #5030과 같은 작업 브랜치로 DEV 배포 PR #5039를 준비했다. 사용자 병합 후 완료 주문 등록과 첨부 열람을 확인한다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 

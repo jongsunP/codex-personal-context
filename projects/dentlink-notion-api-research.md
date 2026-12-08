@@ -1,5 +1,10 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-08 Admin DEV 배포 PR 준비
+
+- 기존 작업 브랜치 `feat/DL-17765`의 `248ffb95f`에서 `develop` 대상 [배포 PR #5039](https://github.com/Innvoaid/dentlink-client/pull/5039)를 열었다. 기준 `d55ad8dd4`와 충돌이 없고 GitHub 변경 파일 21개 중 18개가 Admin DEV 워크플로의 `admin/**` 조건을 충족했다. [master 원본 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)은 같은 커밋으로 유지했다.
+- 사용자 병합 대기. 배포 후 실제 완료 주문에서 피드백 등록과 첨부 열람을 확인한다. [Jira 배포 준비 기록](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45534)
+
 ## 2026-12-08 CodeRabbit 리뷰 3건 처리
 
 - 원본 Draft PR의 `248ffb95f`에 노션 페이지·이미지 조회 시 ORDER 조회·생성 권한을 모두 확인하는 변경을 반영했다. 주문 응답의 이력 필드가 누락되면 기존 주문별 피드백 API를 조회하고, 명시적인 빈 배열은 빈 이력으로 표시한다. [PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)
