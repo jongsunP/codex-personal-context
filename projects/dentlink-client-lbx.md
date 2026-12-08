@@ -1,6 +1,12 @@
 # Dentlink Admin LBX — DL-16279 / DL-16387
 
-## 현재 체크포인트 — 2026-12-08 어드민 1.96.1 병합 및 배포 완료
+## 현재 체크포인트 — 2026-12-08 LBX Mother 번호 무한 스크롤 후속 PR
+
+개발 Swagger와 [백엔드 PR #2808](https://github.com/Innvoaid/dentlink-backend/pull/2808)에서 Mother 번호 목록의 0 기반 page, size 기본 10, totalElements를 확인했다. 어드민 LBX Baby·Mother 생성 모달은 각 상태 필터를 유지하고 기존 환자 선택에서 쓰는 공용 useIntersectionObserver로 열린 메뉴의 마지막 번호가 보일 때 다음 페이지를 가져온다. 다음 페이지 실패 시 이미 조회한 번호 선택과 재시도가 가능하다. 사용자는 이번 페이지네이션에 기존 무한 스크롤 패턴을 명시했다.
+
+원본 feature/DL-16387에 dde229207로 푸시했다. #5037이 스쿼시 병합되어 동일 워크트리에서 릴리즈 기준 전달 브랜치 feat/DL-16387-mother-pagination@79c9b1de5를 사용했다. [Draft PR #5043](https://github.com/Innvoaid/dentlink-client/pull/5043) → release/v1.96.1, 이번 변경 6개 파일만 포함한다. 개발·운영 설정별 모의 검사 각 21건, Chromium 컴포넌트의 실제 스크롤로 10→20→23개 누적 및 마지막 번호 선택, 타입·푸시 검사 통과. 웹 E2E 영향 없음. 실제 서버 생성·수정 요청 없이 검증했다. 다음 단계는 PR 리뷰·병합이며 이번 후속 변경은 미배포다.
+
+## 이전 체크포인트 — 2026-12-08 어드민 1.96.1 병합 및 배포 완료
 
 [PR #5037](https://github.com/Innvoaid/dentlink-client/pull/5037)이 12월 8일 11:54 KST에 release/v1.96.1로 병합됐다. GitHub의 병합 커밋 74efd2d7b와 동일한 원격 릴리즈 HEAD를 확인했다. 어드민 1.96.1 배포 완료는 사용자가 확인했다. 원본 feature/DL-16387은 로컬·원격 모두 aacc8c302이며 기존 워크트리는 깨끗하다. 후속 작업은 사용자가 문제를 알려주면 이 원본과 병합 커밋을 기준으로 재개한다.
 
