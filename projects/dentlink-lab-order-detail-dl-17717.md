@@ -15,6 +15,7 @@
 **정본 문서**: 워크트리 docs/migration/README.md(운영 규칙), _TEMPLATE.md, order-detail.md(Parity 대조표 LOD-001~091, 전 행 Draft, 웹 근거 path:line·API Api.ts 줄·이벤트·브릿지 대체·결정·Q1~Q10·웹 정리 후보). 제품 repo 미커밋(docs/ untracked). 재개 시 order-detail.md부터 읽는다.
 
 **범위(사용자 확정)**
+- 핵심 원칙(12/8): WebView가 하던 역할만 그대로 앱으로 옮긴다. 되던 것은 되게, 안 되던 것(모바일 미지원 안내)은 안 되게. 단 안내창 포함 모든 팝업·모달은 웹 화면을 열지 않고 앱 자체 구현(디자인시스템 Modal, 웹 문구를 앱 i18n ko/en·textRegistry에 추가 — 앱엔 미지원 문구 없음). 수정 버튼은 노출 조건 그대로 + 앱 미지원 Modal.
 - 목표: WebView로 보이던 기공소 주문 상세 페이지(웹 주문 상세 한 장)를 앱 자체 화면으로 교체. 혼합·fallback 없음. 이후 주문 상세에서 WebView 안 씀.
 - 표시뿐 아니라 그 페이지 안의 실제 액션 전부(상태 변경 7종, 취소, 임시 삭제, 의사·담당자, 출고일, 파일, 추가금, 메모, 타임라인, 추가 정보, 승인·CAD, 배송 조회) 개발. 권한·노출 조건 전부 이식.
 - 원래 모바일 미지원(주문 수정·리메이크 작성 안내, 틀니·ISV 팝업)은 그대로 유지. 주문하기·주문 수정은 범위 아님(기공소앱엔 네이티브 OrderScreen 없음, 치과앱만 있음). 보류 Review Order는 DL-17535(웹 #5012·치과앱 #375) 별도.
@@ -26,7 +27,7 @@
 
 **열린 질문 결론(사용자 승인)**
 - Q2 403: 기공소앱 fetcher.ts:169-187은 403(1018·2005·2004 외) 시 로그아웃. fetcher 수정 없이 노출 조건 가드 후에만 하위 API 호출. DEV에서 로그아웃 API 나오면 예외 코드 추가는 별도 승인.
-- Q3 리메이크 요청: 안내만, 임시 리메이크 생성 안 함(웹은 useRemakeSelectCreate.tsx:108-124에서 생성). remake_click 백로그.
+- Q3 리메이크 요청: 앱 미지원 Modal만, 임시 리메이크 생성 안 함(웹은 useRemakeSelectCreate.tsx:108-124에서 생성하지만 그건 앱이 더 이상 열지 않는 웹 작성 페이지로 가기 위한 단계). 사용자 "안내창은 앱에서 만드는 게 맞다"로 유지 해석. remake_click 백로그.
 - Q5 일괄 다운로드: 앱 기존 downloadFiles()(DentlinkWebView.tsx:695와 같은 함수).
 - Q6 링크톡 템플릿: 앱 링크톡은 이미 네이티브(MessageTemplate.tsx:250, 294), 화면 이름 OrderDetailScreen 유지로 자동 연결. 상태 변경 창 바로 열기 안 넣음(LOD-037 Drop).
 - Q7 날짜: 기공소앱 기존 user.countryCode 방식.
