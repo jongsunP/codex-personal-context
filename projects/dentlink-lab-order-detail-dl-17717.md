@@ -45,7 +45,7 @@
 - Q10: 웹 #5012는 clinic/ 4파일뿐 → 겹침 없음. 기공소 보류 해제 = revisions(PENDING_ORDER→IN_PROGRESS).
 - 남은 질문: Q1 시안 없는 화면·Q8 치식도 생략 이유(Mimi), Q4 Amplitude productType(데이터팀, 기본안은 치과앱 값).
 
-**구현 메모**: 웹 상태 전환 mutation은 lab/src/lib/OrderDetailForm/useOrderDetailForm.ts, 노출 조건은 shared/ui/.../useOrderDetailTitleButtons.ts. 앱 서비스는 주문 조회·파일·승인 조회·링크톡·유저뿐이라 나머지 서비스/쿼리 신규(Api.ts는 생성 그대로). RootNavigator.tsx:187-200의 주문 상세 조회 이벤트 제외 복원. 기존 테스트 2개(OrderDetailScreen.test.tsx, deepLink.test.ts) 갱신. 네이티브 모듈 없음 예상 → CodePush. 치과앱 #376(src/features/orderDetail 32파일)과 docs/migration을 참고.
+**구현 메모**: 주문 상세에서 남는 WebView 연관: 결제 정책 이동은 기공소에서 실행 안 되던 코드(웹 예상 비용 패널이 serviceType !== LAB일 때만)라 대체 없음, MediaPreviewModal은 AUTO 디자인 승인 미리보기(LOD-022)에 그대로 사용(렌더러라 유지). 앱 전체 WebView 제외가 최종 목표지만 이번 작업은 주문 상세만 — 남는 것은 헬프센터·결제수단(바꿀 수 있음), Eximbay 등록창·로컬 정책 HTML·파일 미리보기(남음). 웹 상태 전환 mutation은 lab/src/lib/OrderDetailForm/useOrderDetailForm.ts, 노출 조건은 shared/ui/.../useOrderDetailTitleButtons.ts. 앱 서비스는 주문 조회·파일·승인 조회·링크톡·유저뿐이라 나머지 서비스/쿼리 신규(Api.ts는 생성 그대로). RootNavigator.tsx:187-200의 주문 상세 조회 이벤트 제외 복원. 기존 테스트 2개(OrderDetailScreen.test.tsx, deepLink.test.ts) 갱신. 네이티브 모듈 없음 예상 → CodePush. 치과앱 #376(src/features/orderDetail 32파일)과 docs/migration을 참고.
 
 **다음 단계**: 사용자 구현 지시 대기 → Draft 행 승인 → 시안 확인 → 서비스·쿼리·노출 조건 계층부터. 상세 경위는 아래 12월 8일 절.
 
