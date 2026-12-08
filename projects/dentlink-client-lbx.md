@@ -1,6 +1,12 @@
 # Dentlink Admin LBX — DL-16279 / DL-16387
 
-## 현재 체크포인트 — 2026-12-08 운영 기공소 고정 및 master 대상 Draft PR
+## 현재 체크포인트 — 2026-12-08 release/v1.96.1 대상 검토
+
+[PR #5037](https://github.com/Innvoaid/dentlink-client/pull/5037)은 사용자 retarget 및 Ready for review 후 원본 feature/DL-16387@15a54f4c3 → release/v1.96.1이다. 사용자 선택으로 Admin만 1.96.1, Clinic·Lab은 1.95.0 유지. 공용 DLOS DateField 변경에 따른 lockstep 규칙으로 icons·DLDS·DLOS 버전만 0.1.12로 함께 갱신했다. 최종 GitHub verify 및 guard 통과, publish는 PR이라 skipped. 확인 당시 CodeRabbit 재검토 진행·리뷰 승인 대기. 병합·배포는 사용자 결정.
+
+사이드이펙트 검토: Admin·Lab의 DLOS 날짜 입력 사용처와 별도 DLDS 날짜 입력을 구분했다. 공용 DateField·Calendar·Dialog·ComboBox 51건, 어드민 날짜·시간 입력과 Lab 밀링센터 재료 입고 유효기간 셀을 포함한 실제 컴포넌트/모의 API 검사 8건을 각 환경에서 통과했다. 과거 로컬 합성 설정의 development 강제 덮어쓰기를 발견해 외부 검사 설정에서 제거하고 환경값을 대조한 뒤 개발·스테이징·운영을 각각 재검증했다. CRM 편집기 Escape 캡처는 기존 동작. 배포 화면 E2E는 수행하지 않았다.
+
+## 이전 체크포인트 — 2026-12-08 운영 기공소 고정 및 master 대상 Draft PR
 
 원본 `feature/DL-16387@798cc800a`에 `origin/master@d55ad8dd4`를 병합했다. 배송 필터 충돌은 기공사 검색과 LBX 스위치의 편집 값이 모두 유지되도록 해결했다. [DL-17121](https://innovaid.atlassian.net/browse/DL-17121)에 따라 운영에서 Baby·픽업의 IDS (129) 선택을 잠그고 표시·조회·제출에 같은 고정값을 사용한다. 개발·스테이징에서는 선택한 기공소 ID를 사용한다. 세 환경 × 두 폼의 모의 API 검사, Clinic·Lab·Admin 타입 검사, push 훅과 E2E 정적 가드를 통과했다.
 
