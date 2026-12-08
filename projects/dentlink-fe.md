@@ -9,7 +9,7 @@
 ## 2026-12-07 작업 폴더 정리
 
 - DL-17588·DL-17594·DL-17674·DL-17713·DL-17727 채팅 5개를 보관하고, 전용 웹·치과앱 워크트리 6개와 로컬 작업 브랜치 8개를 정리했다. 치과앱 `release/v2.2.6`은 원격보다 두 커밋 뒤이고 고유 커밋이 없어 로컬 참조만 정리했다. 원격 릴리즈는 유지하며 CodePush는 사용자가 진행한다.
-- 작업 폴더에는 메인과 DL-17321(웹 DL-17717·기공소앱 DL-17718), DL-17765, DL-17535를 유지한다. 일반 폴더의 LBX는 별도로 유지한다. DL-17594는 `READY FOR QA`이고 나머지 정리 대상 네 건은 Jira 완료였다.
+- 작업 폴더에는 메인과 DL-17321(웹 DL-17717·기공소앱 DL-17718), DL-17765, DL-17535를 유지한다. 일반 폴더의 LBX는 당시 별도로 유지했으며, 12월 8일 상용 배포 후 사용자 요청으로 마감했다. DL-17594는 `READY FOR QA`이고 나머지 정리 대상 네 건은 Jira 완료였다.
 
 ## 현재 Codex 프로젝트 배정 · 2026-11-30
 
@@ -46,7 +46,7 @@ Notion API로 기존 페이지를 조회하는 FE 사전조사를 작업 폴더�
 - **웹:** release/v1.95.0의 `1faf06ff`에서 clinic·clinic-ohio·lab·admin 운영 태그를 생성했다. 기공소·어드민 배포 성공. 18:43 KST에 치과 웹은 빌드 성공, 서울·오하이오 배포 진행 중이었다. 이후 사용자가 웹·양앱 상용 배포와 로컬 정리 완료를 최종 확인했다. [치과](https://github.com/Innvoaid/dentlink-client/actions/runs/46390685108) · [기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/46390864388) · [어드민](https://github.com/Innvoaid/dentlink-client/actions/runs/46390952820)
 - **인계:** 웹 [PR #5001](https://github.com/Innvoaid/dentlink-client/pull/5001)은 release/v1.95.0 → master 충돌로 미병합이다. 사용자가 담당자에게 확인을 맡겼다. 운영 태그 배포는 독립적으로 진행되며 메인세션은 추가 요청까지 대기한다.
 - **로컬:** 아래 기존 정리를 확인하고, 검사 결과가 기록된 치과앱 릴리즈 테스트 임시 폴더와 빈 병원 전환 조사 폴더를 제거했다. 9/7 웹 Playwright 실행 보고서(약 39 MB)는 휴지통으로 옮겼다. 제품 checkout은 clean, 로컬 env는 파일 존재·ignore만 확인했다. 개인 컨텍스트 정본은 Repository 바로 아래 main이다. 후속 요청으로 Orca가 11/27 만든 준비용 워크트리도 정리했다. 이 Mac의 생성 프로세스 종료, 열린 파일 없음, 미커밋·미추적·ignored 파일 없음, HEAD의 원격 main 포함을 확인한 뒤 잠금을 풀고 Git으로 제거했다. 개인 컨텍스트의 등록된 작업본은 Repository 바로 아래 main 하나다.
-- **재개:** 완료된 FE 건은 새 QA나 변경 요청이 오면 상세 기록에서 재개한다. [미완료 업무 목록](work-todo-checkpoint.md)과 [LBX 스테이징 상태](dentlink-client-lbx.md)를 따른다. 설치 앱의 ‘작업 폴더’와 ‘일반 폴더’는 앱 도구에 로컬 프로젝트로 등록돼 있다. ‘차량관리’는 이 Mac의 사용자 지정 섹션 설정에서 확인했다. [OpenAI 용어와 확인 범위](../SESSION_WORKFLOW.md#openai-대화프로젝트사이드바-용어)
+- **재개:** 완료된 FE 건은 새 QA나 변경 요청이 오면 상세 기록에서 재개한다. [미완료 업무 목록](work-todo-checkpoint.md)과 [LBX 최종 배포 기록](dentlink-client-lbx.md)를 따른다. 설치 앱의 ‘작업 폴더’와 ‘일반 폴더’는 앱 도구에 로컬 프로젝트로 등록돼 있다. ‘차량관리’는 이 Mac의 사용자 지정 섹션 설정에서 확인했다. [OpenAI 용어와 확인 범위](../SESSION_WORKFLOW.md#openai-대화프로젝트사이드바-용어)
 
 ## 11/30 FE 작업 종료 건 재개 기준
 

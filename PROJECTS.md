@@ -201,13 +201,10 @@ For detailed current state, read:
 - 승인된 피드백 UI 4곳 정리의 완료 이력이다. 미착수 조사로 되돌리지 않는다.
 - [projects/dentlink-client-ui-requirements-audit.md](projects/dentlink-client-ui-requirements-audit.md)
 
-### Dentlink Admin LBX — DL-16279 / DL-16387
+### Dentlink Admin LBX — DL-16279 / DL-16387 · 완료
 
-- 기존 배송 목록·상세 확장, LBX Baby/Mother 생성 및 픽업 생성.
-- **유지 목적:** 원본은 최신 master 코드를 따라가면서 LBX 작업 코드를 살린다. 기능 수정은 먼저 원본에 반영·push하고, 원본 기반 별도 전달 브랜치로 develop/stage에 테스트용 반영한다. 운영 홀드로 release에서는 제외하며 원본에 다른 환경 기능을 역병합하지 않는다.
-- 원본·전달본·개발 배포·정리의 최신 상태와 복구 근거는 정본에만 기록한다.
-- 실제 업무 API·화면 QA와 운영 릴리스는 별도이며, 테스트 중 실제 생성·수정 요청 금지는 유지한다.
-- [projects/dentlink-client-lbx.md](projects/dentlink-client-lbx.md)
+- release/v1.96.1에 LBX 배송·픽업과 Mother 번호 무한 스크롤을 반영했다. 개발·스테이징·상용 배포 완료는 사용자가 확인했다.
+- 전용 로컬 작업 공간 정리 완료. 후속 건은 메인 채팅에서 [LBX 최종 기록](projects/dentlink-client-lbx.md)을 참고해 새로 시작한다.
 
 ### Dentlink Office App
 
