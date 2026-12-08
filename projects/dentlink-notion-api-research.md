@@ -1,5 +1,12 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-08 관리자 VOC 서버 API 연결
+
+- 백엔드가 DEV에 제공한 주문 탐색·주문별 문항 조회·피드백 등록 API를 연결했다. `feat/DL-17765`의 `c01e5d9fd`, `495f10c0c`를 master 대상 원본 Draft PR에 반영했다. 기존 DEV 배포는 12월 7일 목업 버전이다. [백엔드 안내](https://innovaid.atlassian.net/browse/DL-17290?focusedCommentId=45530) · [원본 PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)
+- 주문번호가 우선이며 응답에서 정확히 일치할 때만 자동 선택한다. 의사명은 공백 제외 3글자 이상으로 검색하고 직접 선택한다. 선택한 주문의 이전 피드백을 표시하고 서버 문항으로 평가·키워드·내용·파일 답변을 구성한다. 등록 권한은 ORDER CREATE이고 등록 본문에는 `answers`를 전송한다. 작성자와 템플릿 버전은 서버가 결정한다.
+- 실제 폼과 모의 응답으로 노션 매핑, 이름·번호 검색과 빈 결과, 문항 재조회, 중복 제출 방지, 실패 후 재시도, 주문 변경 시 파일 ID 갱신을 검증했다. 성공하거나 저장 여부가 불확실한 요청의 첨부를 보존하고 버린 초안의 파일을 정리한다. Clinic·Lab·Admin 타입, 변경 파일 린트, DLOS 검사를 통과했다. E2E 가드는 기존 요청대로 생략했다.
+- 다음 확인은 이 PR의 FE로 주문 조회·생성 권한이 있는 계정에서 DEV의 등록 가능한 완료 주문을 골라 등록한 뒤 목록·상세와 첨부 열람을 확인하는 것이다. 실제 DEV 주문 등록과 첨부 열람은 미검증이다. Jira는 Ready for Deploy로 전환했다. [작업 댓글](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45532) [로컬 빈 폼](http://localhost:3002/feedbacks/create) · [노션 예시](http://localhost:3002/feedbacks/create?notionPageId=422ce072e82f815aa214ce26b7a513a3)
+
 ## 2026-12-07 VOC 생성 폼 정리 · 원본 PR 반영
 
 - `feat/DL-17765`의 `f2e9cc624`를 [master 대상 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)에 푸시했다. 개발 서버용 `develop`은 이전 배포 커밋 `b0301a916`이다.
