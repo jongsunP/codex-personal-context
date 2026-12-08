@@ -23,7 +23,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 관리자 VOC 등록 · DL-17765
 
-- DEV PR #5039 병합 후, 요청에 따라 노션 데이터 소스 제한을 로컬에서 해제하고 검증했다. 원본 Draft PR #5030은 직전 커밋이다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
+- 원본 Draft PR #5030에 VOC 키워드 매핑과 주문 재조회 선택 유지, 공용 패키지 버전 변경을 반영했다. 미해결 리뷰 0건이며 후속 수정은 원본에만 있다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
