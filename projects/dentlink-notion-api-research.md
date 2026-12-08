@@ -1,5 +1,10 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-08 develop 병합 및 Admin DEV 배포 시작
+
+- [개발 서버 PR #5039](https://github.com/Innvoaid/dentlink-client/pull/5039)가 12:00:57 KST에 `develop`에 병합됐다. 병합 커밋 `7eaa73f3e`의 [Admin DEV 배포](https://github.com/Innvoaid/dentlink-client/actions/runs/47975420643)가 12:00:59에 시작됐으며 확인 시점에 진행 중이었다. 먼저 병합된 LBX #5040과 VOC 변경은 함께 유지된다.
+- [원본 PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)은 `feat/DL-17765`의 `248ffb95f`에서 `master` 대상 Draft로 열려 있다. 사용자가 배포 후 문제를 알려주면 같은 작업 브랜치에서 재개한다. 실제 완료 주문 등록과 첨부 열람 결과는 사용자 확인 대기다.
+
 ## 2026-12-08 Admin DEV 배포 PR 준비
 
 - 기존 작업 브랜치 `feat/DL-17765`의 `248ffb95f`에서 `develop` 대상 [배포 PR #5039](https://github.com/Innvoaid/dentlink-client/pull/5039)를 열었다. 기준 `d55ad8dd4`와 충돌이 없고 GitHub 변경 파일 21개 중 18개가 Admin DEV 워크플로의 `admin/**` 조건을 충족했다. [master 원본 Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030)은 같은 커밋으로 유지했다.
