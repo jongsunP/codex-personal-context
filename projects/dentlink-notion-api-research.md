@@ -1,5 +1,11 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-08 VOC 노션 데이터 소스 제한 해제 · 로컬 수정
+
+- 사용자 결정에 따라 VOC 가져오기는 페이지 ID와 노션 연동의 읽기 범위를 기준으로 한다. 데이터베이스 이름·위치·ID가 바뀌어도 동일한 속성은 같은 방식으로 매핑한다. 주문 조회·생성 권한 검사와 본문 이미지 처리를 유지한다.
+- `feat/DL-17765` 워크트리의 `admin/src/pages/api/feedbacks/notion-page.ts`에서 고정 데이터 소스 ID 검사를 제거했다. 제품 수정은 로컬에 있으며 원본 PR과 기존 DEV 배포에는 아직 반영되지 않았다.
+- 모의 응답을 사용해 진입 URL에서 API 핸들러와 폼까지 확인했다. 기존·작업용 데이터 소스와 일반 페이지에서 가져오기, 속성 누락·타입 불일치, 이미지, 조회 실패 후 직접 작성, 권한 차단이 통과했다. Admin 타입과 변경 파일 린트 통과. DEV 배포 후 실제 작업용 페이지로 확인할 수 있다.
+
 ## 2026-12-08 develop 병합 및 Admin DEV 배포 시작
 
 - [개발 서버 PR #5039](https://github.com/Innvoaid/dentlink-client/pull/5039)가 12:00:57 KST에 `develop`에 병합됐다. 병합 커밋 `7eaa73f3e`의 [Admin DEV 배포](https://github.com/Innvoaid/dentlink-client/actions/runs/47975420643)가 12:00:59에 시작됐으며 확인 시점에 진행 중이었다. 먼저 병합된 LBX #5040과 VOC 변경은 함께 유지된다.

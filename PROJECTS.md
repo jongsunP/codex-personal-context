@@ -23,7 +23,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 관리자 VOC 등록 · DL-17765
 
-- DEV PR #5039 병합 및 Admin DEV 배포 시작을 확인했다. 원본 Draft PR #5030 유지. 배포 후 사용자 피드백 대기. [작업 체크포인트](projects/dentlink-notion-api-research.md)
+- DEV PR #5039 병합 후, 요청에 따라 노션 데이터 소스 제한을 로컬에서 해제하고 검증했다. 원본 Draft PR #5030은 직전 커밋이다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
