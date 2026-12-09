@@ -64,7 +64,7 @@
 **재개 시점**:
 - ① 기기 확인 완료(12/9). 남은 미확인 항목은 사용자 QA 또는 다음 지시 때.
 - ② 시안(DL-17788) 확정분이 오면 임시 UI를 교체한다.
-- ③ 커밋 지시가 오면 커밋한다.
+- ③ 커밋: 사용자 결정(12/9) — 시안이 나와 임시 UI를 교체한 뒤 커밋한다. 그 전에는 미커밋 유지.
 
 **결과(앱 워크트리 `src/features/orderDetail/`, 68파일, 약 1.37만 줄)**
 - 화면: `screens/OrderDetailScreen.tsx`. `AllScreens.ts`가 이 화면을 가리킨다. 기존 WebView 화면 `orderList/screens/OrderDetailScreen.tsx`와 그 테스트는 삭제했다(치과앱과 같음).
