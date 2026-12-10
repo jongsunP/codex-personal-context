@@ -1899,6 +1899,29 @@ summarize, "정리하자", or "마무리하자":
 10. Commit and push `codex-personal-context` so the history is remote-backed.
     Commit or push the shared project only when explicitly authorized.
 
+### Breakpoint ("브레이크포인트로 정리")
+
+User instruction, 2026-12-10 (DL-17718), confirmed as the format to keep: when
+the user asks to make the current point a "브레이크포인트", treat it as a
+resumable pause, not a release or PR step.
+
+1. First confirm no further FE work remains for the agreed scope: new design
+   comments, design changes since the last check (for Figma, a new-node scan
+   by ID plus comments; say that edits to existing nodes cannot be detected
+   that way), and final static checks/tests separating pre-existing failures.
+2. If that holds, commit and push the work branch (this request authorizes
+   commit and push of the task branch only; no PR, merge, deploy, or Jira
+   change unless asked). Verify local equals remote and the tree is clean.
+3. Show the user one summary with these headings: 확인한 것, 커밋·푸시, 된 것,
+   남은 것, 공유해야 할 정보(대상별: 디자이너·PM/QA·BE 등), 문제, 임의로 한
+   것(agent judgments, temporary test changes and their restoration), 아직
+   켜져 있는 것(Metro, simulators, emulators, which window to keep).
+4. Put the same breakpoint block in the project record's current state, update
+   `PROJECTS.md` and `MEMORY_CHANGELOG.md`, update agent memory, and push all
+   records so the breakpoint is remote-backed.
+5. When asked, add PR-target facts (base, divergence, conflicts, template
+   defaults) but leave the PR decision to the user.
+
 ### Post-Release Housekeeping
 
 User clarification, 2026-11-23: a requested post-release "대청소" prepares a
