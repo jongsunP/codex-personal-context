@@ -1,5 +1,10 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-10 1.97.0 릴리즈 PR
+
+- [릴리즈 Draft PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)을 기존 `feat/DL-17765`의 `975474f6b`에서 `release/v1.97.0`으로 열었다. 원본 비교 PR #5030은 닫혔고 DEV PR #5047은 병합됐다.
+- 충돌 없이 병합 가능하고 Admin 타입 및 릴리즈 기준 공용 패키지 버전 검사가 통과했다. 사용자 요청으로 E2E 가드는 생략했다. [Jira 기록](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45557). 다음 단계는 릴리즈 PR 병합이다.
+
 ## 2026-12-08 VOC 최종 수정 DEV PR 준비
 
 - [DEV Draft PR #5047](https://github.com/Innvoaid/dentlink-client/pull/5047)은 `develop` 대상이며 기존 배포 브랜치 `feat/DL-17765-develop`의 `9b67cf700`이다. 이전 DEV 배포 이후의 복수 키워드 자동 선택과 재조회 시 주문 선택 유지 수정만 담았다. 변경된 Admin 폼 3개 파일은 원본 #5030의 `975474f6b`와 동일하다.
