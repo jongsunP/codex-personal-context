@@ -23,7 +23,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 관리자 VOC 등록 · DL-17765
 
-- [DEV PR #5047](https://github.com/Innvoaid/dentlink-client/pull/5047) 병합 후 원본 작업 브랜치로 [1.97.0 릴리즈 PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)을 열었다. 릴리즈 병합 대기 중이다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
+- [1.97.0 릴리즈 PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)의 CodeRabbit 리뷰와 CI가 완료됐다. 사용자 머지·배포 대기 중이다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
