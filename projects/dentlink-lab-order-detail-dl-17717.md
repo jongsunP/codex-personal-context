@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-10 · 웹 푸시 완료와 튜토리얼 재개 지점
+
+- 웹 워크트리 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`의 `feat/DL-17717`에 두 커밋을 푸시했다. 주문 상세의 담당자·제작 일정·리메이크·타임라인·파일 표시를 [7da30f26d](https://github.com/Innvoaid/dentlink-client/commit/7da30f26d22c578a955d6843163b2dcb4727f946)에, 현재·연관 피드백 카드 분리와 읽음 표시를 [fd403bd53](https://github.com/Innvoaid/dentlink-client/commit/fd403bd5381e7b8a0e24cd9f512f86b5e8f8a532)에 저장했다. 로컬·원격 HEAD 일치, 미커밋 변경 없음. PR은 생성하지 않았다.
+- Lab 타입 검사와 관련 Jest 8개 스위트 36건 통과. 커밋·푸시 훅 통과, 전체 린트에 경고가 남았다. 피드백 화면은 이전에 목데이터 7종으로 검증했다. 서버 조회·직원별 읽음 저장·알림은 API 계약 대기다.
+- **다음 시작점**은 같은 웹 브랜치에서 사용자와 튜토리얼로 시험할 동작과 기대 결과를 정하는 것이다. 튜토리얼 개발은 아직 시작하지 않았다. 기존 [Figma 4단계](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1377-25492)는 참고 자료다. 기공소앱은 별도 담당이다.
+
 ## 2026-12-10 · 웹 피드백 카드 구현·목데이터 검증 완료
 
 - 제품 `feat/DL-17717`, 원격 `0ff5b438e` 위 로컬 미커밋. 현재 주문과 연관 주문 피드백은 본문에 20px 간격의 독립 카드다. 현재 주문은 펼침, 연관은 검토 중에만 기본 펼침이다. 각 헤더에는 Good·Bad 수, 미확인 N, 화살표가 있다. 열었던 카드를 접으면 그 카드에서 본 리비전만 읽음 처리하고, 수정 일시는 남긴다. [완료 주문 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-100934)
