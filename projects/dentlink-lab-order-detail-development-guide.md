@@ -2,7 +2,9 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
-**현재 저장 지점 · 2026-12-08.** 웹 본문 1,300px·최소 여백 30px, 치식도 배경 255~420px, 피드백 표시 정책과 리메이크 피드백을 반영했다. 배송 달력과 연관 피드백 최근 5건을 검증하고 원격 브랜치에 반영했다. 웹의 다음 단계는 기공소 피드백 API·읽음 연동이다. 기공소앱과 통합 QA는 별도 대기다. [최신 제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/0ff5b438eee649bf2237bee8db4eea2060b08fe7) · [검증·디자인 차이 기록](dentlink-lab-order-detail-dl-17717.md)
+**현재 웹 작업 · 2026-12-10.** 책임자·담당자 아바타 변경, 디지털 제작 정보, 달력 범례, 리메이크의 원주문 정보와 현재 회차 승인 정책, 타임라인 첨부·색상, 피드백 N 배지를 로컬에 반영했다. 출고 완료·완료의 일반 주문은 리메이크만 표시한다. 다단계 틀니의 기존 다음 단계 생성 버튼은 유지했고 숨김 대상인지 확인이 필요하다. 피드백 조회·읽음과 알림 설정은 서버 계약 대기다. [웹 검증과 재개 지점](dentlink-lab-order-detail-dl-17717.md)
+
+**직전 푸시 · 2026-12-08.** 웹 본문 1,300px·최소 여백 30px, 치식도 배경 255~420px, 피드백 표시 정책과 리메이크 피드백을 반영했다. 배송 달력과 연관 피드백 최근 5건을 검증하고 원격 브랜치에 반영했다. 웹의 다음 단계는 기공소 피드백 API·읽음 연동이다. 기공소앱과 통합 QA는 별도 대기다. [최신 제품 커밋](https://github.com/Innvoaid/dentlink-client/commit/0ff5b438eee649bf2237bee8db4eea2060b08fe7) · [검증·디자인 차이 기록](dentlink-lab-order-detail-dl-17717.md)
 
 ## 다음 확인과 재개 기준
 
