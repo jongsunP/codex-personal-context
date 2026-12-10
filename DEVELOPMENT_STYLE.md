@@ -690,6 +690,15 @@ crash prevention. Apply the same decision in solo work and user-preview mode.
   This design comparison does not replace the mandatory app runtime gate above.
 - Respect explicit unsupported surfaces; do not mark them missing or invent a
   responsive feature without a requirement.
+- Figma source priority (2026-12-10 user rule, all work): the drawn design
+  (frames, component variants) is the truth. Figma component descriptions
+  (the text in a component's description field) are secondary and may be
+  stale drafts: when a description says something the drawing does not show
+  (e.g. an icon), follow the drawing and do not treat it as a conflict or a
+  designer question. Logic and policy still follow the web (or the dentist
+  app). Canvas "Description" annotation frames next to screens are separate
+  designer notes; treat them per the same priority and report any that the
+  drawing or the web contradicts.
 - Separate implemented code, user visual QA, and merge readiness. Passing in
   the current branch does not imply readiness when the base branch has
   conflicts or major dependency drift.
