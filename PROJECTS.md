@@ -259,7 +259,7 @@ For detailed current state, read:
 
 - 웹 v1.94.0·Office v2.2.5·Lab v1.0.6의 master/main 통합 완료. 앱 Production Office 양OS v89·Lab 양OS v22 활성 완료, 기능 세션 보관·로컬 작업 정리 완료. [현재 상태와 검증·배포 이력](projects/dentlink-unified-notification-center.md).
 - 11/25 발송 이력·랜딩 없는 푸시 후속은 웹·양앱 릴리즈에 병합했고 담당 Jira DL-17645는 완료됐다. [11/30 FE 최종 대조](projects/dentlink-fe.md)
-- DL-17533은 보류에서 구현·배포 완료로 변경됐다. DL-17535·DL-17469 등 의도적 보류와 치과 기존 설치 OTA 미적용 원인 미확정은 별도 요청 시에만 재개한다.
+- DL-17533은 보류에서 구현·배포 완료로 변경됐다. DL-17535는 12/10 치과앱·치과웹 구현을 마쳤고 실기기 QA와 제품 커밋·푸시가 남았다. DL-17469의 의도적 보류와 치과 기존 설치 OTA 미적용 원인 미확정은 별도 요청 시에만 재개한다.
 - 웹·양앱 알림함/설정·푸시 랜딩·합의된 앱 조회 목록이 범위다. 이메일 CTA/SES는 별도 작업이다. 과거 STG·QA 대기 기록을 현재 미완료로 재사용하거나 자동 폴링하지 않는다.
 
 ### Dentlink 이메일 CTA 웹·앱 연결·추적 — DL-17183 / DL-17187

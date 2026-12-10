@@ -1,5 +1,14 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-10 · DL-17535 치과앱·치과웹 구현 완료, 실기기 QA 대기
+
+- **치과앱** — 기존 네이티브 주문폼을 재사용한다. 상단 Edit는 일반 초안의 저장 단계 또는 NEW의 추가정보(4단계)를 열고, 일반 보류 주문의 Review Order는 같은 주문의 옵션(3단계) → 추가정보(4단계) → 재제출로 연결한다. 최신 주문과 담당 권한을 확인하며 리메이크·InstaSmile Vision은 기존 모바일 제한을 적용한다.
+- **치과웹** — 기존 웹 수정 경로를 유지하고, 일반 NEW·보류 주문에서 납기를 바꾸지 않았을 때 기존 치과 현지 시각을 보존한다. 앱·웹 모두 옛 주문 상세/폼 전용 WebView 처리를 정리했다. 결제·도움말의 공통 WebView와 기공소 제품은 별도다. 앱 팀 문서 `docs/migration/order-detail.md`의 OD-014·OD-060·Q9에 후속 동작을 반영했다.
+- **확인한 범위** — 최종 핵심 Jest 치과앱 77개, 치과웹 101개 통과. 웹 타입 검사 통과. 앱 확대 검사에서 15/17개 묶음 통과. 헤더의 환자 메모·리메이크 표시 기대값과 상세 화면 테스트의 네이티브 의존성 로드 실패는 기준 main에도 동일했다. 앱 타입 진단 20건도 기준 main과 동일했다. 이전 DEV 교차 검증에서는 단일 디지털 크라운 9000010198·9000010199에서 웹·앱 재조회 시 기존 주문 번호, 변경 색상, 비교한 옵션·첨부·메모·납기 및 `NEW / REVISION_COMPLETED`를 확인했다. 이 결과는 최종 코드의 실기기 검증과 구별한다.
+- **소스와 PR** — 기존 `feat/DL-17535` 두 워크트리에 후속 변경이 로컬로 있다. 앱 `/Users/parkjongsun/Repository/dentlink-app-dl-17535/dentlink-app`는 HEAD `0358e1ab`, 병합 중인 main `a29d84bc`다. 웹 `/Users/parkjongsun/Repository/dentlink-client-dl-17535/dentlink-client`는 HEAD `2fdc52167`, 병합 중인 master `d77c0b80d`다. 미해결 Git 충돌은 없다. 앱의 새 WebView 회귀 테스트는 아직 untracked다. 이전 [치과앱 #375](https://github.com/Innvoaid/dentlink-app/pull/375)·[치과웹 #5012](https://github.com/Innvoaid/dentlink-client/pull/5012)는 12/8 미병합 종료됐고 후속 변경을 담지 않는다.
+- **Jira** — Frankie의 [DL-17535](https://innovaid.atlassian.net/browse/DL-17535)는 치과앱·치과웹 수정 범위로 제목·본문을 보완하고 개발 완료 전이 `Ready for Deploy`를 적용했다. 검증 범위와 남은 작업은 [댓글 45580](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45580)에 기록했다. 상위 DL-17527은 참고용이며 릴리즈 번호는 미지정이다.
+- **재개 지점** — 최종 코드로 iOS·Android 실기기에서 Edit, 보류 알림 → Review Order → 옵션 한 개 수정 → 재제출 → 웹·앱 재조회를 확인한다. 같은 주문 번호·상태와 기존 옵션·첨부·메모·납기, PVS 픽업 유지/변경, 복수 상품·케이스를 대조한다. 이번 변경의 제품 커밋·푸시·PR과 다음 릴리즈 통합·배포는 사용자 결정 후 진행한다.
+
 ## 2026-12-04 · 푸시 수신 계정과 로그인 계정 불일치 검토 · 보류
 
 - **현재 동작.** 치과앱·기공소앱은 푸시를 누르면 현재 로그인 계정으로 읽음 처리와 화면 이동을 시도한다. 푸시 수신자의 계정 ID를 대조하지 않아, 두 사용자가 그룹 B에 함께 속한 경우 사용자 2에게 온 푸시가 사용자 1의 로그인 상태에서 열릴 수 있다. 서버에 두 계정이 같은 기기로 등록됐는지, 실제 오수신이 있었는지는 미확인이다. [치과앱](https://github.com/Innvoaid/dentlink-app/blob/1a5e6b463213c9518a8b796c945b69780a25cc87/src/configs/utils/fcmHandler.ts#L825-L839) · [기공소앱](https://github.com/Innvoaid/dentlink-lab-app/blob/b1ece9e99491fefff6746259fe1d51a42472e7a3/src/configs/utils/fcmHandler.ts#L848-L863)
