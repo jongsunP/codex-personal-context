@@ -4,7 +4,7 @@
 
 **웹 시안 최종 대조 · 2026-12-10.** 리메이크는 피드백 다음에 표시한다. 회차 CAD는 리메이크 정보와 주문 정보 사이에, 독립 CAD 카드는 주문 의사 정보 다음에 놓는다. 업로드 후 CAD 개수는 설명에만 있어 접힘·펼침 시안대로 생략했다. [CAD 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=712-15307) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
-**웹 튜토리얼 초안 · 2026-12-10.** `feat/DL-17717`에 [f51a77462](https://github.com/Innvoaid/dentlink-client/commit/f51a77462a1c3e2555b2f7cb71c71cee79731e1c)까지 푸시했다. `?tutorial=preview`로 카드 강조와 사진·텍스트 설명을 확인한다. 디자이너 확인 후 세부 디자인과 노출 방식을 정한다. [검증과 재개 지점](dentlink-lab-order-detail-dl-17717.md)
+**웹 튜토리얼 · 2026-12-10.** DLOS `Tutorial`에 각 화면이 안내할 요소와 사진·텍스트, 번역 문구와 종료 처리를 전달한다. 주문 상세는 `?tutorial=preview`로 실행한다. 디자이너 확인 후 세부 디자인과 노출 방식을 정한다. [6d9b9f266](https://github.com/Innvoaid/dentlink-client/commit/6d9b9f2669c2b6d64fc7ced611cecd2721fe27fa) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
 **웹 피드백 · 2026-12-10.** 현재·연관 주문 카드를 독립적으로 열고 접으며, 열어 본 카드의 N·NEW만 해제한다. 목데이터 7종으로 화면 검증을 마쳤다. 실제 조회·읽음 저장은 API 대기다. [웹 검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
