@@ -699,6 +699,9 @@ crash prevention. Apply the same decision in solo work and user-preview mode.
   app). Canvas "Description" annotation frames next to screens are separate
   designer notes; treat them per the same priority and report any that the
   drawing or the web contradicts.
+- Dentlink color standard (2026-12-10, designer confirmed): Figma DLOS
+  variables are the source of truth for colors. When web code tokens or older
+  Figma variables (e.g. `Color/...`) differ, follow the Figma DLOS value.
 - Separate implemented code, user visual QA, and merge readiness. Passing in
   the current branch does not imply readiness when the base branch has
   conflicts or major dependency drift.
