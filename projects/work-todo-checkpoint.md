@@ -10,7 +10,7 @@ Jira에서 완료된 FE 업무는 [배포 전 최종 대조](dentlink-fe.md)에 
 |---|---|---|
 | 기공소 주문 상세 개편 · [DL-17321](https://innovaid.atlassian.net/browse/DL-17321) | 기공소 웹·기공소앱 | 웹 DL-17717 진행 중, 기공소앱 DL-17718 착수 대기. 전담 채팅 유지. |
 | 관리자 VOC 등록 · [DL-17765](https://innovaid.atlassian.net/browse/DL-17765) | 어드민 웹 | [Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030) 열림. 전담 채팅 유지. |
-| 보류 주문 수정 연동 · [DL-17535](https://innovaid.atlassian.net/browse/DL-17535) | 치과 웹·앱 | [웹 #5012](https://github.com/Innvoaid/dentlink-client/pull/5012), [치과앱 #375](https://github.com/Innvoaid/dentlink-app/pull/375) Draft. 전담 채팅 유지. |
+| 보류 주문 수정 연동 · [DL-17535](https://innovaid.atlassian.net/browse/DL-17535) | 치과 웹·앱 | 12/10 릴리즈 머지 완료(사용자 확인), 개발 서버 QA 중. 현재 추가 FE 구현 없음. QA 이슈 또는 배포 요청 시 재개. [최종 정리](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45582) |
 | 국내 주소 검색 도메인 변경 · [DL-17594](https://innovaid.atlassian.net/browse/DL-17594) | 기공소 웹 | 웹 v1.96.0에 병합. Jira는 READY FOR QA. 채팅과 로컬 작업본은 정리했고, 새 QA 수정 요청은 [작업 기록](dentlink-lab-signup-postcode-dl-17594.md)에서 재개한다. |
 | 알림센터 후속 정리 · [DL-17469](https://innovaid.atlassian.net/browse/DL-17469) | 웹·치과앱·기공소앱 | 후속 카드·우선순위 관리 중. 개발 재개는 별도 결정. |
 
