@@ -774,6 +774,9 @@ crash prevention. Apply the same decision in solo work and user-preview mode.
 - If a worktree/session tool would force an agent prefix, do not create that
   branch and plan to rename it afterward. Choose a permitted creation method
   or a detached checkout instead; the tool does not override the naming rule.
+- Open pull requests targeting a release branch (such as `release/v1.97.0`)
+  as **Ready for review** by default. Use Draft for a release target only when
+  the user explicitly requests it (2026-12-10).
 - A Draft PR requires **all three**: GitHub's actual Draft state, the `DRAFT`
   label, and the exact title prefix `[WIP] `, including exactly one ASCII space
   after `]` before the existing title. For Jira work, preserve the normal

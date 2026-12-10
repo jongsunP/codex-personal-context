@@ -351,6 +351,8 @@
   and `claude/` are forbidden for QA, follow-up, temporary, backup, delivery,
   sync, and worktree branches as well as ordinary features. Check the intended
   and actual branch name; tool defaults and historical names are not exceptions.
+- Open release-target PRs as Ready for review by default. Use Draft for these
+  PRs only when the user explicitly requests it.
 - When creating a Draft PR or converting an authorized PR to Draft, apply and
   verify all three: GitHub Draft state, the `DRAFT` label, and the exact title
   prefix `[WIP] ` (including one space after the closing bracket). Follow

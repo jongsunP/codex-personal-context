@@ -2,8 +2,8 @@
 
 ## 2026-12-10 1.97.0 릴리즈 PR
 
-- [릴리즈 Draft PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)을 기존 `feat/DL-17765`의 `975474f6b`에서 `release/v1.97.0`으로 열었다. 원본 비교 PR #5030은 닫혔고 DEV PR #5047은 병합됐다.
-- 충돌 없이 병합 가능하고 Admin 타입 및 릴리즈 기준 공용 패키지 버전 검사가 통과했다. 사용자 요청으로 E2E 가드는 생략했다. [Jira 기록](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45557). 다음 단계는 릴리즈 PR 병합이다.
+- [릴리즈 PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)을 기존 `feat/DL-17765`의 `975474f6b`에서 `release/v1.97.0`으로 열었다. 원본 비교 PR #5030은 닫혔고 DEV PR #5047은 병합됐다.
+- 충돌 없이 병합 가능하고 Admin 타입 및 릴리즈 기준 공용 패키지 버전 검사가 통과했다. 사용자 요청으로 E2E 가드는 생략했다. [Jira 기록](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45557). 사용자가 #5052를 일반 PR로 전환하고 제목을 수정했다고 알려왔다. 다음 단계는 릴리즈 PR 병합이다.
 
 ## 2026-12-08 VOC 최종 수정 DEV PR 준비
 
