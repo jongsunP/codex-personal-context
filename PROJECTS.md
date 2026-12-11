@@ -27,7 +27,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
-- 기공소 웹 DL-17717 · 2026-12-11. `feat/DL-17717` [2900c4095](https://github.com/Innvoaid/dentlink-client/commit/2900c4095d1c79adfa382af3fdea56ea27fdf94f) 푸시·원격 일치. 덴처·달력·연관 피드백·튜토리얼·기존 E2E 반영. 16:13 KST 새 Figma 댓글 1건은 검토만 했다. 다음은 모달 제목 색·본문과 1회 예시 불일치 및 CDN 일러스트 확인이다. 피드백 조회·연관 스냅샷은 BE 대기. DL-17877 개발 완료, DL-17876·17871 진행 중(이전 기록). [웹 저장 지점](projects/dentlink-lab-order-detail-dl-17717.md)
+- 기공소 웹 DL-17717 · 2026-12-11. `feat/DL-17717` [4c472bfc0](https://github.com/Innvoaid/dentlink-client/commit/4c472bfc0bc4587497d30515cedf4b889600c7f6) 푸시·원격 일치. 튜토리얼 모달 제목·본문 최신 시안 적용. 사용자 CDN 이미지 교체 보고 후 버전 쿼리 추가. 현재 확정 FE 완료, 피드백 조회·연관 주문 스냅샷 API 대기. DL-17877 개발 완료, DL-17876·17871 진행 중(이전 기록). [웹 저장 지점](projects/dentlink-lab-order-detail-dl-17717.md)
 - 기공소 웹과 앱의 주문 상세 개편 범위 및 검토 순서는 [전담 세션 체크포인트](projects/dentlink-lab-order-detail-dl-17717.md)에 기록한다.
 - 웹·앱 어느 쪽이든 기공소 주문 상세를 만질 때는 체크포인트의 "웹·앱 공통 참조" 섹션(책임자·담당자, 앱 미지원 기능 숨김, 시안과 다른 결정, 피드백 대기)을 먼저 읽는다(2026-12-10).
 - 기공소앱 DL-17718: 2026-12-09 2단계 네이티브 화면 구현(68파일, i18n 240키, 기존 WebView 화면 삭제) 완료·미커밋. 같은 날 로컬 DEV iOS·Android 기기 확인, 버그 4건 수정(통화 null·시트 높이 5개·생년월일·환자 케이스 갱신). 이어서 Android 추가금 키보드 가림 수정, 디자인 제외 액션을 전송 직전까지 점검(DEV 데이터 변경 없음). 시안 미확정 부분은 웹 기준 임시 UI. 재개 절차는 체크포인트 맨 위 “현재 상태” 절. 같은 날 앱 시안 전체 반영 후 사용자 결정(치식도 구현·메모 500MB·비활성 버튼·배송 일정 웹 규칙) 반영, 시안과 다른 항목은 앱 문서 Q21~Q26. 미커밋·커밋 지시 대기.
