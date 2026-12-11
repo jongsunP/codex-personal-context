@@ -93,7 +93,8 @@
 - 검증: tsc 기존 6, eslint 0, Jest 439 통과(App.test 기존 실패). 사진 확대(사진→그 사진, "+2"→5/6)는 iOS·Android(emulator-5554) 임시 모의로 확인 후 원복.
 - 남은 것: PR(지시 대기), 피드백 API 연결(BE 후), 통합 QA(실주문 CAD·파일 선택 다운로드, 메모 등록, 상태 변경 최종 제출, 보류·승인·리메이크 주문 화면), 후속(Q9 웹 정리·Q4/Q20 Amplitude·Q28 ZIP).
 - 메모만(수정 안 함): 시안 "정상"·피드백 Good 배지 배경 Color/Green100(234:28431, 374:21295·373:21152), 공용 TextInput 오류색 #FF5151, 그림자색(#121212 시안·#000 시안 없음), 웹 green 100 #EEFEF3, 메모 링크 DLOS Blue 600.
-- 확인할 것: 위 12/11 디자이너 댓글 2건 결론.
+- 12/11 오후 Figma 재확인: ① 412:48442 연관 피드백 펼침 — Mimi 답글 "네네"로 In review·Canceled 확정, d0a4a64와 일치(작업 없음). ② 406:41168 배송 달력 점→원형 음영 제안 — 답 없음, 대기. ③ 신규 194:18574 APP/상단 카드(Mimi→Frankie, "나중에 반영"): 상태 줄을 웹처럼 지난 단계(✓ 이름 >) + 현재 단계로 표시. 웹 OrderHeader pastSteps 규칙(NEW←IN_PROGRESS·승인대기·출고·완료, IN_PROGRESS←출고·완료, SHIPPING←완료+배송 대상) 그대로 옮기면 됨. 반영 시점은 사용자 결정 대기.
+- 확인할 것: 194:18574 상태 단계 반영 시점, 406:41168 달력 표시 결론.
 ## 2026-12-10 DL-17718 담당자 안내·피드백 화면 (3f03a14에 포함)
 
 - 담당자 변경 시트(428:49028): 담당자 시트 제목 아래 안내 "변경된 담당자는 해당 주문에만 적용됩니다."(웹 OrderAssigneeModal note). 리메이크 주문은 "{{round}}차 리메이크 담당자 변경"·회차 안내(noteRemake). 앱에 현재 회차 담당자 판단이 없어 웹 `shared/configs/utils/orderAssignees.ts` getCurrentOrderAssignees와 같은 `src/configs/utils/orderDetailAssignee.ts` 추가, 헤더 아바타·시트 선택값을 현재 회차 기준으로 바꿈. 책임자 시트는 웹처럼 안내 없음.
