@@ -717,6 +717,11 @@ crash prevention. Apply the same decision in solo work and user-preview mode.
   conditions (`isDifferentLab`, `getOrderAccess`) and match each one instead of
   asking the designer. When a dedicated design arrives for something
   implemented without one, replace the interim UI right away and record it.
+- Shared app UI stays shared (2026-12-11 user rule, DL-17718 scroll-to-top):
+  for UI that other screens already have (scroll-to-top button, etc.), use
+  the existing common component and its show/hide rule as-is. Do not build a
+  screen-specific copy or override its look, even if a frame draws it
+  slightly differently. Before adding such UI, grep how other screens do it.
 - Latest design wins (2026-12-11 user rule): implement the latest Figma
   visuals and designer comments ("can I wrap it like this?", "make it 900")
   as intended unless clearly broken or erroneous; do not hold them as designer
