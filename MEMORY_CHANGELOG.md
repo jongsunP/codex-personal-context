@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-11 기공소앱 E2E·Amplitude 후속 DL-17876·17877·17871
+
+- 앱: 주문 상세를 거치는 기존 Detox 2곳을 네이티브 화면 기준으로 고치고 `relatedorder_toggle_click` 추가(미커밋). 세 카드에 앱 상황 댓글, 상태는 웹 에이전트가 이동. 웹 인계는 projects/dentlink-lab-order-detail-dl-17717.md 맨 위.
+
 ## 2026-12-11 기공소앱 DL-17718 상단 카드 진행 단계 7583fc9
 
 - Mimi 194:18574 댓글 반영: 상태 줄에 지난 단계 표시(웹 pastSteps 규칙). 412:48442 펼침 조건은 Mimi 답글로 확정. 상세는 projects/dentlink-lab-order-detail-dl-17717.md.
