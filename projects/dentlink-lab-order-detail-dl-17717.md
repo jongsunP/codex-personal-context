@@ -1,5 +1,15 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 · 웹 덴처·달력 최신 시안 적용 완료, 제품 코드는 로컬 미커밋
+
+- 사용자 최종 기준은 기공소웹 주문 상세의 표현이 과거 논의와 다를 때 명백한 오류나 모순이 없다면 최신 실제 시안을 우선한다는 것이다. 동작·권한·데이터의 확정 정책을 예시 값만으로 바꾸지 않는다. 직전 기록에서 남긴 두 항목은 해소됐다. 웹에서 디자이너에게 다시 확인할 사항은 현재 없다.
+- 웹 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`, `feat/DL-17717`의 기준 HEAD·원격은 `2bcd7eb7c`. 이후 변경 13개는 이 워크트리에 저장했다. 이번 추가 구현분은 별도 제품 커밋·푸시 지시가 없어 미커밋이다. PR·배포·Jira·앱 변경 없음.
+- [덴처 웹 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1472-33456) 기준으로 DentureWorkflow·ProductSummary와 한영 orders 리소스를 조정했다. Proposed Workflow 247~400px, 20px 간격, 제품 최소 320px. 카드 내부 587px 미만에서 기존 가로 화살표 단계가 위로 간다. 실제 노트가 없을 때만 제목을 숨기며 요청은 유지한다. 현재 회차의 연결 치식은 주문 자체의 splintedToothNumbers만 사용한다. 일반 주문은 기존 product 우선이다. 표기는 기존 치식 순서·번호 변환과 Splinted Crown을 유지했다. 시안의 Splited Crown은 오탈자로 보았다. 제품명과 치식 굵기는 일반 제품과 덴처 공통이다.
+- 두 14px 단계 표시는 Figma 원본으로 shared/icons의 SvgWorkflowStep·SvgWorkflowStepCurrent와 생성 결과를 추가했다. 별도 CDN 업로드나 DLDS 추가 없음. 추후 커밋 시 새 SVG 두 개·생성된 TSX 두 개 및 생성 목록 두 개를 포함해야 한다.
+- [배송 달력](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=971-29439)과 [제작 달력](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1293-34012) 모두 OrderDeliveryCalendar에서 DLOS Calendar 날짜 아래 4px 점 하나, 겹치면 최대 두 개를 표시한다. 색 원 확인 요청은 철회한다. 월 이동 전용, 오늘 강조·범례 전체 표시는 그대로다. 앱도 이 기록을 참조할 수 있지만 구현은 앱 담당 범위다.
+- 검증은 주문 상세 Jest 8개 묶음 43건, 아이콘 생성 2건, Lab·아이콘 타입 검사, 변경 파일 ESLint, 한영 키와 git diff --check 통과. 격리 Chromium에서 모의 주문과 실제 웹 컴포넌트로 카드 302·362·628·629·715·1050px, 긴 단계명·노트·요청, 현재 단계와 FDI, 달력 단일·복수 일정을 확인했다. 가로 넘침 없음. 715px 예시에서 단계 247×260, 간격 20, 공용 카드의 1px 실선으로 전체 높이 347px(시안 345px). 실제 DEV 주문 연동·통합 QA는 별도다.
+- 재개 시 현재 워크트리의 미커밋 변경부터 확인한다. 웹의 확정 범위에서 추가 구현은 없다. 피드백 조회·연관 스냅샷 API와 사용자가 추후 결정할 튜토리얼 자동 노출 정책만 남았다.
+
 ## 2026-12-11 · 웹 튜토리얼 보완 완료와 Figma 후속 확인
 
 - 웹 `feat/DL-17717` [2bcd7eb7c](https://github.com/Innvoaid/dentlink-client/commit/2bcd7eb7ce60afa1bf425adade6b8f445a792adf) 푸시 후 원격과 일치. 미커밋 변경 없음. 앞서 앱이 참고할 웹 권한·읽음 기준을 개인 기록 `7b53031`로 먼저 공유했다. 앱 코드·PR·배포·Jira 변경 없음.
