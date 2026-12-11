@@ -1,5 +1,17 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 · 기공소웹 튜토리얼 1회·재방문 안내 구현
+
+- 웹 `feat/DL-17717` 기준 `2bcd7eb7c` 이후 덴처·달력 변경과 함께 이 워크트리에 미커밋으로 저장했다. 이번 범위는 기공소 웹 구현·의견·보고다. 앱·Jira·PR·배포는 변경하지 않았다.
+- [모달 최신 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1498-32588)과 [설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1488-33686)을 다시 읽었다. 앞선 건너뛰기 버튼은 X로 대체됐다. 첫 모달만 다음 필수이며 X·체크박스·배경 클릭·Esc 종료가 없다. 이후 X는 이번에만 종료한다. 다시 보지 않기를 체크하고 X 또는 다음을 누르면 향후 모달과 코치마크 전체가 숨겨진다. 체크 후 다음을 누른 현재 회차에는 4단계를 안내한다. [코치마크](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1435-29238)는 컴포넌트 설명에 따라 첫 안내에서도 X로 종료할 수 있다. 별도 다시 보기 버튼은 없다.
+- 사용자가 지정한 한국 시간 2026-12-21 00:00 이상, 12-29 00:00 미만. 열린 자동 안내도 종료 시점에 닫는다. 상세 진입마다 브라우저·활성 직원 ID 기준으로 `lab:order-detail-tutorial:2026-12:<employeeId>`에 seen 또는 hidden을 기록한다. 주문·환자 데이터 저장 없음. 직원별 브라우저 저장은 FE 선택이며 기기 간 동기화는 없다. 저장소 차단 시 강제 안내로 주문 접근을 막지 않는다. 수동 `?tutorial=feedback`은 재방문 모달부터, `?tutorial=preview`는 말풍선부터 표시한다. 수동 미리보기는 기간과 무관하며 실제 노출 기록을 읽거나 바꾸지 않는다.
+- LabOrderDetail·OrderDetailTutorial·FeedbackTutorialPopup, 한영 문구와 회귀 테스트, 공용 DLOS Tutorial 닫기 위치와 공용 SvgTutorialClose를 반영했다. 기존 전용 닫기 파일만 제거했다. 제작 정보·일정·사이드 메뉴·추가 정보 순서, 디지털 주문 전용 문구와 반응형 추적을 유지했다.
+- 주문 상세 Jest 9개 묶음 50건, DLOS 58개 묶음 496건, 아이콘 생성 2건, Lab·DLOS·아이콘 타입 검사, 변경 Lab ESLint, 번역 키와 diff 확인 통과. 격리 Chromium에서 실제 LabOrderDetail과 DLOS에 모의 주문·주변 모듈을 넣고 미국 태평양 시간대에서 한국 시간 경계, 첫 모달 Esc와 배경 차단, 4단계·이전/완료·X, 같은 화면 갱신과 재진입, 체크+다음 및 체크+X, 직원 분리, 미리보기, 종료 시 열려 있던 말풍선을 확인했다. 1440px에서 480×448 모달, 320×160 말풍선, 390×540 좁은 화면 확인. 실제 DEV 통합 QA와 구분한다.
+- 이전 로컬 일러스트의 ‘지난 주문 피드백’이 [최신 Figma 원본](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1498-32552)에서는 ‘주문 피드백’으로 바뀌었다. 안내 한 줄도 달라졌다. 업로드용 432×200 PNG는 `/Users/parkjongsun/.codex/visualizations/2026/12/03/01a23b6d-e06a-78f3-8fb3-203cb52d1506/20261211-onboarding/lab-order-detail-feedback.png`에 저장했다. 사용자 제공 S3 직접 주소는 403으로, 현재 실제 CDN의 원본 일치 여부는 확인하지 못했다. 격리 테스트에는 Figma 내보내기 파일을 사용했다. 개발·운영의 기존 `universal/assets/images/onboarding/lab-order-detail-feedback.png`가 이전 그림이라면 사용자 교체가 필요하다. 코드의 CDN 주소 조합은 유지했고 PNG는 저장소에 넣지 않았다.
+- 사용자가 E2E는 기간 분기 없이 노출 시에만 처리하도록 지시했다. `e2e/clinic/utils/lab.ts`의 gotoLabOrderDetail에서 페이지당 한 번 Playwright 핸들러를 등록한다. 첫 안내는 다음을 누르고 말풍선에서 X를 누른다. 이후 모달에서는 X만 누른다. 체크박스·저장값·제품 날짜는 건드리지 않는다. 04_labShipment 주문 1·2 생성 후 상태 전환, 05_labStatus 기공소의 보류·제작·승인대기 전환과 최종 완료 상태 검사, 08_orderFeedback 승인 대기 전환에 적용했다. 05의 Review Order 등 치과 페이지는 제외한다. 기존 업무 assertion·테스트 목록·제외 범위는 유지했다.
+- E2E 타입과 diff 통과. scripts/e2e-lifecycle.test.js에 헬퍼 회귀를 추가했고 격리 Chromium에서 실제 헬퍼와 주문 상세·모의 주문 버튼으로 한·영 첫 방문/재방문, 미노출, 별도 말풍선, 늦은 안내, 읽기 검증, 무관한 팝업 보존 등 11가지 확인. pnpm e2e:check 첫 실행은 새 헬퍼 테스트가 성공했으나 전체 종료 코드 1이었고 출력 필터로 실패 항목을 식별하지 못했다. 출력 확인을 위해 다시 실행한 결과 249건 모두 통과했다. 실제 계정 04·05·08 및 전체 STG 공식 E2E는 미실행이다.
+- 다음은 최신 이미지의 개발·운영 CDN 교체 여부 확인과 사용자 승인 후 제품 코드 저장이다. 피드백 조회·연관 스냅샷 연결은 백엔드 대기다.
+
 ## 2026-12-11 · 웹 브레이크포인트 · 튜토리얼 설명과 시안 변경 조사
 
 - 요청은 파악까지다. 웹 `feat/DL-17717` HEAD `2bcd7eb7c` 이후 덴처·달력 13개 로컬 변경과 새 아이콘들을 그대로 유지했다. 이번 점검에서는 제품 코드·Jira·Figma·앱을 수정하지 않았다. 구현을 재개할 때 이 작업 트리부터 대조한다.
