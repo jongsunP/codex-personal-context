@@ -1,5 +1,12 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 · 기공소 웹 Figma 재점검
+
+- 웹 `feat/DL-17717` 기준 `6d9b9f266`. [주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360) 13개 섹션, 원댓글 59개와 답글 32개를 확인했다. 12월 10일 16:31 이후 원댓글 1개 추가, 새 답글 0개. 코드와 시안은 읽기 전용으로 대조했다.
+- [코치마크](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1377-25492)에 제작 정보(제품 요약과 주문 의사 정보 함께) → 배송 정보 → 레일의 파일·추가금·메모·타임라인 → 추가 정보 4단계 시안이 있다. [툴팁 명세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1435-28750)는 진행 점, 이전·다음, 첫 단계 이전 숨김, 마지막 완료, 건너뛰기 없음. 현재 쿼리 초안은 제품 요약과 배송·제작 정보 2단계이고 설명 내 페이지 이동만 가능하다.
+- [신규 댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1372-27559#2043303883)은 10:13 KST Yoonie가 Mimi에게 남긴 [피드백 안내 팝업](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1372-27376) 본문 문구 제안이다. 피드백이 있는 경우에만 주문 상세에서 보인다는 취지다. 기존 본문 카드의 빈 데이터 숨김은 반영돼 있다. 별도 팝업과 코치마크 연결 여부, 노출 시점·빈도 및 디지털 주문 안내는 디자이너 확인 후 결정한다.
+- 기존 차이로 승인 배너와 승인 타임라인은 시안 #E8FFF2, 웹 공용 Green 100은 #EEFEF3이다. 배송 판정·피드백 Good 시안도 #EEFEF3이다. 다단계 틀니 다음 단계 진입 예외와 피드백 서버 연동은 이전 기록을 참고한다. 나머지 섹션에서 이번 확인 범위의 추가 변경 요청은 찾지 못했다.
+
 ## 2026-12-10 · 웹 카드 튜토리얼 공용화
 
 - `feat/DL-17717` [6d9b9f266](https://github.com/Innvoaid/dentlink-client/commit/6d9b9f2669c2b6d64fc7ced611cecd2721fe27fa). DLOS `Tutorial`이 대상 강조, 배경 조작 차단, 반응형 말풍선과 사진·설명 넘기기를 담당한다. 각 화면은 대상 선택자, 단계와 설명, 번역 문구, 열림 상태와 종료 처리를 전달한다. 사용 예시는 제품 저장소의 `shared/dlos/README.md`에 있다.
