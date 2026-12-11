@@ -264,6 +264,12 @@ appear nowhere else in the app.
   closing gesture cannot also dismiss the next hint, that deferred hints
   retain their read state, and that current display conditions still hold
   after a resize. Keep visit, expiry and dismissal policies with the caller.
+- When an introduction is a navigable step, derive progress and navigation
+  from that introduction and the currently visible targets. Treat example
+  step numbers as illustrative unless the count is explicitly fixed. On Back,
+  retain the visit and choices. On Next, recheck the first available target.
+  Test a round trip with an earlier target added or removed while the
+  introduction is open.
 
 ## Layout, Table, And Scroll
 
