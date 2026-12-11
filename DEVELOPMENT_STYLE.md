@@ -708,6 +708,13 @@ crash prevention. Apply the same decision in solo work and user-preview mode.
   app). Canvas "Description" annotation frames next to screens are separate
   designer notes; treat them per the same priority and report any that the
   drawing or the web contradicts.
+- Special-state example frames (2026-12-11, DL-17718 other-lab banner): when
+  a frame shows one state (e.g. a read-only banner), implement the part newly
+  drawn for that state. The rest is often copied from the normal screen; if it
+  shows items the existing policy hides (other-lab extra fee, memo, status
+  change), keep the policy and only note the gap for the designer. When a
+  dedicated design arrives for something implemented without one, replace the
+  interim UI right away and record the change.
 - Dentlink color standard (2026-12-10, designer confirmed): Figma DLOS
   variables are the source of truth for colors. When web code tokens or older
   Figma variables (e.g. `Color/...`) differ, follow the Figma DLOS value.
