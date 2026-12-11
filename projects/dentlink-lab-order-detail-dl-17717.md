@@ -1,5 +1,16 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 · 기공소앱 웹 인계 반영 (미커밋)
+
+- 앱 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718` · `feat/DL-17718` `fa1cfc5` 위 작업 트리 변경 9파일, 커밋·푸시 지시 대기. 웹 4aa1cb086 인계 6개 항목과 앱 Figma 새 댓글을 대조해 사용자 승인(권장안) 후 반영.
+- 공정 이력: 문자열 `NOT_FOUND_ENTITY` 대신 코드 `"1014"`(웹과 같이 코드만)일 때 숨김, 빈 목록도 숨김, 그 밖 실패는 실패 문구. 403·1018은 상세 화면 단계에서 별도.
+- 덴처: 워크플로 응답 전 일반 요약·치식도 보기 대신 로딩(웹 pending과 같음). 시안 466:26205대로 단계 박스 여백 8·간격 4·chevron 20(mono500), 노트 행은 공용 속성 행(mono700·128·12), 노트 없으면 "워크플로우 상세" 제목 숨김.
+- mono900: Mimi 댓글 2043461599 범위(제품 요약)만 — 보철 행 제품명·워크플로 소제목. 시안 데이터는 mono800 그대로. 다른 섹션 굵은 mono800은 유지.
+- 타 기공소 안내: 앱 시안에 전용 안내 없음. 문구만 웹 최신 "다른 기공소로 전송된 주문입니다. 조회만 가능합니다."(ko·en·registry), 표시는 기존 상단 카드 안 회색 상자 유지 — 디자이너 확인 대상. 제한(링크톡 입력·추가금·메모 조회·정산 가림·액션·탭 직접 진입)과 환자 타이틀(이름만)은 이미 일치. 메모 조회는 앱이 이미 차단(웹 12/11 조치와 같음).
+- 앱 문서 LOD-020 웹 밀링 의뢰 진입 경로 정정, 변경 이력 추가.
+- 검증: tsc 기존 6(신규 0)·eslint 0·Prettier·Jest 188(orderDetail 185·i18n 3). iOS 로컬 DEV에서 일반 제품 요약 표시 확인. 덴처·타 기공소 주문은 DEV 데이터가 없어 기기 미확인.
+- 디자이너 확인 남은 것: 리메이크 이력 보라 테두리 질문(382:28467 댓글 2043455471, 앱 미반영), 달력 점→원형 음영(406:41168), 타 기공소 안내 앱 시안 유무.
+
 ## 2026-12-11 · 기공소웹 메모 조회 차단과 피드백 읽음 처리
 
 - DL-17717 웹 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`의 `feat/DL-17717`에 [메모 168184d33](https://github.com/Innvoaid/dentlink-client/commit/168184d33c6b783058877fae1f84b689f1b67868), [읽음 요청 3ee852982](https://github.com/Innvoaid/dentlink-client/commit/3ee8529825c9ec71bf41a175a447b315f8d470c6), [화면 연결 aade6bfa4](https://github.com/Innvoaid/dentlink-client/commit/aade6bfa4b2ef4d5364ad40e207374464b35f69c) 푸시 완료. 로컬 HEAD와 원격 일치, 미커밋 변경 없음. PR·배포·Jira 변경 없음.
