@@ -265,6 +265,15 @@ appear nowhere else in the app.
   adding padding to every row.
 - Let long text and data rows grow naturally. Use stable dimensions only for
   fixed-format controls and containers.
+- Scroll-linked anchor tabs (sticky section tabs, collapsible last section):
+  design one selection rule that covers hand scrolling, tab taps, expand and
+  collapse together before patching symptoms. Do not stack per-case rules such
+  as "force the last tab at the bottom" or blank filler space to let short
+  sections reach the top. Default: the baseline sits under the tabs, and in the
+  last screen of scroll it moves toward the viewport bottom in proportion to
+  the remaining distance, so every section is selected in order. Recompute on
+  content size changes too. A tapped tab stays selected until the user drags.
+  Reference: Lab app DL-17718 `getOrderDetailVisibleAnchor` (2026-12-11).
 
 ## API, Types, And Loading State
 

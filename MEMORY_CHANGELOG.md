@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-11 기공소앱 DL-17718 앵커 탭 선택 규칙 통일 fa1cfc5 · 지침 추가
+
+- 손 스크롤 시 의사 정보 건너뜀 → 끝 한 화면에서 기준선을 비례 이동하는 단일 규칙, 탭 클릭은 끌기 전까지 고정. DEVELOPMENT_STYLE "Layout, Table, And Scroll"에 스크롤 연동 탭 원칙 추가. 상세는 projects/dentlink-lab-order-detail-dl-17717.md.
+
 ## 2026-12-11 기공소앱 DL-17718 추가 정보 하단 영역 b17ce62
 
 - 사용자 결정: 하단 최소 높이 제거, 탭 이동 시 펼쳐 공간 확보, 마지막 탭 제목 위치는 감수·튐 없음이 요구. 임시 채움+부드러운 스크롤로 구현, iOS·Android 확인. 상세는 projects/dentlink-lab-order-detail-dl-17717.md.
