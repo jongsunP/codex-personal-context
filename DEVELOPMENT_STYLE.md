@@ -115,6 +115,13 @@ appear nowhere else in the app.
 - Within authorized implementation, finish routine design decisions autonomously
   and report remaining ambiguities together after the work is ready. Prefer the
   confirmed design and source evidence rather than asking about every small value.
+- At final design review, briefly flag user-visible details the FE chose beyond
+  the design, even when they work well or were agreed during prototyping.
+  Group them once for the user to share with the designer. Identify which
+  behavior the user requested and which specifics the FE chose, including
+  relevant values, triggers or fallback positions. For example, distinguish a
+  request for gentle motion from its chosen speed and range. Mention the same
+  detail again only if it changes or needs a decision (2026-12-11).
 - When the same element has a repeated value across several final design examples
   and only one example differs, use the repeated value unless there is evidence
   that the exception is intentional. A lone mismatch may be a designer mistake;
