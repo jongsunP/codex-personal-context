@@ -1,5 +1,15 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 · 웹 튜토리얼 보완 완료와 Figma 후속 확인
+
+- 웹 `feat/DL-17717` [2bcd7eb7c](https://github.com/Innvoaid/dentlink-client/commit/2bcd7eb7ce60afa1bf425adade6b8f445a792adf) 푸시 후 원격과 일치. 미커밋 변경 없음. 앞서 앱이 참고할 웹 권한·읽음 기준을 개인 기록 `7b53031`로 먼저 공유했다. 앱 코드·PR·배포·Jira 변경 없음.
+- 공용 DLOS Tutorial은 긴 영역에서 실제로 남은 쪽의 경계만 흐리게 열고, 끝에 도달하면 둥근 테두리를 복원한다. 강조 여백만 잘린 경우는 유지한다. 낮은 화면에서는 강조 영역과 말풍선 설명을 따로 스크롤하고 이동 버튼은 유지한다. 사용법은 shared/dlos/README.md에 반영했다. 기존 `?tutorial=preview`와 `?tutorial=feedback` 유지. 앱 적용 대상 아님.
+- 검증은 DLOS 58개 묶음 496건, DLOS와 웹 세 서비스 타입 검사 통과. 격리 Chromium에서 실제 웹 컴포넌트와 모의 주문으로 시작·중간·끝·Home, 화면 크기와 콘텐츠 변경, 위쪽 말풍선, 키보드 종료와 동작 줄이기를 확인했다. 720×250, 상단 60px 조건에서 본문이 보이는 높이가 2px에서 64px로 늘고 설명 스크롤 중 버튼과 본문 위치가 유지됐다. 실제 DEV 통합 검증과 구분한다.
+- [웹 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360) 댓글 59→61개. [타 기공소 댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=713-15290#2043480800)은 [상단 회색 잠금 배너](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1472-31848)와 기존 주문 상태 배너 유지로 이미 반영했다. 예시 화면만 보고 타 기공소 권한을 확대하지 않는다. [연관 피드백](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1472-32018)의 N·NEW, 건수, 주문 링크, 사진과 더보기, [리메이크 이력](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=891-51328)의 보라색 테두리는 웹에 있다.
+- **재개 1 · 신규 웹 시안.** [덴처 댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=795-55197#2043492527)과 [제품 요약](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1472-33456)을 확인했다. 현재 DentureWorkflow의 단계 폭 200px·간격 24px를 시안의 247~400px·간격 20px, 우측 최소 320px와 대조해 재배치하고 현재 단계의 원을 채운다. 노트가 비면 워크플로우 상세 제목도 감춘다. ProductSummary가 덴처에서 연결 치식 행을 제외하므로 실제 해당 회차에 값이 있을 때의 표시를 확인한다. 예시에서 생략된 실제 노트·요청은 제거하지 않는다. 좁은 화면의 줄바꿈과 긴 노트도 검증한다. 기존 544px는 변경 전 기준이다.
+- **재개 2 · 디자인 확인.** 현재 [배송 달력](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=971-29439)과 [제작 달력](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1293-34012), 배송 팝오버 인스턴스 955:74136·985:30709는 날짜 아래 작은 점이다. 배송 달력 속성에서도 4px Indicator를 확인했다. 웹은 [이전 요청](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=971-29439#2038330753) 반영 후 단일 일정은 날짜 뒤 색 원, 복수는 아래 두 점이다. 현재 점으로 변경할지 이전 색 원을 유지할지 확인할 때까지 유지한다. 앱 측에도 같은 표현에 대한 미확정 논의가 있다.
+- 이번 Figma 요청은 변경점 파악까지여서 위 두 항목은 미수정이다. 다음에 웹 덴처부터 진행하고 달력은 답변 후 반영한다. 별도 대기는 피드백 조회·연관 스냅샷과 튜토리얼 자동 노출 정책이다. 읽음 POST는 연결 준비 완료다.
+
 ## 2026-12-11 · 기공소앱 웹 인계 반영·타 기공소 배너 `91df858` 푸시
 
 - 앱 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718` · `feat/DL-17718` [91df858](https://github.com/Innvoaid/dentlink-lab-app/commit/91df858) 커밋·푸시, 로컬=원격·작업 트리 깨끗함. PR 미생성.
