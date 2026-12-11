@@ -252,6 +252,18 @@ appear nowhere else in the app.
   re-evaluate and remove the shared modification if it is no longer needed.
 - Generic interaction behavior belongs in the UI component; domain API state
   and workflow-specific orchestration belong in the usage layer.
+- When an automatic hint overlaps a tutorial, check both visibility and
+  dismissal events. A hint behind an overlay can still consume a click or
+  Escape and be marked as seen. For hints that should wait, use the shared
+  tutorial state from the intro through the final step. In DLOS, see
+  `shared/dlos/README.md` under Tutorial for `deferDuringTutorial` and
+  `useTutorialActive()`. Leave unrelated controls and critical alerts alone.
+- For multi-step guidance, verify the agreed backdrop, Escape and explicit
+  close actions on first and repeat visits. Exercise the actual event used
+  by the component (including `mousedown` when applicable). Check that the
+  closing gesture cannot also dismiss the next hint, that deferred hints
+  retain their read state, and that current display conditions still hold
+  after a resize. Keep visit, expiry and dismissal policies with the caller.
 
 ## Layout, Table, And Scroll
 

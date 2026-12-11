@@ -92,8 +92,14 @@ Treat recorded rules like a single source-of-truth state flow.
   audit, or background polling (user reaffirmation, 2026-11-13). This applies
   to all working guidance, not only translation guidance; check what is needed
   for the current work rather than unconditionally rereading every document.
-- If a rule was never recorded, handle it by best judgment and consider whether
-  it should be written to the appropriate canonical file.
+- As work progresses, turn useful user feedback and solutions developed
+  together into reusable guidance without waiting for a separate reminder
+  (user clarification, 2026-12-11). Capture the situation, decision, reason
+  and how to verify it next time. Keep each rule at the narrowest confirmed
+  scope and link the relevant example when helpful.
+- If the intended rule or its scope is unclear, ask the user before recording
+  it as guidance. Preserve a confirmed local decision at its own scope. A
+  one-off workaround or proposal does not establish a general default.
 
 ## Repository Boundaries
 

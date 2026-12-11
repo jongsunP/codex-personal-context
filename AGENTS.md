@@ -40,8 +40,9 @@
   `codex-personal-context` repository as the default meaning. Local Codex
   runtime memory under `~/.codex` is secondary and is not sufficient for
   cross-device continuity.
-- When a durable user preference or project principle is discovered, suggest
-  adding it to this repository.
+- Follow **Rule Application Model** in `SESSION_WORKFLOW.md` to record useful
+  user feedback and jointly developed solutions for reuse. Ask first when the
+  intended rule or scope is unclear.
 - Use this repository for cross-project user preferences, Codex working style,
   session workflows, durable personal context, and the user's project progress
   history regardless of the active project.
