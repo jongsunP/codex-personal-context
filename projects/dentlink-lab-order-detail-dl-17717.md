@@ -1,5 +1,10 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 17시 09분 · 첫 말풍선 ‘이전’ 버튼 추가 합의
+
+- Frankie와 Mimi가 제품 요약·주문 의사 정보 첫 말풍선에 ‘이전’을 넣기로 했다. [댓글과 주문 상세 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1435-28751#2043610301)에는 ‘다음’만 보이며 [말풍선 원본](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1498-32454)에는 두 버튼이 있다.
+- 웹 `21c5cd558`은 두 번째 말풍선부터 ‘이전’을 표시한다. 이번 요청은 댓글 확인까지다. 후속 작업은 첫 말풍선에 ‘이전’을 제공하는 것이다. 직전 피드백 안내 모달로 복귀하는 동작은 화면 순서에 따른 해석이다.
+
 ## 2026-12-11 · 주문 상세 튜토리얼과 자동 안내 동작 확정
 
 - 기공소 웹 `feat/DL-17717`에 [21c5cd558](https://github.com/Innvoaid/dentlink-client/commit/21c5cd558ffff4469c46c11c520702e8ca6ab367)을 푸시했다. 원격과 로컬 HEAD가 일치하고 작업 트리는 깨끗하다. PR·배포·앱 변경은 없다.
