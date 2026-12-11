@@ -133,6 +133,20 @@ answering from chat history or local assumptions.
 
 ## Collaborative Decisions And Guideline Exceptions
 
+Standing user instruction, 2026-12-11, across all tasks and projects:
+
+- Tell the user directly whenever you make a choice, addition, assumption or
+  change on your own initiative. Report it when you decide or discover it,
+  including during work and even if the outcome looks good. If it is already
+  in place when you discover it, flag it then.
+- Briefly identify what the user or source specified, what you chose, the
+  reason and the practical effect. Include concrete values or conditions
+  where relevant so the user can decide whether to keep or revise the work.
+  State the decision in the handoff as well. A private record alone does
+  not inform the user.
+- Within approved scope, communicate the choice and continue. If the intended
+  behavior, scope or authority needs a decision, ask before acting.
+
 User clarification, 2026-11-16, applies across projects:
 
 - When a real guideline exception or unresolved material decision needs the

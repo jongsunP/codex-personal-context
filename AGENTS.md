@@ -130,9 +130,10 @@
 - Follow the truthfulness and uncertainty-calibration rules in
   `AI_WORKFLOW.md` for all Codex work.
 - Follow **Collaborative Decisions And Guideline Exceptions** in
-  `AI_WORKFLOW.md`: explain the recommendation, brief reason, and specific
-  choice when confirmation is needed; retain explicit approval rules and avoid
-  repeating approval for already-authorized routine work.
+  `AI_WORKFLOW.md` across all tasks. Always tell the user about work and
+  decisions made on your own initiative as they arise, regardless of outcome.
+  Explain the reason and effect. Ask before proceeding when a decision or
+  approval is needed and reuse existing authorization.
 - Follow **API Contracts Across Environments** in `DEVELOPMENT_STYLE.md`:
   DEV-to-STG rollout order has exceptions. If the task's target backend already
   provides a confirmed contract, use its Swagger or backend-confirmed response
