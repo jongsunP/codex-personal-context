@@ -1,5 +1,15 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 · 웹 코치마크 4단계와 피드백 안내 미리보기
+
+- `feat/DL-17717` [코치마크·팝업](https://github.com/Innvoaid/dentlink-client/commit/c7fa1a6a66525125d91cfd4a216b9486db5a5a02), [승인 배경색](https://github.com/Innvoaid/dentlink-client/commit/f24e8bb97b6b5876f7338b3190cab1ff1996485c) 푸시 완료. 원격과 로컬 HEAD가 일치하고 제품 작업 트리는 깨끗하다.
+- [시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1377-25492)대로 `?tutorial=preview`에서 제품 요약과 주문 의사 정보 → 배송·제작 정보 → 추가 정보를 제외한 레일 메뉴 → 추가 정보로 진행한다. 이전·다음·완료와 진행 표시, 툴팁 방향 및 그룹 강조를 DLOS Tutorial로 처리한다. 디지털 주문은 기존 제작 일정 안내를 사용한다. 사진·설명 페이지 지원은 공용 컴포넌트에 유지했다.
+- `?tutorial=feedback`은 [피드백 안내 팝업](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1372-27376)의 독립 미리보기다. [12월 11일 댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1372-27559#2043303883)의 피드백이 있을 때만 보인다는 문구를 반영했다. 자동 노출 대상·시점·횟수 및 두 안내의 연결 순서는 디자이너와 사용자 확인 대기다.
+- 사용자가 실제 이미지를 CDN에 직접 올린다. 피드백 예시 그림 `lab/public/images/order/tutorial-feedback.png`(432×200, 8757 bytes)만 업로드가 필요하다. 현재 쿼리 검증용 로컬 경로이며 URL 수신 후 `lab/src/components/OrderDetail/FeedbackTutorialPopup.tsx`의 이미지 교체와 로컬 사본 정리가 남는다. 화살표·닫기는 SVG 아이콘이다.
+- DLOS 차이. 승인 배너와 승인 타임라인의 #E8FFF2는 웹 주문 상세 전용 색상으로 분리했다. 배송·피드백 배지는 DLOS #EEFEF3을 쓴다. 공용 팔레트 변경이나 신규 DLDS 의존성은 없다.
+- DLOS 485건, 아이콘 2건, 주문 상세 33건, DLOS 빌드, 타입 검사와 푸시 훅 통과. 변경 파일 린트 오류 0건, 주문 상세 페이지 기존 경고 2건. 독립 Chrome에서 실제 Tutorial·RailLayout·팝업과 모의 카드로 1920·1440·1024·680·390px 너비, 한·영, 디지털 주문, 이전·완료·Esc·확인 및 팝업 480×442와 그림 432×200을 검증했다. 실주문 연동 QA는 별도다.
+- 피드백 조회·읽음 저장 API, 다단계 틀니의 다음 단계 버튼 예외에 관한 새 결정은 없다.
+
 ## 2026-12-11 · 기공소 웹 Figma 재점검
 
 - 웹 `feat/DL-17717` 기준 `6d9b9f266`. [주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360) 13개 섹션, 원댓글 59개와 답글 32개를 확인했다. 12월 10일 16:31 이후 원댓글 1개 추가, 새 답글 0개. 코드와 시안은 읽기 전용으로 대조했다.
