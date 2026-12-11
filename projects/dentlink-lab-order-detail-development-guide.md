@@ -4,9 +4,11 @@
 
 **웹 시안 최종 대조 · 2026-12-10.** 리메이크는 피드백 다음에 표시한다. 회차 CAD는 리메이크 정보와 주문 정보 사이에, 독립 CAD 카드는 주문 의사 정보 다음에 놓는다. 업로드 후 CAD 개수는 설명에만 있어 접힘·펼침 시안대로 생략했다. [CAD 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=712-15307) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
-**웹 튜토리얼 · 2026-12-11.** DLOS Tutorial이 현재 단계의 카드 위치·교체를 추적한다. 일부가 사라지면 남은 카드, 전부 사라지면 다음 유효 단계로 이동한다. 긴 카드 묶음은 안내 중에도 스크롤할 수 있다. 주문 상세의 4단계 안내는 `?tutorial=preview`, 피드백 팝업은 `?tutorial=feedback`으로 확인한다. 피드백 예시 이미지는 공용 CDN의 `/assets/images/onboarding/lab-order-detail-feedback.png`를 사용한다. 개발 표시 확인 완료. 운영 업로드는 사용자가 진행하며 자동 노출 정책은 미정이다. [검증과 재개 지점](dentlink-lab-order-detail-dl-17717.md)
+**웹 튜토리얼 · 2026-12-11.** DLOS Tutorial이 현재 단계의 카드 위치·교체를 추적한다. 일부가 사라지면 남은 카드, 전부 사라지면 다음 유효 단계로 이동한다. 긴 카드 묶음은 안내 중에도 스크롤할 수 있다. 주문 상세의 4단계 안내는 `?tutorial=preview`, 피드백 팝업은 `?tutorial=feedback`으로 확인한다. 피드백 예시 이미지는 공용 CDN의 `/assets/images/onboarding/lab-order-detail-feedback.png`를 사용한다. 개발·운영 CDN 업로드는 사용자가 완료했다. 개발 화면 표시 확인 완료. 자동 노출 대상·시점·횟수와 안내 순서는 미정이다. [검증과 재개 지점](dentlink-lab-order-detail-dl-17717.md)
 
-**웹 피드백 · 2026-12-10.** 현재·연관 주문 카드를 독립적으로 열고 접으며, 열어 본 카드의 N·NEW만 해제한다. 목데이터 7종으로 화면 검증을 마쳤다. 실제 조회·읽음 저장은 API 대기다. [웹 검증 기록](dentlink-lab-order-detail-dl-17717.md)
+**웹 피드백 · 2026-12-11.** 현재·연관 주문을 독립 카드로 표시한다. 목데이터 7종을 검증했다. [읽음 처리와 API](#피드백-시안-조사와-새-api) · [웹 저장 지점](dentlink-lab-order-detail-dl-17717.md)
+
+**웹 E2E·Amplitude · 2026-12-11.** 배송·상태 변경·피드백에서 주문 상세를 거치는 기존 시나리오만 유지한다. 상태 변경은 현재 주문 헤더와 모달 안에서, 완료 판정은 현재 단계에서 확인한다. 연관 주문 피드백을 직접 열고 접을 때만 `relatedorder_toggle_click`에 현재 주문 ID 문자열과 `open` 또는 `close`를 보낸다. `orderdetail_view`의 `isNewRelatedOrder`는 표시 대상 최근 5건의 N 배지 여부다. 미조회와 빈 배열을 구분하고 조회가 늦어도 이벤트를 중복 전송하지 않는다.
 
 **웹 푸시 완료 · 2026-12-10.** 주문 상세와 피드백 변경을 반영한 커밋은 [fd403bd53](https://github.com/Innvoaid/dentlink-client/commit/fd403bd5381e7b8a0e24cd9f512f86b5e8f8a532)이다. 책임자·담당자 아바타 변경, 디지털 제작 정보, 달력 범례, 리메이크의 원주문 정보와 현재 회차 승인 정책, 타임라인 첨부·색상, 피드백 N 배지를 반영했다. 출고 완료·완료의 일반 주문은 리메이크만 표시한다. 다단계 틀니의 기존 다음 단계 생성 버튼은 유지했고 숨김 대상인지 확인이 필요하다. 피드백 조회·읽음과 알림 설정은 서버 계약 대기다. [웹 검증과 재개 지점](dentlink-lab-order-detail-dl-17717.md)
 
@@ -238,11 +240,14 @@ DLOS 신규·확장 내역, 시안의 DLOS 토큰 값 차이, 치과와 함께 �
 
 ### 피드백 시안 조사와 새 API
 
-피드백은 아직 미정이다. 아래는 디자이너가 그린 상태와 댓글에서 논의한 내용이며, 표시 정책·범위·API 계약이 정해진 뒤 구현 기준을 갱신한다.
+**12월 11일 기준.** 화면과 클릭 이벤트는 구현했으며 서버 저장은 연결 전이다. [기획 답글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-33922#2041842493)에 따라 해당 카드를 열고 닫으면 N이 즉시 사라져야 한다. 열린 채 새로고침하거나 재진입해도 이전에 본 N이 남지 않아야 한다. 현재는 접을 때 화면에서만 해제한다.
+
+- [읽음 저장](https://innovaid.atlassian.net/browse/DL-17795)은 [DEV Swagger](https://dev-api.dentlink.io/v3/api-docs)의 `POST /lab/orders/{orderId}/read`를 사용한다. `OrderSectionViewReadDto.sectionType`은 필수이며 현재 주문은 `ORIGINAL_FEEDBACK`, 연관 주문은 `RELATED_FEEDBACK`이다. 구성원별 읽음 시각을 저장한다. 두 카드 독립 처리, 자동 펼침과 직접 클릭, 다시 들어왔을 때의 배지와 신규 수정분을 검증한다.
+- [조회](https://innovaid.atlassian.net/browse/DL-17757)와 [연관 주문 스냅샷](https://innovaid.atlassian.net/browse/DL-17816)은 진행 중이다. DEV 공개 명세에서 기공소 조회 계약은 확인되지 않았다.
 
 - **이 주문**은 완료 화면에서 주문 헤더와 제품 요약 사이에 놓인다. Good·Bad 건수, 키워드·설명, 본문·작성 시점, 사진 썸네일과 초과 개수를 구분한다. 내용이 적거나 사진만 있는 조합도 있다. 데스크톱 사진 뷰어에는 확대·이동·다운로드가 있다. 뷰어의 레이어 이름만으로 휴대폰 화면 규격을 확정하지 않는다. [완료 화면](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-100934) · [사진 뷰어](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-104573) · [키워드 제목·배치 논의](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2030772309)
 - **연관 주문 피드백**은 같은 의사가 이전 주문에 남긴 피드백이다. 최신 디자인 댓글에서 이 제목으로 정리했다. 검토 중에는 기본 펼침, 제작 중·완료에는 기본 접힘이다. 완료인데 과거 피드백이 없으면 현재 주문 영역만 보인다. 현재 피드백 없음과 과거 피드백 있음 조합도 시안에 있다. 주문번호·제품·안내 문구가 논의됐고 카테고리 포함 여부는 Mimi 결정에 맡겼다. [검토 중 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=662-5141) · [최종 제목](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033005275) · [카테고리 결정](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2033003013)
-- **Leo와 계약 확인 후 연결**한다. 현재·연관 조회 단위, 동일 의사 필터와 조회 기간·정렬·페이지 단위, 집계와 항목의 관계, 사진·키워드·시간·주문/제품 식별값, 빈 목록·권한 거절·오류 응답을 확인한다. DEV 공개 명세에서 기공소 피드백 전용 경로를 식별하지 못했고 STG의 같은 명세 주소는 404였다. 기존 치과·관리자 API를 기공소 계약으로 간주할 근거는 없다. 엔드포인트·배포 시점은 미확정이다. [Leo 담당](https://innovaid.atlassian.net/browse/DL-17321?focusedCommentId=45457) · [DEV API 명세](https://dev-api.dentlink.io/v3/api-docs)
+- **Leo와 계약 확인 후 연결**한다. 현재·연관 조회 단위, 동일 의사 필터와 조회 기간·정렬·페이지 단위, 집계와 항목의 관계, 사진·키워드·시간·주문/제품 식별값, 빈 목록·권한 거절·오류 응답을 확인한다. 기존 치과·관리자 조회 API를 기공소 계약으로 사용하지 않는다. [Leo 담당](https://innovaid.atlassian.net/browse/DL-17321?focusedCommentId=45457) · [DEV API 명세](https://dev-api.dentlink.io/v3/api-docs)
 
 ## DLOS 검토 결과
 
