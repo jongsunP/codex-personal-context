@@ -316,17 +316,17 @@ The description, comment, and document-link rules below apply to Jira and
 similar work-tracking cards across all projects and future tasks. The
 Dentlink-specific intake rules remain limited to Dentlink.
 
-- Apply the user's 2026-11-09 Jira status meanings when organizing their work:
-  **remaining or not-started work = To Do (해야 할 일)**;
-  **work actually being performed = In Progress (진행 중)**;
+- Apply the user's Jira status meanings (2026-11-09, clarified 2026-12-11):
+  **only work that has not been started = To Do (해야 할 일)**;
+  **started but unfinished work = In Progress (진행 중)**;
   **work no longer needed = Done (완료)**, with the exclusion reason;
   **finished requested work = Development Complete** (Dentlink currently
   uses `Ready for Deploy` for this state). Confirm the available transitions.
-  Do not put ordinary policy/API waiting work on ON HOLD instead of To Do.
-  A partly completed card with remaining work is To Do when not actively being
-  worked on; preserve its completed portion in the record. No In Progress cards
-  does not mean all work is finished. Keep QA, review, merge and deployment
-  separate, and preserve story points unless explicitly authorized to change.
+  Keep partly implemented work in progress while waiting on an API or policy.
+  Record what is done and what remains. An ordinary dependency by itself does
+  not justify moving the card back to To Do or putting it on ON HOLD.
+  Keep QA, review, merge and deployment separate, and preserve story points
+  unless explicitly authorized to change.
 - User clarification, 2026-11-17, for notification-center FE development cards:
   close completed development cards as **Done** instead of keeping them in
   Ready for Deploy solely for later QA. Track subsequently discovered QA issues
