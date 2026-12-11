@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 · 기공소 웹 E2E·Amplitude 후속 반영 및 Jira 정리
+
+- 웹 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`의 `feat/DL-17717`, 기존 푸시 `b62f3ce4c` 위에 7파일 미커밋. 이번 요청은 웹 수정·Jira 상태와 댓글까지. 앱의 `95e6978` 인계와 기획 원문을 확인했고 앱 코드는 변경하지 않았다.
+- DL-17877은 Ready for Deploy, 웹 댓글 45591. 새 시나리오를 만들지 않았다. 기존 04 배송 2건, 05 상태 변경 8건, 08 피드백 1건의 주문 상세 접근을 점검했다. `e2e/clinic/utils/lab.ts`에서 기공소 헤더 안의 상태 변경 버튼과 열린 모달의 선택지·입력만 사용한다. `05_labStatus.spec.ts`의 완료 확인은 `OrderStatusBadge`의 현재 단계(aria-current=step)만 읽는다.
+- DL-17876·DL-17871은 API 연동이 남아 해야 할 일, 웹 댓글 45590·45592. 태그 없이 각 카드에만 추가했다. `OrderFeedback`의 연관 카드 직접 클릭에만 `relatedorder_toggle_click`(현재 orderId 문자열, actionType open/close)을 전송한다. 진입 시 `orderdetail_view.isNewRelatedOrder`는 웹에서 연관 목록이 있을 때만 Boolean으로 기록한다. 최근 5건의 신규·수정 N 표시 기준과 동일하며 빈 배열은 false, 미조회는 속성을 생략한다. 기존 진입 이벤트는 주문별 한 번만 유지한다. 앱 전용 pushType은 웹 제외.
+- 검증은 Lab·E2E 타입 검사, 격리한 주문 상세 Jest 7개 스위트 35건, e2e:check 248건, 한·영 모의 DOM에서 Playwright 상태 변경 5경로씩 10건 및 현재 단계 판정 통과. Lab 린트 오류 0, 기존 style 경고 1. 실주문·스테이징 E2E와 Amplitude 실수신은 검증하지 않았다.
+- 재개 시 웹 커밋·푸시 승인 여부 확인. 피드백 API 확정 후 실제 목록과 읽음 상태를 연결하고 진입 시점에 N 정보가 준비되는지 확인한다. 비동기 응답이면 진입 이벤트 중복 없이 전송 시점을 조정한다. 앱의 N·푸시 링크 후속은 앱 담당 범위다.
+
 ## 2026-12-11 · E2E·Amplitude 후속 카드 (DL-17876·17877·17871) — 앱 완료, 웹 에이전트용 인계
 
 카드: [DL-17876](https://innovaid.atlassian.net/browse/DL-17876) 주문상세 앱·웹 Amplitude 수정/추가(종선님 생성, 본문 없음) · [DL-17877](https://innovaid.atlassian.net/browse/DL-17877) 주문상세 앱·웹 E2E를 바뀐 UI에 맞게 수정, 원래 없던 건 제외(종선님 생성) · [DL-17871](https://innovaid.atlassian.net/browse/DL-17871) Amplitude 이벤트 추가/수정(기획 Yoonie, 상위 DL-17290 치과 피드백 전달).
