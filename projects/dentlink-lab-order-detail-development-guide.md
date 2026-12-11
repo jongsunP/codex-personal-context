@@ -2,6 +2,8 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
+**웹 예외 주문 · 2026-12-11.** 덴처는 현재 주문이 제작 단계에 포함되면 치식도 대신 단계·노트·해당 주문의 제품과 요청을 표시한다. 조회 중에는 같은 카드에서 대기하고, 일치하지 않으면 일반 요약을 사용한다. 카드 내부 544px 미만이면 단계를 상세 위로 올린다. 다음 단계 버튼은 기존 노출 조건과 이동을 유지한다. 밀링 공정 이력은 기존 DLOS 표와 상태 배지를 유지한다. [타이틀](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-89662)은 환자명과 환자 정보 버튼만 표시한다. 성별·생년월일은 환자 정보 패널에 유지한다. [타 기공소 안내](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1472-31848)는 헤더 10px 위의 회색 잠금 배너로 표시한다. 타 기공소의 메모·추가금 주소는 파일로 대체 표시한다. [검증과 앱 인계 기록](dentlink-lab-order-detail-dl-17717.md)
+
 **웹 시안 최종 대조 · 2026-12-10.** 리메이크는 피드백 다음에 표시한다. 회차 CAD는 리메이크 정보와 주문 정보 사이에, 독립 CAD 카드는 주문 의사 정보 다음에 놓는다. 업로드 후 CAD 개수는 설명에만 있어 접힘·펼침 시안대로 생략했다. [CAD 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=712-15307) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
 **웹 튜토리얼 · 2026-12-11.** DLOS Tutorial이 현재 단계의 카드 위치·교체를 추적한다. 일부가 사라지면 남은 카드, 전부 사라지면 다음 유효 단계로 이동한다. 긴 카드 묶음은 안내 중에도 스크롤할 수 있다. 주문 상세의 4단계 안내는 `?tutorial=preview`, 피드백 팝업은 `?tutorial=feedback`으로 확인한다. 피드백 예시 이미지는 공용 CDN의 `/assets/images/onboarding/lab-order-detail-feedback.png`를 사용한다. 개발·운영 CDN 업로드는 사용자가 완료했다. 개발 화면 표시 확인 완료. 자동 노출 대상·시점·횟수와 안내 순서는 미정이다. [검증과 재개 지점](dentlink-lab-order-detail-dl-17717.md)
