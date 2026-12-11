@@ -44,6 +44,7 @@
   - 개발(BE 대기): 피드백 조회 API 연결(N 뱃지 포함, LOD-091), 피드백 읽음 `POST /lab/orders/{orderId}/read`(swagger 재생성 후), 피드백 푸시 종류 구분.
   - QA: 덴처·타 기공소·리메이크 실데이터 기기 확인, 오늘 변경분 Android·Detox. PR 생성 시점은 사용자 결정.
   - 웹 차이 1건 사용자가 웹에 전달: 연관 주문 피드백 펼침은 앱 설명 412:48442(12/10)와 12/11 기획·디자인 확인대로 검토 중·취소. 웹은 NEW만(12/8 "취소 리메이크 펼침" 댓글은 현재 주문 피드백 이야기).
+- [011a423](https://github.com/Innvoaid/dentlink-lab-app/commit/011a423) 푸시: 스크롤 위로 버튼을 다른 화면과 같은 공통 `ScrollTopButton`+`useListScroll`로 통일(사용자 지적). iOS 확인.
 - 지침: DEVELOPMENT_STYLE "Figma And QA"에 특정 상태 예시 프레임 해석 규칙 추가.
 
 ## 2026-12-11 · 기공소웹 메모 조회 차단과 피드백 읽음 처리
