@@ -712,9 +712,17 @@ crash prevention. Apply the same decision in solo work and user-preview mode.
   a frame shows one state (e.g. a read-only banner), implement the part newly
   drawn for that state. The rest is often copied from the normal screen; if it
   shows items the existing policy hides (other-lab extra fee, memo, status
-  change), keep the policy and only note the gap for the designer. When a
-  dedicated design arrives for something implemented without one, replace the
-  interim UI right away and record the change.
+  change), keep the policy. A state like "other lab" is not a separate screen:
+  it blocks specific actions/areas of the normal screen, so read the web
+  conditions (`isDifferentLab`, `getOrderAccess`) and match each one instead of
+  asking the designer. When a dedicated design arrives for something
+  implemented without one, replace the interim UI right away and record it.
+- Latest design wins (2026-12-11 user rule): implement the latest Figma
+  visuals and designer comments ("can I wrap it like this?", "make it 900")
+  as intended unless clearly broken or erroneous; do not hold them as designer
+  questions. Apply a comment's rule to every place it plainly covers, not only
+  the commented frame. For a suggestion between others (e.g. calendar shade),
+  check the web first; if the web already does it, match and close.
 - Dentlink color standard (2026-12-10, designer confirmed): Figma DLOS
   variables are the source of truth for colors. When web code tokens or older
   Figma variables (e.g. `Color/...`) differ, follow the Figma DLOS value.
