@@ -8,7 +8,9 @@
 
 **웹 시안 최종 대조 · 2026-12-10.** 리메이크는 피드백 다음에 표시한다. 회차 CAD는 리메이크 정보와 주문 정보 사이에, 독립 CAD 카드는 주문 의사 정보 다음에 놓는다. 업로드 후 CAD 개수는 설명에만 있어 접힘·펼침 시안대로 생략했다. [CAD 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=712-15307) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
-**웹 튜토리얼 · 2026-12-11.** DLOS Tutorial이 현재 단계의 카드 위치·교체를 추적한다. 일부가 사라지면 남은 카드, 전부 사라지면 다음 유효 단계로 이동한다. 긴 카드 묶음은 안내 중에도 스크롤할 수 있다. 실제 콘텐츠가 잘린 쪽만 흐리게 표시하고 여백만 잘리면 기존 테두리를 유지한다. 긴 대상은 시작·중간·끝과 역방향 이동을 확인한다. 낮은 화면에서는 강조 본문과 말풍선 설명이 각각 스크롤되고 이동 버튼이 남는지 확인한다. 주문 상세의 4단계 안내는 `?tutorial=preview`, 피드백 팝업은 `?tutorial=feedback`으로 확인한다. 피드백 예시 이미지는 공용 CDN의 `/assets/images/onboarding/lab-order-detail-feedback.png`를 사용한다. 개발·운영 CDN 업로드는 사용자가 완료했다. 개발 화면 표시 확인 완료. 자동 노출 대상·시점·횟수와 안내 순서는 미정이다. [검증과 재개 지점](dentlink-lab-order-detail-dl-17717.md)
+**웹 튜토리얼 후속 조사 · 2026-12-11.** [Figma 안내](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1488-33686)에 21~28일(일주일), [1·2회차 모달](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1498-32588)과 [말풍선](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1498-32454)이 추가됐다. 첫 회는 닫기·건너뛰기가 없고 다음으로 진행한다. 두 번째는 다시 보지 않기·건너뛰기가 있다. 다음 단계에서 팝업과 4단계 안내를 연결하고 설명과 버튼을 갱신한다. 노출 종료 시점과 두 번째 이후 미체크 시 반복·저장 범위는 미확정이다. 현재 구현은 아래 수동 미리보기까지다. [상세 비교](dentlink-lab-order-detail-dl-17717.md)
+
+**웹 튜토리얼 · 2026-12-11.** DLOS Tutorial이 현재 단계의 카드 위치·교체를 추적한다. 일부가 사라지면 남은 카드, 전부 사라지면 다음 유효 단계로 이동한다. 긴 카드 묶음은 안내 중에도 스크롤할 수 있다. 실제 콘텐츠가 잘린 쪽만 흐리게 표시하고 여백만 잘리면 기존 테두리를 유지한다. 긴 대상은 시작·중간·끝과 역방향 이동을 확인한다. 낮은 화면에서는 강조 본문과 말풍선 설명이 각각 스크롤되고 이동 버튼이 남는지 확인한다. 주문 상세의 4단계 안내는 `?tutorial=preview`, 피드백 팝업은 `?tutorial=feedback`으로 확인한다. 피드백 예시 이미지는 공용 CDN의 `/assets/images/onboarding/lab-order-detail-feedback.png`를 사용한다. 개발·운영 CDN 업로드는 사용자가 완료했다. 개발 화면 표시 확인 완료. 자동 노출은 아직 구현하지 않았다. [검증과 재개 지점](dentlink-lab-order-detail-dl-17717.md)
 
 **웹 피드백 · 2026-12-11.** 현재·연관 주문을 독립 카드로 표시한다. 목데이터 7종을 검증했다. [읽음 처리와 API](#피드백-시안-조사와-새-api) · [웹 저장 지점](dentlink-lab-order-detail-dl-17717.md)
 

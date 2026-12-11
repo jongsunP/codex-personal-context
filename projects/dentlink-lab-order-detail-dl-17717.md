@@ -1,5 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 · 웹 브레이크포인트 · 튜토리얼 설명과 시안 변경 조사
+
+- 요청은 파악까지다. 웹 `feat/DL-17717` HEAD `2bcd7eb7c` 이후 덴처·달력 13개 로컬 변경과 새 아이콘들을 그대로 유지했다. 이번 점검에서는 제품 코드·Jira·Figma·앱을 수정하지 않았다. 구현을 재개할 때 이 작업 트리부터 대조한다.
+- [주문 상세 페이지](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360) 직전 61개와 이번 61개 항목의 ID·본문·해결 상태가 같았다. 페이지 필터에서 빠지는 답글은 파일 전체의 최신 댓글로 보완했다. 오늘 확인된 타 기공소 배너·덴처 제품 요약·피드백 N 해제 기준은 이미 반영했다. 피드백 재진입 시 실제 읽음 결과 조회는 API 연동 단계다. [팝업 문구 댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1372-27559#2043303883)의 제목 질문은 이후 시안의 ‘주문 피드백 확인 기능’을 우선한다. DL-17717·상위 DL-17321·[튜토리얼 디자인 DL-17830](https://innovaid.atlassian.net/browse/DL-17830)에서 추가 노출 기준을 찾지 못했다.
+- [새 설명](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1488-33686)은 피드백 기능 안내와 개편 코치마크를 21일부터 28일까지 일주일 노출한다. [두 모달](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1498-32588)은 480×448, 닫기 X 없이 첫 노출은 ‘다음’만, 두 번째는 ‘다시 보지 않기’ 체크박스와 ‘건너뛰기’·‘다음’이다. 제목과 본문이 바뀌었다. 그림의 조건부 문구는 피드백이 있을 때 해당 정보를 볼 수 있다는 뜻이며 자동 안내 대상 제한으로 단정하지 않는다.
+- [첫 번째 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1372-27559)와 [두 번째 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1500-32530), [기본 말풍선](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1435-28750)과 [건너뛰기 포함 말풍선](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1498-32454)을 확인했다. [제작 정보](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1435-29238) → [배송 일정](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1435-29742) → [사이드 메뉴](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1435-30246) → [추가 정보](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1435-30750)의 대상·순서는 유지된다. 최신 예시에서는 1~3단계에 노출 차수에 따른 건너뛰기 옵션, 마지막에는 이전·완료가 있다. 네 설명 문구와 두 번째 모달의 체크박스/버튼은 현 코드 미반영이다. 참고 화면에는 건너뛰기가 있으므로 첫 노출에는 설명의 명시적 예외를 적용한다.
+- 현재 lab 주문 상세는 `?tutorial=feedback`과 `?tutorial=preview`만 지원한다. FeedbackTutorialPopup은 X와 확인으로 닫고 OrderDetailTutorial과 독립이다. 구현 승인 시 안내 모달의 ‘다음’부터 4단계를 연결하고 건너뛰기, 설명과 DLOS 모달·툴팁의 닫기 동작, 기존 미리보기, 디지털/제한 주문 분기를 확인한다. 피드백 API 없이 화면 작업부터 가능하다. 자동 노출은 정확한 시작·종료 시점(28일 포함 여부), 첫 노출 판정 단위·재노출 빈도, 두 번째 이후 미체크 시 반복 여부와 저장 범위를 확정해야 한다. ‘두 번째’와 ‘최대 두 번’을 동일시하지 않는다.
+- [연관 주문 피드백](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1472-32018) 예시 높이는 601→559px다. 댓글 두 개가 각각 21px 낮아졌다. 현재 웹의 두 줄 말줄임·더보기와 맞아 별도 높이 변경은 필요 없다. 전체 페이지 구조·텍스트 비교와 변경 화면 확인 기준으로 이외 새 웹 수정은 확인되지 않았다. 전 화면 픽셀 비교나 DEV 통합 QA는 하지 않았다.
+
 ## 2026-12-11 · 웹 덴처·달력 최신 시안 적용 완료, 제품 코드는 로컬 미커밋
 
 - 사용자 최종 기준은 기공소웹 주문 상세의 표현이 과거 논의와 다를 때 명백한 오류나 모순이 없다면 최신 실제 시안을 우선한다는 것이다. 동작·권한·데이터의 확정 정책을 예시 값만으로 바꾸지 않는다. 직전 기록에서 남긴 두 항목은 해소됐다. 웹에서 디자이너에게 다시 확인할 사항은 현재 없다.
