@@ -5,7 +5,7 @@
 
 ## 2026-12-11 기공소앱 E2E·Amplitude 후속 DL-17876·17877·17871
 
-- 앱: 주문 상세를 거치는 기존 Detox 2곳을 네이티브 화면 기준으로 고치고 `relatedorder_toggle_click` 추가(미커밋). 세 카드에 앱 상황 댓글, 상태는 웹 에이전트가 이동. 웹 인계는 projects/dentlink-lab-order-detail-dl-17717.md 맨 위.
+- 앱: 주문 상세를 거치는 기존 Detox 2곳을 네이티브 화면 기준으로 고치고 `relatedorder_toggle_click` 추가(95e6978 푸시). 세 카드에 앱 상황 댓글, 상태는 웹 에이전트가 이동. 웹 인계는 projects/dentlink-lab-order-detail-dl-17717.md 맨 위.
 
 ## 2026-12-11 기공소앱 DL-17718 상단 카드 진행 단계 7583fc9
 

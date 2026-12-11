@@ -31,7 +31,7 @@ Check this folder first when finding or continuing local projects.
 - 기공소 웹과 앱의 주문 상세 개편 범위 및 검토 순서는 [전담 세션 체크포인트](projects/dentlink-lab-order-detail-dl-17717.md)에 기록한다.
 - 웹·앱 어느 쪽이든 기공소 주문 상세를 만질 때는 체크포인트 맨 위 "웹·앱 공통 참조" 섹션(책임자·담당자, 앱 미지원 기능 숨김, 시안과 다른 결정, 피드백 대기)을 먼저 읽는다(2026-12-10).
 - 기공소앱 DL-17718: 2026-12-09 2단계 네이티브 화면 구현(68파일, i18n 240키, 기존 WebView 화면 삭제) 완료·미커밋. 같은 날 로컬 DEV iOS·Android 기기 확인, 버그 4건 수정(통화 null·시트 높이 5개·생년월일·환자 케이스 갱신). 이어서 Android 추가금 키보드 가림 수정, 디자인 제외 액션을 전송 직전까지 점검(DEV 데이터 변경 없음). 시안 미확정 부분은 웹 기준 임시 UI. 재개 절차는 체크포인트 맨 위 “현재 상태” 절. 같은 날 앱 시안 전체 반영 후 사용자 결정(치식도 구현·메모 500MB·비활성 버튼·배송 일정 웹 규칙) 반영, 시안과 다른 항목은 앱 문서 Q21~Q26. 미커밋·커밋 지시 대기.
-- 기공소앱 E2E·Amplitude 후속 DL-17876·17877·17871 · 2026-12-11: 앱은 기존 Detox 2곳 수정·`relatedorder_toggle_click` 추가(feat/DL-17718 미커밋), 세 카드에 앱 상황 댓글. Jira 상태는 웹 에이전트가 웹까지 끝낸 뒤 이동. `isNewRelatedOrder`·피드백 pushType은 BE·푸시 링크 대기. [인계](projects/dentlink-lab-order-detail-dl-17717.md)
+- 기공소앱 E2E·Amplitude 후속 DL-17876·17877·17871 · 2026-12-11: 앱은 기존 Detox 2곳 수정·`relatedorder_toggle_click` 추가(feat/DL-17718 95e6978 푸시), 세 카드에 앱 상황 댓글. Jira 상태는 웹 에이전트가 웹까지 끝낸 뒤 이동. `isNewRelatedOrder`·피드백 pushType은 BE·푸시 링크 대기. [인계](projects/dentlink-lab-order-detail-dl-17717.md)
 - 기공소앱 DL-17718 12/10 최신: `origin/feat/DL-17718` `7583fc9` 커밋·푸시(시안 재확인·담당자 안내·피드백 화면·사진 확대·DLOS 색, 반영 전 시안 최종 점검 보완, 연관 피드백 펼침 조건 시안 설명 반영, 하단 바 안전 영역, 앵커 탭 추가 정보 이동, 상태 진행 단계), 미커밋 없음, PR 미생성. 현재 FE 완료, Jira 본문 갱신(진행 중). 남은 일은 PR·피드백 API(BE 대기)·통합 QA. 상세는 프로젝트 파일 "DL-17718 현재 상태".
 
 ### Dentlink 치과 웹 픽업 생성 확인 · DL-17727

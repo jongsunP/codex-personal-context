@@ -6,7 +6,7 @@
 
 **사용자 기준(12/11).** ① E2E: 주문 상세 전용 테스트가 원래 없으면 넘어가고, 있었거나 주문 상세를 거치는 기존 테스트는 바뀐 화면에 맞춰 수정. ② Amplitude: 기획이 넣으라고 준 것만 넣음(DL-17871). DL-17876은 본문이 비어 추가 요청 없음. ③ Jira 상태는 건드리지 않음. 앱 상황은 세 카드에 댓글로 남김(태그 없이 간단히, 댓글 45587·45588·45589). **상태 이동은 웹 작업까지 끝낸 뒤 웹 에이전트가 한다.**
 
-**기공소앱 반영(`feat/DL-17718`, 7583fc9 위 미커밋 4파일 + 문서).**
+**기공소앱 반영(`feat/DL-17718` `95e6978` 커밋·푸시).**
 - E2E: `e2e/isvOrder.test.ts` 마지막 단계가 없어진 `order-detail-webview`를 기다리던 것 → `order-detail-scroll` 표시 확인. `e2e/linktalk.test.ts` 채팅 → 주문 상세가 `webview-error-page` 미표시만 보던 것(항상 통과) → `order-detail-scroll` 표시 확인. Detox 미실행.
 - `relatedorder_toggle_click`: `OrderDetailFeedbackSection`의 연관 주문 피드백 헤더 토글 시 `{ orderId: string, actionType: "open" | "close" }`(펼칠 때 open, 접을 때 close). 피드백 데이터가 아직 비어 있어(BE API 대기) 화면에선 API 연결 후 보임.
 - 대기: `isNewRelatedOrder`(orderdetail_view, N 뱃지 yes/no)는 피드백 API 연결 때. `pushType` 1st Feedback·Order Feedback은 앱 `push_click`이 딥링크 경로로 종류를 정하므로(`useNavigationConfig.ts`) 피드백 푸시 링크 형식 확정 후.
@@ -120,7 +120,7 @@
 - 메모만(수정 안 함): 시안 "정상"·피드백 Good 배지 배경 Color/Green100(234:28431, 374:21295·373:21152), 공용 TextInput 오류색 #FF5151, 그림자색(#121212 시안·#000 시안 없음), 웹 green 100 #EEFEF3, 메모 링크 DLOS Blue 600.
 - 12/11 오후 Figma 재확인: ① 412:48442 연관 피드백 펼침 — Mimi 답글 "네네"로 In review·Canceled 확정, d0a4a64와 일치(작업 없음). ② 406:41168 배송 달력 점→원형 음영 제안 — 답 없음, 대기. ③ 신규 194:18574 APP/상단 카드(Mimi→Frankie, "나중에 반영"): 상태 줄을 웹처럼 지난 단계(✓ 이름 >) + 현재 단계로 표시. 웹 OrderHeader pastSteps 규칙(NEW←IN_PROGRESS·승인대기·출고·완료, IN_PROGRESS←출고·완료, SHIPPING←완료+배송 대상) 그대로 옮기면 됨. 반영 시점은 사용자 결정 대기.
 - 12/11 7583fc9: 상단 카드 상태 줄을 주문 진행 단계로 변경(194:18574 · 459:25786, Mimi 댓글 반영). 현재 단계 앞에 지난 단계(체크 · 회색 · 꺾쇠). 규칙은 웹 OrderHeader pastSteps와 같게 configs/utils/orderDetailStatusStep. 체크 아이콘 SvgOrderStepCheck 추가. iOS(완료·제작 대기 중)·Android(완료) 로컬 DEV 확인, tsc 기존 6·eslint 0·Jest 180.
-- 12/11 E2E·Amplitude 후속(DL-17877·17871): 기존 Detox 2곳 네이티브 화면 기준 수정, `relatedorder_toggle_click` 추가. 미커밋(커밋·푸시 지시 대기). 상세는 파일 맨 위 절.
+- 12/11 E2E·Amplitude 후속(DL-17877·17871): 기존 Detox 2곳 네이티브 화면 기준 수정, `relatedorder_toggle_click` 추가, `95e6978` 커밋·푸시. 상세는 파일 맨 위 절.
 - 확인할 것: 406:41168 달력 표시 결론.
 ## 2026-12-10 DL-17718 담당자 안내·피드백 화면 (3f03a14에 포함)
 
