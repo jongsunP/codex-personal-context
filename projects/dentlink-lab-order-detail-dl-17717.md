@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-11 · 기공소웹 메모 조회 차단과 피드백 읽음 처리
+
+- DL-17717 웹 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`의 `feat/DL-17717`에 [메모 168184d33](https://github.com/Innvoaid/dentlink-client/commit/168184d33c6b783058877fae1f84b689f1b67868), [읽음 요청 3ee852982](https://github.com/Innvoaid/dentlink-client/commit/3ee8529825c9ec71bf41a175a447b315f8d470c6), [화면 연결 aade6bfa4](https://github.com/Innvoaid/dentlink-client/commit/aade6bfa4b2ef4d5364ad40e207374464b35f69c) 푸시 완료. 로컬 HEAD와 원격 일치, 미커밋 변경 없음. PR·배포·Jira 변경 없음.
+- 직전 기록에서 남긴 타 기공소 메모 요청을 차단했다. 기공소 전환이 끝나고 활성 직원 ID와 소속, 주문 기공소가 확인된 경우에만 목록과 개수를 조회한다. 메모 쿼리는 직원·기공소별로 분리하며, 불허 시 자동 조회·수동 재조회·캐시 표시·레일 진입을 막는다. 직접 URL은 기존 파일 대체 선택을 유지한다. 기공소앱의 OrderDetailScreen은 타 기공소에서 이미 개수 조회와 새로고침을 생략한다. 이 항목은 앱 추가 인계 불필요. 아래의 기존 공정 이력 등 앱 인계 사항은 별개다.
+- [DL-17795](https://innovaid.atlassian.net/browse/DL-17795) Ready for Deploy와 [DEV 명세](https://dev-api.dentlink.io/v3/api-docs)를 재확인했다. `POST /lab/orders/{orderId}/read`의 필수 `sectionType`은 현재 주문 ORIGINAL_FEEDBACK 또는 연관 주문 RELATED_FEEDBACK이다. 두 경우 모두 보고 있는 주문의 ID를 사용한다. 웹 도메인 타입, OrderApisLab.readSection, useReadOrderSection, 카드 콜백을 연결했다. 자동 또는 직접 펼친 카드에 미확인 변경분이 있을 때만 기록한다. 동일 변경분은 재요청하지 않고 새 수정분은 다시 기록한다. 실패한 요청은 다음 펼침에서 재시도한다. 현 화면의 N은 접을 때 해제하고 사용자 클릭 이벤트는 자동 펼침과 구분한다. 미리보기 및 데이터가 없는 실제 화면에 임의 피드백을 추가하거나 서버에 읽음 요청을 보내지 않았다.
+- 검증 결과 모의 주문·API를 사용하는 Jest 12개 스위트 59건, 실제 API 래퍼 두 요청의 경로·본문, 격리 Chromium의 타 기공소 MEMO/EXTRA_FEE 직접 진입·내 주문·소속 전환 및 화면 회귀 확인. 치과·기공소·관리자 타입 검사 통과. 푸시 전 115건·92건 및 훅 통과, 기존 린트 경고가 남아 있다. 실주문·실서버 쓰기와 재진입 시 실제 읽음 유지 확인은 하지 않았다.
+- 다음 재개점은 [피드백 조회 DL-17757](https://innovaid.atlassian.net/browse/DL-17757)와 [연관 주문 스냅샷 DL-17816](https://innovaid.atlassian.net/browse/DL-17816)이다. 두 카드 진행 중이며 이번 DEV 명세에는 기공소 피드백 조회가 없다. 계약이 나오면 실제 조회 결과를 OrderFeedbackData로 연결하고, 구성원별 변경분·N·재진입·비동기 진입 이벤트 1회를 대조한다. 별도 튜토리얼 자동 노출 정책은 사용자 결정 대기. 그 전까지 웹 작업 대기.
+
 ## 2026-12-11 · 기공소웹 덴처 제품 요약·주문 타이틀·조회 전용 안내 반영 완료
 
 - 웹 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client` · `feat/DL-17717`에 [덴처 제품 요약 7c91d64f7](https://github.com/Innvoaid/dentlink-client/commit/7c91d64f71cc3533cf50de893ae7f53df20bf9de), [타 기공소 안내 초안 207b33a04](https://github.com/Innvoaid/dentlink-client/commit/207b33a04cb48a4d259f5ea88fdca082735a3537), [타이틀과 최종 조회 전용 배너 4aa1cb086](https://github.com/Innvoaid/dentlink-client/commit/4aa1cb0862358b75ebb692e084a2cf0f8585fc16)를 푸시했다. 원격 HEAD와 일치, 작업 트리 깨끗함. PR·배포·Jira 변경 없음. 치과·앱·공용 코드 변경 없음.

@@ -2,7 +2,7 @@
 
 2026-12-03 구현 전 조사 기준 · Frankie(박종선) · [웹 DL-17717](https://innovaid.atlassian.net/browse/DL-17717) · [기공소앱 DL-17718](https://innovaid.atlassian.net/browse/DL-17718) · [Figma 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)
 
-**웹 예외 주문 · 2026-12-11.** 덴처는 현재 주문이 제작 단계에 포함되면 치식도 대신 단계·노트·해당 주문의 제품과 요청을 표시한다. 조회 중에는 같은 카드에서 대기하고, 일치하지 않으면 일반 요약을 사용한다. 카드 내부 544px 미만이면 단계를 상세 위로 올린다. 다음 단계 버튼은 기존 노출 조건과 이동을 유지한다. 밀링 공정 이력은 기존 DLOS 표와 상태 배지를 유지한다. [타이틀](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-89662)은 환자명과 환자 정보 버튼만 표시한다. 성별·생년월일은 환자 정보 패널에 유지한다. [타 기공소 안내](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1472-31848)는 헤더 10px 위의 회색 잠금 배너로 표시한다. 타 기공소의 메모·추가금 주소는 파일로 대체 표시한다. [검증과 앱 인계 기록](dentlink-lab-order-detail-dl-17717.md)
+**웹 예외 주문 · 2026-12-11.** 덴처는 현재 주문이 제작 단계에 포함되면 치식도 대신 단계·노트·해당 주문의 제품과 요청을 표시한다. 조회 중에는 같은 카드에서 대기하고, 일치하지 않으면 일반 요약을 사용한다. 카드 내부 544px 미만이면 단계를 상세 위로 올린다. 다음 단계 버튼은 기존 노출 조건과 이동을 유지한다. 밀링 공정 이력은 기존 DLOS 표와 상태 배지를 유지한다. [타이틀](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=808-89662)은 환자명과 환자 정보 버튼만 표시한다. 성별·생년월일은 환자 정보 패널에 유지한다. [타 기공소 안내](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1472-31848)는 헤더 10px 위의 회색 잠금 배너로 표시한다. 타 기공소의 메모·추가금 주소는 파일로 대체 표시한다. 메모는 활성 직원과 주문의 소속이 일치할 때만 조회한다. 기공소 전환 중에는 이전 메모도 표시하지 않는다. [검증과 앱 인계 기록](dentlink-lab-order-detail-dl-17717.md)
 
 **웹 시안 최종 대조 · 2026-12-10.** 리메이크는 피드백 다음에 표시한다. 회차 CAD는 리메이크 정보와 주문 정보 사이에, 독립 CAD 카드는 주문 의사 정보 다음에 놓는다. 업로드 후 CAD 개수는 설명에만 있어 접힘·펼침 시안대로 생략했다. [CAD 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=712-15307) · [검증 기록](dentlink-lab-order-detail-dl-17717.md)
 
@@ -244,7 +244,7 @@ DLOS 신규·확장 내역, 시안의 DLOS 토큰 값 차이, 치과와 함께 �
 
 ### 피드백 시안 조사와 새 API
 
-**12월 11일 기준.** 화면과 클릭 이벤트는 구현했으며 서버 저장은 연결 전이다. [기획 답글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-33922#2041842493)에 따라 해당 카드를 열고 닫으면 N이 즉시 사라져야 한다. 열린 채 새로고침하거나 재진입해도 이전에 본 N이 남지 않아야 한다. 현재는 접을 때 화면에서만 해제한다.
+**12월 11일 기준.** 웹에서 읽음 저장 요청과 카드 동작을 연결했다. [기획 답글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-33922#2041842493)에 맞춰 열려 있는 카드의 새 변경분을 한 번씩 기록하고 접으면 화면의 N을 지운다. 실패한 요청은 다음 펼침에서 다시 시도한다. 조회 계약이 나오면 구성원별 읽음과 재진입 시 N 해제를 실제 응답으로 확인한다. 현재는 모의 데이터로 검증했다.
 
 - [읽음 저장](https://innovaid.atlassian.net/browse/DL-17795)은 [DEV Swagger](https://dev-api.dentlink.io/v3/api-docs)의 `POST /lab/orders/{orderId}/read`를 사용한다. `OrderSectionViewReadDto.sectionType`은 필수이며 현재 주문은 `ORIGINAL_FEEDBACK`, 연관 주문은 `RELATED_FEEDBACK`이다. 구성원별 읽음 시각을 저장한다. 두 카드 독립 처리, 자동 펼침과 직접 클릭, 다시 들어왔을 때의 배지와 신규 수정분을 검증한다.
 - [조회](https://innovaid.atlassian.net/browse/DL-17757)와 [연관 주문 스냅샷](https://innovaid.atlassian.net/browse/DL-17816)은 진행 중이다. DEV 공개 명세에서 기공소 조회 계약은 확인되지 않았다.
