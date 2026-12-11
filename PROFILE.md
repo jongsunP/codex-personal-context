@@ -212,3 +212,9 @@ life, and turns failure causes into better systems.
 
 Vehicle questions should use this as the default reference unless the user says
 otherwise.
+
+- Status questions (2026-12-11 user rule): when the user asks where work
+  stands ("is it all done?"), answer with the conclusion in one or two
+  sentences; give tables or per-item detail only on request. Always answer in
+  Korean, including progress and check results. After a "wait" instruction,
+  wait without extra reports.
