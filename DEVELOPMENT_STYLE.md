@@ -893,9 +893,10 @@ is not more important than preventing regressions.
   changes, new UX/policy, broad refactors, or out-of-scope work merely because
   the bot suggests them. Fix a real in-scope defect minimally; otherwise leave
   a concise reasoned reply and resolve the handled thread.
-- Follow the changed value through actual callers and downstream consumers,
-  not just the helper named in the comment. Before pushing, check the relevant
-  existing normal behavior as well as the reported failure. Repeated follow-up
+- Follow the changed value through actual callers and downstream consumers.
+  When comparing visible rows, verify the final rendered item for each affected
+  role. A child can hide a row that passed its parent's filter. Before pushing,
+  check the normal behavior and the reported failure. Repeated follow-up
   findings require a focused review of that flow, not another isolated patch.
 - When the user questions already-pushed review fixes, compare the requested
   review-response range (for example, changes after leaving Draft), including
@@ -911,9 +912,13 @@ is not more important than preventing regressions.
   retain its evidence and separate ownership. Report a genuine remaining
   blocker explicitly; never conceal it just to reach zero unresolved threads.
 - At closeout, check once for new actionable feedback and report the verified
-  scope/status. Do not repeatedly force new reviews or poll until a bot approves
-  every new commit. If no review arrives, move on. Poll only when the user asks,
-  only for the specified PRs/cadence, and stop at the requested checkpoint.
+  scope/status. When the user asks for a follow-up CodeRabbit check after a
+  push, check about 15 minutes after the actual push unless they specify another
+  interval. If that time has already passed, check immediately. This does not
+  start monitoring after ordinary pushes. Do not force new reviews or poll
+  until a bot approves every new commit. If no review arrives, move on.
+  Poll only when the user asks, only for the specified PRs and cadence,
+  and stop at the requested checkpoint.
 - Preserve distinctions between FE preparation, resolved comments, reviewer
   approval, merge, deployment and QA. Review authorization does not authorize
   merge/deploy. Save the checkpoint and wait after the requested work is done.
