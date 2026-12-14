@@ -9,7 +9,7 @@
 
 ## 2026-12-14 기공소 웹 DL-17717 릴리즈 병합
 
-- [웹 PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) 병합 커밋 `8bdbc4002`와 최종 검토본 일치를 확인했다. [QA 재개 기준](projects/dentlink-lab-order-detail-dl-17717.md)과 관리자 VOC 표시 원칙을 갱신했다. 개발·스테이징 배포는 사용자가 맡는다.
+- [웹 PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) 병합 커밋 `8bdbc4002`와 최종 검토본 일치를 확인했다. [QA 재개 기준](projects/dentlink-lab-order-detail-dl-17717.md)과 관리자 VOC 표시 원칙을 갱신했다. 사용자가 배포를 직접 진행했다고 공유했다. 웹은 QA 이슈 접수 시 재개한다.
 
 ## 2026-12-14 기공소앱 주문 상세 DL-17718 · Amplitude DL-17876
 
