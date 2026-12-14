@@ -1,5 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17876 기공소앱 주문 상세 Amplitude 특이사항과 재개 지점 (DL-17718)
+
+- **앱 최종 기준**. [PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) `feat/DL-17718` → `release/v1.1.1`, 코드·회귀 검사 [74de0d26](https://github.com/Innvoaid/dentlink-lab-app/commit/74de0d26d50b2e4e50d1b03d1240abff2851405b), 문서 [8434ef96](https://github.com/Innvoaid/dentlink-lab-app/commit/8434ef96e29869a53e43fb68e7a413dc84502655)까지 푸시. 로컬·원격·PR 일치, 작업 트리 깨끗함. [웹 #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `a37b7acc8`까지 대조. 피드백 외 요청된 개발을 마치고 대기한다.
+- **개인 메모 전용 예외**. 취소·보류 사유는 클릭할 수 없는 안내라 집계하지 않는다. 리메이크 이력 탭은 [tabName](https://app.notion.com/p/436ce072e82f817089c0ebc2a65c084d)이 정해질 때까지 해당 탭 클릭만 제외한다. 실제 상태 변경 시트에서의 보류 요청·해제나 회차별 다운로드는 정상 집계한다.
+- **앱 10종**. [슬랙](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797218248265759)과 [노션 앱 목록](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=200ce072e82f80d4b19d000c12b2d785) 및 개별 댓글 기준. 바로가기·배송 조회·승인 배너는 `sidepanel_click`·`shippingtracking_click`·`orderstatus_banner_click`으로 교체. `patientinfo_click`·`shippingschedule_click`·`orderdetail_tab_click` 추가. `linktalk_orderdetails_click`·`downloadsingle_click`·`downloadall_click` 보완. Jira 앱 목록에서 [change_orderstatus_click](https://app.notion.com/p/1f4ce072e82f807c85f9fe4eb37ace94)까지 추가 확인해 반영했다. 앱에 인쇄·ZIP·리메이크 요청은 만들지 않는다.
+- **전송값**. 분석 키·값은 API에서 노션 형식으로 변환한다. 승인 배너 `productType=App`, UTC `requestedAt=yyyy:HH:mm`(월·일 없음), `responseAt=yyyy/MM/dd HH:mm`. 기존 상세 진입은 Q4 유지. 상태 변경은 ‘다음’을 제외한 요청 클릭에만 현재 회차 승인 정보·상품 ID 배열·영문 previousStatus/changedStatus를 기록한다. 다른 orderStatus와 선택한 배송 status는 코드값이다. 단일·일괄 fileExtension은 문자열 배열, 일괄은 downloadType=default, fileRound는 선택 회차(원주문 0). 미리보기는 현재 파일 기준이고 메모·타임라인에서 디자인 컨펌으로 잘못 기록하지 않는다.
+- **공유 상태**. [DL-17876 앱 댓글 45648](https://innovaid.atlassian.net/browse/DL-17876?focusedCommentId=45648)과 웹 45647. 웹 9종·앱 10종 개발을 마쳐 Ready for Deploy로 변경했다. 노션은 공통 7건과 앱 2건을 개발 중으로 갱신하고 재조회했다. 단일 다운로드는 이미 개발 중. 확인 요청·미작업만 보이는 목록에서 사라지면 이벤트명으로 검색한다. 배포·실수집 QA 전 개발 완료로 일괄 전환하지 않고 치과 공용 이벤트를 미운영 처리하지 않는다.
+- **검증과 재개**. 주문 상세 Jest 19개 묶음 247건 통과. 전체 485건 통과, 기존 App.test.tsx의 RNGestureHandlerModule 로드 실패 1개 묶음, 기존 타입 오류 6건·미리보기 key 경고 1건. 변경 파일 ESLint 오류 0, Prettier·diff 검사 통과. 이번 변경은 이벤트 수집만으로 기존 양 기기 검증을 재사용했고 새 기기 실행·실수집 확인은 하지 않았다. [DL-17718 댓글 45649](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45649)과 DL-17871은 피드백 API 대기로 진행 중. 다음은 피드백 조회·연관 주문·N 배지 계약 확인 후 연동. 실기기 저장·승인·취소·다운로드 QA, 실제 수집, 병합·배포는 별도다. 기존 `~/Repository/worktrees/dentlink-lab-app-dl-17718`을 유지한다.
+
 ## 2026-12-14 · DL-17876 기공소 웹 Amplitude 특이사항과 재개 지점
 
 - **웹 체크포인트**. [DL-17717](https://innovaid.atlassian.net/browse/DL-17717) `feat/DL-17717`은 `034e0b636`에 이어 `a37b7acc8`까지 푸시했다. [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) → `release/v1.97.0`의 head와 원격·로컬 일치. 피드백 API를 제외한 현 요청의 웹 구현은 여기서 멈춘다. 다음에는 조회 API와 N 배지 계약을 확인하고 연동한다. 병합·배포·실수집 QA는 별개다.
