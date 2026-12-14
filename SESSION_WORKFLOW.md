@@ -2093,6 +2093,14 @@ working instruction on 2026-10-16, not a rule limited to one feature session.
 For a new Jira investigation's first reply, use **New Work Intake And Session
 Routing** above.
 
+When the user asks for **특이사항** for a requester (2026-12-14), list only
+unimplemented or excluded requests and material gaps in the specification or
+data. State what the requester cannot get and why, with a decision or condition
+for resuming only if needed. Omit successfully implemented changes. Distinguish
+missing specification values from implementation gaps. If nothing is missing,
+say so briefly. Keep separate disclosures about discretionary decisions in the
+normal progress or closeout report.
+
 Once implementation is authorized, the owning work chat gives short updates
 at meaningful points: what it is doing now, when it moves to verification,
 and any blocker or decision that needs attention. Keep updates in that chat;
