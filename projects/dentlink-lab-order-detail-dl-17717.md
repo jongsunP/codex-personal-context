@@ -1,5 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17876 기공소 웹 Amplitude 특이사항과 재개 지점
+
+- **웹 체크포인트**. [DL-17717](https://innovaid.atlassian.net/browse/DL-17717) `feat/DL-17717`은 `034e0b636`에 이어 `a37b7acc8`까지 푸시했다. [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) → `release/v1.97.0`의 head와 원격·로컬 일치. 피드백 API를 제외한 현 요청의 웹 구현은 여기서 멈춘다. 다음에는 조회 API와 N 배지 계약을 확인하고 연동한다. 병합·배포·실수집 QA는 별개다.
+- **특이사항 검색어**. DL-17876, Amplitude, requestedAt, responseAt, previousStatus, changedStatus, fileRound. [노션](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=1f4ce072e82f80e0a8ae000c4ea73a4c)의 이벤트별 댓글과 연결 속성까지 대조했다. 아래 12/14 사용자 확정 예외 두 건은 웹·앱 공통이며 개인 기록으로만 보관한다.
+- **전송값**. 기공소 새 상세에서만 상태 변경 전후는 공통 영문 명칭(New, Lab Processing 등)을 쓰며 디자인 업로드·제작 시작은 진행 중의 세부 단계로 처리했다. 다른 이벤트의 orderStatus는 기존 코드값이다. 승인 배너의 [requestedAt](https://app.notion.com/p/348ce072e82f80a08cd2f85a61aaaba4)은 명세 그대로 연도:시:분(월·일 없음), [responseAt](https://app.notion.com/p/348ce072e82f804fa8a0c8be2815baa1)은 정정 댓글대로 연/월/일 시:분이다. 웹은 UTC 기준이며 누락·오류 시각은 생성하지 않는다. 향후 요청 시각 명세가 정정되면 orderDetailAnalytics.ts와 OrderHeader.test.tsx를 함께 갱신한다.
+- **중복·공용 영향**. 단일 다운로드 아이콘과 미리보기 안의 다운로드는 같은 처리 경로다. 일괄은 일반·ZIP과 사용자가 고른 회차를 기록한다. 레일 직접 클릭만 집계한다. 치과의 기존 승인·배송·타임라인은 유지했다. 기존 리메이크 요청은 유지한다.
+- **공유 기록**. [DL-17876 댓글 45647](https://innovaid.atlassian.net/browse/DL-17876?focusedCommentId=45647)에 웹 9건을 정리했다. 앱은 별도 담당이어서 공용 카드는 진행 중이다. 노션 orderprint_click·downloadsingle_click은 개발 중으로 변경했다. [앱 요청 목록](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=200ce072e82f80d4b19d000c12b2d785)은 확인 요청·미작업만 표시하므로 WEB·APP 공용 7건은 확인 요청으로 유지했고 실제 목록에 남은 것도 확인했다. 앱 전용 2건은 건드리지 않았다. 배포·QA 전 일괄 개발 완료, 치과 사용 중 미운영 전환은 금지한다.
+- **검증**. 주문 상세 93/93, Clinic·Lab·Admin 타입·린트 및 푸시 가드·커버리지 통과. E2E는 정적 NO_IMPACT. 공용 UI 린트는 Storybook 플러그인 중복으로 설정별 분리 검사, 기존 훅 경고 3개. Lab 전체 1,951개 중 1,947개 통과. 미변경 밀링센터 LocationDetail → McDetailPageLayout → Notifications → useMediaQuery의 테스트 환경에 window.matchMedia가 없어 4건 실패. 해당 브라우저 함수만 일시 모의한 분리 재검사 4/4 통과, 테스트 환경 수정은 커밋하지 않았다.
+
 ## 2026-12-14 · 기공소 주문 상세 Amplitude 예외 확정 (DL-17717·DL-17718)
 
 - 사용자 확정. 웹·앱에서 클릭할 수 없는 취소·보류 사유는 클릭 이벤트를 수집하지 않는다. 수집을 위해 클릭 동작을 추가하지 않는다.
