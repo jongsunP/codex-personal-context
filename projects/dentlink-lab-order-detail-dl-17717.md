@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · 웹 PR #5055 선택창과 입력 동작 재점검
+
+- 사용자 질문에 따라 웹 `feat/DL-17717@098fd05b8`과 `origin/master@d77c0b80d`, 주문 상세 Figma의 화면·안내·댓글을 대조했다. 코드상 확인한 미조치 건이며 실제 주문 조작과 제품 수정은 하지 않았다. 아래 이전의 '피드백 API만 대기' 판단을 보완한다.
+- **디자이너 답변 대기** 사용자가 [담당자 순서](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=593-39940)와 [치과의사 변경](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=717-15862)을 이미 문의했다. 웹은 로그인한 본인·현재 담당자 우선 정렬 없이 후보 순서에 현재 담당자를 표시한다. 담당자·책임자 선택 후 양쪽을 편집하는 기존 저장창을 다시 띄우는 연결은 FE 판단이다. 책임자 미지정 시 담당자 메뉴를 거쳐야 한다. 치과의사 변경은 기존 검색창과 현재 의사가 맨 위인 라디오 목록을 검색형 드롭다운으로 바꿨다. 변경창 자체의 별도 웹 시안은 확인되지 않았다. 이 변경을 먼저 알리지 못했다.
+- **복구 검토** [추가금 입력 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=618-6490)과 기존 화면의 수량 −/+가 웹 패널에 없다. DLOS NumberInput을 검토한다. `OrderMemos`는 개별 항목 인라인 편집을 작성란 재사용으로 바꿨다. 다른 메모 수정 진입이나 입력창 Esc가 작성 중 글과 임시 첨부를 지울 수 있다. 작성·수정 중 첨부는 이름·삭제만 있어 기존에 URL이 있으면 가능하던 미리보기와 [시안의 용량 표시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=618-6499)가 빠졌다. 저장된 목록은 별도다.
+- **파일 이동·동작** `OrderFileRows`는 파일·메모·타임라인에서 미리보기 다운로드를 상단 아이콘에서 하단 버튼으로 옮겼다. ZIP 등 뷰어 미지원 파일의 이름을 눌러도 바로 받는다. 개편 전 `FileUI`는 이름과 URL이 있으면 본문 클릭은 안내 뷰어, 우측 아이콘은 다운로드였다. 피드백 사진 뷰어는 별도 시안이 있다.
+- **재개** 제품 변경 승인 후 메모 초안 보존과 첨부, 수량 증감, 파일 클릭을 우선 검증한다. 디자이너 답변은 별도로 반영한다. 화면별 확인은 진입 버튼과 클릭 이후 화면을 구분하고 정렬·초깃값·저장 시점·취소 시 유지까지 대조한다. 기공소앱에는 사용자 전달용 조사 요청만 제공했으며 앱 시안과 기존 웹뷰가 기준이다.
+
 ## 2026-12-14 · 기공소앱 v1.1.1 리뷰 요청(PR #67)
 
 - **PR**. [dentlink-lab-app #67 기공소앱 주문 상세 네이티브 전환](https://github.com/Innvoaid/dentlink-lab-app/pull/67)을 `feat/DL-17718`(`2ab153e`) → `release/v1.1.1`로 열었다. Draft 아님, 충돌 없음, 16커밋·174파일. 본문은 웹 `dentlink-client/.claude/skills/pr-create` 템플릿(Description·Issue·Changes·Task List·References·To Reviewers)으로 맞췄다. 앱 저장소에는 이 스킬이 없다. [DL-17718 댓글](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45637)에 링크와 검증 범위를 남겼고, 피드백 API가 남아 Jira는 진행 중을 유지했다(fixVersion 없음).
