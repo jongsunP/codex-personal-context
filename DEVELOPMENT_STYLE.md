@@ -753,6 +753,12 @@ crash prevention. Apply the same decision in solo work and user-preview mode.
   questions. Apply a comment's rule to every place it plainly covers, not only
   the commented frame. For a suggestion between others (e.g. calendar shade),
   check the web first; if the web already does it, match and close.
+- Design gaps in a new native screen (2026-12-14 user rule, DL-17718): the app
+  never had this screen natively, so the app design comes first. When the design
+  is missing a case or a needed concept (e.g. a row the design never drew for
+  this state), borrow the concept from how the existing web shows it on mobile
+  widths (what the old WebView showed), reusing the app's existing component for
+  that element. Do not invent a new look and do not hold it as a question.
 - Dentlink color standard (2026-12-10, designer confirmed): Figma DLOS
   variables are the source of truth for colors. When web code tokens or older
   Figma variables (e.g. `Color/...`) differ, follow the Figma DLOS value.
