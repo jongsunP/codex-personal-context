@@ -6,7 +6,8 @@
 - DEV Admin Swagger의 `PUT /admin/orders/{orderId}/feedback`은 로그인한 관리자 본인의 답변 전체를 교체한다. `/feedbacks`에서 주문 조회·수정 권한, 작성 경로 ADMIN과 작성자 유저 ID 일치를 확인한다. `/feedbacks/{orderId}/edit`는 로그인 ID로 다시 조회하고 응답의 작성자와 주문을 확인한다. 주문과 작성 당시 문항은 고정한다.
 - 등록 폼과 저장 처리를 공용으로 사용한다. 유지한 기존 파일 ID와 새 업로드 ID를 함께 저장한다. 취소 시 기존 파일은 건드리지 않는다. 재연결 시 자동 조회 실패로 입력이 사라지는 경우를 재현하고 수정 화면에서 방지했다.
 - 어드민 피드백 목록의 작성자와 Rating 사이에 작성 경로를 추가했다. 목록과 어드민 공용 상세 패널 제목 옆에 reviewerServiceType에 따른 DLOS 배지를 표시한다. 관리자는 보라색, 치과는 파란색이며 추가 요청은 없다. DL-17896 설명에 반영했다.
-- Admin 타입 검사, 변경 파일 ESLint, DLOS 가드, 일반·StrictMode 각 21개 모의 시나리오 통과. [Jira 작업 결과](https://innovaid.atlassian.net/browse/DL-17896?focusedCommentId=45650)를 남기고 Ready for Deploy로 변경했다.
+- 추가 요청으로 어드민에만 작성 경로 표시를 통일했다. 피드백 목록·주문 상세 이력·VOC 등록의 기존 피드백은 작성자와 Rating 사이에 같은 열을 사용한다. CRM 카드와 VOC 수정 주문 요약은 작성일 옆, 상세 패널은 제목 옆에 한 번만 표시한다. 값이 없으면 표는 하이픈, 카드와 패널은 배지를 생략한다.
+- Admin 타입 검사, 변경 파일 ESLint, DLOS 가드, 일반·StrictMode 각 25개 모의 시나리오 통과. [Jira 작업 결과](https://innovaid.atlassian.net/browse/DL-17896?focusedCommentId=45650)를 남기고 Ready for Deploy로 변경했다.
 - 재개 시 이 워크트리의 미커밋 변경과 신규 파일을 확인한다. 실제 DEV 저장과 브라우저 QA, 제품 코드 커밋·푸시·PR·배포는 진행 전이다. 사용자 요청에 맞춰 이어간다.
 
 
