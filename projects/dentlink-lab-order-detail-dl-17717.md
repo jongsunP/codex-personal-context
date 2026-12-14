@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17877 스테이징 웹 E2E 수정 PR #5063 · 병합 전
+
+- 사용자 요청으로 [실패한 스테이징 E2E](https://github.com/Innvoaid/dentlink-client/actions/runs/49272235059)의 6건 모두 처리했다. 기존 웹 워크트리에서 `release/v1.97.0@3477ea46a` 기반 `feat/DL-17877@3c1825e63`을 커밋·푸시했다. [일반 PR #5063](https://github.com/Innvoaid/dentlink-client/pull/5063) 열림, 릴리즈 대상 확인. [DL-17877 댓글](https://innovaid.atlassian.net/browse/DL-17877?focusedCommentId=45660) 등록. Ready for Deploy 유지.
+- 원인 분류를 바로잡았다. 기공소 3건, 치과 3건이다. 기공소 상태·피드백 2건은 주문 상세 방문 시 Playwright 페이지에 동작 줄이기를 적용해 안내의 실제 버튼을 클릭한다. 기공소 배송용 주문 1건은 STG 상품 조회 응답과 실패 화면에서 필수 타입과 체크박스 누락을 확인했다. 공통 주문 3단계로 Durasoft, Normal, ondo° Standard, 필수 옵션을 입력·검증한다. Standard는 테스트용으로 선택했다.
+- 치과 틀니는 재료 버튼이 없어 현재 1-6 teeth 기본값과 A2를 사용한다. Insta Smile과 추가정보 UI 검증은 Natural과 Ideal로 맞췄다. E2E_ENV를 우선해 원격 DEV의 기존 값을 유지한다. 제품·워크플로·테스트 목록·허용 제외·재시도·제한시간 변경 없음.
+- E2E 및 세 서비스 타입 검사, 회귀 검사 250건, 변경 파일 Prettier, 푸시 훅(기존 린트 경고, 공용 275건), 가드 통과. 격리한 Chromium 모의 화면에서 첫 방문·재방문 안내 처리와 3종 옵션 입력·다음 단계 이동을 확인했다. 실제 STG 통과 증거와 구분한다.
+- 재개 시 테스트 데이터 변경을 수반하는 실제 STG 실행 승인 범위를 확인한다. 실패했던 03_orders/denture·instasmile·step4-ui-state, 04_labShipment, 05_labStatus, 08_orderFeedback 전체 파일과 미실행 28건 포함 전체 판정이 남았다. E2E 코드만 바뀌어 PR 병합만으로 자동 배포·재검증되지 않는다. 이 시점 병합·배포·실행 요청·별도 Slack 전송 없음. 제품 기능 QA는 별도 대기.
+
 ## 2026-12-14 · DL-17717 웹 빌드 오류 수정 PR #5060 병합, 치과·기공소 DEV·STG 배포 성공 후 QA 대기
 
 - 실패한 배포는 [develop #5058](https://github.com/Innvoaid/dentlink-client/pull/5058)과 [stage #5059](https://github.com/Innvoaid/dentlink-client/pull/5059)다. 두 트리는 [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) 병합본 `release/v1.97.0@8bdbc4002`와 같다. 치과·기공소는 Next 타입 검사에서 중단, 관리자는 양쪽 성공. v1.94.0은 개편 이전이며 사용자가 실패한 버전부터 수정하도록 확인했다.
@@ -13,7 +21,7 @@
 - **배포 결과**. 12월 14일 20시 8분 KST에 GitHub Actions 확인. `develop@eb17f82b2`([기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/49268125743)·[치과](https://github.com/Innvoaid/dentlink-client/actions/runs/49268125736))와 `stage@d6e40be1c`([기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/49268253993)·[치과](https://github.com/Innvoaid/dentlink-client/actions/runs/49268253914)) 모두 `3477ea46a`를 포함하고 소스 차이 없음. 네 건 모두 이미지 빌드·게시와 ECS 배포 성공. 치과 STG 서울·오하이오 모두 롤백 검사 통과. 일회 확인 예약 삭제. 기능 QA는 별도다.
 - **배포 후 별도 E2E**. 12월 14일 20시 46분 [Slack](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797248766918759) · [STG 실행 49272235059](https://github.com/Innvoaid/dentlink-client/actions/runs/49272235059) report.json 확인. 70 통과, 6 실패, 28 미실행, 5 허용 제외. 실행 절차는 master@d77c0b80d, 실제 테스트는 배포 커밋 stage@d6e40be1c. master를 포함하고 릴리즈의 #5055 테스트 변경도 들어 있다.
 - 기공소 상태 변경·피드백 2건은 e2e/clinic/utils/lab.ts:66에서 튜토리얼의 ‘안내 닫기’ 클릭 시 위치가 안정되지 않아 90초 만료. shared/dlos/src/components/Tutorial.tsx에서 닫기 버튼을 포함한 말풍선이 계속 상하 이동한다. 치과 주문 작성 4건은 3단계에서 Co-Cr Frame 1건·Natural I 2건 버튼 표시 대기, 배송 테스트용 주문의 다음 단계 이동 대기 1건이 시간 초과했다. 치과 쪽 근본 원인은 미확정.
-- **재개**. 사용자가 조사를 요청해 결과만 확인했다. 수정·재실행·모니터링 없음. 후속 요청 시 기공소 E2E에서만 동작 줄이기 설정으로 닫기 안정성을 검증하고 치과 4건은 별도 분리해 확인한다. 제품 QA는 접수 대기.
+- **초기 조사 당시**. 사용자가 조사를 요청해 결과만 확인했다. 수정·재실행·모니터링 없음. 후속 요청 시 기공소 E2E에서만 동작 줄이기 설정으로 닫기 안정성을 검증하고 치과 4건은 별도 분리해 확인한다. 제품 QA는 접수 대기.
 - **다음 공용 UI 변경 시**. 서비스 분기 안에서만 그리는 컴포넌트도 정적 import가 있으면 다른 앱의 타입 검사에 포함된다. 새 workspace 의존성이 들어오면 소비 서비스별 builder 복사 목록과 실제 배포 Node 한도에서 먼저 검사한다. 로컬 전체 의존성과 큰 힙으로 통과한 검사만으로 배포 가능하다고 판단하지 않는다.
 
 ## 2026-12-14 · DL-17718 기공소앱 개발 iOS TestFlight 1.1.1 (1)

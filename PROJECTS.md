@@ -30,6 +30,7 @@ Check this folder first when finding or continuing local projects.
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
 - 2026-12-14 [기공소앱 주문 상세 · PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) · `release/v1.1.1@64c110811` 병합. Android 개발·스테이징 1.1.1 (12) Firebase 배포. iOS 스테이징 1.1.1 v86 활성화. 개발 iOS TestFlight 1.1.1 (1). 사용자가 두 OS의 개발·스테이징 실기기 실행 확인. DL-17718 기능 QA 대기. DL-17871 Ready for Deploy. [Amplitude 예외와 QA 범위](projects/dentlink-lab-order-detail-dl-17717.md) · [담당 채팅](projects/dentlink-fe.md)
+- 2026-12-14 [스테이징 주문 E2E 후속 PR #5063](https://github.com/Innvoaid/dentlink-client/pull/5063) · `feat/DL-17877@3c1825e63` → `release/v1.97.0`. 실패 6건 대응, 로컬 검사 통과. 병합·실제 STG 재검증 대기.
 - 2026-12-14 [기공소 웹 주문 상세 배포 오류 수정 PR #5060](https://github.com/Innvoaid/dentlink-client/pull/5060) · `feat/DL-17717@7f8ac83eb` → `release/v1.97.0@3477ea46a` 병합 확인. 치과·기공소웹 DEV·STG 네 건 모두 이미지 빌드와 배포 성공 확인. [QA 이슈 대기](projects/dentlink-lab-order-detail-dl-17717.md)
 - 기공소 웹 DL-17717 · 2026-12-11. `feat/DL-17717` [4f3036e0d](https://github.com/Innvoaid/dentlink-client/commit/4f3036e0d288b5608052803f4eb23629285e7d49) 푸시·원격 일치. 튜토리얼 단계 이동과 첫 모달의 교체 이미지 표시를 사용자가 직접 확인함. 말풍선 이동 폭·속도 조정과 전 단계 DLOS 딤 색상 통일 완료. 피드백 조회·연관 주문 스냅샷 API 대기. DL-17877 개발 완료, DL-17876·17871 진행 중(이전 기록). [웹 저장 지점](projects/dentlink-lab-order-detail-dl-17717.md)
 - 기공소 웹과 앱의 주문 상세 개편 범위 및 검토 순서는 [전담 세션 체크포인트](projects/dentlink-lab-order-detail-dl-17717.md)에 기록한다.
