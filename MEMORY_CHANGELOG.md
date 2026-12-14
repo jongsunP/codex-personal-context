@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-14 기공소앱 DL-17718 iOS 스테이징 배포
+
+- [스테이징 v86 활성화 확인 및 QA 안내](projects/dentlink-lab-order-detail-dl-17717.md). DL-17718 READY FOR QA. 개발 iOS만 서명 설정을 기다린다.
+
 ## 2026-12-14 기공소앱 DL-17718 릴리즈 병합 및 Android 배포
 
 - [공통 앱 지침](SESSION_WORKFLOW.md#dentlink-app-release-and-delivery-policy)에 패키지 지정 Yarn 명령과 순차 배포를 명시했다. [기공소앱 기록](projects/dentlink-lab-order-detail-dl-17717.md)에 Android 개발·스테이징 배포와 iOS 서명 재개 지점, DL-17871의 승인된 예외 및 개발 완료를 반영했다.

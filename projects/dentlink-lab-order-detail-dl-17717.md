@@ -9,13 +9,19 @@
 - **재개**. 기존 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`의 `feat/DL-17717@ec7f5fb03`에서 `git merge --no-commit --no-ff origin/release/v1.97.0` 진행 중. 충돌 없이 인덱스가 8bdbc4002와 일치한다. 조치 20개 파일은 미스테이지와 신규 파일에 있으므로 인덱스만 커밋하지 않는다. 제품 커밋·푸시·PR·재배포는 아직 승인 전. 승인 시 최신 릴리즈와 대조하고 신규 파일 포함 여부와 E2E 영향을 먼저 확인한다. DL-17871은 앱 세션의 합의된 예외를 반영한 Ready for Deploy를 재조회했다.
 - **다음 공용 UI 변경 시**. 서비스 분기 안에서만 그리는 컴포넌트도 정적 import가 있으면 다른 앱의 타입 검사에 포함된다. 새 workspace 의존성이 들어오면 소비 서비스별 builder 복사 목록과 실제 배포 Node 한도에서 먼저 검사한다. 로컬 전체 의존성과 큰 힙으로 통과한 검사만으로 배포 가능하다고 판단하지 않는다.
 
+## 2026-12-14 · DL-17718 기공소앱 iOS 스테이징 CodePush v86 완료
+
+- 사용자 요청으로 개발 iOS를 기다리지 않고 기공소앱 iOS 스테이징만 배포했다. `release/v1.1.1@64c110811`에서 `yarn codepush-force-ios:staging --mute`를 실행했다. 19:27 KST Revopush `Dentlink-Lab-iOS / Staging`의 v86이 1.1.1 대상, 필수 업데이트, 활성 100%이며 커밋이 일치함을 확인했다. 이전 v85의 대상은 1.1.0이다. Android는 앞서 개발·스테이징 빌드 1.1.1 (12)에 포함해 추가 CodePush를 하지 않았다. 상용·개발 iOS 변경 및 Slack 전송 없음.
+- [DL-17718 댓글 45657](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45657)에 양쪽 스테이징 확인 방법과 미배포 환경을 남기고 READY FOR QA를 확인했다. DL-17871은 사용자 합의대로 Ready for Deploy 유지. 기존 양 기기 모의 점검·관련 테스트 357건에서 새 크래시는 발견되지 않았다. 실제 TestFlight 스테이징 1.1.1 (1)에서의 수신·적용 및 실기기 QA는 확인하지 않았다. 목록·알림 진입, N/NEW와 읽음 동기화, 첨부 저장·권한별 승인과 취소를 확인한다.
+- **대기**. 개발 iOS는 사용자가 개발자에게 Match 설정을 문의 중이다. 사용자가 재개하면 당시 릴리즈와 배포 이력을 확인해 개발 iOS만 진행한다. 스테이징 재업로드·기기 모니터링·상용 배포는 하지 않는다.
+
 ## 2026-12-14 · DL-17718 앱 릴리즈 병합, Android 개발·스테이징 1.1.1 배포
 
 - 사용자가 [PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67)을 18:48 KST에 병합했다. `release/v1.1.1@64c110811`의 트리가 점검한 병합 예상본 `c5cd891c`와 일치한다. `feat/DL-17718@e31a112c`는 그대로 보존했다. 전용 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718`는 남은 배포를 위해 원격 릴리즈와 같은 `release/v1.1.1`로 두었다. 해당 버전의 react-native-video 패치를 로컬 의존성에 적용했다.
 - **Android**. 위 릴리즈에서 arm64-v8a 서명 APK 1.1.1 (12)를 한 건씩 배포했다. Firebase App Distribution API에서 [개발](https://appdistribution.firebase.google.com/testerapps/1:350368677628:android:0e2324a30d52aefb80e179/releases/7ggac5nk2vr0o) 19:03, [스테이징](https://appdistribution.firebase.google.com/testerapps/1:471525816318:android:cb5441989e638ae02c32af/releases/26bv400u41jgg) 19:13 KST 등록을 각각 확인했다. 각 앱 식별자·서명 검증 통과. 기존 원본의 서명 키를 빌드 중에만 연결했고 임시 링크는 제거했다. 실제 단말 설치와 QA는 미확인이다. Slack 전송·상용 변경 없음.
 - 개발 Android는 처음에 `bundle exec fastlane android development`로 직접 실행했다. 등록 성공 후 중복 업로드하지 않았다. 스테이징은 최초 직접 실행을 업로드 전에 중단하고 `yarn fastlane-android:staging`으로 빌드·배포했다. Slack 자동 발송만 해당 프로세스에서 차단했다. 앞으로 iOS·Android 모두 [지정된 패키지 스크립트](../SESSION_WORKFLOW.md#dentlink-app-release-and-delivery-policy)로 한 번에 한 건씩 실행한다. 사용자 지침을 `497ed35`에 반영했다.
 - **개발 iOS**. 직접 실행 후 `yarn fastlane-ios:dev`로도 확인했다. App Store Connect 조회와 Match 저장소 접근은 성공했지만, 읽기 전용 Match에서 기존 인증서 복호화 암호 입력을 요구해 중단했다. 새 아카이브·업로드 없음. 1.1.0 (1)이 최신이다. 사용자가 앱 개발자에게 로컬 MATCH_PASSWORD 설정을 문의한다. 암호를 채팅·저장소·로그에 남기지 않는다. GitHub 워크플로의 참조는 주석 처리된 상용 배포 블록이다. Apple 계정 로그인이나 Android 서명 키로 해결할 수 없다.
-- **다음**. 개발 iOS 서명이 준비되면 배포 대상 릴리즈를 재확인하고 `yarn fastlane-ios:dev`로 진행한다. 세 바이너리 배포가 모두 끝난 뒤 기존 TestFlight 스테이징 iOS 1.1.1 (1)에만 `yarn codepush-force-ios:staging --mute`를 실행하는 순서다. 아직 어떤 환경에도 이번 CodePush를 실행하지 않았다. 실기기에서 링크·목록 진입, 피드백 읽음·재접속, 저장·승인·파일 저장을 확인한다.
+- 이때의 개발 iOS 이후 스테이징 배포 계획은 사용자 요청으로 변경됐다. 스테이징 v86 완료 기록을 참고한다.
 - **[DL-17871](https://innovaid.atlassian.net/browse/DL-17871)**. 12/14 사용자 재확인 후 Ready for Deploy로 상태만 바꾸고 재조회했다. 웹·앱 연관 토글과 최초 N 여부는 병합됐다. [노션 요청](https://app.notion.com/p/21ece072e82f808ba1cff20e603f89fe?d=8c9ce072e82f8308a15d834e8f424ecb&c=433ce072e82f8037b1da001d7f62d538)은 푸시의 템플릿 코드 또는 이벤트 기록이다. 기공소의 일반 주문 링크와 deliveryId로는 분류할 정보가 없어 `pushType`은 기존 All을 유지하는 **합의된 예외**다. 별도 카드·댓글 없이 개인 메모리에만 보존한다. 사용자가 제외로 확정한 항목은 처리가 끝난 범위로 판단한다. 새 요청이 없으면 미완료로 되돌리거나 추가 추적하지 않는다.
 
 ## 2026-12-14 · DL-17718 기공소앱 주문 상세 피드백 연동 및 병합 전 점검
