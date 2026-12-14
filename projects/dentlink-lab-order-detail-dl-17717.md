@@ -1,12 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
-## 2026-12-14 · DL-17877 스테이징 웹 E2E 수정 PR #5063 · 병합 전
+## 2026-12-14 · DL-17877 E2E 수정 #5063 · 릴리즈 → stage #5064 일반 병합 및 배포 시작
 
-- 사용자 요청으로 [실패한 스테이징 E2E](https://github.com/Innvoaid/dentlink-client/actions/runs/49272235059)의 6건 모두 처리했다. 기존 웹 워크트리에서 `release/v1.97.0@3477ea46a` 기반 `feat/DL-17877@3c1825e63`을 커밋·푸시했다. [일반 PR #5063](https://github.com/Innvoaid/dentlink-client/pull/5063) 열림, 릴리즈 대상 확인. [DL-17877 댓글](https://innovaid.atlassian.net/browse/DL-17877?focusedCommentId=45660) 등록. Ready for Deploy 유지.
+- 사용자 요청으로 [실패한 스테이징 E2E](https://github.com/Innvoaid/dentlink-client/actions/runs/49272235059)의 6건 모두 처리했다. 기존 웹 워크트리에서 `release/v1.97.0@3477ea46a` 기반 `feat/DL-17877@3c1825e63`을 커밋·푸시했다. [일반 PR #5063](https://github.com/Innvoaid/dentlink-client/pull/5063) 릴리즈 병합 완료. [DL-17877 댓글](https://innovaid.atlassian.net/browse/DL-17877?focusedCommentId=45660) 등록. Ready for Deploy 유지.
 - 원인 분류를 바로잡았다. 기공소 3건, 치과 3건이다. 기공소 상태·피드백 2건은 주문 상세 방문 시 Playwright 페이지에 동작 줄이기를 적용해 안내의 실제 버튼을 클릭한다. 기공소 배송용 주문 1건은 STG 상품 조회 응답과 실패 화면에서 필수 타입과 체크박스 누락을 확인했다. 공통 주문 3단계로 Durasoft, Normal, ondo° Standard, 필수 옵션을 입력·검증한다. Standard는 테스트용으로 선택했다.
 - 치과 틀니는 재료 버튼이 없어 현재 1-6 teeth 기본값과 A2를 사용한다. Insta Smile과 추가정보 UI 검증은 Natural과 Ideal로 맞췄다. E2E_ENV를 우선해 원격 DEV의 기존 값을 유지한다. 제품·워크플로·테스트 목록·허용 제외·재시도·제한시간 변경 없음.
 - E2E 및 세 서비스 타입 검사, 회귀 검사 250건, 변경 파일 Prettier, 푸시 훅(기존 린트 경고, 공용 275건), 가드 통과. 격리한 Chromium 모의 화면에서 첫 방문·재방문 안내 처리와 3종 옵션 입력·다음 단계 이동을 확인했다. 실제 STG 통과 증거와 구분한다.
-- 재개 시 테스트 데이터 변경을 수반하는 실제 STG 실행 승인 범위를 확인한다. 실패했던 03_orders/denture·instasmile·step4-ui-state, 04_labShipment, 05_labStatus, 08_orderFeedback 전체 파일과 미실행 28건 포함 전체 판정이 남았다. E2E 코드만 바뀌어 PR 병합만으로 자동 배포·재검증되지 않는다. 이 시점 병합·배포·실행 요청·별도 Slack 전송 없음. 제품 기능 QA는 별도 대기.
+- 사용자가 승인 대기 중인 [#5063](https://github.com/Innvoaid/dentlink-client/pull/5063)의 관리자 스쿼시 병합을 지시했다. 21시 11분 KST `release/v1.97.0@27388f64d` 반영, 작업 브랜치와 트리 일치. 기존 원격 stage는 이전 릴리즈와 트리 동일, 별도 PR·보호 규칙 없음. `refs/recovery/stage-before-v1.97.0-dl17877-20261214`에 `d6e40be1c`를 보존하고 SHA 조건부로 삭제했다. 첫 재생성 시 zsh가 변수 뒤 콜론을 해석해 실패했다. 최신 master를 다시 확인하고 전체 SHA와 원격 미존재 조건으로 재생성해 `origin/stage=origin/master=d77c0b80d`를 확인했다.
+- [릴리즈 전체 PR #5064](https://github.com/Innvoaid/dentlink-client/pull/5064) 변경 296개가 로컬과 일치. E2E 가드 NEEDS_RUN. 21시 14분 KST 일반 병합으로 `stage@da4973e50` 생성. 부모는 순서대로 `d77c0b80d`, `27388f64d`이고 최종 트리는 릴리즈와 동일하다. 이 SHA에 대한 [치과](https://github.com/Innvoaid/dentlink-client/actions/runs/49283734952)·[기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/49283734864)·[관리자](https://github.com/Innvoaid/dentlink-client/actions/runs/49283734993) STG 배포 시작 확인. 이후 상태·기능 QA 미확인.
+- 요청 시 치과 STG 배포 성공 후 연결되는 별도 E2E에서 이전 실패 6건 및 미실행 28건 포함 전체 판정을 확인한다. 별도 실행·폴링·수동 알림은 하지 않았다.
 
 ## 2026-12-14 · DL-17717 웹 빌드 오류 수정 PR #5060 병합, 치과·기공소 DEV·STG 배포 성공 후 QA 대기
 
