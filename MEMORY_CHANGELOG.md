@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-14 DL-17535 릴리즈 PR 생성
+
+- 12/10의 머지 기록을 정정하고 [치과웹 #5056·치과앱 #385의 검증 결과와 재개 지점](projects/dentlink-unified-notification-center.md)을 기록했다.
+
 ## 2026-12-14 기공소앱 DL-17718 후속 수정과 검증
 
 - 기공소앱 주문 상세 [PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) 후속 4건을 `c2cbde20`까지 푸시했다. 두 역할 본인 우선, 치과의사 검색, 첨부·메모·타임라인, 기공소 PVS 요금 제외를 반영했다. [기기·테스트 결과 및 남은 QA](projects/dentlink-lab-order-detail-dl-17717.md)를 기록했다.
