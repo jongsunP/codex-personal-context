@@ -1,5 +1,11 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-14 · DL-17535 CodeRabbit 리뷰 처리
+
+- [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056) → `release/v1.97.0`. `93c99531d`에서 CodeRabbit 수정 요청 0건, 동료 승인 확인. 웹 저장소의 기존 `reviews.guidelines` 설정 경고는 PR 변경 범위 밖이다.
+- [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385) → `release/v2.2.7`. 주문 번호만 전달된 보류 주문도 상세와 같은 수정 유형·권한 검사를 거치도록 `OrderScreen`과 회귀 테스트를 수정해 `17c7280a`로 푸시했다. InstaSmile Vision 분류·상품명과 리메이크 여부·횟수 4건을 재현하고 수정 후 검증했다. 기존 정상 진입과 권한·탐색 포함 7개 묶음 131건 및 변경 파일 ESLint 통과. 전체 타입 오류 21건은 수정 전과 동일하다. 이번 확인은 자동 테스트와 코드 검토로 진행했다.
+- [기존 앱 지적 1건](https://github.com/Innvoaid/dentlink-app/pull/385#discussion_r4909401965)은 CodeRabbit의 수정 반영 표시와 답변·해결을 확인했다. 마감 시 두 PR 모두 미해결 스레드 0건, OPEN·MERGEABLE. 앱 새 커밋의 재리뷰는 진행 중이었고 동료 승인이 필요했다. 실기기 QA와 머지·배포는 별도다. 사용자 후속 요청 시 해당 PR에서 재개한다.
+
 ## 2026-12-14 · DL-17535 릴리즈 PR 두 건 리뷰 대기
 
 - 12/10에 기록한 릴리즈 머지 완료를 정정한다. GitHub에서 확인한 이전 Draft #5012·#375는 12/8 미병합 종료됐고 후속 구현은 로컬에 남아 있었다. 12/14 두 제품의 기존 `feat/DL-17535`에 커밋·푸시하고 아래 PR을 열었다. 자동 설정 이후에도 두 건 모두 일반 PR, OPEN·MERGEABLE이며 자동 머지는 꺼져 있다. [Jira 정정 댓글 45646](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45646) · Ready for Deploy.
