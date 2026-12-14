@@ -1,5 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17717 기공소 웹 Amplitude 반영
+
+- [웹 PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) · feat/DL-17717@034e0b636 푸시 및 PR 반영. [슬랙 원문과 답글 14개](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797218248265759), [노션 이벤트](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=1f4ce072e82f80e0a8ae000c4ea73a4c), 개별 댓글·속성 기준으로 웹만 수정했다. 아래 조사 시점과 달리 교체·신규 5종이 WEB·APP 공통으로 표시된다. 앱 전달 문안은 사용자에게 제공했다. 앱 코드와 홈·연관 피드백은 범위 밖이다.
+- **교체·신규**. 레일 직접 클릭은 `sidepanel_click`(file/additionalfee/memo/timeline/addinfo), 현재 출고·픽업의 배송 조회 링크는 `shippingtracking_click`(선택한 배송 상태), 열리는 승인·업로드 배너는 `orderstatus_banner_click`(requestedAt, 자동 처리 시 detailType=auto_approval 포함)으로 교체했다. 환자 정보와 달력은 `patientinfo_click`, `shippingschedule_click`. 새 배너 클릭은 원주문·리메이크의 해당 승인을 사용하며 기존 공용 호출은 유지한다.
+- **범위 판단**. 취소·보류는 사용자가 클릭 동작이 없으면 제외하도록 지시했다. 비활성 SKIP도 집계하지 않는다. 레일 같은 항목을 다시 눌러 접어도 클릭 1회, 창 크기·직접 URL·리메이크 파일 안내가 패널을 열면 0회다. 일정 펼침·이전 배송 이력 카드는 배송 조회 링크 집계에서 제외했다. 인쇄는 상단 인쇄 메뉴를 열 때 한 번만 기록한다. QR 및 메뉴 안의 개별 선택은 중복 집계하지 않는다.
+- **보완**. 파일 일괄 다운로드는 버튼을 누를 때 일반·ZIP 모두 downloadType, fileRound(선택한 회차, 원주문 0)를 전송한다. 단일·일괄 fileExtension은 평탄한 문자열 배열이다. 기존 상태 변경 이벤트는 선택 회차의 isDesignCheck와 승인 유형, 상품 ID 배열을 보완했다. 기존 remake_click은 유지했다.
+- **노션**. 전송 중단 후 미운영 전환 요청은 서비스 전체에서 중단된 이벤트에만 적용한다. 승인과 배송은 이미 Office 전용, 타임라인은 Office·Lab 공용이고 기존 WebView도 사용하므로 미운영 처리한 행은 없다. 프린트 등 배포·QA 후 완료 요청은 아직 완료로 바꾸지 않았다.
+- **검증**. Lab 269건, DLOS 516건, 타입·린트 및 정적 E2E 영향 점검 통과. 클릭 시 AMP_Track 인자와 호출 횟수 확인. 실제 수집, 실서버 QA, 병합·배포는 하지 않았다. 피드백 API는 별도 대기.
+
 ## 2026-12-14 · 주문 상세 Amplitude 추가 요청 조사 및 인계
 
 [슬랙 논의](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797218248265759)와 [노션 웹 요청 목록](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=1f4ce072e82f80e0a8ae000c4ea73a4c)을 웹 `098fd05b8`과 앱 `50f4bafb` 당시 작업 코드에 대조했다. [DL-17876](https://innovaid.atlassian.net/browse/DL-17876) 관련 후속이다. 홈 5건은 다른 담당이고 연관 피드백 DL-17871은 별건이다. 두 작업 채팅에 전달했으며 이 요청의 구현·실수집 검증·노션 상태 변경은 하지 않았다.
