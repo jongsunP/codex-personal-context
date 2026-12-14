@@ -1,5 +1,12 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17717 기공소 웹 릴리즈 병합 완료, QA 접수 대기
+
+- 18:37 KST 사용자가 [웹 PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055)를 `release/v1.97.0`에 병합했다. GitHub와 원격 Git에서 [8bdbc4002](https://github.com/Innvoaid/dentlink-client/commit/8bdbc40026f75ab2c2164dc5f095ecf8cfad0d34) 확인. 관리자 VOC #5057이 반영된 부모 `e460fd9f3`에 웹 147파일이 추가된 결과로, 마지막 로컬 병합 예상 트리 `be5d51986`와 실제 전체 파일이 일치한다. 앞선 병합 전 기록은 이력이다.
+- 웹 개발 완료. 개발·스테이징 서버 배포는 사용자가 직접 진행한다. 세션에서는 배포 실행·모니터링·통합 QA를 하지 않았다. 새 QA나 사용자 요청 전까지 대기한다. [DL-17717](https://innovaid.atlassian.net/browse/DL-17717)·17876·17877은 Ready for Deploy 유지. [DL-17871](https://innovaid.atlassian.net/browse/DL-17871?focusedCommentId=45656)은 웹 반영 완료, 앱 푸시 구분값 확인은 앱 담당 범위다.
+- **QA 재개**. 기존 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`의 `feat/DL-17717@ec7f5fb03`는 깨끗한 상태로 보존했다. QA 카드가 오면 대상 환경·배포본과 최신 릴리즈를 먼저 대조한다. 기존 기능 브랜치는 병합 전 코드이므로 그대로 배포본으로 간주하지 않는다. 재현 조건은 주문 상태·리메이크 회차·직원·소속·권한과 실제 조작을 기준으로 필요한 부분만 확인한다.
+- **피드백 회귀 확인**. 관리자 대리 입력 및 내부 VOC도 기공소 피드백에 포함한다. 작성 경로와 작성자 이름은 관리자 화면에서만 구분한다. 기공소의 N·NEW는 서버 기준이며, 같은 직원이 웹과 앱에서 먼저 펼친 쪽이 읽음에 영향을 준다. 실제 주문·기기 간 읽음·이벤트 실수집 등 미검증 범위는 아래 기록 참조.
+
 ## 2026-12-14 · DL-17717 웹 병합 전 최종 점검
 
 - [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `feat/DL-17717@ec7f5fb03` 그대로가 웹 병합 후보. 작업 트리·원격·PR 일치, Open / Ready / Approved / Clean. 제품 코드 추가 변경·병합·배포 없음. GitHub PR 조회의 base SHA가 과거 값으로 나왔으나 실제 원격 `release/v1.97.0@e142f008a`와 [병합 예상 커밋](https://github.com/Innvoaid/dentlink-client/commit/31d38508a24803919d33312693a3a1f80a7d13ae)의 두 부모, 로컬 merge-tree와 GitHub 트리 `7772c1154`가 일치했다. 릴리즈 병합 자체로 개발·스테이징 자동 배포가 시작되지는 않는다.
