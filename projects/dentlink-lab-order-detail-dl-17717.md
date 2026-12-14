@@ -1,5 +1,12 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · 기공소 주문 상세 Amplitude 예외 확정 (DL-17717·DL-17718)
+
+- 사용자 확정. 웹·앱에서 클릭할 수 없는 취소·보류 사유는 클릭 이벤트를 수집하지 않는다. 수집을 위해 클릭 동작을 추가하지 않는다.
+- 리메이크 이력 탭은 [노션 tabName](https://app.notion.com/p/436ce072e82f817089c0ebc2a65c084d) 값이 정해질 때까지 해당 탭 클릭만 제외한다. 웹도 같은 원칙을 따른다. 기존 리메이크 요청(`remake_click`), 회차별 파일 다운로드 등 별도 이벤트는 유지한다.
+- 이벤트 이름·속성 키·타입·값은 [노션 분석 명세](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=1f4ce072e82f80e0a8ae000c4ea73a4c)에 맞춰 API 데이터와 화면 상태에서 변환한다. 데이터 자체를 얻을 수 없거나 해당 동작이 없을 때만 재검토한다. 치과가 쓰는 공용 이벤트의 전체 미운영 전환은 하지 않는다.
+- 기록 시점에 웹 [#5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `034e0b636`은 웹 대상 반영 완료. 앱 [#67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) `c2cbde20`은 기존 기능 반영 완료, Amplitude 후속 9종은 대조만 완료했다. 기존 3종 교체·신규 3종·속성 보완 3종의 구현과 검증이 남았다. 피드백 API 대기는 별도다. 이번 결정은 개인 메모리에만 기록했다.
+
 ## 2026-12-14 · DL-17717 기공소 웹 Amplitude 반영
 
 - [웹 PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) · feat/DL-17717@034e0b636 푸시 및 PR 반영. [슬랙 원문과 답글 14개](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797218248265759), [노션 이벤트](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=1f4ce072e82f80e0a8ae000c4ea73a4c), 개별 댓글·속성 기준으로 웹만 수정했다. 아래 조사 시점과 달리 교체·신규 5종이 WEB·APP 공통으로 표시된다. 앱 전달 문안은 사용자에게 제공했다. 앱 코드와 홈·연관 피드백은 범위 밖이다.
