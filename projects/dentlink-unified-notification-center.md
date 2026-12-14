@@ -1,5 +1,11 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-14 · DL-17535 치과앱 주문 수정 전 상태·담당자 확인
+
+- [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385)에서 `f651c033` 리뷰의 [보류 상태 재조회](https://github.com/Innvoaid/dentlink-app/pull/385#discussion_r4909885123)와 [담당자 변경 시 조기 종료](https://github.com/Innvoaid/dentlink-app/pull/385#discussion_r4909885138)를 재현하고 `a1d1f3f9`로 수정·푸시했다. 주문 번호로 직접 연 보류 주문도 최신 응답을 기다리고, 보류 해제·미지원·조회 실패 시 편집을 막는다. 진입 후 권한 회수 시 종료와 링크에서 미리 조회한 초안 재사용은 유지한다.
+- 실제 TanStack Query와 지연된 모의 응답으로 수정 전 4건 실패를 확인했다. 수정 후 관련 Jest 7개 묶음 140건, 변경 파일 ESLint 통과. 전체 타입 오류 21건은 수정 전과 동일하다. 실서버·기기 재검증은 하지 않았다.
+- 기존 2건과 이번 2건 모두 답변·해결, 미해결 0건. 마감 시 `release/v2.2.7` 대상 OPEN, 최신 커밋 재리뷰 진행 중이며 동료 승인이 필요하다. 웹은 사용자가 머지했고 앱도 사용자가 직접 머지할 계획이다. 다음 요청 시 앱 최신 커밋 리뷰와 승인 상태부터 확인한다. 머지·배포는 실행하지 않았다.
+
 ## 2026-12-14 · DL-17535 CodeRabbit 후속 리뷰
 
 - [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056)은 동료 승인 후 `release/v1.97.0`에 머지된 것을 GitHub에서 확인했다. CodeRabbit 지적 0건. 이번 작업에서 웹 코드 변경이나 머지·배포는 하지 않았다.
