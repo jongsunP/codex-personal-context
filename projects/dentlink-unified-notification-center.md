@@ -1,5 +1,11 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-14 · DL-17535 웹·치과앱 릴리즈 머지 완료 후 대기
+
+- 사용자가 두 PR을 직접 머지했고 GitHub에서 모두 MERGED로 확인했다. [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056)은 `release/v1.97.0`에 `e142f008`, [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385)는 `release/v2.2.7`에 `6c5ec5d3`으로 반영됐다.
+- 앱 최종 변경 `a1d1f3f9`까지 CodeRabbit 검토 완료. 기존 4건 모두 해결, 추가 지적 0건. 기공소앱은 별도 작업이다.
+- 사용자의 대기 지시로 종료한다. 이번 머지로 실기기 QA 완료나 배포를 판단하지 않는다. QA 이슈나 배포 요청이 오면 해당 제품의 릴리즈 반영분부터 재개한다. 그전까지 추가 작업이나 모니터링은 하지 않는다.
+
 ## 2026-12-14 · DL-17535 치과앱 주문 수정 전 상태·담당자 확인
 
 - [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385)에서 `f651c033` 리뷰의 [보류 상태 재조회](https://github.com/Innvoaid/dentlink-app/pull/385#discussion_r4909885123)와 [담당자 변경 시 조기 종료](https://github.com/Innvoaid/dentlink-app/pull/385#discussion_r4909885138)를 재현하고 `a1d1f3f9`로 수정·푸시했다. 주문 번호로 직접 연 보류 주문도 최신 응답을 기다리고, 보류 해제·미지원·조회 실패 시 편집을 막는다. 진입 후 권한 회수 시 종료와 링크에서 미리 조회한 초안 재사용은 유지한다.
