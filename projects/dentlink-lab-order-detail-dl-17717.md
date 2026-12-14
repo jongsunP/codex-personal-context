@@ -1,5 +1,10 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17876 노션 최종 상태 (웹·앱)
+
+- 사용자 확정. Amplitude 진행률은 코드 반영을 기준으로 판단한다. 구현과 합의된 제외 처리가 모두 끝나면 개발 완료이고, 배포·실수집 QA는 별도다. 이전 기록의 개발 중 표시는 당시 상태다.
+- [웹](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=1f4ce072e82f80e0a8ae000c4ea73a4c) 9종·[앱](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=200ce072e82f80d4b19d000c12b2d785) 10종의 중복을 제외한 11개 행 모두 진행률만 개발 완료로 변경하고 개별 재조회했다. 프로덕트·환경 구분은 유지했다. [인쇄](https://app.notion.com/p/1d7ce072e82f804c8fc6fb28ef373495)도 사용자 지시로 포함했다. 웹 a37b7acc8 상단 인쇄 메뉴 열기에서 orderId·remakeCount 전송 확인, OrderPrintActions 테스트 5/5 통과. 제품 코드와 Jira는 이번에 변경하지 않았다.
+
 ## 2026-12-14 · DL-17876 기공소앱 주문 상세 Amplitude 특이사항과 재개 지점 (DL-17718)
 
 - **앱 최종 기준**. [PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) `feat/DL-17718` → `release/v1.1.1`, 코드·회귀 검사 [74de0d26](https://github.com/Innvoaid/dentlink-lab-app/commit/74de0d26d50b2e4e50d1b03d1240abff2851405b), 문서 [8434ef96](https://github.com/Innvoaid/dentlink-lab-app/commit/8434ef96e29869a53e43fb68e7a413dc84502655)까지 푸시. 로컬·원격·PR 일치, 작업 트리 깨끗함. [웹 #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `a37b7acc8`까지 대조. 피드백 외 요청된 개발을 마치고 대기한다.
