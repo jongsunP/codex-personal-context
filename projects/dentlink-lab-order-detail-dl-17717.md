@@ -1,12 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
-## 2026-12-14 · DL-17717 웹 DEV·STG 빌드 실패 대응, 로컬 검증 완료
+## 2026-12-14 · DL-17717 웹 DEV·STG 빌드 실패 대응 PR #5060, 사용자 병합·배포 대기
 
 - 실패한 배포는 [develop #5058](https://github.com/Innvoaid/dentlink-client/pull/5058)과 [stage #5059](https://github.com/Innvoaid/dentlink-client/pull/5059)다. 두 트리는 [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) 병합본 `release/v1.97.0@8bdbc4002`와 같다. 치과·기공소는 Next 타입 검사에서 중단, 관리자는 양쪽 성공. v1.94.0은 개편 이전이며 사용자가 실패한 버전부터 수정하도록 확인했다.
 - [치과](https://github.com/Innvoaid/dentlink-client/actions/runs/49256683726)는 공용 링크톡·추가금을 통해 들어온 DLOS가 Docker builder에서 React를 찾지 못했다. DLOS 버튼·첨부 아이콘과 추가금 화면을 Lab에서 공급하고 shared/ui의 DLOS 의존성을 제거했다. 기공소 레일과 기존 웹뷰 추가금 탭, 일반 전송·서포트 모드 조건 유지.
 - [기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/49257019543)는 2GB 힙 소진. 인프라·Dockerfile·워크플로·메모리 한도·도구 버전 그대로 유지. Next 배포 빌드에서만 `lab/tsconfig.build.json`을 선택해 테스트와 테스트 전용 전역 타입은 별도 검사한다. 엄격 모드 유지. 전체 1,109개 진입 파일 중 191개 테스트만 분리했고 기존 개발·전체 타입 검사 설정은 유지했다.
 - Node 20.19.5·TypeScript 5.0.4에서 Next 타입 검사 통과. 치과는 DLOS 의존성이 없는 조건에서 DLOS TSX 유입 0건, 기공소는 2,048MB와 1,984MB에서 통과. 기공소 전체 타입 검사 5,114파일 통과. 실제 설정 파일 로딩 없이 Jest 기공소 108·치과 37건 통과. 변경 파일 ESLint 신규 지적 없음(기존 오류 4·경고 48). 실제 Docker 전체 빌드·배포·운영 동작은 미검증.
-- **재개**. 기존 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`의 `feat/DL-17717@ec7f5fb03`에서 `git merge --no-commit --no-ff origin/release/v1.97.0` 진행 중. 충돌 없이 인덱스가 8bdbc4002와 일치한다. 조치 20개 파일은 미스테이지와 신규 파일에 있으므로 인덱스만 커밋하지 않는다. 제품 커밋·푸시·PR·재배포는 아직 승인 전. 승인 시 최신 릴리즈와 대조하고 신규 파일 포함 여부와 E2E 영향을 먼저 확인한다. DL-17871은 앱 세션의 합의된 예외를 반영한 Ready for Deploy를 재조회했다.
+- **후속 PR**. 기존 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`에서 릴리즈 동기화 `9e0ffca47`(트리 8bdbc4002와 동일), DLOS 분리 `95b4b6398`, 빌드용 검사 분리 `800c0b95f`를 푸시했다. [일반 PR #5060](https://github.com/Innvoaid/dentlink-client/pull/5060) `feat/DL-17717@800c0b95f` → `release/v1.97.0@8bdbc4002`. OPEN·병합 가능·자동 병합 없음. 로컬과 원격 일치, clean. 스쿼시된 #5055 이전 커밋까지 총 57개가 표시되지만 실제 차이는 Lab 12개, shared/ui 7개, 잠금 파일 1개다.
+- **추가 확인**. 세 서비스의 전체 타입 검사, 푸시 훅(기존 린트 경고, 관리자 DLOS 가드, 공용 테스트 275건) 통과. E2E 가드 NO_IMPACT, 배송·상태 변경·링크톡·피드백 흐름 정적 대조. 실제 E2E 미실행. [DL-17717 댓글](https://innovaid.atlassian.net/browse/DL-17717?focusedCommentId=45658) 등록 및 Ready for Deploy 확인. DL-17871은 앱 세션의 합의된 예외 포함 개발 완료 유지.
+- **재개**. 사용자가 직접 병합·배포한다. 이번 diff만 develop·stage에 반영되면 Lab은 자동 배포되지만 치과는 clinic/** 변경이 없으므로 수정본 반영 후 해당 브랜치의 Office DEV·STG 워크플로를 각각 수동 실행해야 한다. 이전 실패 실행을 다시 돌리면 이전 리비전을 쓰게 된다. 배포·모니터링하지 않고 요청 시 재개한다.
 - **다음 공용 UI 변경 시**. 서비스 분기 안에서만 그리는 컴포넌트도 정적 import가 있으면 다른 앱의 타입 검사에 포함된다. 새 workspace 의존성이 들어오면 소비 서비스별 builder 복사 목록과 실제 배포 Node 한도에서 먼저 검사한다. 로컬 전체 의존성과 큰 힙으로 통과한 검사만으로 배포 가능하다고 판단하지 않는다.
 
 ## 2026-12-14 · DL-17718 기공소앱 iOS 스테이징 CodePush v86 완료
