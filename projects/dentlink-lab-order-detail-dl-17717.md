@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17717 웹 병합 전 최종 점검
+
+- [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `feat/DL-17717@ec7f5fb03` 그대로가 웹 병합 후보. 작업 트리·원격·PR 일치, Open / Ready / Approved / Clean. 제품 코드 추가 변경·병합·배포 없음. GitHub PR 조회의 base SHA가 과거 값으로 나왔으나 실제 원격 `release/v1.97.0@e142f008a`와 [병합 예상 커밋](https://github.com/Innvoaid/dentlink-client/commit/31d38508a24803919d33312693a3a1f80a7d13ae)의 두 부모, 로컬 merge-tree와 GitHub 트리 `7772c1154`가 일치했다. 릴리즈 병합 자체로 개발·스테이징 자동 배포가 시작되지는 않는다.
+- **리뷰 범위**. 기존 스레드 17건 해결, 미해결 0. 사람 승인은 `034e0b636`, 마지막 CodeRabbit 리뷰는 `0e7da93ba`. 최종 상태 성공 표기에도 설명이 `Review paused`이고 리뷰 커밋 수 한도 안내가 있다. 이후 호환성·피드백·알림·보류 테스트 4개 커밋은 직접 점검했다. 봇 재요청·외부 메시지는 보내지 않았다. GitHub guard·verify 성공, publish 생략.
+- 병합 소스 112파일의 차이를 메모리에서 적용해 Lab·Clinic 타입 오류 0을 확인했다. 릴리즈에서 이동한 ZIP 의존성은 기존 jszip 3.10.1로 해석했다. 기공소 주문 상세·피드백 및 공용 알림 소스는 최종 브랜치와 일치하고 치과 소스는 릴리즈와 일치한다. 브랜치 관련 검사 Lab 186, Clinic 76, DLOS 519 통과. DLOS 테스트에서 jsdom navigation 경고가 있었고, Lab 전체의 기존 밀링센터 4건 실패는 matchMedia 호출 경로가 릴리즈와 동일하다. E2E 가드 재확인. 실제 주문·스테이징 E2E는 별도다.
+- Figma 주문 상세 13개 섹션의 구조·주요 설명·최근 댓글과 피드백 시안, DEV API, Studio 기획서의 이전 대조 결과 및 현재 소스를 확인했다. 새 미반영 요구나 병합 차단 결함은 확인되지 않았다. PR의 피드백 연동 대기 및 E2E NO_IMPACT 안내를 실제 연동·IMPACT_FIXED와 검증 범위로 정정했다. DL-17717·17876·17877 개발 완료, DL-17871은 웹 반영·앱 별도 확인으로 상태와 기존 댓글 유지.
+- **다음**. 웹 코드 또는 릴리즈가 바뀌면 바뀐 구간 중심으로 재확인한다. 같은 코드에서 남은 것은 필요 시 추가 리뷰, 별도 승인 후 병합·배포와 실제 주문 QA다.
+
 ## 2026-12-14 · DL-17717 웹 피드백 API와 읽음 처리까지 개발 완료, PR #5055 반영
 
 - `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client` · `feat/DL-17717` → `release/v1.97.0` [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055). 피드백 연동 `9176905e5`, 직원 알림 명칭 `2e1519fb2`, 보류 E2E `ec7f5fb03`. 원격·PR과 HEAD 일치. 병합·배포 전. [DEV 배포 댓글](https://innovaid.atlassian.net/browse/DL-17290?focusedCommentId=45645) 및 Swagger 재확인. 전체 생성 시 무관한 변경이 많아 기존 OrderFeedbackDto의 문항·답변·최초 작성 시각을 재사용하고 기공소 전용 타입·조회는 OrderTypes / OrderApisLab에 추가했다. 자동 생성 파일은 그대로다.

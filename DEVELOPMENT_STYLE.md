@@ -928,6 +928,11 @@ is not more important than preventing regressions.
   A scope-based resolution is not proof that the reported defect was fixed;
   retain its evidence and separate ownership. Report a genuine remaining
   blocker explicitly; never conceal it just to reach zero unresolved threads.
+- Compare the latest human approval and bot review revisions with the PR
+  head. A successful CodeRabbit status can say `Review paused` after the
+  reviewed commit limit. Check the status description and last reviewed
+  commit before claiming coverage. Identify later changes and distinguish
+  your own verification from an actual follow-up bot review.
 - At closeout, check once for new actionable feedback and report the verified
   scope/status. When the user asks for a follow-up CodeRabbit check after a
   push, check about 15 minutes after the actual push unless they specify another
