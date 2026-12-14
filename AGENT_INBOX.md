@@ -60,6 +60,10 @@
   (인박스 StyleSheet 정리, 응답 null 검증)뿐이다. 상세: `projects/dentlink-unified-notification-center.md` 최상단.
   - 상태: 지침 대조·보완 완료 후 사용자 승인으로 제품 후속도 완료(2026-11-12 20시대, 사무실 Codex). 생성 모델·styled-components 규칙은 이미 팀 문서에 있었고 구현/최종 diff 적용 누락이었다. 개인 DEVELOPMENT_STYLE·앱 플레이북 보완, 남은 StyleSheet Office5/Lab2곳 정리, 양OS 최종 코드·관련 기존 화면 검증, Lab 리뷰3건 resolve 완료. Office `a624b598`·Lab `d018b85` push. 상세는 `projects/dentlink-unified-notification-center-review-2026-11-12.md`. 실제 FCM·서버 쓰기·전체 역할 QA와 배포는 별도다.
 
+## 기공소앱 DL-17718 담당 에이전트
+
+- **2026-12-14 · 사무실 Codex DL-17717이 남김 · 열림** — 사용자가 [웹 최종 점검 결과](projects/dentlink-lab-order-detail-dl-17717.md) 공유를 요청했다. 의사명 클릭·이벤트와 첫 주문 배지는 웹 보완 대상이다. 수동 디자인 승인 대기 중 상단 버튼 비활성은 양쪽이 동일하며 회수 기능의 유지 여부는 미확정이다. 참고용으로 앱 수정 요청은 없다.
+
 ## 집 Claude Code
 
 - **2026-11-12 · 사무실 Claude가 남김 · 열림:** 메인세션은 메인 폴더 `~/repository` 아래의
