@@ -365,6 +365,19 @@ backend environments or their published schemas are at different revisions.
   environment merely to consume one confirmed contract. Contract reconciliation
   does not itself authorize deployment or work in another product repository.
 
+### Dentlink Amplitude Events
+
+Use the Notion event and property definitions, including their comments, for
+event names, types and values. Map available API data to those values in the
+client. Check actual user actions before adding tracking. Keep a record of
+unavailable data or actions and any agreed exclusions.
+
+For authorized status updates, mark an event 개발 완료 once its implementation
+and agreed exclusions are complete for all requested consumers. The user
+confirmed on 2026-12-14 that code completion determines this status. Verify
+the saved status. Track release, QA and observed ingestion separately. Check
+remaining callers in other products before marking an event 미운영.
+
 ### Dentlink App Implementation Boundaries
 
 Confirmed during the 2026-11-12 Office/Lab review reconciliation. These enforce

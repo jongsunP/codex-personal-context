@@ -1,5 +1,12 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · 기공소 웹 브레이크포인트 (DL-17717)
+
+- [웹 PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `feat/DL-17717@a37b7acc8` → `release/v1.97.0` 열림. 전용 경로 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`의 로컬·원격·PR head가 같고 작업 트리는 깨끗하다. 이번 마감은 기록만 정리했다.
+- **구현 범위**. 현재 요청 중 피드백을 제외한 웹 기능 개발 완료. [DL-17877](https://innovaid.atlassian.net/browse/DL-17877)과 [DL-17876](https://innovaid.atlassian.net/browse/DL-17876)은 Ready for Deploy. Amplitude 웹·앱 11개 행 모두 인쇄 포함 개발 완료로 확인했다. 아래 이전 진행률은 당시 기록이다. 특이사항은 아래 ‘Amplitude 예외 확정’과 ‘전송값’에서 요청자에게 필요한 미반영·제외·명세 누락 사유만 추린다.
+- **리뷰와 기능을 구분**. 기존 13건 해결 후 추가된 미해결 리뷰 4건은 마감 시점에 읽기만 했다. [담당자](https://github.com/Innvoaid/dentlink-client/pull/5055#discussion_r4909158724)·[테스트](https://github.com/Innvoaid/dentlink-client/pull/5055#discussion_r4909158729)·[추가금](https://github.com/Innvoaid/dentlink-client/pull/5055#discussion_r4909158743) 세미콜론 삭제는 저장소 .prettierrc의 semi=true와 충돌한다. [NumberInput](https://github.com/Innvoaid/dentlink-client/pull/5055#discussion_r4909158737)은 onInvalidDraft를 쓰고 0이 유효한 경우 빈 입력 확정 시 표시와 폼 값이 달라질 가능성이다. 현재 유일한 호출부인 추가금 수량은 min=1이다. PR 리뷰 처리 요청 시 별도로 판정하고 대응한다.
+- **재개**. [DL-17717](https://innovaid.atlassian.net/browse/DL-17717)·[DL-17871](https://innovaid.atlassian.net/browse/DL-17871)은 진행 중. 피드백 API가 준비되면 현재·연관 주문 피드백 조회, 읽음과 N 배지, orderdetail_view.isNewRelatedOrder를 실제 계약에 맞춰 확인한다. 앱은 별도 담당이다. 통합 QA·실수집·병합·배포는 별도이며 자동 모니터링 없이 대기한다.
+
 ## 2026-12-14 · DL-17876 노션 최종 상태 (웹·앱)
 
 - 사용자 확정. Amplitude 진행률은 코드 반영을 기준으로 판단한다. 구현과 합의된 제외 처리가 모두 끝나면 개발 완료이고, 배포·실수집 QA는 별도다. 이전 기록의 개발 중 표시는 당시 상태다.

@@ -28,7 +28,7 @@ Check this folder first when finding or continuing local projects.
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
 - 2026-12-14 [기공소앱 주문 상세 · PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) · `feat/DL-17718@8434ef96` → `release/v1.1.1`. [DL-17876 Amplitude 특이사항과 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md) · 앱 10종·웹 9종 개발 완료, 앱 주문 상세 247건 통과. 피드백 API·실기기 QA·실수집·병합·배포 전. [담당 채팅](projects/dentlink-fe.md)
-- 2026-12-14 [기공소 웹 주문 상세 · PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) · `feat/DL-17717` → `release/v1.97.0`. PVS 요금 제외 및 ID 없는 첨부·OBJ·GLB 미리보기 복구, `098fd05b8` 푸시. CodeRabbit 13건 해결, 추가 지적 없음. 리뷰 승인·병합·배포 전, 피드백 조회·연관 스냅샷 API 대기. [작업 기록](projects/dentlink-lab-order-detail-dl-17717.md)
+- 2026-12-14 [기공소 웹 주문 상세 · PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) · `feat/DL-17717@a37b7acc8` → `release/v1.97.0`. 피드백 API 외 웹 구현 완료. Amplitude 웹·앱 11개 행 개발 완료. 새 PR 의견 4건 미해결(포맷 3건·공용 입력 1건). 병합·배포 전. [마감 기록 및 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md)
 - 기공소 웹 DL-17717 · 2026-12-11. `feat/DL-17717` [4f3036e0d](https://github.com/Innvoaid/dentlink-client/commit/4f3036e0d288b5608052803f4eb23629285e7d49) 푸시·원격 일치. 튜토리얼 단계 이동과 첫 모달의 교체 이미지 표시를 사용자가 직접 확인함. 말풍선 이동 폭·속도 조정과 전 단계 DLOS 딤 색상 통일 완료. 피드백 조회·연관 주문 스냅샷 API 대기. DL-17877 개발 완료, DL-17876·17871 진행 중(이전 기록). [웹 저장 지점](projects/dentlink-lab-order-detail-dl-17717.md)
 - 기공소 웹과 앱의 주문 상세 개편 범위 및 검토 순서는 [전담 세션 체크포인트](projects/dentlink-lab-order-detail-dl-17717.md)에 기록한다.
 - 웹·앱 어느 쪽이든 기공소 주문 상세를 만질 때는 체크포인트의 "웹·앱 공통 참조" 섹션(책임자·담당자, 앱 미지원 기능 숨김, 시안과 다른 결정, 피드백 대기)을 먼저 읽는다(2026-12-10).
