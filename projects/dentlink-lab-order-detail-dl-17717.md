@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17877 배송 E2E 후속 릴리즈·stage 병합 완료, 사용자 결과 확인 대기
+
+- 사용자 요청으로 [#5065](https://github.com/Innvoaid/dentlink-client/pull/5065)를 승인 대기 상태에서 관리자 스쿼시 병합해 `release/v1.97.0@336bc1b57`에 반영했다. 기존 `feat/DL-17877@ea7614046`은 로컬·원격 그대로 두었다. 제품 저장소 워크트리 깨끗함.
+- 이전 `stage@da4973e50`에 별도 변경·열린 PR·보호 규칙이 없음을 확인하고 `refs/recovery/stage-before-dl17877-shipment-price-20261214`에 보존했다. 원격 stage를 기존 SHA 조건으로 삭제하고 최신 master `d77c0b80d`에서 미존재 조건으로 다시 만들었다. 이전 #5064와 동일한 앱 변경 해시, 가드 NEEDS_RUN 기록 및 검사 통과. 기존 린트 경고가 있었고 푸시 훅 통과.
+- [#5066](https://github.com/Innvoaid/dentlink-client/pull/5066) 302개 파일이 로컬 비교와 일치. 첫 300개에 clinic 10·lab 132·admin 35개가 포함되어 세 서비스 배포 트리거에 해당한다. 23:42 KST 일반 병합 후 원격 `stage@713616a4a`의 두 부모는 master·릴리즈 순서이고 최종 트리는 릴리즈와 작업 브랜치와 동일하다. 이전 stage와의 차이는 E2E·문서 9개뿐이다. 실제 4010 제외 코드도 원격 반영 확인.
+- 사용자 지시로 **병합 확인에서 종료**. 배포·STG E2E·슬랙 결과는 사용자가 확인한다. 수동 배포·실서버 테스트·결과 추적은 하지 않았다. 내일 사용자 공유 결과로 재개한다. 가격 조회 오류로 인한 배송 6건 제외는 전체 검증 완료가 아니다. 정상 가격이면 자동 실행되며 가격표와 서버 조회 조건의 원인 구분은 여전히 미확정이다.
+- 후속 참고. #5065의 경미한 CodeRabbit 의견 2건은 이번 병합 요청에서 수정하지 않았다. [팀용 E2E 가이드의 조건부 제외 설명](https://github.com/Innvoaid/dentlink-client/pull/5065#discussion_r4914047874)과 [판정기 화살표 함수 표기](https://github.com/Innvoaid/dentlink-client/pull/5065#discussion_r4914047893)다. README·백로그·코드·PR 본문에는 제외 근거가 이미 있다.
+
 ## 2026-12-14 · DL-17877 배송 가격 조회 불가 조건부 제외 · PR #5065까지
 
 - [12/3 19:06 KST](https://github.com/Innvoaid/dentlink-client/actions/runs/47080934552)가 마지막 STG 전체 판정 통과(104 통과, 기존 허용 제외 5). [12/4](https://github.com/Innvoaid/dentlink-client/actions/runs/47321506513)와 [12/7](https://github.com/Innvoaid/dentlink-client/actions/runs/47770618143)은 각각 102 통과·1 실패·1 미실행·5 제외. 세부 리포트 보관 만료로 같은 원인인지 미확인. 12/3과 12/14 첫 실패 사이 주문 옵션 검증·저장 코드는 동일. 12/14 첫 실행은 필수값 누락, #5063 반영 후에는 저장 요청까지 진행한 뒤 서버 가격 조회 4010. 설정 변경 이력과 서버 결함은 구별되지 않음.
