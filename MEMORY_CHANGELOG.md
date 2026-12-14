@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-14 기공소앱 DL-17718 릴리즈 병합 및 Android 배포
+
+- [공통 앱 지침](SESSION_WORKFLOW.md#dentlink-app-release-and-delivery-policy)에 패키지 지정 Yarn 명령과 순차 배포를 명시했다. [기공소앱 기록](projects/dentlink-lab-order-detail-dl-17717.md)에 Android 개발·스테이징 배포와 iOS 서명 재개 지점, DL-17871의 승인된 예외 및 개발 완료를 반영했다.
+
 ## 2026-12-14 기공소앱 DL-17718 피드백 연동 및 병합 전 점검
 
 - [앱 PR #67과 검증 기록](projects/dentlink-lab-order-detail-dl-17717.md) `e31a112c`까지 푸시. DL-17718 개발 완료, DL-17871 푸시 유형 구분은 진행 중이다. 피드백 읽음·빠른 접기·기기 간 QA 주의사항을 [개발 가이드](projects/dentlink-lab-order-detail-development-guide.md)에 반영했다. 병합·배포 전.
