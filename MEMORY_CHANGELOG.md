@@ -6,6 +6,7 @@
 ## 2026-12-14 기공소앱 주문 상세 DL-17718 · Amplitude DL-17876
 
 - 앱 #67 `8434ef96`까지 푸시, [분석 이벤트 10종·사용자 확정 예외·검증과 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md)을 기록했다. DL-17876은 Ready for Deploy, 피드백은 별도 대기.
+- [공통 지침](DEVELOPMENT_STYLE.md#dentlink-amplitude-events)에 맞춰 [앱 가이드](projects/dentlink-lab-order-detail-development-guide.md)와 이전 진행률 기록을 정리했다. 노션 11개 행은 개발 완료이며 앱 PR에 CodeRabbit 지적은 없었다.
 
 ## 2026-12-14 DL-17535 릴리즈 PR 생성
 
