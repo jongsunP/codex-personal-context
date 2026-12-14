@@ -1,5 +1,12 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-14 · DL-17535 CodeRabbit 후속 리뷰
+
+- [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056)은 동료 승인 후 `release/v1.97.0`에 머지된 것을 GitHub에서 확인했다. CodeRabbit 지적 0건. 이번 작업에서 웹 코드 변경이나 머지·배포는 하지 않았다.
+- [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385)에서 [후속 지적](https://github.com/Innvoaid/dentlink-app/pull/385#discussion_r4909651060)을 재현하고 `f651c033`으로 수정·푸시했다. 주문 번호만 전달된 보류 주문도 Review Order처럼 옵션(3단계)에서 열리고 추가정보(4단계)에서 뒤로 가면 옵션으로 돌아간다. 편집 중 보류 해제 시 종료하며 직접 진입 후 제출하면 같은 주문 상세로 이동한다. 기존 Edit·유형·권한 제한을 유지했다.
+- 변경 전 직접 진입 테스트 3건 실패, 수정 후 관련 Jest 7개 묶음 133건 및 변경 파일 ESLint 통과. 전체 타입 오류 21건은 수정 전과 동일하다. 기기 재검증은 하지 않았다.
+- 마감 시 두 PR 미해결 스레드 0건. 앱은 `release/v2.2.7` 대상 OPEN 상태로 기존 지적 2건 모두 해결했으며, CodeRabbit 검토 확인 범위는 `17c7280a`까지다. 다음 요청 시 앱 최신 커밋 리뷰와 동료 승인을 확인한다. 실기기 QA·앱 머지·배포는 별도다.
+
 ## 2026-12-14 · DL-17535 CodeRabbit 리뷰 처리
 
 - [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056) → `release/v1.97.0`. `93c99531d`에서 CodeRabbit 수정 요청 0건, 동료 승인 확인. 웹 저장소의 기존 `reviews.guidelines` 설정 경고는 PR 변경 범위 밖이다.
