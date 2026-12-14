@@ -12,6 +12,13 @@
 - **재개**. 사용자가 직접 병합·배포한다. 이번 diff만 develop·stage에 반영되면 Lab은 자동 배포되지만 치과는 clinic/** 변경이 없으므로 수정본 반영 후 해당 브랜치의 Office DEV·STG 워크플로를 각각 수동 실행해야 한다. 이전 실패 실행을 다시 돌리면 이전 리비전을 쓰게 된다. 배포·모니터링하지 않고 요청 시 재개한다.
 - **다음 공용 UI 변경 시**. 서비스 분기 안에서만 그리는 컴포넌트도 정적 import가 있으면 다른 앱의 타입 검사에 포함된다. 새 workspace 의존성이 들어오면 소비 서비스별 builder 복사 목록과 실제 배포 Node 한도에서 먼저 검사한다. 로컬 전체 의존성과 큰 힙으로 통과한 검사만으로 배포 가능하다고 판단하지 않는다.
 
+## 2026-12-14 · DL-17718 기공소앱 개발 iOS TestFlight 1.1.1 (1)
+
+- 19:39 KST 개발 iOS 앱에 `release/v1.1.1@64c110811`을 `yarn fastlane-ios:dev`로 업로드했다. App Store Connect에서 VALID 및 IN_BETA_TESTING 확인. 자동 배포 내부 그룹에 새 빌드가 포함됐다. [DL-17718 댓글 45659](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45659), READY FOR QA 유지.
+- Match 복호화와 기존 배포 인증서·프로필 설치는 성공했다. 첫 아카이브는 자동 서명이 개발용 프로필을 찾지 못해 실패했다. 사용자 승인 후 이번 실행에만 `XCODE_XCCONFIG_FILE`로 DentlinkLabDevelopment 타깃에 수동 서명과 기존 Apple Distribution 및 Match App Store 프로필을 지정해 같은 스크립트로 성공했다. 임시 파일은 삭제했고 암호는 저장하지 않았다. 앱 코드·스크립트·프로젝트 설정은 그대로여서 다음 빌드 때 서명 선택을 다시 확인한다.
+- 서명된 IPA의 앱 식별자·버전과 내장 JS에 주문 상세 탭, 연관 피드백 조회, 두 읽음 영역과 분석 코드가 포함된 것을 확인했다. iOS Development v56은 1.1.0 대상이고 빌드 이후 변경이 없어 별도 CodePush는 생략했다. 기존 iOS 스테이징 v86과 Android 개발·스테이징 1.1.1 (12)는 그대로다. 상용 배포 없음.
+- 기존 관련 테스트 357건과 양쪽 모의 기기 점검을 재사용했다. 실기기 설치·수신과 QA는 별도다. 목록·알림 진입, 피드백 배지·읽음, 첨부 저장과 권한별 승인·취소를 확인한다. 추가 배포나 모니터링은 요청 시 진행한다.
+
 ## 2026-12-14 · DL-17718 기공소앱 iOS 스테이징 CodePush v86 완료
 
 - 사용자 요청으로 개발 iOS를 기다리지 않고 기공소앱 iOS 스테이징만 배포했다. `release/v1.1.1@64c110811`에서 `yarn codepush-force-ios:staging --mute`를 실행했다. 19:27 KST Revopush `Dentlink-Lab-iOS / Staging`의 v86이 1.1.1 대상, 필수 업데이트, 활성 100%이며 커밋이 일치함을 확인했다. 이전 v85의 대상은 1.1.0이다. Android는 앞서 개발·스테이징 빌드 1.1.1 (12)에 포함해 추가 CodePush를 하지 않았다. 상용·개발 iOS 변경 및 Slack 전송 없음.
