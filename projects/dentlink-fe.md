@@ -1,5 +1,9 @@
 # Dentlink Frontend Coordination
 
+## 2026-12-14 DL-17718 기공소앱 주문 상세 인계
+
+기공소앱은 `작업 폴더`의 Codex 채팅 `DL-17718 기공소앱 주문 상세 개편 인수인계`(`01a272c6-d15c-7913-9406-bf76d60c7c51`)로 인계했다. 기존 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718`의 `feat/DL-17718@2ab153e`와 [PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67)을 이어받는다. 첫 요청 범위는 이력·현재 상태 확인과 사용자 브리핑까지다. 웹 DL-17717은 기존 전담 채팅이 계속 맡는다.
+
 ## 2026-12-08 DL-17718 기공소앱 주문 상세 플래닝 인계 (사무실 Claude 메인)
 
 - 사용자 결정: DL-17321 중 기공소앱 DL-17718만 따로 플래닝부터 한다. 웹 DL-17717은 다른 에이전트가 진행했고 API를 기다리는 중이다. 앱 디자인은 일부 초안이다([Figma 109:13089](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=109-13089), 수정될 수 있음).
