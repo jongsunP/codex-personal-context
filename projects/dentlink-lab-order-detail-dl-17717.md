@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · 기공소앱 v1.1.1 리뷰 요청(PR #67)
+
+- **PR**. [dentlink-lab-app #67 기공소앱 주문 상세 네이티브 전환](https://github.com/Innvoaid/dentlink-lab-app/pull/67)을 `feat/DL-17718`(`2ab153e`) → `release/v1.1.1`로 열었다. Draft 아님, 충돌 없음, 16커밋·174파일. 본문은 웹 `dentlink-client/.claude/skills/pr-create` 템플릿(Description·Issue·Changes·Task List·References·To Reviewers)으로 맞췄다. 앱 저장소에는 이 스킬이 없다. [DL-17718 댓글](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45637)에 링크와 검증 범위를 남겼고, 피드백 API가 남아 Jira는 진행 중을 유지했다(fixVersion 없음).
+- **동기화**. `origin/main`(`7e58ef9`)은 이미 포함. 릴리즈에만 있는 DL-17804·17807·17801(#64~#66) 3건과 `merge-tree` 충돌 없음이라 병합하지 않았다. ios·android·package.json·Podfile 변경이 없어 CodePush 대상이다.
+- **검증**. tsc 신규 0(기존 6건), 변경 파일 eslint 0, Jest 454건 통과(`App.test.tsx`는 기존 제스처 핸들러 목 누락). 앱 저장소에는 PR 전 E2E 가드가 없고 Detox는 실행하지 않았다. 피그마 최신 댓글 재대조: 앱 시안 마지막 댓글 12/11까지 모두 반영, 웹 12/14 배송 요약과 12/11 달력 점 규칙 반영. 웹 1:2989 Daniel의 "오늘 출고 예정 정보 없음" 질문은 주문 상세 밖이라 범위 제외.
+- 사용자가 12/14 변경분의 기기 확인을 생략하기로 했다. 마지막 기기 확인은 12/11이다. 인계 시점에 이전 담당자가 최종 코드 리뷰·부작용 점검을 시작한 기록은 확인했으나 결과는 확인되지 않았다. 앱 전담 채팅에서 후속 작업 승인 시 기존 결과를 먼저 찾아 남은 범위만 점검한다. PR 병합과 CodePush는 별도 지시를 기다린다.
+- **재개**. 다음 에이전트는 worktree `~/Repository/worktrees/dentlink-lab-app-dl-17718`(`feat/DL-17718`)에서 PR #67 리뷰를 확인한다. QA 포인트: AUTO 승인 미리보기·남은 시간 문구, 수동 승인 회수, 리메이크 회차 CAD 첨부, 배송 예정일+완료일 행, 디지털 주문 일정, 추가 정보 PVS·원주문 정보, 상태 변경 시트·취소(기존 웹뷰에 없던 쓰기 기능). 피드백 API가 나오면 `feedbackData` 연결.
+
 ## 2026-12-14 · 웹 PR #5055 CodeRabbit 처리
 
 - **결과**. [리뷰 수정 5732968d6](https://github.com/Innvoaid/dentlink-client/commit/5732968d6abcaeab2b5c1d1498a3285ad76cdaf0)을 `feat/DL-17717`에 푸시하고 [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055)의 HEAD와 일치함을 확인했다. 인라인 12건 중 11건 수정, 1건 시안 유지. 모두 근거를 답글로 남겨 해결 처리했다. 종료 시점 미해결 0건, 추가 지적 없음. 리뷰 승인·병합·배포 전이다.
