@@ -1,4 +1,13 @@
-# DL-17765 관리자 VOC 등록
+# 관리자 VOC 등록 DL-17765 · 수정 DL-17896
+
+## 2026-12-14 관리자 본인 VOC 수정 로컬 개발 완료
+
+- [DL-17896](https://innovaid.atlassian.net/browse/DL-17896)는 등록과 같은 대화와 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 이어간다. 사용자 지정 기준 `origin/release/v1.97.0@e142f008a`에서 `feat/DL-17896`을 만들었다. 등록 브랜치와 머지된 #5052는 유지한다.
+- DEV Admin Swagger의 `PUT /admin/orders/{orderId}/feedback`은 로그인한 관리자 본인의 답변 전체를 교체한다. `/feedbacks`에서 주문 조회·수정 권한, 작성 경로 ADMIN과 작성자 유저 ID 일치를 확인한다. `/feedbacks/{orderId}/edit`는 로그인 ID로 다시 조회하고 응답의 작성자와 주문을 확인한다. 주문과 작성 당시 문항은 고정한다.
+- 등록 폼과 저장 처리를 공용으로 사용한다. 유지한 기존 파일 ID와 새 업로드 ID를 함께 저장한다. 취소 시 기존 파일은 건드리지 않는다. 재연결 시 자동 조회 실패로 입력이 사라지는 경우를 재현하고 수정 화면에서 방지했다.
+- Admin 타입 검사, 변경 파일 ESLint, DLOS 가드, 일반·StrictMode 각 18개 모의 시나리오 통과. [Jira 작업 결과](https://innovaid.atlassian.net/browse/DL-17896?focusedCommentId=45650)를 남기고 Ready for Deploy로 변경했다.
+- 재개 시 이 워크트리의 미커밋 변경과 신규 파일을 확인한다. 실제 DEV 저장과 브라우저 QA, 제품 코드 커밋·푸시·PR·배포는 진행 전이다. 사용자 요청에 맞춰 이어간다.
+
 
 ## 2026-12-14 릴리즈 머지 완료 확인
 
