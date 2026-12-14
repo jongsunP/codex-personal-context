@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · 기공소 웹 CodeRabbit 후속 4건 처리 후 대기
+
+- [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `feat/DL-17717@0e7da93ba` → `release/v1.97.0`. 로컬·원격·PR head 일치, 작업 트리 깨끗함. [수정 커밋](https://github.com/Innvoaid/dentlink-client/commit/0e7da93ba7a7755ef16b2d42b50dcc63f9120506) 푸시 후 기존 4건에 답변하고 해결 처리했다. 마감 조회 시 총 17건 중 미해결 0건. 새 커밋의 자동 리뷰 완료나 PR 승인·병합·배포를 의미하지 않는다.
+- [DLOS NumberInput](https://github.com/Innvoaid/dentlink-client/pull/5055#discussion_r4909158737)에서 빈 입력을 알린 뒤 0을 허용하는 폼의 값이 복구되지 않는 현상을 재현했다. 무효 입력을 알린 경우에만 표시값이 같아도 유효한 숫자를 한 번 전달한다. 포커스 이동·Enter·0 재입력과 추가금의 최솟값 1, 제출 차단을 검증했다. 다른 세미콜론 지적 3건은 파일별 Prettier 설정 semi=true를 확인해 형식을 유지했다.
+- DLOS 전체 519건, Lab 주문 상세·폼 97건 통과. 타입·린트·커버리지 및 푸시 가드 통과. E2E는 정적 NO_IMPACT로 실행하지 않았다. 다음은 피드백 API 계약 확인 후 연동. 추가 요청까지 대기한다.
+
 ## 2026-12-14 · 기공소 웹 브레이크포인트 (DL-17717)
 
 - [웹 PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `feat/DL-17717@a37b7acc8` → `release/v1.97.0` 열림. 전용 경로 `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client`의 로컬·원격·PR head가 같고 작업 트리는 깨끗하다. 이번 마감은 기록만 정리했다.
