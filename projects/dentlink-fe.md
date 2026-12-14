@@ -1,5 +1,9 @@
 # Dentlink Frontend Coordination
 
+## 2026-12-14 기공소 주문 상세 Amplitude 조사 인계
+
+메인에서 [슬랙 요청](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797218248265759)과 노션·코드를 대조해 기존 웹 DL-17717과 기공소앱 DL-17718 채팅에 [조사 결과와 확인 사항](dentlink-lab-order-detail-dl-17717.md)을 전달했다. 추가 구현은 사용자 지시 대기이며 앱은 명세 확정도 필요하다. 기획 문의는 사용자가 필요시 직접 진행한다.
+
 ## 2026-12-14 DL-17718 기공소앱 주문 상세 인계
 
 기공소앱은 `작업 폴더`의 Codex 채팅 `DL-17718 기공소앱 주문 상세 개편 인수인계`(`01a272c6-d15c-7913-9406-bf76d60c7c51`)로 인계했다. 기존 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718`의 `feat/DL-17718@2ab153e`와 [PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67)을 이어받는다. 첫 요청 범위는 이력·현재 상태 확인과 사용자 브리핑까지다. 웹 DL-17717은 기존 전담 채팅이 계속 맡는다.

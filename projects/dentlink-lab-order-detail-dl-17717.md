@@ -1,5 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · 주문 상세 Amplitude 추가 요청 조사 및 인계
+
+[슬랙 논의](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797218248265759)와 [노션 웹 요청 목록](https://app.notion.com/p/innovaid/1aece072e82f8082b52ce49e409d3f6d?v=1f4ce072e82f80e0a8ae000c4ea73a4c)을 웹 `098fd05b8`과 앱 `50f4bafb` 당시 작업 코드에 대조했다. [DL-17876](https://innovaid.atlassian.net/browse/DL-17876) 관련 후속이다. 홈 5건은 다른 담당이고 연관 피드백 DL-17871은 별건이다. 두 작업 채팅에 전달했으며 이 요청의 구현·실수집 검증·노션 상태 변경은 하지 않았다.
+
+- **웹 교체 3건**. `timeline_click` → `sidepanel_click`(레일 직접 클릭, `panelName`은 file/additionalfee/memo/timeline/addinfo), `inshipping_card_click` → `shippingtracking_click`(주문 ID·주문 상태·배송 상태), `approval_status_click` → `orderstatus_banner_click`(기존 `requestAt`·`confirmRequestDetailType`과 명세 `requestedAt`·`detailType` 대조). 기존 치과·WebView 공용 경로는 보존한다. 전송 중단 확인 후 기공소에 한해 노션 미운영 처리 범위를 구분한다.
+- **웹 신규 2건과 파일**. 환자 정보 `patientinfo_click`, 배송 달력 `shippingschedule_click`에 `orderId`·`orderStatus`. `downloadall_click`은 일반만 연결되어 ZIP과 `downloadType`(default/zip)·`fileRound`(선택 회차, 원주문 0) 보완 필요. `downloadsingle_click`은 이미 연결됨. 양쪽 다운로드의 `fileExtension` 중첩 배열을 명세 `String[]`과 대조한다.
+- **기존 동작과 확인 사항**. 웹 리메이크 요청은 `OrderHeader`에서 `useOrderDetail.handlerCreateRemake`까지 `remake_click`이 연결돼 중복 추가 불필요. 취소·보류는 클릭 없는 안내이고 `orderprint_click`은 주문서 인쇄 메뉴 선택 시 호출된다. 클릭 가능한 배너만 수집할지, 프린트 아이콘과 실제 인쇄 선택 중 어느 시점으로 할지는 미확정이다. 사용자가 필요시 직접 문의한다. 슬랙에 게시하지 않았다.
+- **앱**. 웹 확정 후 같은 이벤트를 요청할 예정이며 새 5종은 조사 당시 WEB 표기다. 기존 3종과 단일·일괄 다운로드는 연결돼 있다. 앱 바로가기 4종과 승인 이벤트의 `productType: "Web"`을 앱 명세와 재대조한다. 리메이크 요청 버튼·인쇄·ZIP은 기존 앱 범위에서 제외했다. 웹·앱 모두 추가 구현은 사용자 지시를 기다린다.
+
 ## 2026-12-14 · DL-17718 기공소앱 주문 상세 후속 수정과 기기 점검 완료
 
 - **현재 상태**. [PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67)은 `feat/DL-17718` → `release/v1.1.1`로 열려 있다. [c2cbde20](https://github.com/Innvoaid/dentlink-lab-app/commit/c2cbde209ccea3d51ed2d6d21e00044359bd846a)까지 로컬·원격·PR 일치, 작업 트리 깨끗함. 이번에 `f3ec3524` 첨부 미리보기, `24eabfc0` 담당자·책임자와 의사, `912a8b67` 메모·타임라인, `c2cbde20` 가격 요약을 푸시했다. 아래의 2ab153e 시점 인계·기기 검증 대기 기록을 갱신한다.
