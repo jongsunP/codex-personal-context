@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-14 기공소앱 DL-17718 실기기 실행 확인 및 QA 대기
+
+- [양 OS 개발·스테이징 실행 확인](projects/dentlink-lab-order-detail-dl-17717.md)은 사용자 확인 범위로 기록했다. [이 Mac의 Match 자동 조회 절차](projects/dentlink-app-onboarding.md#기공소앱-ios-개발-testflight-서명)를 갱신했다. 추가 배포 없이 기능 QA 결과를 기다린다.
+
 ## 2026-12-14 기공소앱 개발 iOS 서명 절차
 
 - [앱 배포 지침](projects/dentlink-app-onboarding.md#기공소앱-ios-개발-testflight-서명)에 Match와 아카이브 서명 오류 구분, 빌드 한정 프로필 지정·정리, 내부 테스트 확인 및 CodePush 재배포 판단을 기록했다.
