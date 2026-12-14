@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · 웹 PR #5055 CodeRabbit 처리
+
+- **결과**. [리뷰 수정 5732968d6](https://github.com/Innvoaid/dentlink-client/commit/5732968d6abcaeab2b5c1d1498a3285ad76cdaf0)을 `feat/DL-17717`에 푸시하고 [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055)의 HEAD와 일치함을 확인했다. 인라인 12건 중 11건 수정, 1건 시안 유지. 모두 근거를 답글로 남겨 해결 처리했다. 종료 시점 미해결 0건, 추가 지적 없음. 리뷰 승인·병합·배포 전이다.
+- **기존 동작 복원**. 추가금 수량을 지운 뒤 2를 입력하면 12가 되던 문제를 수정했다. 빈 입력은 요청을 막고 포커스가 빠지면 최소 1로 보정한다. 가격 요약에는 개편 전처럼 0원이 아닌 PVS 정산 행을 표시한다. 추가금 요청 목록과 건수에서는 PVS를 제외하고 타 기공소 금액은 가린다. 할인 행 테스트는 실제 통화 포맷을 쓴다. 앱은 읽기만 했으며 `orderDetailAdditionalInfoFormat.ts`에서 가격 요약도 PVS를 제외하고 있어 앱 담당자가 대조할 사항이다.
+- **표시와 동작**. 자동 승인 1시간 미만 안내, ID 없는 첨부로 넘어가는 미리보기, 조회 중 이미 열려 있던 QR 메뉴, 잘못된 타임라인 날짜·시각을 수정했다. 달력은 선택된 오늘의 흰 글씨와 날짜별 일정 접근성 이름을 보완했다. 레일은 URL과 선택은 유지하면서 실제 열린 항목만 눌림으로 전달한다. 튜토리얼을 닫는 입력이 자동 안내까지 닫지 않도록 검증을 강화했다.
+- **판단**. [디지털 제작 완료](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1267-28216)는 두 회색 점과 보통 굵기다. [실물 배송 완료](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=958-29438)와 같은 강조를 넣지 않았다. 경미한 제안은 5건 중 4건 반영(메모 대기·오류 상태, 레일 1670px 기준 상수, 타임라인 시각, 튜토리얼 조건문). 목록 상태는 기존 `OrderListLabDto.status?`도 선택 속성이라 계약을 유지했다.
+- **검증**. 수정 전 오류 재현 후 Lab 20개 묶음 115건과 DLOS 58개 묶음 515건 통과. 메모리에서만 Popover capture를 끄면 새 테스트가 실패함을 확인했다. 웹 3개 서비스와 DLOS 타입, 변경 파일 린트·포맷, 푸시 검사 통과(기존 경고 있음). E2E 가드는 NO_IMPACT. 실제 주문 변경 및 전체 E2E는 실행하지 않았다. 다음은 피드백 조회·연관 스냅샷 API 또는 추가 리뷰 요청이다.
+
 ## 2026-12-14 · 기공소 웹 v1.97.0 리뷰 요청
 
 - **PR**. [#5055 기공소 웹 주문 상세 화면 개편](https://github.com/Innvoaid/dentlink-client/pull/5055)을 `feat/DL-17717` → `release/v1.97.0`으로 열었다. 생성 직후 OPEN, Draft 아님, 충돌 없음. [DL-17717 댓글](https://innovaid.atlassian.net/browse/DL-17717?focusedCommentId=45636)에 링크와 검증 범위를 남겼다. 피드백 조회·연관 스냅샷 API 연동이 남아 Jira는 진행 중을 유지했다.
