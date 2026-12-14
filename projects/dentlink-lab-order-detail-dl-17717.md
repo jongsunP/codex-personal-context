@@ -1,5 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · 기공소 웹 피드백 DEV 계약 확인 및 구현 전 계획
+
+- 웹 `feat/DL-17717@87cde72ec`에서 조사만 진행. [DL-17290 배포 댓글 45645](https://innovaid.atlassian.net/browse/DL-17290?focusedCommentId=45645)과 [DEV Swagger](https://dev-api.dentlink.io/v3/api-docs)에서 DL-17757·17888 조회, DL-17795 읽음 확인. 실제 주문 조회·읽음 POST·런타임 검증·제품 변경은 하지 않았다. 앱은 별도 담당.
+- 본인 기공소의 상세가 허용되고 활성 직원이 일치할 때만 현재 주문 번호로 `GET /lab/orders/{orderId}/feedbacks`와 `/related-feedbacks`. 영역 isNew는 제목 N, 항목 isNew는 카드 NEW. 영역을 열어 내용을 표시하기 전에 해당 GET 결과를 먼저 확보하고, 열린 영역에만 현재 보고 있는 주문 번호로 `POST /lab/orders/{orderId}/read` (ORIGINAL_FEEDBACK / RELATED_FEEDBACK). 연관 카드의 orderId는 그 주문을 새 창으로 여는 용도. 직원×현재 주문×영역의 마지막 읽은 시각은 서버가 저장한다. 카드별 영구 저장·접수일 자체 비교·localStorage 사용 없음.
+- [Studio PRD](https://dentlink-studio.vercel.app/projects/DL-17290?tab=prd) main e7846b0 본문 212~232, QA 727~731. 닫힌 영역은 첫 펼침, 기본 펼침은 진입 시 확인. 현재 주문은 있으면 상태와 무관하게 펼침. 연관은 [검토 중과 취소 확정](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=412-48442#2043308714)만 기본 펼침. [웹 시안·기획 최종 답글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-33922#2043361623) 우선. 펼쳐 보는 동안 표시 유지, 다시 접으면 즉시 해제, 열린 채로 나가도 재진입·새로고침은 서버 재판정. 미확인 신규·수정 모두 NEW, 수정됨은 두 시각이 다를 때만 마지막 수정 시각 옆에 유지. [현재·연관 좁은 폭 예시](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1139-30268) 둘 다 NEW 사용.
+- 충돌 구분. PRD의 접수 이전 제외·다음 방문까지 표시·DB 미저장과 컴포넌트의 브라우저 저장 설명은 최신 [정책 정리](https://innovaidhq.slack.com/archives/C0C651ZAX2A/p1796965849549039)·기획 답글·실제 계약과 다르다. 첫 조회 기록이 없으면 모두 신규다. 담당의 변경 시 초기화하지 않는다. 12/14 Studio 03b2d61에서 배송 전 담당의 변경 시 기존 읽음 시각 비교, 배송 후 고정 유지로 정정(main 미반영). 연관 선정·스냅샷·샘플 예외는 서버 담당. 클라이언트의 작성일 재정렬, 주문별 묶기, 5건 재절단 제거. 현재는 작성순 전체, 연관은 수정순 최대 5건, 빈 영역 숨김.
+- 구현 후보. 현행 페이지는 orderId만 전달해 데이터 미연동. questions와 answers 코드로 레이블 연결, ratingCount 사용. 카드 ID가 없어 같은 주문의 여러 항목·동시각·재정렬 시 상태 섞임 방지. [DL-17871](https://innovaid.atlassian.net/browse/DL-17871) [진입 속성](https://app.notion.com/p/433ce072e82f80eabeddd2d0a7b9c04e)은 읽기 전 연관 N으로 한 번만, 실패·미조회는 값 생략. [토글](https://app.notion.com/p/433ce072e82f80978cbdd7ca566a2e59)은 직접 동작만. [알림 설정](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-35033#2038391835)의 기공소 직원 FEEDBACK은 치과 피드백, 상세 표시와 알림 수신은 독립. [BE #2812](https://github.com/Innvoaid/dentlink-backend/pull/2812) 참고.
+- 다음은 사용자 확인 후 구현. **제안 단계**인 N 없는 유효 영역도 첫 표시 시 읽은 시각 갱신(현재는 신규만), 사진 외 첨부의 파일명 다운로드 표현, Lab 알림 설정 문구 범위를 구분한다. 주문·구성원 전환, 늦은 응답·재조회·실패·닫은 뒤 재열기, 같은 주문 다건, 미열람 재진입, 타 기공소 차단을 검증한다.
+
 ## 2026-12-14 · 웹 주문 상세와 release/v1.97.0 호환 확인
 
 - [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `feat/DL-17717@87cde72ec` 푸시. 로컬·원격·PR head 일치. [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056)까지 포함한 릴리즈 `e142f008a`와의 GitHub 병합 예상 트리 `6fed849b6`는 로컬 계산과 일치한다. #5056의 20개 파일이 그대로 남는다. 실제 병합·배포는 하지 않았다.
