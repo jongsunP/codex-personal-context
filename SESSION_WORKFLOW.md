@@ -1294,6 +1294,16 @@ independently to `dentlink-app` (Office) and `dentlink-lab-app` (Lab); the web
 release-train policy below is unchanged. Details and source coverage belong
 in [App onboarding and delivery](projects/dentlink-app-onboarding.md).
 
+For iOS and Android deliveries, use the app developer's matching Yarn script
+from the target revision's root `package.json` (user instruction, 2026-12-14).
+Check the product, environment and platform before running it. Run deliveries
+one at a time. Do not substitute direct Fastlane, `bundle exec fastlane`, Gradle,
+Xcode or Revopush commands for the package script. A failure in a substitute
+does not establish a package-script failure. Report the actual script and
+stage reached. Preserve Slack read-only and signing restrictions. If the
+requested target cannot be served by the scripts, explain the gap before
+changing the delivery method.
+
 Before final human QA handoff and merge readiness, apply the risk-based
 [App Screen Runtime Verification Before Merge](DEVELOPMENT_STYLE.md#app-screen-runtime-verification-before-merge)
 policy. The user's 2026-11-16 update replaces the blanket device-run requirement:
