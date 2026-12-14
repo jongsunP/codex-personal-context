@@ -1,5 +1,12 @@
 # 관리자 VOC 등록 DL-17765 · 수정 DL-17896
 
+## 2026-12-14 관리자 본인 VOC 수정 릴리즈 PR
+
+- [일반 PR #5057](https://github.com/Innvoaid/dentlink-client/pull/5057) · `feat/DL-17896@cd4e458ce` → `release/v1.97.0@e142f008a`. 관리자 VOC 수정 API와 어드민 전용 수기 타입은 `995f56611`, 수정 화면과 작성 경로 표시는 `cd4e458ce`에 반영했다. 관리자 API 타입은 릴리즈의 admin/AGENTS.md 규칙에 맞춰 DEV 명세 기반으로 분리했다.
+- 로컬·원격·PR 최신 커밋 일치, 작업 트리 깨끗함, 생성 시점 충돌 없음. [DL-17896 PR 기록](https://innovaid.atlassian.net/browse/DL-17896?focusedCommentId=45654) · Ready for Deploy 유지.
+- 일반·StrictMode 각 25개 모의 시나리오, 웹 3종 타입·린트, DLOS 검사 및 가드 테스트 9개, 공용 테스트 275개와 푸시 훅 통과. 기존 린트 경고 있음. 기존 치과 주문 피드백과 어드민 결제 흐름은 영향 없음으로 E2E 가드 통과. 실제 E2E, DEV 저장 및 브라우저 QA는 진행 전.
+- 다음 시작점은 같은 워크트리의 PR #5057이다. 리뷰·병합·배포는 별도 요청을 기다린다.
+
 ## 2026-12-14 관리자 본인 VOC 수정 로컬 개발 완료
 
 - [DL-17896](https://innovaid.atlassian.net/browse/DL-17896)는 등록과 같은 대화와 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 이어간다. 사용자 지정 기준 `origin/release/v1.97.0@e142f008a`에서 `feat/DL-17896`을 만들었다. 등록 브랜치와 머지된 #5052는 유지한다.
@@ -8,7 +15,6 @@
 - 어드민 피드백 목록의 작성자와 Rating 사이에 작성 경로를 추가했다. 목록과 어드민 공용 상세 패널 제목 옆에 reviewerServiceType에 따른 DLOS 배지를 표시한다. 관리자는 보라색, 치과는 파란색이며 추가 요청은 없다. DL-17896 설명에 반영했다.
 - 추가 요청으로 어드민에만 작성 경로 표시를 통일했다. 피드백 목록·주문 상세 이력·VOC 등록의 기존 피드백은 작성자와 Rating 사이에 같은 열을 사용한다. CRM 카드와 VOC 수정 주문 요약은 작성일 옆, 상세 패널은 제목 옆에 한 번만 표시한다. 값이 없으면 표는 하이픈, 카드와 패널은 배지를 생략한다.
 - Admin 타입 검사, 변경 파일 ESLint, DLOS 가드, 일반·StrictMode 각 25개 모의 시나리오 통과. [Jira 작업 결과](https://innovaid.atlassian.net/browse/DL-17896?focusedCommentId=45650)를 남기고 Ready for Deploy로 변경했다.
-- 재개 시 이 워크트리의 미커밋 변경과 신규 파일을 확인한다. 실제 DEV 저장과 브라우저 QA, 제품 코드 커밋·푸시·PR·배포는 진행 전이다. 사용자 요청에 맞춰 이어간다.
 
 
 ## 2026-12-14 릴리즈 머지 완료 확인

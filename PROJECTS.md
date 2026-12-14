@@ -23,7 +23,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 관리자 VOC 등록 · DL-17765 및 수정 · DL-17896
 
-- [DL-17896](https://innovaid.atlassian.net/browse/DL-17896) · 본인 VOC 수정은 기존 등록 워크트리의 `feat/DL-17896`에 로컬 구현했다. 1.97.0 기준이며 모의 검증 완료, 제품 코드 미커밋·실서버 저장 확인 전.
+- [DL-17896](https://innovaid.atlassian.net/browse/DL-17896) · 관리자 본인 VOC 수정과 작성 경로 표시를 [PR #5057](https://github.com/Innvoaid/dentlink-client/pull/5057)로 열었다. `feat/DL-17896@cd4e458ce` → `release/v1.97.0`. 리뷰·실서버 확인·병합·배포 전.
 
 - [PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)가 `release/v1.97.0`에 머지됐다. 배포는 사용자가 진행한다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
 
