@@ -568,7 +568,11 @@ applying them.
 - Before calling a long-lived feature branch merge-ready, compare it with the
   current base branch using a non-mutating merge check. Passing feature-local
   types, lint, hooks, and browser QA does not remove integration risk when the
-  base has overlapping later work or generated-file conflicts. During the real
+  base has overlapping later work or generated-file conflicts. Check imports
+  of modules removed on the other branch and newly added consumers of changed
+  props even when Git reports no conflict. For these cases, type-check the
+  affected services against the combined sources. When another product retires
+  its UI, preserve the remaining product's actions in its own domain. During the real
   merge, do not apply `ours` or `theirs` to every conflict: classify each file
   by responsibility and chronology, preserve the base's newer common behavior,
   and preserve later feature-specific work where it intentionally supersedes

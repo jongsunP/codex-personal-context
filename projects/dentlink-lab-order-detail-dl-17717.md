@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · 웹 주문 상세와 release/v1.97.0 호환 확인
+
+- [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `feat/DL-17717@87cde72ec` 푸시. 로컬·원격·PR head 일치. [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056)까지 포함한 릴리즈 `e142f008a`와의 GitHub 병합 예상 트리 `6fed849b6`는 로컬 계산과 일치한다. #5056의 20개 파일이 그대로 남는다. 실제 병합·배포는 하지 않았다.
+- 텍스트 충돌은 없었지만 치과 웹뷰 정리로 삭제된 공용 훅을 기공소 헤더와 타이틀이 가져와 TS2307 두 건이 발생했다. 기공소 버튼 조건과 액션을 lab/src/components/OrderDetail/useOrderDetailTitleButtons.ts에 분리했다. 치과 납기 보존·웹뷰 정리 유지. 앞선 [링크톡 서포트 #5051](https://github.com/Innvoaid/dentlink-client/pull/5051)의 독립 분기에 필수 스타일 속성이 없어 발생한 TS2769도 해소했다. 일반 기공소 주문 전송 40px, 서포트 32px 유지.
+- Lab 주문 159건 및 병합 기준 링크톡 임시 테스트 7건 통과. 병합 소스를 메모리에서 조합한 Lab·Clinic 타입 검사 오류 0건(릴리즈 ZIP 모듈은 해당 워크스페이스 경로와 로컬 jszip 3.10.1로 연결). 기본 타입·린트·커버리지, 정적 E2E 영향 가드 통과. 실제 브라우저·통합 E2E 미실행. 기존 CodeRabbit 해결 건과 이번 커밋 리뷰는 구분한다. 다음 개발 재개는 피드백 API 확인 시점이다.
+
 ## 2026-12-14 · 기공소 웹 CodeRabbit 후속 4건 처리 후 대기
 
 - [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) `feat/DL-17717@0e7da93ba` → `release/v1.97.0`. 로컬·원격·PR head 일치, 작업 트리 깨끗함. [수정 커밋](https://github.com/Innvoaid/dentlink-client/commit/0e7da93ba7a7755ef16b2d42b50dcc63f9120506) 푸시 후 기존 4건에 답변하고 해결 처리했다. 마감 조회 시 총 17건 중 미해결 0건. 새 커밋의 자동 리뷰 완료나 PR 승인·병합·배포를 의미하지 않는다.
