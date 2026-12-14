@@ -4,6 +4,7 @@
 
 - [Slack](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797252828781869) · [실행 49288722735](https://github.com/Innvoaid/dentlink-client/actions/runs/49288722735) 판정·리포트·trace 확인. 시작과 종료 모두 `da4973e50`이고 세 서비스 BUILD_ID 유지. 109건 중 통과 98, 실패 1, 미실행 5, 허용 제외 5, flaky 0. 이전 6건 중 치과 틀니·ISV 2건 및 기공소 상태·피드백까지 5건은 첫 시도에 통과.
 - `04_labShipment.spec.ts:105`는 이전 필수값 누락을 넘어 저장 단계에 도달했다. 3회 모두 Night Guards(2402)의 현재 카탈로그와 필수값 ID가 일치했지만 PUT /lab/orders/{id}/option에서 HTTP 400, 4010 Option value price is not found. 후속 주문·배송·픽업 5건은 미실행. 모의 검증으로는 실제 가격 적용을 확인하지 못했다.
+- **전용 그룹 유지 확인**. 12/14 #5063 전후 두 실행의 trace 3회씩 모두 문서상 STG E2E Clinic 2158·Lab 2178, Night Guards 2402 및 필수 옵션 ID 동일. 이전 3회는 옵션 PUT이 없고 수정 후 3회는 4010이다. [12/3 전체 통과](https://github.com/Innvoaid/dentlink-client/actions/runs/47080934552)와 12/14 첫 실패의 배송 테스트·옵션 검증·저장 코드가 같다. 12/3의 상품 응답은 보관 기한이 지나 비교 불가. 전용 그룹 신설을 제안하지 말고 기존 그룹에서 상품 옵션·적용 가격 변경 이력과 서버 조회 기준을 확인한다.
 - STG E2E 대상에 적용되는 가격표에서 CASE인 Durasoft (Hybrid) 4705와 테스트용으로 선택한 ondo° Standard 7005부터 확인한다. 응답은 문제의 옵션을 특정하지 않으며 Datadog 해당 시간대 조회로도 특정하지 못했다. INFORMATION 기본값·체크박스도 전송됨. 가격 설정과 서버 조회 조건 중 어디에 문제가 있는지 미확정.
 - 사용자 요청은 조사만. 재실행·제품/테스트/설정·Jira 변경 없음. 다음 요청 시 고정 배송 품목의 유효 가격을 확인해 관리 가능한 조합을 유지한다. 임의 대체·skip·재시도로 숨기지 않는다. 별도 승인 후 04 전체와 스테이징 전체를 검증한다.
 
