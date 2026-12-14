@@ -100,6 +100,27 @@ main 병합으로 OTA가 자동 실행·활성화된다는 증거가 아니다. 
 6. 승인 범위 안에서 commit/push/PR을 처리하고 실제 PR 대상·리뷰·diff를 다시 확인한다.
 7. merge·태그·업로드·활성화·설치·스토어 제출·심사·출시·서버 호환성을 각각 확인하고 개인 체크포인트를 저장한다.
 
+## 기공소앱 iOS 개발 TestFlight 서명
+
+2026-12-14 [DL-17718 배포 기록](dentlink-lab-order-detail-dl-17717.md)에서 확인한 절차다. [앱 배포 공통 지침](../SESSION_WORKFLOW.md#dentlink-app-release-and-delivery-policy)을 따른다. 치과앱·스테이징·상용에 아래 대상 값을 복사하지 않는다.
+
+1. 승인된 릴리즈와 로컬 HEAD, 루트 `package.json`의 스크립트, Fastfile의 scheme·번들 ID·Match 유형, TestFlight 기존 빌드를 먼저 확인한다. 당시 명령은 `yarn fastlane-ios:dev`였다. 이미 업로드된 빌드를 중복 등록하지 않는다.
+2. Match 복호화나 인증서 설치가 실패하면 그 단계부터 해결한다. 암호가 필요하면 사용자 동의를 받은 Mac 가림 입력창으로 받아 해당 프로세스에서만 사용한다. 채팅·로그·파일에 값을 남기지 않는다.
+3. Match가 성공했어도 Release 아카이브가 자동 서명으로 개발용 프로필을 요구할 수 있다. Fastfile의 내보내기용 프로필과 아카이브 서명을 각각 확인한다. 자동 서명이 정상이라면 그대로 진행한다.
+4. 같은 불일치가 확인되면 서명 설정 변경에 대한 명시적 승인을 확인한다. 기존 Apple Distribution 인증서·개인 키와 유효한 Match App Store 프로필의 팀·번들 ID·권한이 모두 맞을 때만 다음 설정을 사용한다. 임시 파일을 저장소 밖에 만들고 해당 실행의 `XCODE_XCCONFIG_FILE`로만 전달한다.
+
+```xcconfig
+DL_TEST_STYLE_DentlinkLabDevelopment = Manual
+DL_TEST_ID_DentlinkLabDevelopment = Apple Distribution
+DL_TEST_PROFILE_DentlinkLabDevelopment = match AppStore com.innovaid.dentlink.lab.development
+CODE_SIGN_STYLE[sdk=iphoneos*] = $(DL_TEST_STYLE_$(TARGET_NAME:c99extidentifier):default=$(inherited))
+CODE_SIGN_IDENTITY[sdk=iphoneos*] = $(DL_TEST_ID_$(TARGET_NAME:c99extidentifier):default=$(inherited))
+PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*] = $(DL_TEST_PROFILE_$(TARGET_NAME:c99extidentifier):default=$(inherited))
+```
+
+5. 빌드 설정 조회로 Release·실기기용 앱 타깃만 지정되고 Pods 등은 기존 설정을 상속하는지 확인한다. 같은 Yarn 스크립트로 한 건만 실행한다. 프로젝트·Fastfile·인증서·프로필을 수정하거나 재발급하지 않는다. 성공·실패 모두 임시 설정을 제거하고 Git 상태를 확인한다.
+6. IPA 식별자·버전·내장 JS와 App Store Connect 빌드 상태를 확인한다. 업로드 접수, 내부 그룹 배정 및 `IN_BETA_TESTING`, 실제 단말 설치는 구분해서 보고한다. 그룹 설정은 임의로 변경하지 않는다.
+
 ## CodePush와 스토어·버전 개념
 
 | 항목 | 판단·확인 |
@@ -114,6 +135,7 @@ main 병합으로 OTA가 자동 실행·활성화된다는 증거가 아니다. 
 
 - CodePush를 요청할 때 대상 환경이 빠져 있으면 업로드 전에 개발·스테이징·상용 중 어디인지 먼저 묻는다. 여러 환경을 지정하면 요청한 순서로 진행한다.
 - `targetBinaryVersion`은 checkout의 앱 package 버전을 사용한다. 다른 설치 버전까지 자동 지원하지 않는다.
+- 새 빌드에 목표 JS가 포함돼 있고 추가 변경이 없다면 같은 코드를 다시 CodePush하지 않는다. 설치 버전과 호환되는 기존 활성 배포가 있는지도 확인한다. 기공소앱 프로필은 실행 중인 CodePush 메타데이터를 읽을 때만 라벨 숫자를 붙인다(`v1.1.1` → v86 적용 시 `v1.1.1.86`). 조회 실패 때도 숫자가 생략되므로 화면만으로 적용 여부를 단정하지 않는다.
 - Development/Staging 업로드, Production disabled 업로드, 활성화·rollout·기기 적용을 별도 상태로 확인한다.
   현재 tag workflow는 Git 태그·GitHub Release만 만들며 OTA 업로드나 스토어 출시를 수행하지 않는다.
 - Debug/Metro는 CodePush 경로를 검증하지 않는다. OTA는 맞는 바이너리의 Release 실행·설치/재실행 증거가 필요하다.

@@ -1304,6 +1304,12 @@ stage reached. Preserve Slack read-only and signing restrictions. If the
 requested target cannot be served by the scripts, explain the gap before
 changing the delivery method.
 
+For Lab iOS Development TestFlight delivery, check the
+[signing procedure](projects/dentlink-app-onboarding.md#기공소앱-ios-개발-testflight-서명)
+before archiving. Reuse the verified temporary profile selection only for
+the same signing mismatch and within the current authorization. Keep the
+package script, deployment target and project settings intact.
+
 Before final human QA handoff and merge readiness, apply the risk-based
 [App Screen Runtime Verification Before Merge](DEVELOPMENT_STYLE.md#app-screen-runtime-verification-before-merge)
 policy. The user's 2026-11-16 update replaces the blanket device-run requirement:
