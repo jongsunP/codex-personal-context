@@ -1,5 +1,12 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17877 STG E2E 후속 조사 · 배송 준비 주문 가격 오류 4010
+
+- [Slack](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797252828781869) · [실행 49288722735](https://github.com/Innvoaid/dentlink-client/actions/runs/49288722735) 판정·리포트·trace 확인. 시작과 종료 모두 `da4973e50`이고 세 서비스 BUILD_ID 유지. 109건 중 통과 98, 실패 1, 미실행 5, 허용 제외 5, flaky 0. 이전 6건 중 치과 틀니·ISV 2건 및 기공소 상태·피드백까지 5건은 첫 시도에 통과.
+- `04_labShipment.spec.ts:105`는 이전 필수값 누락을 넘어 저장 단계에 도달했다. 3회 모두 Night Guards(2402)의 현재 카탈로그와 필수값 ID가 일치했지만 PUT /lab/orders/{id}/option에서 HTTP 400, 4010 Option value price is not found. 후속 주문·배송·픽업 5건은 미실행. 모의 검증으로는 실제 가격 적용을 확인하지 못했다.
+- STG E2E 대상에 적용되는 가격표에서 CASE인 Durasoft (Hybrid) 4705와 테스트용으로 선택한 ondo° Standard 7005부터 확인한다. 응답은 문제의 옵션을 특정하지 않으며 Datadog 해당 시간대 조회로도 특정하지 못했다. INFORMATION 기본값·체크박스도 전송됨. 가격 설정과 서버 조회 조건 중 어디에 문제가 있는지 미확정.
+- 사용자 요청은 조사만. 재실행·제품/테스트/설정·Jira 변경 없음. 다음 요청 시 고정 배송 품목의 유효 가격을 확인해 관리 가능한 조합을 유지한다. 임의 대체·skip·재시도로 숨기지 않는다. 별도 승인 후 04 전체와 스테이징 전체를 검증한다.
+
 ## 2026-12-14 · DL-17877 E2E 수정 #5063 · 릴리즈 → stage #5064 일반 병합 및 배포 시작
 
 - 사용자 요청으로 [실패한 스테이징 E2E](https://github.com/Innvoaid/dentlink-client/actions/runs/49272235059)의 6건 모두 처리했다. 기존 웹 워크트리에서 `release/v1.97.0@3477ea46a` 기반 `feat/DL-17877@3c1825e63`을 커밋·푸시했다. [일반 PR #5063](https://github.com/Innvoaid/dentlink-client/pull/5063) 릴리즈 병합 완료. [DL-17877 댓글](https://innovaid.atlassian.net/browse/DL-17877?focusedCommentId=45660) 등록. Ready for Deploy 유지.
