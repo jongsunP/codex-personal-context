@@ -1,5 +1,10 @@
 # DL-17765 관리자 VOC 등록
 
+## 2026-12-14 릴리즈 머지 완료 확인
+
+- [PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)는 12월 10일 18시 58분(KST)에 `release/v1.97.0`으로 머지됐다. 머지 커밋은 `82b24556f`다.
+- 사용자가 배포를 준비하며 머지 여부를 확인했다. 이 작업은 후속 요청까지 대기한다.
+
 ## 2026-12-10 릴리즈 인계 · 사용자 머지 및 배포 대기
 
 - [릴리즈 PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)는 `feat/DL-17765`의 `4d72d94fa`에서 `release/v1.97.0`으로 열려 있다. 최신 커밋의 CodeRabbit 재리뷰 완료, 미해결 스레드 0건, GitHub 검사 성공. GitHub의 필수 리뷰 승인은 대기 중이다.
