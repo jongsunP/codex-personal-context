@@ -1,5 +1,15 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-14 · DL-17718 기공소앱 주문 상세 피드백 연동 및 병합 전 점검
+
+- **앱 병합 후보**. [PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) `feat/DL-17718@e31a112c` → `release/v1.1.1`. 기존 전용 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718`. `c35b5c3` 피드백 조회·읽음·첨부·분석·테스트, `46f5bae` 직원 알림 설정과 번역·테스트, `e31a112` 문서. 원격·PR·로컬 일치, clean. PR 설명 갱신. **병합·배포 안 함**. 아래 과거의 ‘피드백 대기’는 종료.
+- **동작**. [DEV 계약](https://innovaid.atlassian.net/browse/DL-17290?focusedCommentId=45645), [앱 펼침](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=412-48442#2043308714), [배지 해제](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-33922#2043361623)와 웹 최종 정책 대조. 내 기공소의 임시저장·삭제 외 주문에서 현재와 연관을 함께 조회한다. 현재는 기본 펼침, 연관은 NEW·CANCELED만 기본 펼침. 서버가 선정한 피드백을 같은 주문이라도 각각 표시한다. 첨부는 기존 사진·파일 UX를 사용한다. 기공소 직원 설정만 ‘치과 피드백’으로 표시한다. 일반 알림 읽음과 별개다.
+- **읽음**. 비어 있지 않은 영역 최초 펼침에 N이 없어도 조회 후 현재 주문 ID로 POST한다. 같은 내용은 중복 방지. N과 NEW는 서버의 영역·카드 isNew를 따르며 접으면 숨기고 실패하면 복구한다. 작성·수정 시각이 다르면 수정됨은 유지한다. 재진입·직원 전환은 새 응답으로 판단한다. Android 재시도 직후 접으면 N이 남던 현상을 테스트로 재현해 렌더 직후 다음 입력 전에 읽음을 시작하도록 수정했다.
+- **검증**. 관련 Jest 27묶음 357건 통과, 전체 44묶음 508건 통과. 기존 App.test.tsx는 RNGestureHandlerModule 누락으로 시작 실패. 변경 파일 ESLint 오류 0, 기존 경고 1. 일반 타입 오류 6건. PR의 과거 baseRefOid 대신 실제 원격 릴리즈 `9b10f26a`와 대조했다. 충돌 없이 병합 예상 트리를 만들고 TypeScript 입력을 메모리에서 치환해 릴리즈와 대조했다. 양쪽 동일한 기존 10건(릴리즈에서 Node 타이머 선언이 제외돼 setTimeout 4건 추가). PR Open / Ready / CLEAN, add-labels 성공, 사람·CodeRabbit 리뷰 0, 미해결 스레드 0. 자동 리뷰 통과를 의미하지 않는다.
+- **기기**. 외부 iPhone 17 Pro·Android API 36 동일 Metro 8082, Reactotron 양쪽 연결. 피드백·알림 설정 모의 응답으로 첨부, N/NEW, 수정됨, 연관 이동 등 확인. 최종 코드에서 읽음 실패·재시도·빠른 접기·재진입·N 없는 최초 읽음·동일 내용 새로고침을 양쪽에서 점검했다. 확인 중 크래시 없음. 홈 복귀 후 임시 응답과 피드백 캐시 제거 확인. **이전 점검 중 Android DEV 9000010239에 실제 RELATED_FEEDBACK 읽음 성공 6회가 기록됨**. 당시 최초 N은 미확인이다. 같은 직원·주문을 웹과 함께 최초 읽음 검증에 쓰지 않는다. 화면 소스 변경 전 DEV 주문 상세에서 벗어나고 모의 응답을 먼저 격리한다.
+- **정리**. [DL-17718](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45655) 범위·확인 항목 갱신, Ready for Deploy. [DL-17871](https://innovaid.atlassian.net/browse/DL-17871?focusedCommentId=45656) 앱 반영 댓글, 진행 중. 웹·앱 양쪽 구현 확인 후 노션 [relatedorder_toggle_click](https://app.notion.com/p/433ce072e82f80978cbdd7ca566a2e59) 진행률 개발 완료, [isNewRelatedOrder](https://app.notion.com/p/433ce072e82f80eabeddd2d0a7b9c04e) 작업 단계 완료로 변경·재조회. 최초 N은 읽음 전 값으로 한 번만, 미조회·실패는 생략, 정상 빈 배열은 false. 연관 영역 직접 토글만 open/close. 타 이벤트와 공유하는 actionType·pushType은 변경하지 않았다.
+- **재개**. [pushType 요청](https://app.notion.com/p/21ece072e82f808ba1cff20e603f89fe?d=8c9ce072e82f8308a15d834e8f424ecb&c=433ce072e82f8037b1da001d7f62d538)은 [푸시 전송 코드](https://github.com/Innvoaid/dentlink-backend/blob/develop/src/main/java/com/innovaid/dentlink/message/application/service/PushService.java#L118-L143)상 deeplink·deliveryId만으로 일반 주문과 구분할 수 없다. 읽음 응답에도 종류가 없다. 일반 주문 링크의 기존 All을 유지하고 치과용 1st Feedback/Order Feedback을 유추하지 않는다. BE 구분값과 분석 표기 확정 후 별도 반영한다. 실제 알림 수신·저장, 웹·앱 직원별 읽음 동기화, 실기기 저장·승인·취소·리메이크 CAD와 파일 다운로드, Amplitude 실수집 및 Detox는 미검증이다. 병합·배포는 별도 승인 후 진행한다.
+
 ## 2026-12-14 · DL-17717 기공소 웹 릴리즈 병합 완료, QA 접수 대기
 
 - 18:37 KST 사용자가 [웹 PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055)를 `release/v1.97.0`에 병합했다. GitHub와 원격 Git에서 [8bdbc4002](https://github.com/Innvoaid/dentlink-client/commit/8bdbc40026f75ab2c2164dc5f095ecf8cfad0d34) 확인. 관리자 VOC #5057이 반영된 부모 `e460fd9f3`에 웹 147파일이 추가된 결과로, 마지막 로컬 병합 예상 트리 `be5d51986`와 실제 전체 파일이 일치한다. 앞선 병합 전 기록은 이력이다.
@@ -25,9 +35,9 @@
 - **Jira**. [DL-17717](https://innovaid.atlassian.net/browse/DL-17717?focusedCommentId=45651) 개발 완료(Ready for Deploy). [DL-17877](https://innovaid.atlassian.net/browse/DL-17877?focusedCommentId=45652) 보류 테스트 보완 댓글, 개발 완료 유지. [DL-17871](https://innovaid.atlassian.net/browse/DL-17871?focusedCommentId=45653) 웹 반영 댓글, 앱 이벤트와 피드백 푸시 분류 확인이 남아 진행 중. DL-17876은 변경하지 않았다.
 - **다음**. 웹 구현 대기 항목 없음. 앱의 피드백 연동과 `pushType`은 앱 담당 세션에서 별도 확인한다. 웹과 앱이 동일 직원·주문으로 검증하면 먼저 연 쪽에서 읽음이 저장된다. 피드백 실주문·브라우저·기기 간 읽음 동기화·Amplitude 실수집·알림 발송은 아직 검증하지 않았다.
 
-## 2026-12-14 · DL-17718 앱 대기 및 DL-17535 보류 주문 통합 QA
+## 2026-12-14 · DL-17718 앱 연동 전 기록 및 DL-17535 보류 주문 통합 QA
 
-- **피드백 재개 조건**. 웹 DL-17717에서 먼저 진행한다. 웹 작업 종료 후 사용자가 알려 주실 때까지 기공소앱 피드백 연동은 시작하지 않는다.
+- **피드백 재개 조건**. 웹 DL-17717에서 먼저 진행한다. 이후 사용자 요청으로 앱도 연동했다. 최종 상태는 문서 상단에 있다.
 - **치과앱과 연결되는 범위**. [치과앱 DL-17535 PR #385](https://github.com/Innvoaid/dentlink-app/pull/385)가 `release/v2.2.7`에 `6c5ec5d3`으로 병합됐다. 치과앱의 기존 주문 수정·보류 주문 옵션 수정 및 재제출과 기공소앱의 보류·해제·조회는 호출 경로가 분리돼 있다. 코드 대조에서 [기공소앱 #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) 추가 수정 필요성은 확인되지 않았다.
 - **추후 확인**. 기공소에서 보류 → 치과에서 같은 주문의 옵션 수정·재제출 → 기공소 상세 새로고침 후 동일 주문 번호의 상태·옵션·납기 확인. 양쪽 앱을 연결한 실주문 검증은 아직 하지 않았다.
 
@@ -557,7 +567,7 @@
 - Lab TypeScript 통과. 관련 Jest 8개 스위트 35건 통과. 모의 주문으로 내장 브라우저에서 제작 일정·달력, 두 역할의 후보 선택, 현재/원주문 승인 조건과 메모 펼침, 타임라인 PDF 행, 피드백을 접을 때 N 해제를 확인했다. 실주문 쓰기와 서버 읽음 저장은 검증 범위 밖이다.
 - 재개는 같은 웹 워크트리 `dentlink-client-dl-17717/dentlink-client`의 `feat/DL-17717`에서 한다. 제품 원격은 `0ff5b438e`. 우선 틀니 예외를 확인하고, 기공소 피드백 조회·읽음 API나 ‘치과 피드백’ 설정 키가 확정되면 해당 부분을 연결한다. 12월 10일 DEV Swagger에는 기공소 피드백 경로가 없고 알림 설정에는 기존 FEEDBACK만 있다.
 
-## 2026-12-10 · DL-17718 현재 상태 (최신, 여기부터 읽기)
+## 2026-12-10 · DL-17718 당시 상태 (최신은 문서 상단 참고)
 
 - 앱 `feat/DL-17718` 최신 `fa1cfc5` 커밋·푸시 완료(로컬=원격, 미커밋 없음). PR 미생성. 현재 FE 완료(사용자 확인). Jira DL-17718 본문 갱신, 상태 진행 중.
 - d0a4a64: 연관 주문 피드백을 시안 설명 412:48442대로 검토 중(NEW)·취소(CANCELED) 주문만 펼친 채 시작, 완료 등은 닫힘(`isOrderDetailRelatedFeedbackInitiallyOpen` + Jest). 사용자 결정 "디스크립션이 있으면 그게 맞다"(웹은 검토 중만 펼침). Jest 440·tsc 기존 6·eslint 0. 피드백 데이터가 비어 있어 기기 확인은 생략(단위 테스트로 확인).
@@ -601,7 +611,7 @@
 **12/11 웹 인계 기준 · `feat/DL-17717`의 `aade6bfa4`**
 
 - 타 기공소·소속 확인 전에는 웹 메모 조회와 캐시 표시를 막는다. 앱도 타 기공소 목록 개수와 새로고침 요청을 이미 제한한다. 환자 성별·생년월일은 환자 정보 패널에 유지한다. 덴처 단계 조회 중에는 일반 치식도를 먼저 보이지 않는다. 밀링 공정 1014는 이력만 숨기며 주문 자체 조회 거절 1018과 구분한다.
-- 12/14 웹 피드백 연동 완료. 현재·연관 영역은 상세 진입 시 함께 조회한다. 각 영역의 첫 펼침(기본 펼침 포함)에 현재 주문 ID로 읽음을 기록한다. N이 없어도 전송하고 같은 내용 중복은 막는다. 영역 N과 항목 NEW는 각각 서버 isNew를 사용한다. 재진입할 때도 서버 응답이 기준이다. [두 영역별 기준과 첨부 처리](dentlink-lab-order-detail-development-guide.md#피드백-시안-조사와-새-api) · 웹 전용 튜토리얼은 앱 인계 제외.
+- 12/14 웹·앱 피드백 연동 완료. 현재·연관 영역은 상세 진입 시 함께 조회한다. 각 영역의 첫 펼침(기본 펼침 포함)에 현재 주문 ID로 읽음을 기록한다. N이 없어도 전송하고 같은 내용 중복은 막는다. 영역 N과 항목 NEW는 각각 서버 isNew를 사용한다. 재진입할 때도 서버 응답이 기준이다. [두 영역별 기준과 첨부 처리](dentlink-lab-order-detail-development-guide.md#피드백-시안-조사와-새-api) · 웹 전용 튜토리얼은 앱 인계 제외.
 
 
 기공소 주문 상세를 웹(DL-17717)이나 앱(DL-17718)에서 다시 만질 때 먼저 읽는다. 앱 결정이라도 웹 작업이 영향을 주거나 받을 수 있는 항목이다. 상세 근거는 기공소앱 repo `docs/migration/order-detail.md`(브랜치 `feat/DL-17718`)의 Q 표와 이 파일 아래 기록.
@@ -629,7 +639,7 @@
 - 리메이크 회차 디자인 승인 정책은 회색 주문 정보 박스 안의 한 행(웹 dt/dd 행 기준).
 
 **대기·후속**
-- Q30 주문 피드백 섹션(이 주문·연관 주문): 12/10 화면 구현 완료(데이터 비움, 제품 미노출), 조회 API 연결만 BE 대기. 시안 노드 `424:25549`(현 주문 피드백 접힘/펼침), 완료 주문 화면 `412:46606`(연관 피드백은 접힘 `423:25605`).
+- Q30 주문 피드백 섹션(이 주문·연관 주문): 12/14 현재·연관 API와 직원별 읽음 연결 완료. 연관은 검토 중·취소 기본 펼침. 시안 노드 `424:25549`(현 주문 피드백 접힘/펼침), 완료 주문 화면 `412:46606`(연관 피드백은 접힘 `423:25605`).
 - Amplitude(Q4·Q20) 미포함, 웹 정리 PR(Q9) 앱 확산 후.
 - DEV에 CAD 파일 있는 주문이 없어 CAD 목록·파일 선택 다운로드는 통합 QA에서 확인.
 

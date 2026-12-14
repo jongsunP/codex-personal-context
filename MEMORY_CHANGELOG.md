@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-14 기공소앱 DL-17718 피드백 연동 및 병합 전 점검
+
+- [앱 PR #67과 검증 기록](projects/dentlink-lab-order-detail-dl-17717.md) `e31a112c`까지 푸시. DL-17718 개발 완료, DL-17871 푸시 유형 구분은 진행 중이다. 피드백 읽음·빠른 접기·기기 간 QA 주의사항을 [개발 가이드](projects/dentlink-lab-order-detail-development-guide.md)에 반영했다. 병합·배포 전.
+
 ## 2026-12-14 기공소 웹 DL-17717 릴리즈 병합
 
 - [웹 PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) 병합 커밋 `8bdbc4002`와 최종 검토본 일치를 확인했다. [QA 재개 기준](projects/dentlink-lab-order-detail-dl-17717.md)과 관리자 VOC 표시 원칙을 갱신했다. 개발·스테이징 배포는 사용자가 맡는다.
