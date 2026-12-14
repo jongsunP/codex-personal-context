@@ -30,10 +30,10 @@ Check this folder first when finding or continuing local projects.
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
 - 2026-12-14 [기공소앱 주문 상세 · PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) · `feat/DL-17718@8434ef96` → `release/v1.1.1`. [DL-17876 Amplitude 특이사항과 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md) · 앱 10종·웹 9종 개발 완료, 앱 주문 상세 247건 통과. 피드백 API·실기기 QA·실수집·병합·배포 전. [담당 채팅](projects/dentlink-fe.md)
-- 2026-12-14 [기공소 웹 주문 상세 · PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) · `feat/DL-17717@87cde72ec` → `release/v1.97.0`. 치과 #5056과 링크톡 #5051 호환 확인. 피드백 API 외 웹 구현 완료. Amplitude 웹·앱 11개 행 개발 완료. 병합·배포 전. [마감 기록 및 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md)
+- 2026-12-14 [기공소 웹 주문 상세 · PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055) · `feat/DL-17717@ec7f5fb03` → `release/v1.97.0`. 치과 #5056과 링크톡 #5051 호환 확인. 현재·연관 피드백 조회·읽음과 보류 E2E 수정까지 웹 개발 완료. DL-17717·17877 Ready for Deploy, DL-17871 웹 반영·앱 별도 확인. Amplitude 웹·앱 11개 행 개발 완료. 병합·배포 전. [마감 기록 및 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md)
 - 기공소 웹 DL-17717 · 2026-12-11. `feat/DL-17717` [4f3036e0d](https://github.com/Innvoaid/dentlink-client/commit/4f3036e0d288b5608052803f4eb23629285e7d49) 푸시·원격 일치. 튜토리얼 단계 이동과 첫 모달의 교체 이미지 표시를 사용자가 직접 확인함. 말풍선 이동 폭·속도 조정과 전 단계 DLOS 딤 색상 통일 완료. 피드백 조회·연관 주문 스냅샷 API 대기. DL-17877 개발 완료, DL-17876·17871 진행 중(이전 기록). [웹 저장 지점](projects/dentlink-lab-order-detail-dl-17717.md)
 - 기공소 웹과 앱의 주문 상세 개편 범위 및 검토 순서는 [전담 세션 체크포인트](projects/dentlink-lab-order-detail-dl-17717.md)에 기록한다.
-- 웹·앱 어느 쪽이든 기공소 주문 상세를 만질 때는 체크포인트의 "웹·앱 공통 참조" 섹션(책임자·담당자, 앱 미지원 기능 숨김, 시안과 다른 결정, 피드백 대기)을 먼저 읽는다(2026-12-10).
+- 웹·앱 어느 쪽이든 기공소 주문 상세를 만질 때는 체크포인트의 "웹·앱 공통 참조" 섹션(책임자·담당자, 앱 미지원 기능 숨김, 시안과 다른 결정, 피드백 조회·읽음)을 먼저 읽는다(2026-12-10).
 - 기공소앱 DL-17718: 2026-12-09 2단계 네이티브 화면 구현(68파일, i18n 240키, 기존 WebView 화면 삭제) 완료·미커밋. 같은 날 로컬 DEV iOS·Android 기기 확인, 버그 4건 수정(통화 null·시트 높이 5개·생년월일·환자 케이스 갱신). 이어서 Android 추가금 키보드 가림 수정, 디자인 제외 액션을 전송 직전까지 점검(DEV 데이터 변경 없음). 시안 미확정 부분은 웹 기준 임시 UI. 재개 절차는 체크포인트 맨 위 “현재 상태” 절. 같은 날 앱 시안 전체 반영 후 사용자 결정(치식도 구현·메모 500MB·비활성 버튼·배송 일정 웹 규칙) 반영, 시안과 다른 항목은 앱 문서 Q21~Q26. 미커밋·커밋 지시 대기.
 - 기공소앱 E2E·Amplitude 후속 DL-17876·17877·17871 · 2026-12-11: 앱은 기존 Detox 2곳 수정·`relatedorder_toggle_click` 추가(feat/DL-17718 95e6978 푸시), 세 카드에 앱 상황 댓글. Jira 상태는 웹 에이전트가 웹까지 끝낸 뒤 이동. `isNewRelatedOrder`·피드백 pushType은 BE·푸시 링크 대기. [인계](projects/dentlink-lab-order-detail-dl-17717.md)
 - 기공소앱 DL-17718 · 2026-12-11 `b17ce62` 푸시: 추가 정보 하단 흰 영역 제거(공통 여백만), 탭 이동은 펼친 뒤 이동, 맨 아래 접기는 임시 채움으로 튐 없이 이동. 상세는 체크포인트.

@@ -1,12 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
-## 2026-12-14 · DL-17717 웹 피드백 연동 구현·검증, 제품 미커밋
+## 2026-12-14 · DL-17717 웹 피드백 API와 읽음 처리까지 개발 완료, PR #5055 반영
 
-- `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client` · `feat/DL-17717@87cde72ec`의 로컬 변경 18파일(추적 12, 신규 6). 제품 커밋·푸시·PR 변경은 하지 않았다. [DEV 배포 댓글](https://innovaid.atlassian.net/browse/DL-17290?focusedCommentId=45645) 및 Swagger 재확인. 전체 생성 시 무관한 변경이 많아 기존 OrderFeedbackDto의 문항·답변·최초 작성 시각을 재사용하고 기공소 전용 타입·조회는 OrderTypes / OrderApisLab에 추가했다. 자동 생성 파일은 그대로다.
+- `/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client` · `feat/DL-17717` → `release/v1.97.0` [PR #5055](https://github.com/Innvoaid/dentlink-client/pull/5055). 피드백 연동 `9176905e5`, 직원 알림 명칭 `2e1519fb2`, 보류 E2E `ec7f5fb03`. 원격·PR과 HEAD 일치. 병합·배포 전. [DEV 배포 댓글](https://innovaid.atlassian.net/browse/DL-17290?focusedCommentId=45645) 및 Swagger 재확인. 전체 생성 시 무관한 변경이 많아 기존 OrderFeedbackDto의 문항·답변·최초 작성 시각을 재사용하고 기공소 전용 타입·조회는 OrderTypes / OrderApisLab에 추가했다. 자동 생성 파일은 그대로다.
 - **사용자 확정**. 본인 기공소 주문 상세 접근 허용 후 접힘에 관계없이 영역 2개를 조회한다. 현재 주문은 데이터가 있으면 기본 펼침, 연관은 NEW·CANCELED 기본 펼침. 읽음은 각 GET 성공 후 비어 있지 않은 영역이 처음 열릴 때(기본 펼침 포함) 현재 주문에 POST. N이 없어도 처음에는 기록하고 같은 조회 내용 반복 열기·렌더링에는 중복 전송하지 않는다. 제목 N·개별 NEW는 서버 isNew로 표시한다. 펼친 동안 유지, 다시 접을 때 바로 해제, 읽음 실패 시 복원하고 다시 열 때 재시도. 재진입은 새 응답 기준. 날짜 비교는 수정됨 표시에만 사용. 기기 영구 저장 없음.
 - `orderFeedback.ts`, `useOrderFeedback`, `useOrderDetailView`, 상세 페이지·카드·파일 연결. 작성 당시 문항의 키워드, 서버 집계·정렬, 사진 확대/다운로드, 사진 외 기존 OrderFileRows 미리보기·다운로드. 같은 제작 단계에서 불필요한 재조회는 피하고 담당의·회차·목록 고정 전환 시에는 서버에서 다시 받는다. 직원 전환·타 기공소·기존 앱 WebView 차단. 기공소 직원 알림 설정에만 ‘치과 피드백’ 적용. [DL-17871](https://innovaid.atlassian.net/browse/DL-17871) 최초 연관 N을 진입 이벤트에 1회 반영(실패·미조회 시 속성 생략), 직접 토글만 클릭 기록.
-- **검증**. 모의 HTTP 응답을 포함한 Lab 관련 114/114, Clinic 알림 12/12, Lab 타입 검사·포맷·diff 검사 통과. ESLint 오류 0, 기존 경고 2개. 공용 UI는 Storybook 플러그인 중복으로 분리 검사했다. Lab 전체 1963/1967 통과, 기존 밀링센터 LocationDetail 테스트의 matchMedia 누락 4건은 해당 함수만 일시 모의하여 4/4 통과. 공용 테스트 설정은 건드리지 않았다.
-- **다음**. 제품 커밋·푸시는 별도 승인 후 기존 브랜치에서 E2E 가드 포함 진행. 실제 DEV 주문·브라우저·기기 간 읽음 동기화·Amplitude 실수집·알림 발송은 미검증. 앱은 별도 담당이며 같은 직원과 주문으로 실서버 검증하면 서로 읽음 상태에 영향을 준다.
+- **검증**. 모의 HTTP 응답을 포함한 Lab 관련 114/114, Clinic 알림 12/12, Lab·Clinic·Admin 타입 검사·포맷·diff 검사 통과. ESLint 오류 0, 기존 경고 2개. 공용 UI는 Storybook 플러그인 중복으로 분리 검사했다. Lab 전체 1963/1967 통과, 기존 밀링센터 LocationDetail 테스트의 matchMedia 누락 4건은 해당 함수만 일시 모의하여 4/4 통과. 공용 테스트 설정은 건드리지 않았다. 푸시 훅에서 세 서비스 린트 오류 0, 관리자 DLOS 검사와 공용 커버리지 검사 통과.
+- **E2E**. `05_labStatus.spec.ts`의 ‘New → Pending Order’에서 늦은 읽음 POST가 보류 성공으로 취급되는 문제를 모의 응답으로 재현했다. 사용자 승인 후 `statusChangeNewToPendingOrder`가 같은 주문의 `PATCH /lab/orders/{orderId}/pending` 200만 받도록 한정했다. 읽음·다른 주문·다른 메서드·실패 응답 제외 회귀 검사를 추가했다. 시나리오 증감 없음. E2E 타입 검사와 `pnpm e2e:check` 250/250 통과, `IMPACT_FIXED` 기록 및 푸시 전 가드 통과. 브라우저 E2E는 미실행. 이후에도 상세 진입 중 비동기 저장이 추가되면 상태 변경 테스트가 동일 주문·경로·메서드·성공 응답을 구분하는지 확인한다.
+- **Jira**. [DL-17717](https://innovaid.atlassian.net/browse/DL-17717?focusedCommentId=45651) 개발 완료(Ready for Deploy). [DL-17877](https://innovaid.atlassian.net/browse/DL-17877?focusedCommentId=45652) 보류 테스트 보완 댓글, 개발 완료 유지. [DL-17871](https://innovaid.atlassian.net/browse/DL-17871?focusedCommentId=45653) 웹 반영 댓글, 앱 이벤트와 피드백 푸시 분류 확인이 남아 진행 중. DL-17876은 변경하지 않았다.
+- **다음**. 웹 구현 대기 항목 없음. 앱의 피드백 연동과 `pushType`은 앱 담당 세션에서 별도 확인한다. 웹과 앱이 동일 직원·주문으로 검증하면 먼저 연 쪽에서 읽음이 저장된다. 피드백 실주문·브라우저·기기 간 읽음 동기화·Amplitude 실수집·알림 발송은 아직 검증하지 않았다.
 
 ## 2026-12-14 · DL-17718 앱 대기 및 DL-17535 보류 주문 통합 QA
 
@@ -584,7 +586,7 @@
 **12/11 웹 인계 기준 · `feat/DL-17717`의 `aade6bfa4`**
 
 - 타 기공소·소속 확인 전에는 웹 메모 조회와 캐시 표시를 막는다. 앱도 타 기공소 목록 개수와 새로고침 요청을 이미 제한한다. 환자 성별·생년월일은 환자 정보 패널에 유지한다. 덴처 단계 조회 중에는 일반 치식도를 먼저 보이지 않는다. 밀링 공정 1014는 이력만 숨기며 주문 자체 조회 거절 1018과 구분한다.
-- 웹의 피드백 읽음 요청은 DEV 공개 계약에 맞춰 준비했다. 현재 주문과 연관 주문 모두 보고 있는 주문 ID를 사용한다. 미확인 변경분이 있는 카드가 펼쳐지면 읽음을 보내고 접을 때 화면의 N을 지운다. 실제 조회·연관 스냅샷 연동은 대기 중이다. 웹 전용 튜토리얼과 노출 정책은 앱 인계 범위에서 제외한다.
+- 12/14 웹 피드백 연동 완료. 현재·연관 영역은 상세 진입 시 함께 조회한다. 각 영역의 첫 펼침(기본 펼침 포함)에 현재 주문 ID로 읽음을 기록한다. N이 없어도 전송하고 같은 내용 중복은 막는다. 영역 N과 항목 NEW는 각각 서버 isNew를 사용한다. 재진입할 때도 서버 응답이 기준이다. [두 영역별 기준과 첨부 처리](dentlink-lab-order-detail-development-guide.md#피드백-시안-조사와-새-api) · 웹 전용 튜토리얼은 앱 인계 제외.
 
 
 기공소 주문 상세를 웹(DL-17717)이나 앱(DL-17718)에서 다시 만질 때 먼저 읽는다. 앱 결정이라도 웹 작업이 영향을 주거나 받을 수 있는 항목이다. 상세 근거는 기공소앱 repo `docs/migration/order-detail.md`(브랜치 `feat/DL-17718`)의 Q 표와 이 파일 아래 기록.
