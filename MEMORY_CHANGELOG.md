@@ -8,6 +8,10 @@
 - [웹 검수·기존 기능·재개 지점](projects/dentlink-lab-order-detail-dl-17717.md)에 [PR #5072](https://github.com/Innvoaid/dentlink-client/pull/5072)와 링크톡 전체 스티키 검토를 기록했다. 웹 작업 브랜치 푸시·정식 PR 생성 완료. 병합·배포 전이다. 링크톡 고정은 미구현이다.
 - [시안·QA 공통 기준](DEVELOPMENT_STYLE.md#web-and-app-visual-verification-2026-12-15)을 보완했다. 디자인 시스템 매핑, 실제 렌더링, 시안과 기존 조건부 기능 양방향 대조, 임의 판단과 미검증 범위 공개를 포함한다.
 
+## 2026-12-15 기공소앱 릴리즈 병합 후 QA 브랜치 기준
+
+- [작업 브랜치 유지 기준](SESSION_WORKFLOW.md#same-task-worktree-and-branch-continuity)에 병합 후 QA의 출발점과 PR 대상을 명시했다. [DL-17718 PR #70](https://github.com/Innvoaid/dentlink-lab-app/pull/70)은 이전 이력과 실제 차이를 구분해 확인했고 그대로 유지했다.
+
 ## 2026-12-15 기공소앱 DL-17718 시안 보완 PR #70 브레이크포인트
 
 - [기공소앱 후속 검증과 조건별 표시 결정](projects/dentlink-lab-order-detail-dl-17717.md)을 기록했다. [PR #70](https://github.com/Innvoaid/dentlink-lab-app/pull/70)은 릴리즈 통합 후 112개 파일을 확인하고 리뷰 가능 상태로 열었다. 기존 배포본과 분리해 병합·CodePush 전 대기한다.

@@ -874,6 +874,14 @@ existing working location stable for one logical task in one repository.
   Do not append `-release-v...` to the active feature name merely because its
   PR now targets that release, or keep a frozen "original" while continuing
   the actual task in another delivery branch/worktree.
+- For the Dentlink Lab app, the feature branch continuity rule ends once
+  the feature PR has merged into a release (user clarification, 2026-12-15).
+  Treat later fixes as release QA. Reuse the checkout and create a fresh
+  branch from the latest remote tip of the release that received the change.
+  Target that same release in the follow-up PR. Verify the merged PR base,
+  the new branch starting point and the follow-up diff. Reusing a branch
+  after a squash can put old commits back in the review list, as in DL-17718
+  PR #70. This rule does not authorize changing existing PRs.
 - If genuine parallel development or another concrete constraint requires a
   same-task split, explain why the existing checkout cannot serve it and obtain
   approval before creating it. Do not infer approval from a request to prepare
