@@ -1,5 +1,12 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-15 · DL-17535 치과앱 2.2.7 환경별 CodePush 호환성
+
+- 치과앱 Staging과 Development는 별도 배포 대상이다. 배포 스크립트는 환경별로 iOS와 Android에 현재 앱 버전을 지정한다. #385 자체는 JS 변경이지만, [#378](https://github.com/Innvoaid/dentlink-app/pull/378)에서 RN 0.82.1 → 0.87.1, Hermes 및 Nitro 등 네이티브 의존성이 바뀌었다. 같은 2.2.7로 구분되는 이전 설치본에도 최신 번들을 보내면 실행 오류 위험이 있다.
+- **스테이징**은 12/2 iOS TestFlight 2.2.7(1)·Android Firebase 2.2.7(137)이다. Android APK의 기존 번들은 0.82.1, Hermes 바이트코드 96이며 Nitro 라이브러리와 DL-17535 수정 코드가 없다. iOS는 업로드 일자와 릴리즈 의존성 차이를 확인했으며 설치 파일 내부는 확인하지 않았다. 양 OS 모두 최신 릴리즈를 포함해 다시 빌드·배포하는 것을 권장한다.
+- **개발**은 12/15 Android 16:02 KST Firebase 2.2.7(137) APK에서 0.87.1·Hermes 바이트코드 98·Nitro 라이브러리와 DL-17535의 reviewOrder, editingSavedOrder 및 보류 해제 문구를 확인했다. 같은 137인 12/2 빌드와 구분한다. iOS 16:04 KST TestFlight 2.2.7(2)는 등록만 확인했고 변경 포함 여부는 미확인이다. 개발용 최신 CodePush는 양 OS 12/7의 2.2.6 대상 v164다.
+- 등록된 빌드와 사용자 설치 여부는 별개다. 배포나 설정 변경은 하지 않았다. 재개 시 개발 iOS 빌드 출처와 기존 동버전 설치본 호환성을 먼저 확인한다.
+
 ## 2026-12-15 · DL-17535 치과앱 스테이징 미배포 확인
 
 - [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385)는 12/14 17:36 KST에 `release/v2.2.7`에 머지됐다. `6c5ec5d3`은 조회 시점 릴리즈 최신 커밋 `199beeec`에 포함된다.
