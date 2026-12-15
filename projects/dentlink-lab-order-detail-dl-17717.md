@@ -1,5 +1,12 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-15 · 기공소 주문 상세 리메이크 담당자·책임자 문구 조사
+
+- 사용자가 같은 주문을 비교해 발견했다. Figma 웹 [담당자](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=593-39940)·[책임자](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1627-8362), 앱 [담당자](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=428-49028)·[책임자](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=512-2690)의 제목은 역할명 + 변경, 하단은 ‘변경된 ○○는 해당 주문에만 적용됩니다.’이다. 두 주문 페이지의 텍스트와 관련 댓글·Jira에서 앱에만 회차·원주문 안내를 넣는 결정은 확인되지 않았다.
+- 웹 `c84ea0453`의 OrderAssigneeBar → MemberPicker(DLOS ActionMenu)는 일반 제목·안내를 쓴다. 기공소앱 `fa2ee49`의 OrderDetailAssigneeBottomSheet → OrderDetailHeaderSheetTitle은 현재 회차와 일치하는 리메이크 이력이 있으면 역할별로 회차 제목과 원주문 불변 안내를 쓴다. 양쪽은 같은 주문 ID 및 역할별 직원 변경 API를 쓴다. 이력에서 선택한 과거 회차와 구분한다.
+- 담당자 회차 제목·안내는 개편 전 웹 `63be5b99e`의 공통 모달에서 앱 `3f03a14`로 이어졌다. 책임자 전용 회차 문구는 개편 중 웹 `7da30f26d`의 확인 모달에서 앱 `5608dc3`으로 옮겼다. 웹은 `eff2ee0a7`에서 새 화면의 확인 모달을 빼면서 일반 드롭다운만 남았다. 기존 WebView용 모달은 별도다.
+- 시안 기준 권고는 앱의 두 역할 제목·안내를 웹과 맞추고 배정 동작은 유지하는 것이다. 변경 승인 전이다. 시안과 소스 이력을 대조했고 실주문 변경·제품 코드 수정·배포는 하지 않았다.
+
 ## 2026-12-15 · DL-17718 기공소앱 PR #70 병합 및 스테이징·개발 CodePush 완료
 
 - **배포 기준** — [PR #70](https://github.com/Innvoaid/dentlink-lab-app/pull/70)이 16:59 KST에 `release/v1.1.1@fa2ee49`로 스쿼시 병합됐다. 기존 `~/Repository/worktrees/dentlink-lab-app-dl-17718`을 해당 릴리즈로 전환해 원격과 일치시켰다. 검증한 `feat/DL-17718@12f9f6b`와 파일 내용이 같고 작업 트리는 깨끗하다. 지난 배포 `64c1108` 이후 [홈 개편 #69](https://github.com/Innvoaid/dentlink-lab-app/pull/69)와 주문 상세 후속 #70을 포함하며 변경 125개 파일은 모두 src 아래다. 앱 패키지와 양쪽 네이티브 버전은 1.1.1이다.
