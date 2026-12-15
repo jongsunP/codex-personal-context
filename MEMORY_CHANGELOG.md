@@ -5,7 +5,7 @@
 
 ## 2026-12-15 기공소앱 리메이크 주문 배정 문구
 
-- [DL-17718](projects/dentlink-lab-order-detail-dl-17717.md)에 담당자·책임자 변경 문구의 시안 대조, PR #71 병합, 스테이징·개발 양 OS CodePush 결과를 기록했다.
+- [DL-17718](projects/dentlink-lab-order-detail-dl-17717.md)에 담당자·책임자 변경 문구의 시안 대조, PR #71 병합, 스테이징·개발 양 OS CodePush 결과를 기록했다. 사용자가 수정 반영을 확인했고 정식 QA 결과를 기다린다.
 
 ## 2026-12-15 기공소 웹 주문 상세 릴리즈 병합 및 스티키 분리
 
