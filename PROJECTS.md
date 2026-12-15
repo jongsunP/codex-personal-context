@@ -29,6 +29,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+- 2026-12-15 [기공소 웹 시안 보완 PR #5072](https://github.com/Innvoaid/dentlink-client/pull/5072) · `feat/DL-17717@c721b1a80` → `release/v1.97.0`. 릴리즈 통합, 웹 관련 882건·E2E 도구 252건 통과. 리뷰 대기, 병합·배포 전. [링크톡 전체 고정은 검토만 기록](projects/dentlink-lab-order-detail-dl-17717.md#링크톡-전체-스티키-검토-보류).
 - 2026-12-15 [기공소앱 주문 상세 시안 보완 PR #70](https://github.com/Innvoaid/dentlink-lab-app/pull/70) · `feat/DL-17718@12f9f6b` → `release/v1.1.1`. 원주문 배정·이전 추가금·피드백과 앱 시안 보완 112파일. [검증 및 재개 기록](projects/dentlink-lab-order-detail-dl-17717.md). 병합·CodePush 전 대기.
 - 2026-12-14 [기공소앱 주문 상세 · PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67) · `release/v1.1.1@64c110811` 병합. Android 개발·스테이징 1.1.1 (12) Firebase 배포. iOS 스테이징 1.1.1 v86 활성화. 개발 iOS TestFlight 1.1.1 (1). 사용자가 두 OS의 개발·스테이징 실기기 실행 확인. DL-17718 기능 QA 대기. DL-17871 Ready for Deploy. [Amplitude 예외와 QA 범위](projects/dentlink-lab-order-detail-dl-17717.md) · [담당 채팅](projects/dentlink-fe.md)
 - 2026-12-14 [스테이징 주문 E2E 후속 PR #5063](https://github.com/Innvoaid/dentlink-client/pull/5063) · `feat/DL-17877@3c1825e63` → `release/v1.97.0`. 실패 6건 대응 후 스쿼시 병합. [PR #5064](https://github.com/Innvoaid/dentlink-client/pull/5064) 일반 병합, `stage@da4973e50` 치과·기공소·관리자 배포 시작 확인. [STG E2E](https://github.com/Innvoaid/dentlink-client/actions/runs/49288722735) 98 통과, 1 실패(배송 준비 주문 옵션 가격 4010), 5건 미실행, 5건 허용 제외.
