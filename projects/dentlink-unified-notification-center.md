@@ -1,5 +1,11 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-15 · DL-17535 치과앱 스테이징 미배포 확인
+
+- [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385)는 12/14 17:36 KST에 `release/v2.2.7`에 머지됐다. `6c5ec5d3`은 조회 시점 릴리즈 최신 커밋 `199beeec`에 포함된다.
+- Office Staging의 최신 Revopush는 12/7의 2.2.6 대상 iOS v367·Android v366이다. 최신 설치 빌드는 두 OS 모두 12/2의 2.2.7로 iOS TestFlight 빌드 1, Android Firebase 빌드 137이다. 양쪽 경로 모두 DL-17535 반영 전이다.
+- 치과앱만 조회했다. 배포·기기 확인은 하지 않았다. 별도 요청 시 최신 릴리즈와 스테이징 이력, 설치 빌드 호환성을 다시 확인한다.
+
 ## 2026-12-14 · DL-17535 웹·치과앱 릴리즈 머지 완료 후 대기
 
 - 사용자가 두 PR을 직접 머지했고 GitHub에서 모두 MERGED로 확인했다. [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056)은 `release/v1.97.0`에 `e142f008`, [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385)는 `release/v2.2.7`에 `6c5ec5d3`으로 반영됐다.
