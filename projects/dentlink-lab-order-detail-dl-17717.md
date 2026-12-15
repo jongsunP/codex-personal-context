@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-15 · DL-17718 기공소앱 배정 문구 후속 수정 및 CodePush
+
+- 사용자가 기공소앱만 수정·병합하고 스테이징 → 개발 순으로 양 OS에 배포하도록 승인했다. [PR #71](https://github.com/Innvoaid/dentlink-lab-app/pull/71)은 기존 작업 폴더에서 #70 병합본 `fa2ee49` 기준으로 만든 `feat/DL-17718-assignee-copy@423821c` 한 커밋이다. `release/v1.1.1@df2cdf3` 스쿼시 병합 후 검증본과 파일 일치, 원격·로컬 릴리즈 일치 확인.
+- 기공소앱 주문 상세에서 일반·리메이크 모두 ‘담당자 변경’ 또는 ‘책임자 변경’과 ‘변경된 ○○는 해당 주문에만 적용됩니다.’를 표시한다. OrderDetailAssigneeBottomSheet와 한·영 번역 및 레지스트리 4개 파일만 변경했다. 현재 회차 선택과 저장, 권한은 그대로다. 웹과 치과앱은 변경하지 않았다.
+- Jest 21묶음 267건, 변경 파일 ESLint, 한·영 번역 결과, diff 확인 통과. 타입 검사는 삭제한 번역 4줄의 위치 차이를 보정하면 기준과 같은 오류 24건이다. 기기에서 변경 문구나 실제 주문 배정은 새로 검증하지 않았다.
+- 1.1.1 필수 CodePush를 알림 없이 순차 배포했다. Staging iOS v88·Android v87, Development iOS v58·Android v57 모두 Revopush 설명의 df2cdf3 일치와 활성 100% 확인. 새 바이너리·상용 배포는 없다. [DL-17718 댓글](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45673)에 결과를 남기고 완료 상태는 유지했다.
+- 재개 위치는 `~/Repository/worktrees/dentlink-lab-app-dl-17718`의 `release/v1.1.1`. 실기기 수신은 미확인이다. 확인이 필요하면 리메이크 주문의 두 변경 시트에서 회차 없는 제목과 주문 단위 안내를 본다. 다음 QA 수정도 이 폴더에서 해당 릴리즈의 최신 원격 커밋을 기준으로 별도 브랜치를 만든다.
+
 ## 2026-12-15 · 기공소 주문 상세 리메이크 담당자·책임자 문구 조사
 
 - 사용자가 같은 주문을 비교해 발견했다. Figma 웹 [담당자](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=593-39940)·[책임자](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1627-8362), 앱 [담당자](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=428-49028)·[책임자](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=512-2690)의 제목은 역할명 + 변경, 하단은 ‘변경된 ○○는 해당 주문에만 적용됩니다.’이다. 두 주문 페이지의 텍스트와 관련 댓글·Jira에서 앱에만 회차·원주문 안내를 넣는 결정은 확인되지 않았다.
