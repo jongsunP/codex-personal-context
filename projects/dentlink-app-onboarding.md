@@ -145,6 +145,14 @@ PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*] = $(DL_TEST_PROFILE_$(TARGET_NAME:
 - CodePush mandatory와 서버 metadata의 스토어 강제 업데이트 `isForceUpdate`는 다른 기능이다.
   강제 스토어 업데이트는 대상 스토어에서 실제 설치 가능한 버전과 BE 호환성을 먼저 확인한다.
 
+### 기공소앱 개발·스테이징 CodePush 순차 실행
+
+[앱 배포 공통 지침](../SESSION_WORKFLOW.md#dentlink-app-release-and-delivery-policy) 및 [12/15 배포 기록](dentlink-lab-order-detail-dl-17717.md) 기준이다. 사용자 지정 환경과 순서를 매번 적용한다.
+
+1. 병합된 PR의 릴리즈와 원격 HEAD, 검증본과의 차이, 직전 배포 이후 함께 나가는 변경, 설치 바이너리 호환성을 확인한다. 대상 릴리즈에서 루트 `package.json`의 환경·플랫폼별 스크립트를 확인한다.
+2. 두 OS가 모두 대상이고 스크립트가 순차 실행 및 알림 생략을 지원할 때 사용한다. 1.1.1 기준은 스테이징 `yarn codepush-force:staging --mute`, 개발 `yarn codepush-force:dev --mute`다. 각 명령이 iOS 완료 후 Android를 처리한다. 변경사항 입력에 포함된 작업과 릴리즈의 짧은 커밋 해시를 남긴다. Slack 읽기 전용을 지킨다.
+3. 다음 환경으로 넘어가기 전 각 앱·환경의 실제 배포 이력에서 버전, 라벨, 설명, 활성 여부, 필수 여부와 배포 비율을 확인한다. 플랫폼별 라벨은 서로 다를 수 있다. 일부만 성공했거나 명령 종료가 불명확하면 먼저 이력을 대조하고, 필요한 경우 미성공 플랫폼에만 같은 버전의 개별 Yarn 스크립트를 사용한다. 성공한 배포는 반복하지 않는다.
+
 ### 웹과 앱의 Git 태그 역할 — 2026-11-09 확인
 
 현재 Dentlink 운영 구성을 기준으로 구분한다. 웹은 사용자가 설명한 상용 배포 방식,

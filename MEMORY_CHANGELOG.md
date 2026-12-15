@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-15 기공소앱 주문 상세 시안 보완 배포 완료
+
+- [PR #70 병합과 CodePush 배포 기록](projects/dentlink-lab-order-detail-dl-17717.md)을 남겼다. 1.1.1 대상 스테이징 iOS v87·Android v86, 개발 iOS v57·Android v56 활성 100% 확인. [플랫폼별 배포 확인 및 중복 실행 방지](projects/dentlink-app-onboarding.md#기공소앱-개발스테이징-codepush-순차-실행) 절차를 보완했다. 실기기 QA 대기.
+
 ## 2026-12-15 기공소 웹 DL-17717 시안 보완과 PR #5072 브레이크포인트
 
 - [웹 검수·기존 기능·재개 지점](projects/dentlink-lab-order-detail-dl-17717.md)에 [PR #5072](https://github.com/Innvoaid/dentlink-client/pull/5072)와 링크톡 전체 스티키 검토를 기록했다. 웹 작업 브랜치 푸시·정식 PR 생성 완료. 병합·배포 전이다. 링크톡 고정은 미구현이다.
