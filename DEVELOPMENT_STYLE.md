@@ -731,6 +731,83 @@ crash prevention. Apply the same decision in solo work and user-preview mode.
 
 ## Figma And QA
 
+### Web and app visual verification (2026-12-15)
+
+- Treat the supplied design as an implementation requirement from the first
+  pass. FE owns visual fidelity before designer QA on web and native apps.
+  Verify functional behavior, permission and data-dependent display, and
+  visual fidelity independently. A passing check in one area proves only that
+  area. Cover every supplied screen, variant and interaction, including ones
+  the user did not flag. Give lower priority to unusual cases without a design.
+- Before coding each distinct UI, trace its Figma instance to the actual
+  component in the product's approved design system (DLOS, DLDS or the native
+  equivalent). Match variant, size, state, slots, style and variable bindings,
+  asset and local overrides to the available props and defaults. Compare the
+  resolved values. Names can differ across libraries, and identical names can
+  resolve to different drawings or dimensions. Reuse that mapping for the same
+  instance and check each context for overrides. Keep a short record of the
+  reference, implementation and verification with the feature notes.
+- Render the first instance before applying it elsewhere. Confirm the result
+  under the real parent layout, font, theme and platform. Measure discrepancies
+  at their source (component, caller, theme or layout). Correct the mapping
+  first. Avoid reconstructing a supplied component from guessed pixel values
+  or overriding every occurrence separately. If a shared defect is confirmed,
+  check affected callers and add a focused regression check when feasible.
+  Keep a screen-specific exception local. Report missing variants, decisions
+  and their effects, and follow Requirement And Design Scope for approvals.
+- Compare both directions. Check for missing design content and for existing
+  or newly introduced content that has no matching reference. Include
+  conditional labels, metadata, secondary actions, dialogs and empty states.
+  For an existing behavior absent from a sample, identify the prior caller
+  and exact display condition. Preserve established behavior pending a
+  confirmed change and flag the difference as soon as it is found. A new
+  unapproved behavior requires a decision. A user-found discrepancy warrants
+  checking the other instances that share its cause before reporting it fixed.
+
+- Treat icons, illustrations and images as design evidence on both web and
+  apps. Compare the actual reference node with the rendered asset for each
+  state. Check paths, silhouette, stroke, fill, tint, orientation, aspect
+  ratio and cropping. Measure the drawing separately from its button or touch
+  target. A matching asset name or similar meaning is insufficient.
+- Reuse a matching source, or add the original artwork through the project's
+  asset pipeline. Preserve unrelated consumers. Where a variant is missing or
+  intentionally different, report the choice and its effect when found and
+  again at handoff. Identify what was checked in source, in a rendered
+  component, on a live screen, or left unverified.
+
+- Start a design change with a list of target frames, states, breakpoints and
+  designer threads, including replies. Record the expected typeface, weight,
+  size, line height, letter spacing, colors, gaps, padding, borders, radii,
+  alignment and icon dimensions from the actual frames and variants.
+- Match the product's design system to those values. Verify the effective
+  result after font loading, resets, inherited styles and platform defaults.
+  Check accepted units as well. For example, confirm a numeric height becomes
+  a valid CSS length and that the rendered element occupies that space.
+- Compare screenshots at matching logical sizes and comparable data. Measure
+  rendered styles and geometry in the browser or native view. Check responsive
+  boundaries, long and empty content, overlays and relevant interaction states.
+  Recheck shared consumers affected by a fix. For repeatable screens, prefer
+  a visual regression check against a reviewed baseline when available.
+- For rows with variable content beside a timestamp, amount or action, verify
+  the trailing item's actual position with both short and long content. Include
+  optional rows and badges. Check which item wraps or truncates at the narrow
+  reference, and disclose any breakpoint inferred between supplied examples.
+- Follow a selection through save, failure and dismissal. If a new picker
+  replaces an existing selection dialog, check for an unintended second
+  selection step. Preserve required confirmations and other entry paths.
+- When changing overlapping cards or fixed navigation, open existing dialogs
+  from the affected content. Check dimming, background interaction and recovery
+  after dismissal. On web, check non-portal dialogs for ancestor stacking
+  contexts before changing layer values. Prefer the established portal for
+  new page-level dialogs. On native, verify the actual modal or sheet host.
+- Track each frame/state as measured, visually reviewed, code-only or unverified.
+  Use fixtures for unavailable states and identify what they replace. Revisit
+  gaps on the next review. Test counts, functional checks and comment reviews
+  alone cannot establish visual parity. Report remaining gaps, design conflicts
+  and discretionary choices even when the result looks good.
+
+### Scope and source priority
+
 - Inspect the provided node and sibling variants for desktop, mobile, long
   text, empty/loading, and status-specific states. A single screenshot is not
   the entire requirement.

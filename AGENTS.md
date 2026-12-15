@@ -147,6 +147,10 @@
   Confirmed policy takes first priority; confirmed policy and backend contracts
   take precedence over conflicting design frames. Reconcile current sources
   before asking about stale or duplicated design details.
+- For web and app UI implementation or review, apply **Figma And QA** in
+  `DEVELOPMENT_STYLE.md` before choosing components and before handoff.
+  Include the design-system mapping and report differences in conditional
+  content even when the existing behavior is intentionally preserved.
 - Follow **Existing UI First** in `DEVELOPMENT_STYLE.md` across web and apps:
   absent a confirmed new requirement/design, preserve the product's established
   interaction and invocation path, including toast placement and providers.
