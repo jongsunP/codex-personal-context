@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-15 기공소앱 DL-17718 시안 보완 PR #70 브레이크포인트
+
+- [기공소앱 후속 검증과 조건별 표시 결정](projects/dentlink-lab-order-detail-dl-17717.md)을 기록했다. [PR #70](https://github.com/Innvoaid/dentlink-lab-app/pull/70)은 릴리즈 통합 후 112개 파일을 확인하고 리뷰 가능 상태로 열었다. 기존 배포본과 분리해 병합·CodePush 전 대기한다.
+
 ## 2026-12-14 기공소앱 DL-17718 실기기 실행 확인 및 QA 대기
 
 - [양 OS 개발·스테이징 실행 확인](projects/dentlink-lab-order-detail-dl-17717.md)은 사용자 확인 범위로 기록했다. [이 Mac의 Match 자동 조회 절차](projects/dentlink-app-onboarding.md#기공소앱-ios-개발-testflight-서명)를 갱신했다. 추가 배포 없이 기능 QA 결과를 기다린다.
