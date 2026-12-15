@@ -3,6 +3,11 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-15 기공소 웹 주문 상세 릴리즈 병합 및 스티키 분리
+
+- [웹 QA 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md#기공소-웹-qa-재개-지점)에 #5072 병합본 일치, 사용자 배포 진행, 튜토리얼 검증과 별도 스태시 복원 기준을 정리했다.
+- [스크롤 의존성 기록](DEVELOPMENT_STYLE.md#layout-table-and-scroll)과 [단계 안내 이동 검증](DEVELOPMENT_STYLE.md#interaction-components)을 보완했다. 기공소 주문 상세의 위치·시간 정책은 해당 화면에만 적용한다.
+
 ## 2026-12-15 기공소앱 주문 상세 시안 보완 배포 완료
 
 - [PR #70 병합과 CodePush 배포 기록](projects/dentlink-lab-order-detail-dl-17717.md)을 남겼다. 1.1.1 대상 스테이징 iOS v87·Android v86, 개발 iOS v57·Android v56 활성 100% 확인. [플랫폼별 배포 확인 및 중복 실행 방지](projects/dentlink-app-onboarding.md#기공소앱-개발스테이징-codepush-순차-실행) 절차를 보완했다. 실기기 QA 대기.

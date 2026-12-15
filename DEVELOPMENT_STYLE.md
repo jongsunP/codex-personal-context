@@ -277,6 +277,10 @@ appear nowhere else in the app.
   retain the visit and choices. On Next, recheck the first available target.
   Test a round trip with an earlier target added or removed while the
   introduction is open.
+- If a guide moves the page, test entry, Back, changing direction during
+  movement, dismissal and completion. Check the actual target and header
+  inset, focus, input blocking and reduced motion. Keep the agreed return
+  position and timing specific to the consuming screen.
 
 ## Layout, Table, And Scroll
 
@@ -290,6 +294,13 @@ appear nowhere else in the app.
   adding padding to every row.
 - Let long text and data rows grow naturally. Use stable dimensions only for
   fixed-format controls and containers.
+- When sticky positioning or scroll correction depends on another component,
+  record the dependency and what to retest in a nearby comment or maintained
+  developer guide. Prefer a stable ref or public component API when available.
+  A changed scroll parent, inset or internal selector can silently break the
+  adjustment. Verify pinning and release, the reader's position and access to
+  controls after resizing or changing content. Distinguish expected runtime
+  cost from measured performance.
 - Scroll-linked anchor tabs (sticky section tabs, collapsible last section):
   design one selection rule that covers hand scrolling, tab taps, expand and
   collapse together before patching symptoms. Do not stack per-case rules such
