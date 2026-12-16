@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-16 기공소앱 주문 상세 QA 누적 PR 개설
+
+- [앱 QA 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md#기공소앱-qa-재개-지점)에 DL-17944 거절 카드 색상 변경과 검증, [PR #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72)를 기록했다.
+
 ## 2026-12-15 기공소앱 리메이크 주문 배정 문구
 
 - [DL-17718](projects/dentlink-lab-order-detail-dl-17717.md)에 담당자·책임자 변경 문구의 시안 대조, PR #71 병합, 스테이징·개발 양 OS CodePush 결과를 기록했다. 사용자가 수정 반영을 확인했고 정식 QA 결과를 기다린다.
