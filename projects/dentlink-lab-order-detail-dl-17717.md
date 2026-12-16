@@ -41,6 +41,8 @@
 
 ### 2026-12-16 · 웹 후속 QA 3건, 누적 PR #5084
 
+- **최신 정정 · DL-17936 작업 중** — 사용자에 따르면 리메이크·배송 분리 구조상 백엔드 회차 제공은 현재 불가하다. 앞선 백엔드 변경 제안은 보류한다. [작업 내용·한계](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45700)와 [디자이너에게 공유할 짧은 질문](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45703)을 태그 없이 두 댓글로 구분했다. 불명확할 때 상단에는 일정만, 운송장은 하단 목록에서 선택하는 안은 답변 대기이며 미구현이다. Jira에서 진행 중으로 직접 이동이 거부됐다. 현재 Ready for Deploy에서 가능한 전환은 Staging 배포뿐이라 실제 상태는 그대로다. 작업 재개 시 이미 처리된 카드로 제외하지 말고 답변을 확인한다. 코드·PR 변경 없음.
+
 - **상태** — ‘카드 확인’ 시 DL-17321 직속 하위 37건에서 새로 확인한 Frankie 담당 웹 QA 3건만 처리했다. `feat/v1.97.0-qa` 로컬·원격·[PR #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) head `0b4e65032`. base `release/v1.97.0`, OPEN·Ready·MERGEABLE, 본문 누적 5건. 아래 3건은 각 댓글 1개와 Ready for Deploy 재확인. 상위·타 담당·앱·튜토리얼·링크톡 스티키는 변경하지 않았다. 병합·배포는 사용자 담당이다.
 - [DL-17935](https://innovaid.atlassian.net/browse/DL-17935?focusedCommentId=45698) `569b15ee3` — [피드백 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=706-15363)에 그림자 효과가 남아 있으나 Jira ‘그림자 효과 제가 요청’은 제거 요청으로 해석했다. 주문·연관 카드 1px DLOS Mono 300, 접힘 호버 Primary 200·100, 그림자 없음 확인.
 - [DL-17937](https://innovaid.atlassian.net/browse/DL-17937?focusedCommentId=45699) `a2f7ccae4` — [추가금 패널](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=718-17855)과 첨부 표시 기준으로 정산 금액 하단에서 버튼 영역 구분선까지 0→40px. 구분선 아래 안쪽 20px 유지. DLOS 패널만 변경했다.
