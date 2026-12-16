@@ -1,5 +1,14 @@
 # 관리자 VOC 등록 DL-17765 · 수정 DL-17896
 
+## 2026-12-16 관리자 QA 세 건 로컬 구현
+
+- DL-17290 하위 본인 담당 중 이 대화의 범위는 웹 모노레포 `dentlink-client/admin/`이다. 관리자 안의 주문 상세와 회원 상세를 포함한다. 앱 DL-17955, 기공소·치과 웹과 부모 카드는 건드리지 않았다.
+- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 `origin/release/v1.97.0@0bf009fe9` 기준 `feat/DL-17952`로 작업했다. 제품 10개 파일 변경은 로컬 미커밋 상태다. 새 파일 `admin/src/components/Feedback/FeedbackActions.tsx`도 포함해야 한다. 제품 푸시·PR·배포는 요청 대기 중이다.
+- [DL-17952](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45716) 관리자 주문 상세 양쪽 화면의 오피스 피드백 제목에 DLOS 보조 버튼(xs)으로 피드백 등록을 연결했다. 기존과 같은 탭에서 주문과 담당의를 채운다. 첫 20건 밖의 주문은 상세와 등록 문항으로 확인한다. 본인 작성 시 등록을 막고 기존 글을 수정한다. 응답에 이전 피드백이 없으면 주문과 로그인 사용자로 확인한다.
+- [DL-17953](https://innovaid.atlassian.net/browse/DL-17953?focusedCommentId=45717) 회원 상세 Feedback에서 회원 ID를 전달한다. DEV와 STG Admin 명세상 voc-targets는 주문번호나 3글자 이상 이름만 지원한다. 회원 이름으로 검색해 모든 페이지에서 담당의 userId 일치만 노출하고 직접 선택한다. 첫 결과가 동명이인뿐이면 화면에 보이는 동안 다음 페이지를 확인한다. 이름이 짧으면 주문번호 조회를 안내한다. 전 회원 자동 조회에는 회원 ID 필터가 있으면 좋다.
+- [DL-17954](https://innovaid.atlassian.net/browse/DL-17954?focusedCommentId=45718) 관리자 본인 글에서만 보기 옆 수정이 보인다. 목록과 공용 수정 버튼, ORDER 권한, DLOS tertiary xs를 사용한다. 세 건 댓글과 Ready for Deploy 전환 성공을 확인했다.
+- 최신 Studio PRD의 관리자 QA와 Jira 첨부를 대조했다. React Testing Library·jsdom 임시 컴포넌트 검사 16건(모의 응답), Admin 타입, DLOS 가드 59/59, diff 검사 통과. ESLint는 이전 주문 상세 원래의 isDevOrStg 미사용 경고 1건뿐이다. 실제 브라우저 시각 확인, 실서버 등록·수정과 스테이징 재검증은 하지 않았다.
+
 ## 2026-12-14 등록·수정 릴리즈 반영 및 사용자 배포 완료 공유
 
 - [DL-17896 PR #5057](https://github.com/Innvoaid/dentlink-client/pull/5057)은 12월 14일 18시 34분(KST)에 `release/v1.97.0`으로 병합됐다. 병합 커밋 `e460fd9f3`이 원격 릴리즈에 포함되어 있고 변경 파일이 작업 브랜치 최종본과 일치한다. 앞선 등록 [PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)도 같은 릴리즈에 포함됐다.
