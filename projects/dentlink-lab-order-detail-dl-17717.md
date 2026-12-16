@@ -40,6 +40,12 @@
 
 ## 기공소 웹 QA 재개 지점
 
+### 2026-12-16 · 담당 QA 재확인 완료, 추가 제보 대기
+
+- **FE 기준** — 사용자와 합의한 완료 기준은 해당 화면의 코드와 필요한 API 호출이 반영된 상태다. 배포·단말 업데이트·실데이터 재현 여부는 별도로 구분한다. 피드백 앱 버전 문의는 기존 API 호출 코드를 확인해 종결했다. 카드 변경이나 추가 버전 조사는 하지 않는다.
+- **대조 결과** — [DL-17321](https://innovaid.atlassian.net/browse/DL-17321) 하위 담당 QA 10건 모두 Ready for Deploy. [웹 #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) 2ea83019e에 일반 8건, 이 중 공통 3건(DL-17936·17944·17947)은 [앱 #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) 59aeea3에도 반영했다. [웹 튜토리얼 #5082](https://github.com/Innvoaid/dentlink-client/pull/5082) 17c169b8a가 별도 2건(DL-17920·17924)을 포함한다. 점검 당시 세 PR은 열려 있고 웹·앱 작업 트리는 깨끗하다.
+- **재개** — 미처리 FE 작업 없음. 사용자가 추가 QA를 알릴 때만 하위 카드와 각 PR 상태를 새로 확인한다. 이미 처리한 항목은 새 증거나 재요청이 있을 때 재검토한다.
+
 ### 2026-12-16 · 기공소 주문 상세 QA 처리 기준 (웹·앱 한정)
 
 - **재개** — 사용자가 “카드 나왔어, 확인해줘” 등으로 요청할 때 그 시점의 [DL-17321](https://innovaid.atlassian.net/browse/DL-17321) 하위 중 Frankie(박종선) 담당 기공소 주문 상세 QA만 확인한다. 자동 모니터링은 하지 않는다. 기존 작업·PR과 중복 여부를 먼저 확인한다. 웹 튜토리얼은 [PR #5082](https://github.com/Innvoaid/dentlink-client/pull/5082)에 따로 두고 일반 QA에는 섞지 않는다.
