@@ -2,9 +2,11 @@
 
 ## 기공소앱 QA 재개 지점
 
-- **2026-12-16** — 기존 `~/Repository/worktrees/dentlink-lab-app-dl-17718`에서 [누적 PR #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72)를 열었다. `feat/v1.1.1-qa@138faf4` → `release/v1.1.1@df2cdf3`. 일반 리뷰 상태, 충돌 없음. 로컬·원격·PR head가 일치한다. 다음 앱 QA 요청 때 열린 PR과 브랜치를 확인하고 카드별 변경·검증을 같은 PR에 누적한다. 사용자가 병합·배포하며 이 변경은 아직 배포되지 않았다.
+- **2026-12-16** — 기존 `~/Repository/worktrees/dentlink-lab-app-dl-17718`에서 [누적 PR #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72)를 열었다. `feat/v1.1.1-qa@12c5bae` → `release/v1.1.1@df2cdf3`. 일반 리뷰 상태, 충돌 없음. 로컬·원격·PR head가 일치한다. 다음 앱 QA 요청 때 열린 PR과 브랜치를 확인하고 카드별 변경·검증을 같은 PR에 누적한다. 사용자가 병합·배포하며 이 변경은 아직 배포되지 않았다.
+- **[DL-17936](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45708)** — 디자이너 답변과 첨부 32175에 따라 `12c5bae`에서 실물 리메이크(`isRemake` 또는 `remakeCount > 0`) 승인 대기 중에만 주문의 출고 예정일·남은/지난 일수·날짜 또는 미정을 표시한다. 원주문 출고·배송 완료 정보가 요약·일정·달력 마커를 덮지 않는다. 회차를 추정하지 않고 발급된 운송장은 이전 배송 조회에 유지한다.
+- **DL-17936 검증** — 배송 Jest 29건 통과. 대상 72개 조합을 확인했고 그 외 1,656개 조합은 수정 전과 결과가 일치했다. 모의 렌더에서 접기·펼치기, 운송장 로딩 후 일정 유지, 이전 배송 선택과 조회 링크 호출, 제작 중 선발급·배송 완료·PVS를 확인했다. ESLint·Prettier·diff 검사 통과. 기기와 실제 운송사 조회는 미실행. Jira는 웹 세션에서 양쪽 결과를 정리했다.
 - **[DL-17944](https://innovaid.atlassian.net/browse/DL-17944)** — [앱 기본 카드](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=376-21391)의 본문은 회색이며 별도 거절 예시가 없다. 디자이너의 웹·앱 공통 요청과 첨부 32171에 따라 OrderDetailTimelineEntryItem의 `REJECT_RESULT` 카드 본문에만 DLOS Red/100(`#FFF2ED`)을 적용했다. 나머지는 Mono/200(`#F5F5F5`) 그대로다.
-- **검증** — 타임라인 설명 파서 Jest 4건 통과. 임시 인메모리 렌더로 상태 5종(미지정 포함) × 연결선 유무 × 첨부 유무 20건의 변경 전후 결과와 첨부 콜백을 비교했다. 거절 본문 배경만 바뀌었다. 변경 파일 ESLint·Prettier 및 diff 검사 통과. 별도 테스트 파일을 추가하지 않았고, 시뮬레이터·에뮬레이터·실기기·전체 회귀는 실행하지 않았다. 앱 PR 생성 시 공통 카드에 웹 댓글이 없어 Jira 정리는 웹 담당 세션에 맡겼다.
+- **DL-17944 검증** — 타임라인 설명 파서 Jest 4건 통과. 임시 인메모리 렌더로 상태 5종(미지정 포함) × 연결선 유무 × 첨부 유무 20건의 변경 전후 결과와 첨부 콜백을 비교했다. 거절 본문 배경만 바뀌었다. 변경 파일 ESLint·Prettier 및 diff 검사 통과. 별도 테스트 파일을 추가하지 않았고, 시뮬레이터·에뮬레이터·실기기·전체 회귀는 실행하지 않았다. 앱 PR 생성 시 공통 카드에 웹 댓글이 없어 Jira 정리는 웹 담당 세션에 맡겼다.
 
 ## 2026-12-15 · DL-17718 기공소앱 배정 문구 후속 수정 및 CodePush
 
