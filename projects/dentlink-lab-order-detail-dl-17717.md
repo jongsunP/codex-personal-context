@@ -62,6 +62,12 @@
 - [DL-17962 · 사용자 댓글 45736](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) — 배포 전에 사용자가 개발·운영 CDN의 `universal/assets/images/onboarding/lab-order-detail-feedback.png` 교체 후 알린다. 업로드 전이며 사용자에게 안내 완료. 이 카드에는 별도 위임 전까지 어떤 댓글도 쓰지 않는다.
 - **웹 후속** — 업로드 확정 후 에이전트가 FeedbackTutorialPopup.tsx의 `?v=20261211` 숫자만 기존 형식으로 갱신하고 검증한다. 사용자의 `?t=` 예시는 캐시 버전의 의미다. 먼저 변경해 이전 파일이 새 주소로 캐시되지 않도록 한다. 기존 튜토리얼 PR #5082 병합 여부와 허용된 브랜치를 재확인한다. 사용자 처리와 FE 후속이 끝나면 개인 할 일 목록도 정리한다.
 
+### 2026-12-16 · 16:20 QA 회차
+
+- **[DL-17966](https://innovaid.atlassian.net/browse/DL-17966?focusedCommentId=45742)** — [웹 #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `1b7c7bf79`. 추가금 레일 안의 DLOS 사유 입력란만 고정 높이 대신 최소 40px과 CSS `field-sizing: content`를 사용한다. 미지원 브라우저는 수동 조절 유지. 공유 DLOS·기존 추가금 화면·저장 규칙은 그대로다. 실제 폼과 모의 데이터로 Chromium·WebKit에서 기존 두 줄 40px과 내부 넘침 20px을 재현했다. 수정 후 한 줄 40px, 두 줄 60px, 장문·폭 변경·직접 줄바꿈·삭제·취소 및 요청값을 확인했다. Firefox는 자동화 브라우저 기동 시간 초과로 미검증. 관련 Jest 8건, 타입·푸시 검사 통과. E2E 가드 NO_IMPACT, 실서버 실행 없음.
+- **[DL-17968](https://innovaid.atlassian.net/browse/DL-17968?focusedCommentId=45743)** — 앱 [#72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) `0897bddd` 최신 수정·작성순 표시 및 양 OS 검증 확인. [45741](https://innovaid.atlassian.net/browse/DL-17968?focusedCommentId=45741)은 기획에서 디자이너에게 긴 문구 배치 검토를 요청한 건이다. 이전 화면 첨부와 달리 DL-17959에서 이미 일시를 다음 줄로 분리했다. 별도 답글 없이 검증한 결과만 기록했다. 두 카드 모두 Ready for Deploy, 누적 PR 본문·원격 확인, 미병합·미배포.
+- **확인 필요** — DL-17968은 안드로이드 제보라 웹 정렬을 임의 변경하지 않았다. 웹 `toFeedbackSection`에 15:38 → 16:08 수정 시각 순으로 모의 응답을 주면 서버 순서 그대로 표시된다. 실서버 순서는 미확인. 웹도 마지막 수정·작성순을 적용할지 사용자에게 한 번 확인하고 결정 전까지 보류한다. DL-17947은 새 제보 없이 상태만 변경, DL-17962는 사용자 CDN 교체 대기 유지.
+
 ### 2026-12-16 · 15:40 QA 회차
 
 - **[DL-17947](https://innovaid.atlassian.net/browse/DL-17947?focusedCommentId=45737)** — 사용자 댓글 45734 이후 디자이너가 15:28 정상 표시를 확인했고 직접 완료 처리하겠다고 회신했다. 신규 재현 정보나 수정 요청은 없다. 원래 일시적 차이의 원인은 미확인. 해당 카드 상태·댓글과 제품 코드는 그대로 두고 자동화의 개별 답글 대기를 종료했다.
