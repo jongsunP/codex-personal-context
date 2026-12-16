@@ -45,6 +45,13 @@
 - **검증** — 소규모 QA는 필요한 단위 테스트·실제 동작 등 영향 범위에 맞게 검증한다. 매번 전체 검사·E2E를 반복하지 않는다. 후속 커밋별 미검증 범위를 남기고 모인 뒤 병합 전 필요한 전체 검사·E2E를 검토한다. 회귀 위험이 크거나 개별 확인에 꼭 필요하면 먼저 확대한다. 필수 훅과 E2E 영향 가드는 유지한다. 실제 서버 데이터를 변경하는 실행은 저장소 지침에 따른다.
 - **Jira** — 해당 하위 카드에 실제 처리 단계에 맞는 상태와 확인할 동작을 짧게 남긴다. 기존 반영·중복 건은 근거를 남기고 재구현하지 않는다. 상위·타인 담당 카드 수정과 타인 태그는 하지 않는다.
 
+### 2026-12-16 · DL-17936 승인 대기 리메이크 배송 요약 수정 완료
+
+- **이후 기준** — [디자이너 설명과 접힌 카드 예시](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45708) 및 사용자 확인으로 아래 CHECK REQUEST 보류를 종료했다. 요청은 승인 대기의 요약 표시다. 현재 주문의 배송 일정으로 구현 가능하다. [백엔드 답변](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45707)상 희망 배송일은 회차별, 출고 예정일 자체는 회차별 관리하지 않는다. 별도 운송장 식별이나 예정일 재산출은 이 카드 범위 밖이다.
+- **웹** — [누적 PR #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `feat/v1.97.0-qa@84a43a326` → `release/v1.97.0`, 로컬·원격·PR 일치, 이전 배송 보류 문구를 대체해 총 7건. OrderDelivery 및 테스트만 수정. 실물 리메이크(isRemake 또는 remakeCount 양수) 중 OFFICE_APPROVAL_PENDING에서는 주문의 deliverySchedule에 들어 있는 출고 예정일과 일수, 미정일 때 기존 희망일을 유지한다. 과거 운송장·실적일이 현재 요약·일정·달력을 덮지 않는다. 발급 이력은 이전 배송에서 조회한다. 다른 상태의 최신 운송장 선택, 제작 중 선발급, 출고 후 및 PVS는 그대로다. 날짜로 회차를 추정하지 않는다.
+- **검증** — 수정 전 회귀 테스트 2건 실패 확인, 수정 후 배송 17건·웹 3개 서비스 타입·push 훅 통과(린트 경고만). E2E 가드 NO_IMPACT. 모의 데이터 Chromium 335px에서 지남 일수·날짜와 이전 배송·선발급·PVS·미정·출고 후에 열린 ID를 대조했다. 실서버 E2E·실기기·배포 확인은 하지 않았다.
+- **양쪽 처리** — 전담 세션이 [기공소앱 PR #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) `feat/v1.1.1-qa@12c5bae` → `release/v1.1.1`에 같은 조건으로 푸시. 앱 PR의 배송 테스트 29건과 모의 검증 결과를 확인했다. 웹에서 [작업 결과 댓글 45712](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45712) 하나만 추가하고 Ready for Deploy 확인. 사용자 댓글 유지. 이후 요청 시 기존 QA PR에 누적하고 병합·배포는 사용자 담당.
+
 ### 2026-12-16 · 웹 타임라인 거절 카드 및 웹·앱 공통 QA 처리
 
 - **웹 누적 PR** — [#5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `feat/v1.97.0-qa@aaff189e7` → `release/v1.97.0`. 로컬·원격·PR 일치, OPEN·MERGEABLE. 42개 직속 하위 중 본인에게 새로 배정된 QA는 [DL-17944](https://innovaid.atlassian.net/browse/DL-17944?focusedCommentId=45709) 한 건. 기존 5건에 더해 누적 6건이다. 다음 요청도 이 PR에 쌓는다. 머지와 배포는 사용자 담당.
