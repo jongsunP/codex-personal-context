@@ -30,8 +30,11 @@
 
 ## 기공소 웹 QA 재개 지점
 
+- **2026-12-16 · 튜토리얼 후속** — [정식 PR #5082](https://github.com/Innvoaid/dentlink-client/pull/5082) 대기. #5072 병합을 확인하고 [기존 웹 워크트리](/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client)에서 최신 `origin/release/v1.97.0@0bf009fe9` 기준으로 `feat/DL-17717-tutorial`을 새로 만들어 같은 릴리즈로 PR했다. 변경 한 커밋 `17c169b8a` 원격 일치, 12파일, 로컬 깨끗함. 링크톡 전체 스티키는 stash `3191cb83d`에 그대로 보관. 앱은 범위 밖.
+- [기획·디자인 합의](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797378076311259)와 [시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1377-25492) 순서대로 첫 모달 → 환자 정보 버튼 → 변경 가능한 담당자 버튼만 → 제품·의사 → 일정 → 레일 도구 → 추가 정보. 책임자 제외. 없는 대상은 진행 표시에서도 제외한다. 공용 설명의 상시 닫기보다 첫 방문 개별 시안을 우선해 DLOS Tutorial에 기본 true인 dismissible을 추가했다. 첫 진입에는 X·Esc가 없고 재방문에는 허용한다. 기존 직원별 seen/hidden, 12/29 0시 KST 종료 유지. 버튼이나 단계 번호에 의존하지 않고 모달 진입 때 상단 이동 후 표시, 단계 진입 때 필요한 거리만 부드럽게 이동, 종료 때 상단 복귀를 유지한다.
+- **검증** — 웹 3개 서비스와 DLOS·E2E 타입, Lab 관련 211건, DLOS 536건, E2E 자체 252건, 주문 번역 1,141키와 변수, 커밋·푸시 훅 통과. 전체 린트 경고만 있음. 기존 DLOS README 예시 서식은 유지했다. Chromium 모의 주문과 실제 안내·환자·담당자 컴포넌트로 한·영 6/7단계, 재방문, 모달 복귀, 종료, 좁은 화면, 미노출, E2E 공통 진입을 검증했다. 한국어 말풍선 320×163·320×160. 배송·상태·피드백의 공통 진입이 첫 방문에 닫기 대신 실제 다음·완료로 진행한다. 가드 IMPACT_FIXED. 사용자 지시로 실제 DEV·STG E2E 제외.
+- **다음 작업** — [DL-17717 댓글 45688](https://innovaid.atlassian.net/browse/DL-17717?focusedCommentId=45688)에 추가 안내와 검증을 기록했다. 기존 완료 유지. PR 개설 시점에 충돌 없음, 리뷰와 검사 대기. PR까지 요청으로 병합·배포·자동 추적 없이 중단. 다음 지시 시 PR 상태부터 확인한다.
 - **2026-12-15 18:00 KST** [PR #5072](https://github.com/Innvoaid/dentlink-client/pull/5072) `feat/DL-17717@d97ff108d`가 [release/v1.97.0@c84ea0453](https://github.com/Innvoaid/dentlink-client/commit/c84ea045341656c41f5ee38282d792837a99055e)에 스쿼시 병합됐다. GitHub와 Git에서 확인했다. 검증한 브랜치와 병합본의 전체 파일 트리가 `c788bead0`으로 같다. 사용자가 배포 진행 중이라고 알렸다. 배포 결과는 확인하지 않았다.
-- **다음 작업** — 웹 QA 제보 또는 별도 스티키 재개 요청을 기다린다. [기존 웹 워크트리](/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client)는 `feat/DL-17717`에 두었으며 작업 트리는 깨끗하다. 릴리즈 후속 수정은 승인 시 같은 워크트리에서 최신 `origin/release/v1.97.0` 기준으로 새 QA 브랜치를 만들고 같은 릴리즈로 PR한다. [브랜치 기준](../SESSION_WORKFLOW.md#same-task-worktree-and-branch-continuity)
 - **QA 중점** — 리메이크 배정·원주문 정보, 피드백 날짜와 긴 문구, 좁은 화면의 레일, 링크톡 일반 입력과 서포트 전달, 첫 모달과 이전·닫기 시 스크롤 복귀를 확인한다. 링크톡 전체 스티키는 이번 QA 대상에서 제외한다.
 
 ### 릴리즈 통합과 튜토리얼 검증
