@@ -398,6 +398,12 @@ Dentlink-specific intake rules remain limited to Dentlink.
   QA, PR updates and blockers. Decide by the purpose of each sentence.
   - The agent can post a concise, untagged record of authorized work, observed
     behavior, verification, delivery state or a confirmed limitation.
+  - A repeated request or mention already covered by a verified fix counts
+    as routine work. Check the exact path, align the issue status with actual
+    delivery, and record only missing facts about the work. Skip duplicate
+    comments, messages to the reporter, requests to retest, reply drafts and
+    separate user alerts when no action or decision remains. The exception
+    for issues handled personally by the user still takes precedence.
   - Across all projects, the user owns Jira comments for cases they must
     handle personally, such as replacing a CDN image. This takes precedence
     over routine progress, blocker, verification and PR comment guidance.

@@ -74,8 +74,8 @@
 
 ### 2026-12-16 · 17:40 QA 회차
 
-- **[DL-17970 재확인 요청](https://innovaid.atlassian.net/browse/DL-17970?focusedCommentId=45760)** — 디자이너 45760과 사용자 45761에 따라 승인 대기 전환 경로를 대조했다. 앱 [#72](https://github.com/Innvoaid/dentlink-lab-app/pull/72)의 f8f4dd3에서 OFFICE_APPROVAL_PENDING·DESIGN_UPLOAD가 공유하는 StatusChangeDesignUploadStep의 CAD 등록 영역과 요청값을 제거했다. 일반 첨부·URL과 기존 CAD 조회는 유지한다. 현행 release/v1.1.1 파일에는 아직 CAD 업로드가 있다. 누적 QA PR은 미병합이고 제보 기기의 설치 버전은 미확인. 이전 양 OS 모의 검증과 [승인 대기 화면](/Users/parkjongsun/.codex/visualizations/2026/12/14/01a272c6-d15c-7913-9406-bf76d60c7c51/DL-17970/manual-a.png), 자동·수동 디자인 및 시술 승인 테스트 확인. CHECK REQUEST에서 진행 중 경유 Ready for Deploy로 돌렸다. 이전 작업 기록 45752는 유지하고 추가 댓글 없이 사용자에게 회신 초안 전달. 같은 내용 재안내 금지.
-- **[DL-17977](https://innovaid.atlassian.net/browse/DL-17977)** — 새로 Frankie 담당이 되어 진행 중 전환. 앱 상세에 이전 상태 단계를 빼고 현재 상태만 남기는 요청과 32203 첨부를 앱 세션에 전달했다. 앱 결과 확인 후 해당 카드만 기록한다. DL-17978은 기획 답변·DL-17962는 사용자 CDN 교체 소식이 없다.
+- **[DL-17970 재확인 요청](https://innovaid.atlassian.net/browse/DL-17970?focusedCommentId=45760)** — 디자이너 45760과 사용자 45761에 따라 승인 대기 전환 경로를 대조했다. 앱 [#72](https://github.com/Innvoaid/dentlink-lab-app/pull/72)의 f8f4dd3에서 OFFICE_APPROVAL_PENDING·DESIGN_UPLOAD가 공유하는 StatusChangeDesignUploadStep의 CAD 등록 영역과 요청값을 제거했다. 일반 첨부·URL과 기존 CAD 조회는 유지한다. 현행 release/v1.1.1 파일에는 아직 CAD 업로드가 있다. 누적 QA PR은 미병합이고 제보 기기의 설치 버전은 미확인. 이전 양 OS 모의 검증과 [승인 대기 화면](/Users/parkjongsun/.codex/visualizations/2026/12/14/01a272c6-d15c-7913-9406-bf76d60c7c51/DL-17970/manual-a.png), 자동·수동 디자인 및 시술 승인 테스트 확인. CHECK REQUEST에서 진행 중 경유 Ready for Deploy로 돌렸다. 기존 작업 기록 45752에 없던 승인 대기 전환 경로만 [45762](https://innovaid.atlassian.net/browse/DL-17970?focusedCommentId=45762)에 보완했다. 이미 반영된 재확인 건은 일반 처리로 분류하고 전달용 문구·회신 초안·별도 보고를 생략한다. 남은 점검에도 적용했다.
+- **[DL-17977](https://innovaid.atlassian.net/browse/DL-17977)** — 앱 #72 de31505에서 상단에 현재 상태만 남겼다. 양 OS 모의 주문 및 Jest 89건 결과와 PR 본문 확인 후 [45763](https://innovaid.atlassian.net/browse/DL-17977?focusedCommentId=45763) 기록, Ready for Deploy 전환. 미병합·미배포. DL-17978은 기획 답변·DL-17962는 사용자 CDN 교체 소식이 없다.
 
 ### 2026-12-16 · 17:20 QA 회차
 
