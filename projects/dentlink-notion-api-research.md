@@ -4,9 +4,9 @@
 
 - [일반 PR #5085](https://github.com/Innvoaid/dentlink-client/pull/5085) · `feat/DL-17952@4d667ff0a` → `release/v1.97.0@0bf009fe9`. 생성 기록과 부모 커밋 모두 당시 최신 릴리즈와 일치한다. 제품 커밋 1건, admin/ 10파일만 포함했고 로컬·원격·PR의 최신 커밋이 같다. 워크트리 깨끗함.
 - 관리자 모의 컴포넌트 검사 16건 재통과. 커밋·푸시 훅의 세 서비스 타입, ESLint(기존 경고 있음), DLOS 가드와 공유 패키지 커버리지 검사 통과. E2E 영향 판정은 NO_IMPACT. 실서버 E2E 및 스테이징 검증은 하지 않았다.
-- [DL-17952](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45720) · [DL-17953](https://innovaid.atlassian.net/browse/DL-17953?focusedCommentId=45722) · [DL-17954](https://innovaid.atlassian.net/browse/DL-17954?focusedCommentId=45721)는 모두 Ready for Deploy. 18시 40분 회차까지 DL-17290 하위 본인 담당 관리자 웹 QA와 Jira 알림에 추가로 처리할 요청은 없었다. 사용자 요청으로 19시 회차 전에 예약을 삭제했다.
+- [DL-17952](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45720) · [DL-17953](https://innovaid.atlassian.net/browse/DL-17953?focusedCommentId=45722) · [DL-17954](https://innovaid.atlassian.net/browse/DL-17954?focusedCommentId=45721)는 모두 Ready for Deploy에서 READY FOR QA로 전환했고 Jira 응답으로 확인했다. 18시 40분 회차까지 DL-17290 하위 본인 담당 관리자 웹 QA와 Jira 알림에 추가로 처리할 요청은 없었다. 사용자 요청으로 19시 회차 전에 예약을 삭제했다.
 - [CodeRabbit 검토 결과](https://github.com/Innvoaid/dentlink-client/pull/5085#issuecomment-7759816678)는 최신 커밋 `4d667ff0a`까지 Review completed, 수정 요청과 미해결 스레드 모두 0건이다. 저장소 공통 `.coderabbit.yml`에서 `reviews.guidelines`를 인식하지 못한다는 경고가 있었다. 이 PR에서 설정을 변경하지 않았다.
-- PR은 열린 상태로 병합·배포하지 않았다. 자동 추적은 종료했다. 추가 요청이 오면 기존 워크트리와 브랜치에서 PR과 릴리즈 상태를 먼저 확인한다.
+- GitHub에서 #5085가 12월 16일 18시 48분(KST)에 `release/v1.97.0`으로 병합된 것을 확인했다(`728e3ba72`). 사용자가 배포 완료를 알렸다. 자동 추적은 종료했고 추가 QA 요청이 오면 기존 워크트리에서 이어간다.
 
 ## 2026-12-16 관리자 QA 세 건 구현 이력
 

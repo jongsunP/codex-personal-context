@@ -5,7 +5,7 @@
 
 ## 2026-12-16 관리자 VOC QA 마감
 
-- [관리자 QA 세 건](projects/dentlink-notion-api-research.md)의 PR #5085 최신 커밋까지 CodeRabbit 수정 요청은 없었다. 18시 40분 회차를 마지막으로 Jira 확인 예약을 삭제했다. PR은 병합 전이다.
+- [관리자 QA 세 건](projects/dentlink-notion-api-research.md)의 PR #5085 최신 커밋까지 CodeRabbit 수정 요청은 없었다. 18시 40분 회차를 마지막으로 Jira 확인 예약을 삭제했다. 이후 릴리즈 병합을 확인하고 사용자 배포 완료 공유에 따라 세 건을 READY FOR QA로 전환했다.
 
 ## 2026-12-16 기공소앱 주문 상세 QA 누적 PR 개설
 

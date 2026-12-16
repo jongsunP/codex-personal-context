@@ -23,7 +23,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 관리자 VOC 등록 · DL-17765 및 수정 · DL-17896
 
-- 관리자 웹 QA DL-17952·17953·17954 [릴리즈 PR #5085](https://github.com/Innvoaid/dentlink-client/pull/5085) · `feat/DL-17952@4d667ff0a` → `release/v1.97.0`. CodeRabbit 수정 요청 0건. 12월 16일 자동 확인을 종료했고 PR은 병합 전이다.
+- 관리자 웹 QA DL-17952·17953·17954 [릴리즈 PR #5085](https://github.com/Innvoaid/dentlink-client/pull/5085) · `feat/DL-17952@4d667ff0a` → `release/v1.97.0`. CodeRabbit 수정 요청 0건. 12월 16일 릴리즈 병합 완료(`728e3ba72`), 사용자 배포 완료 공유 후 세 건 모두 READY FOR QA로 전환했다. 자동 확인 종료.
 - [DL-17896](https://innovaid.atlassian.net/browse/DL-17896) · 본인 VOC 수정과 작성 경로 표시 [PR #5057](https://github.com/Innvoaid/dentlink-client/pull/5057)은 `release/v1.97.0`에 병합됐다. `e460fd9f3` 반영 확인. 사용자가 배포 완료를 알렸다.
 
 - DL-17765 관리자 VOC 등록 [PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)도 같은 릴리즈에 반영됐다. [작업 체크포인트](projects/dentlink-notion-api-research.md)
