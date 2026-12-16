@@ -1,17 +1,17 @@
 # 관리자 VOC 등록 DL-17765 · 수정 DL-17896
 
-## 2026-12-16 관리자 QA 릴리즈 PR
+## 2026-12-16 관리자 QA 마감
 
 - [일반 PR #5085](https://github.com/Innvoaid/dentlink-client/pull/5085) · `feat/DL-17952@4d667ff0a` → `release/v1.97.0@0bf009fe9`. 생성 기록과 부모 커밋 모두 당시 최신 릴리즈와 일치한다. 제품 커밋 1건, admin/ 10파일만 포함했고 로컬·원격·PR의 최신 커밋이 같다. 워크트리 깨끗함.
 - 관리자 모의 컴포넌트 검사 16건 재통과. 커밋·푸시 훅의 세 서비스 타입, ESLint(기존 경고 있음), DLOS 가드와 공유 패키지 커버리지 검사 통과. E2E 영향 판정은 NO_IMPACT. 실서버 E2E 및 스테이징 검증은 하지 않았다.
-- 세 카드에 PR을 댓글로 연결하고 Ready for Deploy 유지. [DL-17952](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45720) · [DL-17953](https://innovaid.atlassian.net/browse/DL-17953?focusedCommentId=45722) · [DL-17954](https://innovaid.atlassian.net/browse/DL-17954?focusedCommentId=45721).
-- 사용자가 추가 관리자 QA를 모아 처리할 예정이라 PR 생성까지만 진행했다. 같은 워크트리·브랜치에서 이어간다. 추가 커밋·푸시·PR 변경·머지·배포는 별도 요청을 기다린다.
-- 2026-12-16 15:06 KST 즉시 확인 시 관리자 QA 신규·재개 사유 없음. 사용자 요청으로 이 대화에 한해 당일 15:20부터 매시 00·20·40분에 DL-17290 본인 담당 관리자 QA와 Jira 멘션·배정·댓글·관련 알림을 확인하고 명확한 건을 이어서 처리한다. **당일 19:00 최종 확인 후 종료**하며 이후 자동 추적은 없다.
+- [DL-17952](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45720) · [DL-17953](https://innovaid.atlassian.net/browse/DL-17953?focusedCommentId=45722) · [DL-17954](https://innovaid.atlassian.net/browse/DL-17954?focusedCommentId=45721)는 모두 Ready for Deploy. 18시 40분 회차까지 DL-17290 하위 본인 담당 관리자 웹 QA와 Jira 알림에 추가로 처리할 요청은 없었다. 사용자 요청으로 19시 회차 전에 예약을 삭제했다.
+- [CodeRabbit 검토 결과](https://github.com/Innvoaid/dentlink-client/pull/5085#issuecomment-7759816678)는 최신 커밋 `4d667ff0a`까지 Review completed, 수정 요청과 미해결 스레드 모두 0건이다. 저장소 공통 `.coderabbit.yml`에서 `reviews.guidelines`를 인식하지 못한다는 경고가 있었다. 이 PR에서 설정을 변경하지 않았다.
+- PR은 열린 상태로 병합·배포하지 않았다. 자동 추적은 종료했다. 추가 요청이 오면 기존 워크트리와 브랜치에서 PR과 릴리즈 상태를 먼저 확인한다.
 
-## 2026-12-16 관리자 QA 세 건 로컬 구현
+## 2026-12-16 관리자 QA 세 건 구현 이력
 
 - DL-17290 하위 본인 담당 중 이 대화의 범위는 웹 모노레포 `dentlink-client/admin/`이다. 관리자 안의 주문 상세와 회원 상세를 포함한다. 앱 DL-17955, 기공소·치과 웹과 부모 카드는 건드리지 않았다.
-- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 `origin/release/v1.97.0@0bf009fe9` 기준 `feat/DL-17952`로 작업했다. 제품 10개 파일 변경은 로컬 미커밋 상태다. 새 파일 `admin/src/components/Feedback/FeedbackActions.tsx`도 포함해야 한다. 제품 푸시·PR·배포는 요청 대기 중이다.
+- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 `origin/release/v1.97.0@0bf009fe9` 기준 `feat/DL-17952`로 작업했다. 공용 등록·수정 버튼을 `admin/src/components/Feedback/FeedbackActions.tsx`로 분리했다.
 - [DL-17952](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45716) 관리자 주문 상세 양쪽 화면의 오피스 피드백 제목에 DLOS 보조 버튼(xs)으로 피드백 등록을 연결했다. 기존과 같은 탭에서 주문과 담당의를 채운다. 첫 20건 밖의 주문은 상세와 등록 문항으로 확인한다. 본인 작성 시 등록을 막고 기존 글을 수정한다. 응답에 이전 피드백이 없으면 주문과 로그인 사용자로 확인한다.
 - [DL-17953](https://innovaid.atlassian.net/browse/DL-17953?focusedCommentId=45717) 회원 상세 Feedback에서 회원 ID를 전달한다. DEV와 STG Admin 명세상 voc-targets는 주문번호나 3글자 이상 이름만 지원한다. 회원 이름으로 검색해 모든 페이지에서 담당의 userId 일치만 노출하고 직접 선택한다. 첫 결과가 동명이인뿐이면 화면에 보이는 동안 다음 페이지를 확인한다. 이름이 짧으면 주문번호 조회를 안내한다. 전 회원 자동 조회에는 회원 ID 필터가 있으면 좋다.
 - [DL-17954](https://innovaid.atlassian.net/browse/DL-17954?focusedCommentId=45718) 관리자 본인 글에서만 보기 옆 수정이 보인다. 목록과 공용 수정 버튼, ORDER 권한, DLOS tertiary xs를 사용한다. 세 건 댓글과 Ready for Deploy 전환 성공을 확인했다.
