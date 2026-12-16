@@ -398,6 +398,12 @@ Dentlink-specific intake rules remain limited to Dentlink.
   QA, PR updates and blockers. Decide by the purpose of each sentence.
   - The agent can post a concise, untagged record of authorized work, observed
     behavior, verification, delivery state or a confirmed limitation.
+  - Before posting, check every sentence including the closing line. Keep
+    the change and verified result. Omit reader-facing guidance such as
+    “배포 후 확인하실 수 있습니다” and retest requests such as “배포 후 확인해
+    주세요”. Use “배포 전” only if the delivery stage matters and is verified.
+    Review mixed comments sentence by sentence in retrospective checks too.
+    A factual opening does not make a closing request a work record.
   - A repeated request or mention already covered by a verified fix counts
     as routine work. Check the exact path, align the issue status with actual
     delivery, and record only missing facts about the work. Skip duplicate
