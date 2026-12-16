@@ -114,7 +114,12 @@
   requests and coordination before sending. By default, give the user the
   source link and a copyable draft in chat. If the user explicitly asks the
   agent to post a reply, omit tags and share its direct link for review.
-  The user adds any tags. See **Jira Work Updates** in `AI_WORKFLOW.md`.
+  The user adds any tags. When the user owns a separate action such as a
+  CDN image replacement, flag it once in chat and track it separately under
+  사용자 직접 처리. The user writes the comments on these cards. Do not post
+  even routine updates unless explicitly delegated for that card. Keep the
+  FE follow-up, such as updating the cache version after the upload, on the
+  agent's list. See **Jira Work Updates** in `AI_WORKFLOW.md`.
 - For Jira/Confluence connections, follow **Atlassian Connection Selection And
   Recovery** in `AI_WORKFLOW.md`: use the current Atlassian plugin, not Legacy;
   Dentlink's authorized site is `innovaid.atlassian.net`.

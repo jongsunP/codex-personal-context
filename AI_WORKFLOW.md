@@ -398,12 +398,20 @@ Dentlink-specific intake rules remain limited to Dentlink.
   QA, PR updates and blockers. Decide by the purpose of each sentence.
   - The agent can post a concise, untagged record of authorized work, observed
     behavior, verification, delivery state or a confirmed limitation.
-  - When a change needs a separate action outside the codebase, such as
-    the user's CDN image replacement, flag it once in chat with the issue
-    link and the action needed. Keep intake, file preparation, requests and
-    waiting status out of Jira comments. Record only actual changes and
-    verified results there after they happen. Do not claim an upload or
-    deployment based on file preparation or a cache version change.
+  - Across all projects, the user owns Jira comments for cases they must
+    handle personally, such as replacing a CDN image. This takes precedence
+    over routine progress, blocker, verification and PR comment guidance.
+    Do not post, edit or delete comments on these issues without an explicit
+    request for the specific issue. Flag the required action once in chat.
+    Keep a separate 사용자 직접 처리 list in the personal project checkpoint
+    and projects/work-todo-checkpoint.md with the issue, user action, known
+    timing and agent follow-up. Resume on a confirmed change. Do not treat a
+    promise to act as completion or repeatedly remind without new information.
+  - Keep the agent's FE portion separate. For a CDN replacement, check all
+    affected references and keep the existing query key and version format.
+    After upload confirmation, update the asset's cache version within the
+    authorized scope, then verify it. Changing it early risks caching the old
+    asset under the new URL. Track upload, FE change and deployment separately.
   - The user reviews substantive replies. Answers to questions, requests for
     screenshots or decisions, requests for a backend change, agreements and
     commitments are correspondence even without a tag. A request to process

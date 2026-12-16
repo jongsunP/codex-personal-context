@@ -14,6 +14,12 @@ Jira에서 완료된 FE 업무는 [배포 전 최종 대조](dentlink-fe.md)에 
 | 국내 주소 검색 도메인 변경 · [DL-17594](https://innovaid.atlassian.net/browse/DL-17594) | 기공소 웹 | 웹 v1.96.0에 병합. Jira는 READY FOR QA. 채팅과 로컬 작업본은 정리했고, 새 QA 수정 요청은 [작업 기록](dentlink-lab-signup-postcode-dl-17594.md)에서 재개한다. |
 | 알림센터 후속 정리 · [DL-17469](https://innovaid.atlassian.net/browse/DL-17469) | 웹·치과앱·기공소앱 | 후속 카드·우선순위 관리 중. 개발 재개는 별도 결정. |
 
+## 사용자 직접 처리
+
+| 카드 | 사용자가 챙길 일 | 시점 | 에이전트 후속 |
+| --- | --- | --- | --- |
+| [DL-17962 기공소 웹 튜토리얼](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) | 새 안내 이미지를 개발·운영 CDN에 교체 후 알림. Jira 댓글은 사용자 담당 | 배포 전 | 교체 확인 후 해당 PNG의 `?v=20261211` 숫자 갱신·검증. 이미 전달했으므로 반복 안내하지 않음 |
+
 ## 마지막 조회와 다음 시작점
 
 - 2026-11-30 11:31:59 KST까지 확인. 직전 조회와 겹치는 11:22부터의 Jira 멘션·배정, Slack 개인 멘션·업무 DM·피드백 대기 스레드 2개, 회사 Gmail에서 추가 요청·답은 확인되지 않았다. 연결된 Notion 댓글과 Figma 파일의 최근 본인 멘션에도 이 구간의 새 항목은 없었다. 전체 Notion·Figma 알림함을 조회한 범위는 아니다.
