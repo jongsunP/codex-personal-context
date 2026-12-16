@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-16 기공소 웹·앱 주문 상세 QA 배포
+
+- [웹 #5084·앱 #72](projects/dentlink-lab-order-detail-dl-17717.md) 병합 확인. 웹 사용자 배포, 앱 1.1.1 스테이징·개발 CodePush 완료. 27건 READY FOR QA 전환. DL-17962 이미지 교체 및 DL-17978 기획 답변 대기.
+
 ## 2026-12-16 관리자 VOC QA 마감
 
 - [관리자 QA 세 건](projects/dentlink-notion-api-research.md)의 PR #5085 최신 커밋까지 CodeRabbit 수정 요청은 없었다. 18시 40분 회차를 마지막으로 Jira 확인 예약을 삭제했다. 이후 릴리즈 병합을 확인하고 사용자 배포 완료 공유에 따라 세 건을 READY FOR QA로 전환했다.
