@@ -40,6 +40,13 @@
 
 ## 기공소 웹 QA 재개 지점
 
+### 2026-12-16 · 피드백 알림 이동 및 상태 변경 달력 QA
+
+- **[DL-17955](https://innovaid.atlassian.net/browse/DL-17955?focusedCommentId=45719)** — DL-17290 하위 이번 대상 1건. [웹 #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `24acea78a`·`4bf7c965e`, [앱 #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) `bf65f84` 푸시 및 PR 본문 확인. 웹·앱 알림함의 FEEDBACK은 피드백 위치로 이동한다. 연관 피드백만 있으면 기존 펼침·읽음 규칙을 유지하고 표시 대상이 없으면 기본 화면을 유지한다.
+- **FE 판단과 남은 일** — 기존 레일 tab과 분리해 웹·앱 공통 주문 링크에 `?section=feedback`을 채택했다. 웹은 안내 종료 후 고정 헤더 아래 12px 여백을 두고 1회 이동한다. 현재 앱 푸시의 주문 링크와 읽음용 deliveryId만으로는 일반 알림과 구분할 수 없다. 문구로 추정하지 않는다. 발송 측에서 `FEEDBACK_SUBMITTED_REMINDER`의 PUSH 링크에만 위 값을 추가하고 배포 후 새 푸시로 확인해야 한다. Jira에 발송 링크 변경 요청을 남기고 진행 중 유지.
+- **검증** — 웹 관련 73건·타입·푸시 검사 통과. 모의 데이터로 Chromium 375·960px, 안내 종료 후 이동·기본 진입·알림 구분을 확인했다. 웹 E2E 영향 가드 NO_IMPACT. 앱 관련 101건과 iOS·Android 모의 주문, 모의 인박스·푸시 진입 5경로를 확인했다. 실제 서버 E2E·푸시 미실행. 두 누적 PR은 열려 있으며 병합·배포는 사용자 담당이다.
+- **[DL-17956](https://innovaid.atlassian.net/browse/DL-17956?focusedCommentId=45715)** — DL-17321 하위 상태 변경 달력 표시 가능 여부에 답변 후 진행 중. 희망 배송일과 동일 치과의 다른 주문 출고 예정일을 웹·앱 기존 데이터로 표시할 수 있다. 합배송 확정 여부는 판단하지 않는다. 날짜 중복·선택 불가일 표시 시안이 나오면 대조하고 반영한다. 이번에는 달력 코드 변경 없음.
+
 ### 2026-12-16 · 담당 QA 재확인 완료, 추가 제보 대기
 
 - **FE 기준** — 사용자와 합의한 완료 기준은 해당 화면의 코드와 필요한 API 호출이 반영된 상태다. 배포·단말 업데이트·실데이터 재현 여부는 별도로 구분한다. 피드백 앱 버전 문의는 기존 API 호출 코드를 확인해 종결했다. 카드 변경이나 추가 버전 조사는 하지 않는다.
@@ -48,7 +55,7 @@
 
 ### 2026-12-16 · 기공소 주문 상세 QA 처리 기준 (웹·앱 한정)
 
-- **재개** — 사용자가 “카드 나왔어, 확인해줘” 등으로 요청할 때 그 시점의 [DL-17321](https://innovaid.atlassian.net/browse/DL-17321) 하위 중 Frankie(박종선) 담당 기공소 주문 상세 QA만 확인한다. 자동 모니터링은 하지 않는다. 기존 작업·PR과 중복 여부를 먼저 확인한다. 웹 튜토리얼은 [PR #5082](https://github.com/Innvoaid/dentlink-client/pull/5082)에 따로 두고 일반 QA에는 섞지 않는다.
+- **재개** — 사용자가 “카드 나왔어, 확인해줘” 등으로 요청할 때 그 시점의 [DL-17321](https://innovaid.atlassian.net/browse/DL-17321)과 [DL-17290](https://innovaid.atlassian.net/browse/DL-17290) 직속 하위 중 Frankie(박종선) 담당으로 이번 기공소 웹·앱 주문 상세에서 작업한 QA만 확인한다. 주문 상세 피드백은 포함하고 관리자·치과·타 작업은 제외한다. 자동 모니터링은 하지 않는다. 기존 작업·PR과 중복 여부를 먼저 확인한다. 웹 튜토리얼은 [PR #5082](https://github.com/Innvoaid/dentlink-client/pull/5082)에 따로 두고 일반 QA에는 섞지 않는다.
 - **사용자 정정 반영** — 이번부터 첫 QA 때 누적 PR을 열어 두고 같은 PR에 후속 커밋을 계속 추가한다. 제품별로 해당 최신 릴리즈에서 QA 브랜치 하나를 만들어 같은 릴리즈로 보낸다. 매번 브랜치·PR을 새로 만들지 않는다. PR 제목은 제품과 주문 상세 QA 누적 범위를 표시하고, 본문에는 카드별 변경·검증을 이어서 정리한다. 병합은 사용자가 한 번에 진행한다. 에이전트가 병합이나 배포를 시작하지 않는다.
 - **웹** — [기존 워크트리](/Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client)의 `feat/v1.97.0-qa` → `release/v1.97.0`, [QA 누적 PR #5084](https://github.com/Innvoaid/dentlink-client/pull/5084). 다음 재개 때 PR이 열린 상태와 원격 head를 확인하고 이 브랜치에 건별 수정·검증·커밋·푸시한다. 링크톡 스티키 stash `3191cb83d` 보관 유지.
 - **앱** — [기공소앱 QA 재개 지점](#기공소앱-qa-재개-지점)과 [앱 누적 PR #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72)에서 별도 관리한다.
