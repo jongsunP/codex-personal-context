@@ -72,6 +72,11 @@
 - [DL-17962 · 사용자 댓글 45736](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) — 배포 전에 사용자가 개발·운영 CDN의 `universal/assets/images/onboarding/lab-order-detail-feedback.png` 교체 후 알린다. 업로드 전이며 사용자에게 안내 완료. 이 카드에는 별도 위임 전까지 어떤 댓글도 쓰지 않는다.
 - **웹 후속** — 업로드 확정 후 에이전트가 FeedbackTutorialPopup.tsx의 `?v=20261211` 숫자만 기존 형식으로 갱신하고 검증한다. 사용자의 `?t=` 예시는 캐시 버전의 의미다. 먼저 변경해 이전 파일이 새 주소로 캐시되지 않도록 한다. 기존 튜토리얼 PR #5082 병합 여부와 허용된 브랜치를 재확인한다. 사용자 처리와 FE 후속이 끝나면 개인 할 일 목록도 정리한다.
 
+### 2026-12-16 · 17:52 Figma 점검 기준
+
+- 오늘 19시 마지막 점검까지 Jira와 함께 [웹 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)와 [기공소앱 주문 상세](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=8-43828) 양쪽 파일의 새 댓글·기존 스레드 답글을 읽는다. Jira 링크·멘션 유무와 무관하게 원댓글·위치·기존 조치를 대조한다. 담당 카드의 명확한 미반영은 누적 QA 절차를 따른다. 카드 연결이 불확실하면 임의로 Jira를 수정하지 않는다. Figma는 읽기 전용.
+- 최초 대조 기준은 웹 파일 2048708189(홈, 별건), 주문 상세 2047105793(원주문 정보, 반영), 앱 [2049081310](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=595-27450#2049081310)이다. 앱 추가금 ‘항목 선택’ 제목은 DL-17974의 cb8dec4와 앱 #72 de31505에 반영 확인. 이미 처리한 건은 재보고·중복 댓글 없음.
+
 ### 2026-12-16 · 17:40 QA 회차
 
 - **[DL-17970 재확인 요청](https://innovaid.atlassian.net/browse/DL-17970?focusedCommentId=45760)** — 디자이너 45760과 사용자 45761에 따라 승인 대기 전환 경로를 대조했다. 앱 [#72](https://github.com/Innvoaid/dentlink-lab-app/pull/72)의 f8f4dd3에서 OFFICE_APPROVAL_PENDING·DESIGN_UPLOAD가 공유하는 StatusChangeDesignUploadStep의 CAD 등록 영역과 요청값을 제거했다. 일반 첨부·URL과 기존 CAD 조회는 유지한다. 현행 release/v1.1.1 파일에는 아직 CAD 업로드가 있다. 누적 QA PR은 미병합이고 제보 기기의 설치 버전은 미확인. 이전 양 OS 모의 검증과 [승인 대기 화면](/Users/parkjongsun/.codex/visualizations/2026/12/14/01a272c6-d15c-7913-9406-bf76d60c7c51/DL-17970/manual-a.png), 자동·수동 디자인 및 시술 승인 테스트 확인. CHECK REQUEST에서 진행 중 경유 Ready for Deploy로 돌렸다. 기존 작업 기록 45752에 없던 승인 대기 전환 경로만 [45762](https://innovaid.atlassian.net/browse/DL-17970?focusedCommentId=45762)에 보완했다. 이미 반영된 재확인 건은 일반 처리로 분류하고 전달용 문구·회신 초안·별도 보고를 생략한다. 남은 점검에도 적용했다.
