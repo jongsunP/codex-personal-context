@@ -243,12 +243,10 @@ scratch details.
   Preserve the user's intent, remove emotional or defensive framing, cite a
   concrete comparable example when available, and make the conclusion or
   question easy for a nondeveloper to evaluate.
-- Write QA work records and reply drafts for the nondeveloper who reported
-  the issue. Follow **Jira Work Updates** for who posts each. Lead with
-  the confirmed outcome, relate it to a familiar existing product behavior
-  when useful, and state what the reporter
-  should now observe. Omit internal query, cache, hook, file, and implementation
-  details unless they are necessary to explain a remaining limitation.
+- Use **Jira Work Updates** for FE implementation history. Keep replies to
+  people separate from the record. The user handles stakeholder communication
+  unless explicitly delegated. Make requested drafts easy for a nondeveloper
+  to understand.
 - Preserve project continuity.
 - Keep the personal project checkpoint updated when work changes project state.
 - Prefer remote-pushed Git context over local-only notes for durable progress
@@ -340,17 +338,24 @@ The description, comment, and document-link rules below apply to Jira and
 similar work-tracking cards across all projects and future tasks. The
 Dentlink-specific intake rules remain limited to Dentlink.
 
-- Apply the user's Jira status meanings (2026-11-09, clarified 2026-12-11):
-  **only work that has not been started = To Do (해야 할 일)**;
-  **started but unfinished work = In Progress (진행 중)**;
-  **work no longer needed = Done (완료)**, with the exclusion reason;
-  **finished requested work = Development Complete** (Dentlink currently
-  uses `Ready for Deploy` for this state). Confirm the available transitions.
-  Keep partly implemented work in progress while waiting on an API or policy.
-  Record what is done and what remains. An ordinary dependency by itself does
-  not justify moving the card back to To Do or putting it on ON HOLD.
-  Keep QA, review, merge and deployment separate, and preserve story points
-  unless explicitly authorized to change.
+- User clarification, 2026-12-16, for manual and scheduled work across
+  projects. Before each write, verify the actual parent, current assignee and
+  authorized scope. Write only on the user's assigned child issues. Leave
+  parents, standalone issues, unassigned work and other people's issues
+  untouched unless the user explicitly directs otherwise. Permission to read
+  or investigate alone does not authorize a Jira write.
+- During authorized processing, use the FE result to choose the status.
+  - To Do (해야 할 일) means the task has not been examined.
+  - In Progress (진행 중) includes investigated but unclear requirements,
+    work in progress and genuine dependencies such as a missing API or policy.
+    Pending clarification does not reset a reviewed issue to To Do.
+  - Ready for Deploy (or the workflow's equivalent development-complete
+    status) includes verified existing behavior. Do not invent a code change.
+    Use Done for a confirmed exclusion with the reason. Preserve later QA and
+    Done states when backfilling history. Check available transitions and
+    never advance through a false QA or deployment state to reach another one.
+  - Keep product-specific evidence separate. Check the relevant web and app
+    paths before marking a shared task complete. Preserve story points.
 - User clarification, 2026-11-17, for notification-center FE development cards:
   close completed development cards as **Done** instead of keeping them in
   Ready for Deploy solely for later QA. Track subsequently discovered QA issues
@@ -390,55 +395,39 @@ Dentlink-specific intake rules remain limited to Dentlink.
 - Apply this rule to new intake and resumed work when needed. A request to
   save the policy is not authorization to bulk rewrite existing Jira issues,
   rename existing branches/PRs, or mutate a product repository.
-- For routine implementation updates, use only the relevant child issue assigned
-  to the user. Leave the parent and other assignees' cards untouched and omit
-  @mentions. If the intended child or assignee is unclear, ask before writing.
-- Separate work records from messages addressed to people (user clarification,
-  2026-12-16). This applies to manual and scheduled work, including mentions,
-  QA, PR updates and blockers. Decide by the purpose of each sentence.
-  - The agent can post a concise, untagged record of authorized work, observed
-    behavior, verification, delivery state or a confirmed limitation.
-  - Before posting, check every sentence including the closing line. Keep
-    the change and verified result. Omit reader-facing guidance such as
-    “배포 후 확인하실 수 있습니다” and retest requests such as “배포 후 확인해
-    주세요”. Use “배포 전” only if the delivery stage matters and is verified.
-    Review mixed comments sentence by sentence in retrospective checks too.
-    A factual opening does not make a closing request a work record.
-  - A repeated request or mention already covered by a verified fix counts
-    as routine work. Check the exact path, align the issue status with actual
-    delivery, and record only missing facts about the work. Skip duplicate
-    comments, messages to the reporter, requests to retest, reply drafts and
-    separate user alerts when no action or decision remains. The exception
-    for issues handled personally by the user still takes precedence.
-  - Across all projects, the user owns Jira comments for cases they must
-    handle personally, such as replacing a CDN image. This takes precedence
-    over routine progress, blocker, verification and PR comment guidance.
-    Do not post, edit or delete comments on these issues without an explicit
-    request for the specific issue. Flag the required action once in chat.
-    Keep a separate 사용자 직접 처리 list in the personal project checkpoint
-    and projects/work-todo-checkpoint.md with the issue, user action, known
-    timing and agent follow-up. Resume on a confirmed change. Do not treat a
-    promise to act as completion or repeatedly remind without new information.
-  - Keep the agent's FE portion separate. For a CDN replacement, check all
-    affected references and keep the existing query key and version format.
-    After upload confirmation, update the asset's cache version within the
-    authorized scope, then verify it. Changing it early risks caching the old
-    asset under the new URL. Track upload, FE change and deployment separately.
-  - The user reviews substantive replies. Answers to questions, requests for
-    screenshots or decisions, requests for a backend change, agreements and
-    commitments are correspondence even without a tag. A request to process
-    a card or update its status alone does not authorize sending them.
-  - Default to leaving the reply off Jira. Give the user a direct link to the
-    source comment and one complete copyable draft in chat. For a mixed
-    update, post only the independent work record. If the user explicitly
-    delegates posting the reply, post it without mentions and promptly share
-    its text and direct link in chat for review. The user adds any tags.
-    Preserve user edits and avoid posting a duplicate reply.
-- In a new work session, investigation alone leaves the issue as it is. When
-  authorized implementation actually starts, the owner moves the child to the
-  workflow's In Progress (작업 중) state at that point. Fill in the description
-  only if the agreed purpose or scope is missing. These routine updates are
-  part of implementation and need no separate prompt.
+- Use Jira comments as durable FE implementation history. For a routine
+  change, write one or two sentences without mentions. State which surface,
+  condition or defect was involved and how the code handles it. If already
+  fixed, identify the existing rule or change covering the case. Record it
+  once even when no further code is needed. An already-handled request is
+  routine, including a repeat report or a question resolved directly in code.
+- Read each sentence through the final line before posting. Leave out test
+  runs, PR and merge details, deployment state, timing, promises, retest
+  instructions and reader-facing sign-offs. These change independently of
+  the code. Keep evidence and delivery history in the PR or personal
+  checkpoint. A concise example is “iOS 메모 입력창에는
+  초안을 초기값으로만 전달해 한글 조합 중 입력값이 덮어써지지 않도록 변경했습니다.”
+- If the FE work cannot be settled without a decision, information or action
+  outside the agent's scope, record the concrete constraint, impact and the
+  one decision or action needed. Make a real Jira mention of the verified
+  current user only. Check the account ID against the assignee, confirm the
+  mention in the saved comment and retain its direct link. Never guess an
+  identity. If writing is blocked, report that failure in chat. Never tag
+  anyone else. The user handles external replies and coordination. No need
+  for a draft unless requested. Ongoing ordinary testing or implementation
+  alone does not require a mention.
+- Include user-owned actions such as a CDN asset replacement in that rule.
+  Track them separately under 사용자 직접 처리 in the personal project and
+  work-todo checkpoints. After confirmed upload, handle the authorized FE
+  cache version update using the existing key and number format. Do not
+  preempt the upload or rely on an intention to act as evidence of completion.
+- Group only outstanding tagged items at final review, with direct links and
+  the necessary action. Suppress routine success reports in this workflow.
+  Do not interpret the agent's own mention as a new task. Check existing
+  records before writing and avoid duplicate comments or mentions on later
+  runs. Preserve user edits, tags and replies. For an explicitly requested
+  retrospective, include completed cards and check who wrote each comment.
+  Backfill missing implementation facts without restoring deleted correspondence.
 - Give the user's child issue a concrete title that identifies the work;
   a title containing only `FE` or `[FE]` is not sufficient.
 - Use the description for the stable definition of the work: purpose, scope,
@@ -446,30 +435,12 @@ Dentlink-specific intake rules remain limited to Dentlink.
   that definition changes, not each time progress changes. Preserve sufficient
   user-written content and completed meeting decisions; when reviewing a
   sound card, polish wording rather than expanding or rebuilding it.
-- Record subsequent confirmed progress, verification, remaining work, and any
-  current pause in a concise comment on the user's child issue when useful.
-  Use the same card if there is no parent/child structure. Do not add a comment
-  just to report cosmetic editing or repeat unchanged status. Keep the issue's
-  status distinct from Codex's personal waiting state.
-- User instruction, 2026-11-25: after creating an authorized task PR, add a
-  concise work-update comment to the relevant Jira card with the implemented
-  behavior, verification, PR link, and remaining integration/delivery steps.
-  Also explain the concrete before/after behavior, verification, and remaining
-  unapplied steps in the chat; a Jira-write confirmation or vague status labels
-  do not substitute for that report (2026-11-25 clarification). Follow the
-  child-card rule above. At PR creation, also align the child's status with
-  the actual stage using an available workflow transition. An open PR alone
-  does not establish completed QA, merge or deployment. If the status and PR
-  comment already reflect the work, skip duplicate updates.
-- Keep shared document links and the document index on the parent card.
-  Child cards do not need repeated document lists, a manual parent link, or
-  a duplicate child list already available through the tracker hierarchy.
-  Without a parent, keep the necessary links on the work card itself. Specific
-  evidence such as a PR or verification result may accompany the progress
-  comment it supports. Preserve historical comments; this rule does not
-  authorize removing their existing links or rewriting other cards in bulk.
-- Apply the nondeveloper-facing QA/comment style above. Change titles,
-  descriptions, or comments only within the user's authorized scope.
+- Reconcile the child's FE status and durable implementation record when
+  creating or updating a PR. PR creation alone establishes neither QA nor
+  deployment. Do not post another update if the record already covers it.
+  Shared document placement is separate and requires explicit authorization
+  for changes outside an assigned child issue. Do not rewrite past comments
+  or other cards solely because this policy changed.
 
 - Finding backend handoffs (user, 2026-11-12): backend API/spec notes for FE usually sit in the parent card's comments, but a backend developer may post them on their own sub-card instead (e.g. the notification settings change on DL-17114, not parent DL-16140). If the parent has nothing, check sibling backend cards for the newest comment that mentions the user (what the user sees in Jira notifications). The user may also give a linked Notion page.
 

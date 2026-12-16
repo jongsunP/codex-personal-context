@@ -108,29 +108,29 @@
   between preliminary FE review, implementation, QA, and deployment. Treat
   AI-generated story points as reviewable drafts with task-level time and
   reuse evidence; do not treat AI card creation as approval of its points.
-- For every project, distinguish factual Jira/QA work records from replies
-  to people. The agent writes authorized work records without tags in terms
-  the reporter understands. The user reviews actual replies, clarification
-  requests and coordination before sending. By default, give the user the
-  source link and a copyable draft in chat. If the user explicitly asks the
-  agent to post a reply, omit tags and share its direct link for review.
-  The user adds any tags. When the user owns a separate action such as a
-  CDN image replacement, flag it once in chat and track it separately under
-  사용자 직접 처리. The user writes the comments on these cards. Do not post
-  even routine updates unless explicitly delegated for that card. Keep the
-  FE follow-up, such as updating the cache version after the upload, on the
-  agent's list. See **Jira Work Updates** in `AI_WORKFLOW.md`.
+- For all Jira work, including scheduled QA, follow **Jira Work Updates** in
+  `AI_WORKFLOW.md` (2026-12-16). Unless the user explicitly directs otherwise,
+  write only to in-scope child issues currently assigned to the user. Respect
+  read-only requests. Apply the same check to web and apps.
+- Leave concise FE implementation history only. Describe the affected path,
+  condition and code change. If already implemented, record how the existing
+  code handles it. Omit mentions, test reports, PR/merge/deployment status,
+  future steps, replies, instructions and retest requests on routine items.
+- For a genuine unresolved issue needing a decision or external action,
+  record the obstacle and required action on that child and mention only the
+  verified user account. Group those outstanding links in the final report.
+  The user handles communication with others. Avoid repeated mentions and
+  preserve user edits. Keep direct actions such as CDN uploads separate from
+  their FE follow-up in the personal checkpoint.
+- During authorized processing, To Do means unreviewed. Reviewed but
+  unresolved means In Progress, even before coding. Verified existing or
+  completed FE behavior qualifies for Ready for Deploy. Preserve later QA
+  or Done states when recording history.
 - For Jira/Confluence connections, follow **Atlassian Connection Selection And
   Recovery** in `AI_WORKFLOW.md`: use the current Atlassian plugin, not Legacy;
   Dentlink's authorized site is `innovaid.atlassian.net`.
-- For Jira work updates, follow **Jira Work Updates** in `AI_WORKFLOW.md`:
-  across all projects, keep the work definition in the description, subsequent
-  progress in the user's child-issue comments, and shared document links on
-  the parent. New work sessions move the user's assigned child to In Progress
-  when implementation starts and update its status and comment at PR creation.
-  Omit @mentions and leave the parent untouched during these routine updates. For authorized Dentlink work intake, reuse or
-  create separate product cards for affected Web, Office app, and Lab app
-  scope; do not create empty cards for unaffected products.
+- For authorized Dentlink intake, track affected web, Office app and Lab app
+  work separately. Reuse existing child issues and avoid empty product cards.
 - For names and terminology, follow **Project-Aligned Naming** in
   `DEVELOPMENT_STYLE.md`: prefer defined project/reference terms or simple
   project vocabulary; ask for review before introducing an ambiguous new name.

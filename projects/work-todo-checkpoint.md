@@ -18,7 +18,7 @@ Jira에서 완료된 FE 업무는 [배포 전 최종 대조](dentlink-fe.md)에 
 
 | 카드 | 사용자가 챙길 일 | 시점 | 에이전트 후속 |
 | --- | --- | --- | --- |
-| [DL-17962 기공소 웹 튜토리얼](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) | 새 안내 이미지를 개발·운영 CDN에 교체 후 알림. Jira 댓글은 사용자 담당 | 배포 전 | 교체 확인 후 해당 PNG의 `?v=20261211` 숫자 갱신·검증. 이미 전달했으므로 반복 안내하지 않음 |
+| [DL-17962 기공소 웹 튜토리얼](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) | 새 안내 이미지를 개발·운영 CDN에 교체 후 알림. [본인 태그 기록](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45778) | 배포 전 | 교체 확인 후 해당 PNG의 `?v=20261211` 숫자 갱신·검증. 이미 전달했으므로 반복 안내하지 않음 |
 
 ## 마지막 조회와 다음 시작점
 
