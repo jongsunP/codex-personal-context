@@ -65,6 +65,11 @@
 - [DL-17962 · 사용자 댓글 45736](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) — 배포 전에 사용자가 개발·운영 CDN의 `universal/assets/images/onboarding/lab-order-detail-feedback.png` 교체 후 알린다. 업로드 전이며 사용자에게 안내 완료. 이 카드에는 별도 위임 전까지 어떤 댓글도 쓰지 않는다.
 - **웹 후속** — 업로드 확정 후 에이전트가 FeedbackTutorialPopup.tsx의 `?v=20261211` 숫자만 기존 형식으로 갱신하고 검증한다. 사용자의 `?t=` 예시는 캐시 버전의 의미다. 먼저 변경해 이전 파일이 새 주소로 캐시되지 않도록 한다. 기존 튜토리얼 PR #5082 병합 여부와 허용된 브랜치를 재확인한다. 사용자 처리와 FE 후속이 끝나면 개인 할 일 목록도 정리한다.
 
+### 2026-12-16 · 17:00 QA 회차
+
+- **작업 기록 완료** — [DL-17970](https://innovaid.atlassian.net/browse/DL-17970?focusedCommentId=45752) 앱 CAD 원본 업로드 제거·기존 파일 조회 유지, [DL-17973](https://innovaid.atlassian.net/browse/DL-17973?focusedCommentId=45753) 웹·앱 추가금 이력 반영. [웹 #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) df23f8009 및 [앱 #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) f8f4dd3·b2098ab과 모의 검증 확인 후 각각 댓글 및 Ready for Deploy 전환. 현재 회차 미승인 금액의 시안 간 색 차이는 앱에서 기존 진한 색 유지로 안내했다. 병합·배포하지 않았다.
+- **앱 진행 중** — 새 담당 [DL-17974](https://innovaid.atlassian.net/browse/DL-17974) 추가금 카테고리·항목 바텀시트, [DL-17975](https://innovaid.atlassian.net/browse/DL-17975) 담당자·책임자명 16px과 주문 건수 13px, [DL-17976](https://innovaid.atlassian.net/browse/DL-17976) 배송 조회 밑줄 색상. 전부 앱 전용이다. 이번에 17974의 담당자가 변경됐다. 세 건 진행 중 전환 및 앱 세션 전달 완료. 다음 회차에 #72 반영 및 검증 결과를 확인한 뒤 웹 세션에서 하위 카드별 작업 기록과 상태를 마무리한다. 반복 전달하지 않는다.
+
 ### 2026-12-16 · 16:40 QA 회차
 
 - **[DL-17973](https://innovaid.atlassian.net/browse/DL-17973) 웹** — [#5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `df23f8009` 원격·본문 확인. Figma [접힘](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1782-36769)과 [펼침](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1782-36829)에 맞춰 정산 금액 아래, 요청 버튼 위에 DLOS Card와 Arrow/up.small-line으로 이력을 배치했다. 원주문·이전 리메이크만 승인/요청별 최근 회차부터, 같은 회차는 응답 순서. 현재 회차 및 이전 PVS 제외, 이력은 읽기 전용. 시안의 ‘요청 3건’ 아래 실제 예시 카드는 2장이다. 표시 건수는 기존처럼 실제 요청 수를 사용하고, 필수값이 비었을 때 요청 버튼을 비활성화하는 동작과 사유 자동 높이도 유지했다. 좁은 폭에 금액이 안 들어가면 다음 줄 오른쪽에 배치했다.
