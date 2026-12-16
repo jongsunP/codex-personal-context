@@ -766,6 +766,13 @@ crash prevention. Apply the same decision in solo work and user-preview mode.
   check affected callers and add a focused regression check when feasible.
   Keep a screen-specific exception local. Report missing variants, decisions
   and their effects, and follow Requirement And Design Scope for approvals.
+- For web and app QA, assess each FE interpretation against the designer's
+  intended outcome. Explain a concrete case where it could fail, the user
+  impact, what was verified and whether the change is safe to keep. If the
+  API cannot identify the right data, recommend the smallest backend contract
+  change. If visual sources conflict, identify the exact design decision to
+  confirm. Say when neither is needed. Flag temporary assumptions when found
+  and at handoff, and distinguish FE mitigation from a guaranteed result.
 - Compare both directions. Check for missing design content and for existing
   or newly introduced content that has no matching reference. Include
   conditional labels, metadata, secondary actions, dialogs and empty states.
