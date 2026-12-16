@@ -69,6 +69,11 @@
 - [DL-17962 · 사용자 댓글 45736](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) — 배포 전에 사용자가 개발·운영 CDN의 `universal/assets/images/onboarding/lab-order-detail-feedback.png` 교체 후 알린다. 업로드 전이며 사용자에게 안내 완료. 이 카드에는 별도 위임 전까지 어떤 댓글도 쓰지 않는다.
 - **웹 후속** — 업로드 확정 후 에이전트가 FeedbackTutorialPopup.tsx의 `?v=20261211` 숫자만 기존 형식으로 갱신하고 검증한다. 사용자의 `?t=` 예시는 캐시 버전의 의미다. 먼저 변경해 이전 파일이 새 주소로 캐시되지 않도록 한다. 기존 튜토리얼 PR #5082 병합 여부와 허용된 브랜치를 재확인한다. 사용자 처리와 FE 후속이 끝나면 개인 할 일 목록도 정리한다.
 
+### 2026-12-16 · 17:20 QA 회차
+
+- **앱 완료** — [#72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) cb8dec4·c52a5ab과 기존 59aeea3 확인. iOS·Android 모의 검증과 관련 Jest 50건 결과로 [DL-17974](https://innovaid.atlassian.net/browse/DL-17974?focusedCommentId=45758) 추가금 선택 바텀시트, [DL-17975](https://innovaid.atlassian.net/browse/DL-17975?focusedCommentId=45757) 담당자·책임자명 및 주문 건수 글자 크기, [DL-17976](https://innovaid.atlassian.net/browse/DL-17976?focusedCommentId=45759) 배송 조회 밑줄(기존 반영분 확인)을 각각 기록하고 Ready for Deploy 전환. 병합·배포 없음.
+- **정책 답변 대기** — [DL-17978](https://innovaid.atlassian.net/browse/DL-17978) 첨부 32202는 웹 주문 상세의 승인 대기 리메이크다. 본문은 Completed만 주문 피드백을 기본 펼침으로 할지 디자이너가 기획자에게 확인 중이다. [PRD](https://github.com/Innvoaid/dentlink-studio/blob/main/workspaces/DL-17290/prd.md#L216-L223)는 상태 전환 후에도 섹션 노출, [기존 Figma 답변](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=698-32431#2037966518)은 취소 리메이크도 펼침이다. 웹·앱은 현재 주문에 피드백이 있으면 상태와 무관하게 열고 읽음을 요청한다. 접으면 첫 펼침까지 읽음이 늦춰진다. 연관 피드백 검토 중·취소 기준과 알림 진입은 별도다. 사용자에게 근거와 문안 전달. 기획 답변 전 코드와 Jira 유지, 다음 회차마다 원문 답변을 확인하고 결정이 나면 양쪽 처리. 17968 댓글 45756은 디자이너가 레이아웃 요청을 이미 보냈다는 회신이며 정렬과 별개다.
+
 ### 2026-12-16 · 17:00 QA 회차
 
 - **작업 기록 완료** — [DL-17970](https://innovaid.atlassian.net/browse/DL-17970?focusedCommentId=45752) 앱 CAD 원본 업로드 제거·기존 파일 조회 유지, [DL-17973](https://innovaid.atlassian.net/browse/DL-17973?focusedCommentId=45753) 웹·앱 추가금 이력 반영. [웹 #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) df23f8009 및 [앱 #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) f8f4dd3·b2098ab과 모의 검증 확인 후 각각 댓글 및 Ready for Deploy 전환. 현재 회차 미승인 금액의 시안 간 색 차이는 앱에서 기존 진한 색 유지로 안내했다. 병합·배포하지 않았다.
