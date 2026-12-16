@@ -112,6 +112,11 @@
   `AI_WORKFLOW.md` (2026-12-16). Unless the user explicitly directs otherwise,
   write only to in-scope child issues currently assigned to the user. Respect
   read-only requests. Apply the same check to web and apps.
+- Every agent-written Jira comment, including development and QA on web
+  and apps, uses exactly one format. Start a routine record with the literal
+  `-기록용- ` followed by the content, without mentions. For an unresolved
+  exception, omit the prefix and use a real mention of the verified user
+  alone. Check the saved form. Preserve human comments and user edits.
 - Leave concise FE implementation history only. Describe the affected path,
   condition and code change. If already implemented, record how the existing
   code handles it. Omit mentions, test reports, PR/merge/deployment status,

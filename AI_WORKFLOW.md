@@ -395,6 +395,20 @@ Dentlink-specific intake rules remain limited to Dentlink.
 - Apply this rule to new intake and resumed work when needed. A request to
   save the policy is not authorization to bulk rewrite existing Jira issues,
   rename existing branches/PRs, or mutate a product repository.
+- Across projects, development and QA, use exactly one of the following
+  forms for every agent comment, including one on a completed issue.
+  - Routine record. Begin the first line with the literal `-기록용-`, one
+    space and the FE record. Do not add mentions or put a heading, list
+    marker or formatting before the prefix. For example, “-기록용- iOS 메모
+    입력창에는 초안을 초기값으로만 전달해 한글 조합 중 덮어쓰기를 막았습니다.”
+  - Needs user action. Start with a real Jira mention of the verified user
+    only, followed by the constraint and action needed. Omit the prefix.
+  - Read the posted content back and verify the first visible text and
+    mention IDs. When asked to relabel past work, include completed development
+    cards in the specified scope. Edit confirmed agent records in place, once.
+    Keep tables, links and original facts intact. Skip human messages, user
+    revisions and existing mentions. Do not infer authorship from account ID
+    alone. Report any unresolved ambiguity without changing the comment.
 - Use Jira comments as durable FE implementation history. For a routine
   change, write one or two sentences without mentions. State which surface,
   condition or defect was involved and how the code handles it. If already
@@ -405,8 +419,7 @@ Dentlink-specific intake rules remain limited to Dentlink.
   runs, PR and merge details, deployment state, timing, promises, retest
   instructions and reader-facing sign-offs. These change independently of
   the code. Keep evidence and delivery history in the PR or personal
-  checkpoint. A concise example is “iOS 메모 입력창에는
-  초안을 초기값으로만 전달해 한글 조합 중 입력값이 덮어써지지 않도록 변경했습니다.”
+  checkpoint.
 - If the FE work cannot be settled without a decision, information or action
   outside the agent's scope, record the concrete constraint, impact and the
   one decision or action needed. Make a real Jira mention of the verified
