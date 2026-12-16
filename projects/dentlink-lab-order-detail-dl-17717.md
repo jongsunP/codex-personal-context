@@ -39,6 +39,14 @@
 - **검증** — 소규모 QA는 필요한 단위 테스트·실제 동작 등 영향 범위에 맞게 검증한다. 매번 전체 검사·E2E를 반복하지 않는다. 후속 커밋별 미검증 범위를 남기고 모인 뒤 병합 전 필요한 전체 검사·E2E를 검토한다. 회귀 위험이 크거나 개별 확인에 꼭 필요하면 먼저 확대한다. 필수 훅과 E2E 영향 가드는 유지한다. 실제 서버 데이터를 변경하는 실행은 저장소 지침에 따른다.
 - **Jira** — 해당 하위 카드에 실제 처리 단계에 맞는 상태와 확인할 동작을 짧게 남긴다. 기존 반영·중복 건은 근거를 남기고 재구현하지 않는다. 상위·타인 담당 카드 수정과 타인 태그는 하지 않는다.
 
+### 2026-12-16 · 웹 후속 QA 3건, 누적 PR #5084
+
+- **상태** — ‘카드 확인’ 시 DL-17321 직속 하위 37건에서 새로 확인한 Frankie 담당 웹 QA 3건만 처리했다. `feat/v1.97.0-qa` 로컬·원격·[PR #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) head `0b4e65032`. base `release/v1.97.0`, OPEN·Ready·MERGEABLE, 본문 누적 5건. 아래 3건은 각 댓글 1개와 Ready for Deploy 재확인. 상위·타 담당·앱·튜토리얼·링크톡 스티키는 변경하지 않았다. 병합·배포는 사용자 담당이다.
+- [DL-17935](https://innovaid.atlassian.net/browse/DL-17935?focusedCommentId=45698) `569b15ee3` — [피드백 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=706-15363)에 그림자 효과가 남아 있으나 Jira ‘그림자 효과 제가 요청’은 제거 요청으로 해석했다. 주문·연관 카드 1px DLOS Mono 300, 접힘 호버 Primary 200·100, 그림자 없음 확인.
+- [DL-17937](https://innovaid.atlassian.net/browse/DL-17937?focusedCommentId=45699) `a2f7ccae4` — [추가금 패널](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=718-17855)과 첨부 표시 기준으로 정산 금액 하단에서 버튼 영역 구분선까지 0→40px. 구분선 아래 안쪽 20px 유지. DLOS 패널만 변경했다.
+- [DL-17936](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45700) `0b4e65032` — 이제 리메이크 상단은 전체에서 무조건 최신이 아니라 이번 회차의 최신 출고를 연다. [백엔드 develop 850d63d1b 추적 목록](https://github.com/Innvoaid/dentlink-backend/blob/850d63d1be09cd6e16a5b538439e82967bfbd23a/src/main/java/com/innovaid/dentlink/shipment/adapter/in/web/dto/v2/ShipmentTrackingListDto.java)에는 회차 없음. 회차별 요청 시각과 운송장 발급 시각(shippingStartedAt, 발송지 현지 시각)을 비교하며 마지막 갱신은 사용하지 않는다. 발송지 시각은 기공소 캘린더·치과 시간대로 변환한다. 시각 판별 불가 시 출고 전에는 번호·링크가 있는 PRE_DELIVERY만 상단에, 출고 후에는 기존 최신 발급 건을 우선한다. 그 외 발급 건은 이전 배송에서 개별 조회. 리메이크 픽업·완료에 원주문 값이 섞이지 않게 했다. 출고 예정일은 [서버의 현재 일정](https://github.com/Innvoaid/dentlink-backend/blob/850d63d1be09cd6e16a5b538439e82967bfbd23a/src/main/java/com/innovaid/dentlink/order/domain/Order.java#L1530) 그대로다. 리메이크 접수 때 초기화되므로 날짜만 보고 임의로 가리지 않았다. 원본 QA 주문에서 예정일이 여전히 과거라면 실제 응답 progressEndDate 확인. 식별을 보장하려면 추적 목록에 회차가 필요하다. 앱도 기존 전체 최신 출고 선택을 쓰는지 앱 세션에서 참고할 수 있다.
+- **검증·재개** — 관련 Jest 5개 묶음 64건, 웹 3개 서비스 타입, 필수 push 훅(린트 경고만, DLOS 가드, 공용 테스트 178+120) 통과. 격리한 Chromium 모의 화면에서 피드백·추가금 실측과 미정·일정 등록·선발급의 현재/이전 운송장 클릭 ID 확인. 누적 변경 12개 파일 E2E 영향 NO_IMPACT. 실주문·스테이징 E2E 미실행. 누적 후 병합 전 필요 범위 협의. 다음 ‘카드 확인’에서 그 시점의 하위 카드와 기존 PR 상태를 다시 확인한다.
+
 ### 2026-12-16 · 최초 QA 4건 처리
 
 - [DL-17920](https://innovaid.atlassian.net/browse/DL-17920?focusedCommentId=45689) 첫 방문 모달·말풍선 닫기 숨김과 [DL-17924](https://innovaid.atlassian.net/browse/DL-17924?focusedCommentId=45690) 환자·담당자 추가 및 순서는 #5082 `17c169b8a`에서 이미 구현했다. 첫 방문 E2E 진행 처리 포함, 기존 CDN 이미지 유지. 확인 당시 별도 PR이 열린 상태였다.
