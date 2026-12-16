@@ -112,6 +112,10 @@
   `AI_WORKFLOW.md` (2026-12-16). Unless the user explicitly directs otherwise,
   write only to in-scope child issues currently assigned to the user. Respect
   read-only requests. Apply the same check to web and apps.
+- For discrepancy reports, answer the reported comparison first. Check the
+  same scenario across affected products, including visible warnings, dialogs,
+  button states and retry paths. Separate code evidence from reproduction,
+  and any proposed policy change from verified findings.
 - Every agent-written Jira comment, including development and QA on web
   and apps, uses exactly one format. Start a routine record with the literal
   `-기록용- ` followed by the content, without mentions. For an unresolved

@@ -395,6 +395,23 @@ Dentlink-specific intake rules remain limited to Dentlink.
 - Apply this rule to new intake and resumed work when needed. A request to
   save the policy is not authorization to bulk rewrite existing Jira issues,
   rename existing branches/PRs, or mutate a product repository.
+- For a reported discrepancy, first say whether the specific difference was
+  reproduced, matched in code only, or remains unverified. Name the compared
+  conditions and say whether the behavior already existed or was changed.
+  For redesigns and new app implementations, compare the previous product,
+  current web and applicable apps using the same order, state, input, entry
+  path and response. Include what people actually see and can do at each
+  step, including warnings, dialogs, button states and returning to edit.
+  Report any narrower mismatch even when the initial outcome matches.
+  Distinguish code, simulated checks and live observations.
+- Keep a possible policy change separate from the reported discrepancy.
+  When the difference cannot be reproduced, avoid attributing error to the
+  reporter or presenting a new restriction as a required decision. If the
+  user requests a reply, give a short draft in plain language describing
+  the observed behavior and ask only for missing reproduction details
+  (for example the same order and selected date). The user sends the reply.
+  Preserve their reply, retire any superseded action item and avoid
+  re-posting deleted comments. Report new findings to the user first.
 - Across projects, development and QA, use exactly one of the following
   forms for every agent comment, including one on a completed issue.
   - Routine record. Begin the first line with the literal `-기록용-`, one
