@@ -47,6 +47,13 @@
 
 ## 기공소 웹 QA 재개 지점
 
+### 2026-12-16 · 디지털 제작 완료일 강조 QA
+
+- **[DL-17958](https://innovaid.atlassian.net/browse/DL-17958?focusedCommentId=45724)** — 두 상위 직속 75건 대조 시 신규 담당 QA 1건. [웹 #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `e562e6344`, [앱 #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) `263497c` 푸시 및 본문 반영. 실제 처리 내용을 하위 카드에 태그 없이 남기고 Ready for Deploy 확인. 사용자 병합·배포 대기.
+- **원인과 기준** — [제작 완료 전](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1267-27986)·[후](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1267-28216)와 첨부 32188 대조. 웹의 완료 처리에서 배송 완료 행만 현재로 인식해 제작 완료일이 지난 일정으로 표시됐다. 제작 중에는 제작 완료 예정일, 완료 후에는 실제 제작 완료일을 기존 DLOS 토큰으로 강조한다. 희망일은 테두리로 유지한다. 날짜나 액션은 바꾸지 않았으며 완료일이 없는 경우 예정일로 대체하지 않는다.
+- **웹 확인** — [수정 전](/Users/parkjongsun/.codex/visualizations/2026/12/03/01a23b6d-e06a-78f3-8fb3-203cb52d1506/dl17958-before.png)·[후](/Users/parkjongsun/.codex/visualizations/2026/12/03/01a23b6d-e06a-78f3-8fb3-203cb52d1506/dl17958-web.png). Chromium의 모의 주문 6가지로 진한 점(8px, Mono/800), 날짜 굵기 700, 접기·펼치기, 배송 이력 혼재, 날짜 누락, 실물 출고·배송 완료 및 배송 조회를 확인했다. 배송 테스트 17건, 타입·린트·푸시 검사 통과. E2E 정적 영향 없음, 실서버 미실행. 앱 293:17222의 회색 예시보다 Jira 32188을 우선했다. 관련 단위 테스트의 과거 표시 기대값 1건을 새 기준으로 수정. 앱 Jest 29건 및 변경 파일 린트·형식 통과, iOS·Android 모의 화면 대조. 앱 타입 검사 기존 오류 24건은 그대로다.
+- **다음 재개** — [DL-17955](https://innovaid.atlassian.net/browse/DL-17955?focusedCommentId=45719) 사용자 발송 링크 변경 요청 이후 새 답변이 없어 진행 중 유지. 해당 댓글을 수정하거나 재문의하지 않았다. 다음 사용자 호출 때 추가 답변·신규 담당 QA를 확인한다.
+
 ### 2026-12-16 · 상태 변경 달력 QA 반영, 알림 발송 답변 대기
 
 - **[DL-17956](https://innovaid.atlassian.net/browse/DL-17956?focusedCommentId=45723)** — [웹 #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `0eab7cfb9`, [앱 #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) `42830aa`에 푸시하고 PR 본문·원격 head 확인. 삭제된 가능 여부 댓글은 복원하지 않았다. 실제 수정 결과만 새 댓글로 작성하고 Ready for Deploy 확인. 미병합·미배포.
