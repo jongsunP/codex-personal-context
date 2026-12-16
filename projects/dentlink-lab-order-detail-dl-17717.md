@@ -45,6 +45,13 @@
 - **검증** — 소규모 QA는 필요한 단위 테스트·실제 동작 등 영향 범위에 맞게 검증한다. 매번 전체 검사·E2E를 반복하지 않는다. 후속 커밋별 미검증 범위를 남기고 모인 뒤 병합 전 필요한 전체 검사·E2E를 검토한다. 회귀 위험이 크거나 개별 확인에 꼭 필요하면 먼저 확대한다. 필수 훅과 E2E 영향 가드는 유지한다. 실제 서버 데이터를 변경하는 실행은 저장소 지침에 따른다.
 - **Jira** — 해당 하위 카드에 실제 처리 단계에 맞는 상태와 확인할 동작을 짧게 남긴다. 기존 반영·중복 건은 근거를 남기고 재구현하지 않는다. 상위·타인 담당 카드 수정과 타인 태그는 하지 않는다.
 
+### 2026-12-16 · 웹 타임라인 거절 카드 및 웹·앱 공통 QA 처리
+
+- **웹 누적 PR** — [#5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `feat/v1.97.0-qa@aaff189e7` → `release/v1.97.0`. 로컬·원격·PR 일치, OPEN·MERGEABLE. 42개 직속 하위 중 본인에게 새로 배정된 QA는 [DL-17944](https://innovaid.atlassian.net/browse/DL-17944?focusedCommentId=45709) 한 건. 기존 5건에 더해 누적 6건이다. 다음 요청도 이 PR에 쌓는다. 머지와 배포는 사용자 담당.
+- **수정·확인** — [웹 타임라인](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=619-34677)과 Jira 첨부 32171을 대조. OrderTimelinePanel에서 문구나 주문 상태와 무관하게 `action === "REJECT_RESULT"` 카드 본문만 DLOS Red/100(#fff2ed). 나머지와 action 누락은 Mono/200 유지. OrderFiles.test.tsx의 상태별 5건 중 수정 전 거절만 실패, 수정 후 관련 22건 통과. 격리 Chromium 모의 데이터로 두 정렬에서 배경 및 18px 아이콘 바탕·12px 도형·여백 확인. 3개 웹 타입 검사와 push 훅 통과(린트 경고만), E2E 가드 NO_IMPACT. 실서버 E2E·스테이징 확인은 누적분 검증 때 검토한다.
+- **공통 카드** — 기존 DL-17718 전담 세션에 전달. [앱 누적 PR #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) `feat/v1.1.1-qa@138faf4` → `release/v1.1.1`에 동일 조건과 색 적용 확인. 앱의 본문 거절 예시는 없어 명시된 Jira 요청을 적용했고 앱 PR에 모의 검증과 기기 미실행을 구분했다. 웹·앱 PR 확인 후 웹 세션이 태그 없는 통합 댓글 45709 하나를 남기고 Ready for Deploy로 이동한 것을 확인. 이 카드에는 별도 중복 댓글 불필요.
+- **보류** — DL-17936은 사용자의 목록 API 요청 댓글 45703 이후 새 답변이 없어 CHECK REQUEST 유지. 사용자가 재개를 요청할 때까지 변경하지 않는다. 리메이크 회차 추정 코드는 포함하지 않았다. 링크톡 스티키 stash와 튜토리얼 별도 PR은 그대로 둔다.
+
 ### 2026-12-16 · 배송 회차 수정 보류와 치과의사 모달 QA
 
 - **웹 재개 기준** — [누적 PR #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `feat/v1.97.0-qa` → `release/v1.97.0`, 로컬·원격·PR head `c666d2708`, OPEN·Ready·MERGEABLE. 직속 하위 40건 확인. 본인 신규 대상은 DL-17943 한 건. 이전 4건(DL-17926·17927·17935·17937) 유지, 현재 포함 5건. 사용자가 병합·배포한다. 다음 요청 시 기존 PR과 하위 카드부터 확인한다.
