@@ -398,6 +398,12 @@ Dentlink-specific intake rules remain limited to Dentlink.
   QA, PR updates and blockers. Decide by the purpose of each sentence.
   - The agent can post a concise, untagged record of authorized work, observed
     behavior, verification, delivery state or a confirmed limitation.
+  - When a change needs a separate action outside the codebase, such as
+    the user's CDN image replacement, flag it once in chat with the issue
+    link and the action needed. Keep intake, file preparation, requests and
+    waiting status out of Jira comments. Record only actual changes and
+    verified results there after they happen. Do not claim an upload or
+    deployment based on file preparation or a cache version change.
   - The user reviews substantive replies. Answers to questions, requests for
     screenshots or decisions, requests for a backend change, agreements and
     commitments are correspondence even without a tag. A request to process
