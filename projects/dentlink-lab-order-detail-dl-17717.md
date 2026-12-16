@@ -72,6 +72,12 @@
 - [DL-17962 · 사용자 댓글 45736](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) — 배포 전에 사용자가 개발·운영 CDN의 `universal/assets/images/onboarding/lab-order-detail-feedback.png` 교체 후 알린다. 업로드 전이며 사용자에게 안내 완료. 이 카드에는 별도 위임 전까지 어떤 댓글도 쓰지 않는다.
 - **웹 후속** — 업로드 확정 후 에이전트가 FeedbackTutorialPopup.tsx의 `?v=20261211` 숫자만 기존 형식으로 갱신하고 검증한다. 사용자의 `?t=` 예시는 캐시 버전의 의미다. 먼저 변경해 이전 파일이 새 주소로 캐시되지 않도록 한다. 기존 튜토리얼 PR #5082 병합 여부와 허용된 브랜치를 재확인한다. 사용자 처리와 FE 후속이 끝나면 개인 할 일 목록도 정리한다.
 
+### 2026-12-16 · 18:00 QA 회차
+
+- **[DL-17956 앱 추가 시안](https://innovaid.atlassian.net/browse/DL-17956?focusedCommentId=45764)** — [598:28111](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=598-28111) 실물과 앱 de31505를 대조했다. 다른 주문 출고 예정일 안내를 달력 위로 옮겨 주황 배경·점·문구로 표시하고 해당 일자에 주황 글자와 점을 함께 표시하는 후속이다. 앱에 있는 다른 주문 출고일 데이터로 가능하다. 기존 웹·앱 작업은 Ready for Deploy. Jira에서 다음 상태 READY FOR QA만 허용해 진행 중 복귀는 불가했다. 배포 전이라 QA 단계로 넘기지 않는다. 앱 결과 확인 후에만 새 내용 기록, 45723 중복 금지. 실제 답글은 작성하지 않는다.
+- **[DL-17980](https://innovaid.atlassian.net/browse/DL-17980)** — 진행 중. 안드로이드 치과 의사 변경 검색창에 포커스만 준 뒤 의사 선택과 완료 무반응(32204)을 위 건과 함께 앱 세션에 전달했다. 앱 #72 커밋과 PR 본문·검증 확인 후 Jira 정리. 두 건 모두 중복 인계 금지.
+- 양쪽 Figma 댓글과 답글 변동 없음. 위 시안은 Jira 멘션에서 확인했다. DL-17947은 완료, 17978 기획 답변 및 17962 사용자 업로드 대기 유지. 17981은 타 담당.
+
 ### 2026-12-16 · 17:52 Figma 점검 기준
 
 - 오늘 19시 마지막 점검까지 Jira와 함께 [웹 주문 상세](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=232-35360)와 [기공소앱 주문 상세](https://www.figma.com/design/Fq4EuqKyvylml1zHEancrn/?node-id=8-43828) 양쪽 파일의 새 댓글·기존 스레드 답글을 읽는다. Jira 링크·멘션 유무와 무관하게 원댓글·위치·기존 조치를 대조한다. 담당 카드의 명확한 미반영은 누적 QA 절차를 따른다. 카드 연결이 불확실하면 임의로 Jira를 수정하지 않는다. Figma는 읽기 전용.
