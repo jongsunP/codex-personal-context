@@ -147,6 +147,26 @@ appear nowhere else in the app.
 
 ## Existing UI First
 
+- For a redesign or native replacement, identify the existing source of
+  behavior and the new implementation before diagnosing a difference.
+  Preserve the established flow unless an explicit requirement changes it.
+  Separate a reporter's observation, possible explanation and proposed fix.
+  Check the exact data relationships that trigger the report. For dates,
+  place the original value, requested date, current date and new selection
+  in the same relative order as the example. A test with a future deadline
+  cannot prove behavior after that deadline.
+- Compare the first visible state, available choices, warnings, confirmation,
+  cancel or retry and the resulting request and payload. Locate the first
+  divergence. Where implementation is authorized, correct the new client
+  and verify the action that diverged, including blocked or duplicate requests.
+  Keep an unrelated validation gap in the older client separate. Do not
+  reproduce a known defect just to make both clients match.
+- If the action matches, examine the difference the user might see, such as
+  the month initially shown or a warning hidden by scrolling. Ask for a
+  missing reproduction detail only if it affects the next action. Inspect
+  deployment history only when identifying the version could change the
+  diagnosis. Reuse prior evidence for unchanged paths.
+
 - Across web and apps, ordinary behavior that has no separately confirmed new
   requirement or design follows the product's existing user experience. Reuse
   the established invocation path as well as the component: toast placement and

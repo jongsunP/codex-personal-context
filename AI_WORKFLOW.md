@@ -412,6 +412,15 @@ Dentlink-specific intake rules remain limited to Dentlink.
   (for example the same order and selected date). The user sends the reply.
   Preserve their reply, retire any superseded action item and avoid
   re-posting deleted comments. Report new findings to the user first.
+- For redesign and native parity reports, apply **Existing UI First** in
+  `DEVELOPMENT_STYLE.md`. When the established behavior resolves the request,
+  close the FE work on that evidence. Do not keep a speculative policy
+  question open, propose an unsolicited reply or wait for the reporter to
+  approve the existing behavior. If the user has since changed the status
+  or replied directly, re-read the child issue and preserve that update.
+  A request to check it does not authorize reversing their manual status
+  or duplicating their reply. Report the FE result and actual Jira status
+  separately.
 - Across projects, development and QA, use exactly one of the following
   forms for every agent comment, including one on a completed issue.
   - Routine record. Begin the first line with the literal `-기록용-`, one
