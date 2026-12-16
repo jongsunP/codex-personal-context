@@ -5,7 +5,7 @@
 
 ## 2026-12-16 기공소앱 주문 상세 QA 누적 PR 개설
 
-- [앱 QA 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md#기공소앱-qa-재개-지점)에 DL-17944 거절 카드 색상, DL-17936 승인 대기 리메이크 배송 요약, DL-17947 출고·배송 완료 조회 링크와 일정 색상, DL-17955 피드백 알림 이동·발송 측 의존성과 프로젝트 한정 기기 검증 지침, DL-17956 달력 표시 및 기존 당일 선택 차이, [PR #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72)를 기록했다.
+- [앱 QA 재개 지점](projects/dentlink-lab-order-detail-dl-17717.md#기공소앱-qa-재개-지점)에 DL-17944 거절 카드 색상, DL-17936 승인 대기 리메이크 배송 요약, DL-17947 출고·배송 완료 조회 링크와 일정 색상, DL-17955 피드백 알림 이동·발송 측 의존성과 프로젝트 한정 기기 검증 지침, DL-17956 달력 표시 및 기존 당일 선택 차이, DL-17958 디지털 제작 완료일 강조와 이번 QA의 단위 검사 승인, [PR #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72)를 기록했다.
 
 ## 2026-12-15 기공소앱 리메이크 주문 배정 문구
 
