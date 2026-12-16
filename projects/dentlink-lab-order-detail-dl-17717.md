@@ -39,9 +39,17 @@
 - **검증** — 소규모 QA는 필요한 단위 테스트·실제 동작 등 영향 범위에 맞게 검증한다. 매번 전체 검사·E2E를 반복하지 않는다. 후속 커밋별 미검증 범위를 남기고 모인 뒤 병합 전 필요한 전체 검사·E2E를 검토한다. 회귀 위험이 크거나 개별 확인에 꼭 필요하면 먼저 확대한다. 필수 훅과 E2E 영향 가드는 유지한다. 실제 서버 데이터를 변경하는 실행은 저장소 지침에 따른다.
 - **Jira** — 해당 하위 카드에 실제 처리 단계에 맞는 상태와 확인할 동작을 짧게 남긴다. 기존 반영·중복 건은 근거를 남기고 재구현하지 않는다. 상위·타인 담당 카드 수정과 타인 태그는 하지 않는다.
 
+### 2026-12-16 · 배송 회차 수정 보류와 치과의사 모달 QA
+
+- **웹 재개 기준** — [누적 PR #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `feat/v1.97.0-qa` → `release/v1.97.0`, 로컬·원격·PR head `c666d2708`, OPEN·Ready·MERGEABLE. 직속 하위 40건 확인. 본인 신규 대상은 DL-17943 한 건. 이전 4건(DL-17926·17927·17935·17937) 유지, 현재 포함 5건. 사용자가 병합·배포한다. 다음 요청 시 기존 PR과 하위 카드부터 확인한다.
+- **[DL-17936](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45703) CHECK REQUEST** — 사용자가 Jira 상태와 댓글을 직접 정리하고 12:12 이후 요청을 배송 추적 **목록만**으로 정정했다. 사용자가 다시 말하면 그때 답변에 따라 재개한다. 배송별 회차를 추정했던 `0b4e65032`는 `186669210`에서 되돌려 `a2f7ccae4`와 동일함을 확인했다. 배송 코드·테스트·공용 날짜 유틸은 릴리즈와 차이 없음. 최신 출고 운송장을 여는 기존 방식이므로 회차가 다른 경우가 아직 남는다. Jira 상태와 사용자의 댓글은 수정하지 않았다.
+- **FE 기준** — 현재 기공소 웹 배송 추적 API로는 회차를 확정할 수 없다. `GET /lab/v2/shipments/trackings/orders/{orderId}`에서 조회한 주문 기준으로 각 운송장의 회차(원주문 0, 리메이크 N)를 식별할 수 있으면 현재·이전 분리가 가능하다. 합배송에서도 이 주문 기준이어야 한다. 상세는 이미 고른 shipmentId로 열어 상세 API 변경은 필요 없다. 서버 내부 shipment_detail의 컬럼·쿼리는 가능성의 근거이며 모든 배송의 실제 값과 FE 제공 확정 근거는 아니다. 별도 일정 값은 서버의 현재 일정 확인 대상이다.
+- **[DL-17943](https://innovaid.atlassian.net/browse/DL-17943?focusedCommentId=45706)** — [시안 1561:33452](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1561-33452)과 일치하게 웹 치과의사 목록 행 배경을 제거하고 행 사이만 DLOS Mono 200으로 통일. 선택 이름·라디오 강조와 공통 모달 버튼 상단의 Cool 200 구분선 유지. 태그 없는 댓글과 Ready for Deploy 재확인.
+- **검증** — 격리 Chromium에서 모의 데이터로 420×514 모달, 380×65 행, 20px 라디오, 첫·중간·마지막 선택 및 저장 콜백 1회 확인. 배송 15건·치과의사 모달 4건, 타입과 필수 훅 통과. 린트 경고만 있음. E2E 가드 NO_IMPACT, 실서버 E2E 미실행. FE가 지금 할 수 있는 일과 서버 내부 단서를 분리하는 원칙을 AI_WORKFLOW.md와 DEVELOPMENT_STYLE.md에 반영.
+
 ### 2026-12-16 · 웹 후속 QA 3건, 누적 PR #5084
 
-- **최신 정정 · DL-17936 작업 중** — 사용자에 따르면 리메이크·배송 분리 구조상 백엔드 회차 제공은 현재 불가하다. 앞선 백엔드 변경 제안은 보류한다. [작업 내용·한계](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45700)와 [디자이너에게 공유할 짧은 질문](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45703)을 태그 없이 두 댓글로 구분했다. 불명확할 때 상단에는 일정만, 운송장은 하단 목록에서 선택하는 안은 답변 대기이며 미구현이다. Jira에서 진행 중으로 직접 이동이 거부됐다. 현재 Ready for Deploy에서 가능한 전환은 Staging 배포뿐이라 실제 상태는 그대로다. 작업 재개 시 이미 처리된 카드로 제외하지 말고 답변을 확인한다. 코드·PR 변경 없음.
+- **이전 기록 · DL-17936 사용자 상태 정정 전** — 사용자에 따르면 리메이크·배송 분리 구조상 백엔드 회차 제공은 현재 불가하다. 앞선 백엔드 변경 제안은 보류한다. [작업 내용·한계](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45700)와 [디자이너에게 공유할 짧은 질문](https://innovaid.atlassian.net/browse/DL-17936?focusedCommentId=45703)을 태그 없이 두 댓글로 구분했다. 불명확할 때 상단에는 일정만, 운송장은 하단 목록에서 선택하는 안은 답변 대기이며 미구현이다. Jira에서 진행 중으로 직접 이동이 거부됐다. 현재 Ready for Deploy에서 가능한 전환은 Staging 배포뿐이라 실제 상태는 그대로다. 작업 재개 시 이미 처리된 카드로 제외하지 말고 답변을 확인한다. 코드·PR 변경 없음.
 
 - **상태** — ‘카드 확인’ 시 DL-17321 직속 하위 37건에서 새로 확인한 Frankie 담당 웹 QA 3건만 처리했다. `feat/v1.97.0-qa` 로컬·원격·[PR #5084](https://github.com/Innvoaid/dentlink-client/pull/5084) head `0b4e65032`. base `release/v1.97.0`, OPEN·Ready·MERGEABLE, 본문 누적 5건. 아래 3건은 각 댓글 1개와 Ready for Deploy 재확인. 상위·타 담당·앱·튜토리얼·링크톡 스티키는 변경하지 않았다. 병합·배포는 사용자 담당이다.
 - [DL-17935](https://innovaid.atlassian.net/browse/DL-17935?focusedCommentId=45698) `569b15ee3` — [피드백 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=706-15363)에 그림자 효과가 남아 있으나 Jira ‘그림자 효과 제가 요청’은 제거 요청으로 해석했다. 주문·연관 카드 1px DLOS Mono 300, 접힘 호버 Primary 200·100, 그림자 없음 확인.

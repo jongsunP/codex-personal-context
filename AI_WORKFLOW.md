@@ -147,6 +147,15 @@ Standing user instruction, 2026-12-11, across all tasks and projects:
 - Within approved scope, communicate the choice and continue. If the intended
   behavior, scope or authority needs a decision, ask before acting.
 
+- Standing user instruction, 2026-12-16. For feasibility, ownership and next
+  steps, answer first from the perspective of the FE developer for the
+  requested product. Say what FE can do now with the available data, APIs,
+  permissions and confirmed policy. Identify a missed FE implementation, a
+  missing dependency or an unverified contract explicitly. When relevant,
+  give the wider system perspective separately and label any inference.
+  Finish with the smallest next step and who can take it. See **API Contracts
+  Across Environments** in `DEVELOPMENT_STYLE.md`.
+
 User clarification, 2026-11-16, applies across projects:
 
 - When a real guideline exception or unresolved material decision needs the

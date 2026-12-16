@@ -345,6 +345,16 @@ appear nowhere else in the app.
 The user clarified this workflow on 2026-11-06. Apply it across projects when
 backend environments or their published schemas are at different revisions.
 
+- For an FE feasibility question, trace the relevant screen to the contract
+  available to that client. Check whether existing data is sufficient to
+  derive the result reliably. If it is, own the FE mapping or implementation.
+  If it is missing, name the minimum field, endpoint or decision needed and
+  its owner. Limit the request to the call where the decision is made.
+- Separate client evidence from server internals. A database column, entity
+  or internal query can suggest an extension. It does not establish the values
+  stored for every case, rollout to the target environment, or what the client
+  receives. Distinguish list and detail responses from internal records.
+  Report any estimate or heuristic, its failure case and the remaining gap.
 - Where DEV normally precedes STG, as in Dentlink, that rollout order is not
   guaranteed. A change can be delivered to STG first. A field missing from DEV
   Swagger proves only its absence from that schema, not its absence from STG
