@@ -108,11 +108,13 @@
   between preliminary FE review, implementation, QA, and deployment. Treat
   AI-generated story points as reviewable drafts with task-level time and
   reuse evidence; do not treat AI card creation as approval of its points.
-- For every project, treat Jira and other QA-card comments as answers to the
-  nondeveloper who reported the issue, not as engineering changelogs. State the
-  confirmed outcome, use a familiar comparable product behavior as evidence
-  when useful, and explain what the reporter should now observe. Omit internal
-  implementation terminology unless it is needed to explain a real limitation.
+- For every project, distinguish factual Jira/QA work records from replies
+  to people. The agent writes authorized work records without tags in terms
+  the reporter understands. The user reviews actual replies, clarification
+  requests and coordination before sending. By default, give the user the
+  source link and a copyable draft in chat. If the user explicitly asks the
+  agent to post a reply, omit tags and share its direct link for review.
+  The user adds any tags. See **Jira Work Updates** in `AI_WORKFLOW.md`.
 - For Jira/Confluence connections, follow **Atlassian Connection Selection And
   Recovery** in `AI_WORKFLOW.md`: use the current Atlassian plugin, not Legacy;
   Dentlink's authorized site is `innovaid.atlassian.net`.

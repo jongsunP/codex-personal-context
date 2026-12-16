@@ -243,9 +243,10 @@ scratch details.
   Preserve the user's intent, remove emotional or defensive framing, cite a
   concrete comparable example when available, and make the conclusion or
   question easy for a nondeveloper to evaluate.
-- Treat QA-card comments as answers to the nondeveloper who reported the issue,
-  not as developer changelogs. Lead with the confirmed outcome, relate it to a
-  familiar existing product behavior when useful, and state what the reporter
+- Write QA work records and reply drafts for the nondeveloper who reported
+  the issue. Follow **Jira Work Updates** for who posts each. Lead with
+  the confirmed outcome, relate it to a familiar existing product behavior
+  when useful, and state what the reporter
   should now observe. Omit internal query, cache, hook, file, and implementation
   details unless they are necessary to explain a remaining limitation.
 - Preserve project continuity.
@@ -392,6 +393,21 @@ Dentlink-specific intake rules remain limited to Dentlink.
 - For routine implementation updates, use only the relevant child issue assigned
   to the user. Leave the parent and other assignees' cards untouched and omit
   @mentions. If the intended child or assignee is unclear, ask before writing.
+- Separate work records from messages addressed to people (user clarification,
+  2026-12-16). This applies to manual and scheduled work, including mentions,
+  QA, PR updates and blockers. Decide by the purpose of each sentence.
+  - The agent can post a concise, untagged record of authorized work, observed
+    behavior, verification, delivery state or a confirmed limitation.
+  - The user reviews substantive replies. Answers to questions, requests for
+    screenshots or decisions, requests for a backend change, agreements and
+    commitments are correspondence even without a tag. A request to process
+    a card or update its status alone does not authorize sending them.
+  - Default to leaving the reply off Jira. Give the user a direct link to the
+    source comment and one complete copyable draft in chat. For a mixed
+    update, post only the independent work record. If the user explicitly
+    delegates posting the reply, post it without mentions and promptly share
+    its text and direct link in chat for review. The user adds any tags.
+    Preserve user edits and avoid posting a duplicate reply.
 - In a new work session, investigation alone leaves the issue as it is. When
   authorized implementation actually starts, the owner moves the child to the
   workflow's In Progress (작업 중) state at that point. Fill in the description
