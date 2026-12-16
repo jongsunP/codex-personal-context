@@ -79,6 +79,11 @@
 - [DL-17962 · 사용자 댓글 45736](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) — 개발·운영 CDN의 `universal/assets/images/onboarding/lab-order-detail-feedback.png` 교체는 사용자가 배포 전 처리한다. [45778](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45778)에 본인만 태그했다. 교체 완료 전까지 재태그하지 않는다.
 - **웹 후속** — 업로드 확정 후 에이전트가 FeedbackTutorialPopup.tsx의 `?v=20261211` 숫자만 기존 형식으로 갱신하고 검증한다. 사용자의 `?t=` 예시는 캐시 버전의 의미다. 먼저 변경해 이전 파일이 새 주소로 캐시되지 않도록 한다. 기존 튜토리얼 PR #5082 병합 여부와 허용된 브랜치를 재확인한다. 사용자 처리와 FE 후속이 끝나면 개인 할 일 목록도 정리한다.
 
+### 2026-12-16 · DL-17984 디지털 희망일 후속 검토
+
+- [디자이너 댓글 45784](https://innovaid.atlassian.net/browse/DL-17984?focusedCommentId=45784)와 [사용자 답변 45785](https://innovaid.atlassian.net/browse/DL-17984?focusedCommentId=45785) 확인. 본문에 실물 한정 근거가 없었는데 배송 정보라는 이름만 보고 실물에만 첫 달을 적용했다. 웹과 앱 모두 디지털 희망 완료일에도 실물 희망 배송일과 동일한 turnaroundDate 또는 officeDeliveryRequestAt을 사용하고 마커를 그린다. 첫 달만 디지털에서 기본값인 이번 달로 남는다. 기존 45782는 당시 구현 설명이며 디지털 예외에 대한 정책 합의가 아니다.
+- **검토 의견** — 양쪽 모두 조회 달력의 희망일 마커가 속한 월로 열고 유효한 희망일이 없을 때만 이번 달을 쓴다. 상태 변경·편집 달력은 제외한다. 승인되면 웹 OrderDelivery의 digital 분기와 해당 테스트, 앱 OrderDetailDeliverySection의 isShippable 분기와 검증을 함께 갱신한다. 현재는 검토만 요청받아 코드·기존 PR·Jira(Ready for Deploy) 유지, 사용자 회신 중복 금지.
+
 ### 2026-12-16 · DL-17982 비교 범위 정정 및 UI 후속
 
 - **재선택 차이** — 지연 응답 시 양쪽에 출고 예정일 변경·현재 날짜로 계속 선택지가 있다. 웹은 날짜 입력란 아래, 앱은 펼쳐진 달력 아래에 경고가 있어 스크롤 영역에서 가려질 수 있다. 사용자 요청으로 버튼·안내·재선택 경로도 비교했다. 8/31 희망일, 12/16 기준 12/17 첫 선택은 양쪽 진행 가능. 지연 창에서 출고 예정일 변경 후 12/17 그대로면 양쪽 비활성. 12/18로 변경 시 웹은 IN_PROGRESS 검증으로 비활성, 앱은 제작 전환을 유지해 활성이다. 기존 코드에서 버튼 조건을 추출한 모의 검사로 확인했으며 실제 서버 응답으로 양쪽 팝업·저장을 확인하지 않았다. 최초 제보와 동일 원인인지는 미확정이다.
