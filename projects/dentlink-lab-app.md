@@ -1,5 +1,10 @@
 # Dentlink Lab App
 
+## 2026-12-17 DL-18000 · 기공소앱 Android 필터 검색 키보드 유지
+
+- [사용자 실기기 확인 45849](https://innovaid.atlassian.net/browse/DL-18000?focusedCommentId=45849)과 [하위 DL-18001](https://innovaid.atlassian.net/browse/DL-18001)을 주문 상세(DL-17718)에서 분리했다. 이 Mac의 작업 폴더에 전용 세션 `01a28335-ada0-7933-820c-984933815567`을 등록하고 첫 인계를 확인했다. 사용자 재개 지시까지 대기한다. 제품 작업 경로 미배정.
+- 기공소앱 주문 목록·링크톡 목록의 필터 검색에서 포커스를 잃으면 키보드가 자연스럽게 닫혀야 한다. 이전 Android 모의 주문 검색 → 필터에서는 치과앱 JS에서만 재현됐다. 기공소앱의 제보 경로와 공통 입력 영향은 미확인이다. 재개 시 두 목록의 실기기 제보부터 확인한다. 기존 모의 근거는 `~/.codex/visualizations/2026/12/14/01a272c6-d15c-7913-9406-bf76d60c7c51/DL-18000`에 있다.
+
 > **11/23 당시 로컬:** 기본 checkout의 `main@12cd290`만 남아 있고 원격과 일치·clean입니다. 이번 릴리즈 작업 branch/worktree와 로컬 release는 정리했습니다. [메인 정리](dentlink-fe.md) · [11/16 과거 정리 이력](dentlink-local-cleanup-20261116.md).
 
 > **2026-11-11 지침 변경:** 번역 시트는 더 이상 동기화하지 않고 그대로 둔다. 문구 작업은 코드의 ko/en 리소스만 반영·검증한다(모든 에이전트 공통). 아래 시트 동기화 절차는 이력이며, 기존 스크립트·코드는 지우지 않는다. 정본: [SESSION_WORKFLOW의 Lab 번역 절](../SESSION_WORKFLOW.md#dentlink-lab-translation-work).
