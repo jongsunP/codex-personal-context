@@ -5,7 +5,7 @@
 
 ## 2026-12-17 치과앱 수정 조건 정정
 
-- [DL-17535](projects/dentlink-unified-notification-center.md)에서 웹과 일치하는 현 배포본과 앱에만 보류 상단 Edit를 추가하는 #389를 구분하고 머지 권고를 철회했다.
+- [DL-17535](projects/dentlink-unified-notification-center.md)에서 웹과 일치하는 현 배포본과 앱에만 보류 상단 Edit를 추가하는 #389를 구분하고 머지 권고를 철회했다. 사용자 요청으로 #389를 머지 없이 닫았다.
 
 ## 2026-12-17 치과앱 보류 주문 상단 Edit
 
