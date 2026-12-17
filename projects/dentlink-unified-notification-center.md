@@ -1,5 +1,13 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-17 · DL-17535 웹·앱 및 PM 제보 재검토
+
+- [Yoonie의 13:57 Slack 답글](https://innovaidhq.slack.com/archives/C0C651ZAX2A/p1797483459302769?thread_ts=1797482081.911899&cid=C0C651ZAX2A)은 **본문 Review Order가 보이지 않는다**고 명시했다. 상단 Edit로 해석했던 판단을 정정한다. 상단 버튼을 추가하는 #389는 이 제보를 해결하지 않으며 미머지 종료를 유지한다. [16:49 Frankie의 하위 Jira 답글](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45837)에서 Yoonie에게 일반 주문 조건과 앱 리메이크 제외를 설명하고 주문번호나 화면을 요청했다. 상위 45829와 하위 45830은 당시 상단 Edit 추가를 전제로 한 과거 기록이다. 이후 PM의 제보 주문·기기·권한·설치본 확인은 남았다.
+- [Frankie가 Yoonie·Leo·Oli에게 공유한 iOS 영상](https://innovaidhq.slack.com/archives/C0C651ZAX2A/p1797482081911899)은 일반 보류 주문 7000013060의 목록 진입 → 11초 Review Order → 옵션 → Save Changes → 17초대 In Review를 보여 준다. PM과 동일 주문인지, 실제 알림 탭, 옵션 값 변화, 저장 뒤 주문 번호, 첨부 보존 및 Android 실기기까지 입증하지는 않는다. 이전 DEV 단일 크라운 교차 확인과 별개다. 새 QA 카드는 확인되지 않았다.
+- [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385) 스테이징 9c0ff8c4 및 [웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056) 기준 관련 Jest 앱 112건·웹 108건 통과. 앱 로컬 작업 폴더에 남은 #389의 버튼과 테스트는 배포본 파일로 대체해 검사했다. 스테이징 서명본 iOS 2.2.7(2)·Android 2.2.7(137, 12/17 13:24) 양쪽 번들에서 Review Order 확인. 웹 [스테이징 #739](https://github.com/Innvoaid/dentlink-client/actions/runs/49778356431) 성공본에 포함됐고 이후 #740은 별개 배포다. 기능 자체의 추가 머지·CodePush 근거는 없다. 앱은 리메이크·ISV·권한 제한 시 수정 버튼과 안내를 숨긴다. 웹은 권한 제한 시에도 보류 안내 문구는 보일 수 있다.
+- [FE 재빌드 예고](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797480225191669)는 확인했다. 스테이징 빌드에서만 처리한 Android 문제 두 건은 Joy의 [#383](https://github.com/Innvoaid/dentlink-app/pull/383)에도 각각 수정이 있다(eee8f96e 영상 라이브러리 6.20.0, 7304f9e1 worklets-core 참조 제거). [Daniel에게 리뷰 요청](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797399457606159)했고 현재 release/v2.2.7에는 미머지다. 이번 임시 빌드와 차이를 따로 인계했다는 근거는 확인하지 못했다. 다음 정식 빌드 전에 반영 여부와 영상·카메라 동작을 확인한다. 이번 검토에서 제품·PR·배포 변경이나 Slack 발송은 없다.
+- Jira에서 DL-17527 하위 DL-17535의 Frankie 담당, Ready for Deploy, READY FOR QA 직접 전환 가능을 확인했다. 스테이징에 반영된 범위와 남은 PM 확인을 고려해 READY FOR QA를 권했다. 이번 검토에서는 상태 변경 의사를 확인 중이며 댓글은 남기지 않았다.
+
 ## 2026-12-17 · DL-17535 PM 전달 확인 및 사용자 재개 대기
 
 - 16:49 KST [Frankie의 Jira 답글 45837](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45837)을 확인했다. 일반 주문의 수정 조건, 앱 리메이크 생성·수정 미지원과 버튼 숨김을 설명하고 Yoonie에게 주문번호 또는 상세 화면을 요청했다. **이 답글이 현재 기준이다.** 이전 45830의 보류 상단 Edit 추가는 채택하지 않았다. 16:51 확인 당시 추가 답변은 없었고 하위 카드는 Ready for Deploy였다. Jira·Slack은 조회만 했다.
