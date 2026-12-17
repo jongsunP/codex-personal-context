@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-17 치과앱 2.2.7 스테이징 재빌드
+
+- [DL-17535](projects/dentlink-unified-notification-center.md)에 TestFlight·Firebase 등록, 양쪽 주문 수정 코드 확인, 이번 빌드에 적용한 서명·영상 모듈 대응과 READY FOR QA 전환을 기록했다. 개발 배포는 제외했다.
+
 ## 2026-12-17 관리자 VOC 후속 QA
 
 - [관리자 VOC](projects/dentlink-notion-api-research.md) 이미지 미리보기, 주문 상세 등록 대상 확인, 노션 경고 위치 수정을 릴리즈 PR #5092에 반영했다. DL-17998·17952·17999는 Ready for Deploy이며 당일 16시 한 번 더 확인한다.

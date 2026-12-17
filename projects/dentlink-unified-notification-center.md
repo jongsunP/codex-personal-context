@@ -1,5 +1,14 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-17 · DL-17535 치과앱 2.2.7 스테이징 재빌드 및 READY FOR QA
+
+- 최종 요청은 치과앱 스테이징 양 OS만이다. 개발은 다른 작업이 진행 중이라 제외했다. [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385) `6c5ec5d3`와 네이티브 변경 #378을 모두 포함한 `origin/release/v2.2.7@9c0ff8c4`에서 빌드했다. 12/2 설치본은 네이티브 변경 전이다. 같은 2.2.7을 쓰는 구형 설치본과 호환되지 않을 수 있으므로 이후 CodePush도 수신 범위를 다시 확인한다.
+- **iOS** · `yarn fastlane-ios:staging`으로 TestFlight 2.2.7(2) 등록. 13:12 KST Apple 접수 후 VALID·IN_BETA_TESTING 확인. 자동 서명이 개발 프로필을 요구해 이번에 한해 승인받은 임시 xcconfig로 DentlinkStaging 타깃에 기존 Match App Store 배포 프로필을 지정했다. 팀·앱 ID·서명 인증서와 권한을 대조했고 Pods는 기존 설정을 유지했다.
+- **Android** · `yarn fastlane-android:staging`으로 Firebase 2.2.7(137) 등록. **12/17 13:24 KST** 빌드다. 12/2 빌드와 번호가 같다. 서명 검증 및 Firebase에서 받은 95,108,250바이트 APK의 SHA-256이 로컬 서명본과 일치함을 확인했다.
+- **Android 한정 임시 보완** · 릴리즈 단독 빌드는 삭제된 react-native-worklets-core의 prefab 작업을 참조하고, react-native-video 6.19.2가 Media3 1.9.0과 맞지 않아 실패했다. 승인 범위에서 격리한 Gradle 설정으로 해당 작업 의존성만 제외했다. Media3 1.8.0은 CameraX가 쓰는 MediaMuxerCompat가 없어 배포하지 않았다. 최종 런타임은 1.9.0을 유지하고 이번 빌드의 ReactExoplayerView.java에 로컬 재생용 버퍼 인수, LoadControl.Parameters와 playerId를 적용했다. 두 문제는 원본 코드에 남아 있어 다음 릴리즈 빌드 전에 정식 수정·영상 재생 및 카메라 검증이 필요하다.
+- **확인** · 버전 일치, 주문 수정·CodePush 관련 Jest 5묶음 92건 통과. 양쪽 서명 설치 파일에서 스테이징 ID, Hermes 98과 DL-17535에서 추가된 reviewOrder·editingSavedOrder 확인. [DL-17535](https://innovaid.atlassian.net/browse/DL-17535)는 Frankie 담당 DL-17527 하위 작업 확인 후 CHECK REQUEST → 진행 중 → Ready for Deploy → READY FOR QA 전환 및 재조회 완료. 댓글·상위 변경 없음.
+- **재개** · 스테이징 최신 설치 후 일반 보류 주문 Review Order → 3단계 옵션 변경 → 4단계 재제출, 동일 주문 번호와 기존 첨부·납기 유지 여부를 실제 QA에서 확인한다. 이번 기기 수신·실행·주문 변경은 미검증이다. 개발·상용·CodePush·웹·기공소앱 배포와 Slack 발송은 없었다. 제품 커밋·푸시 없이 전용 폴더 `~/Repository/dentlink-app-dl-17535/dentlink-app`을 `feat/DL-17535@a1d1f3f9`로 복귀했다. 임시 서명 설정·키 연결·Gradle 및 영상 라이브러리 보완은 제거했다. Xcode가 생성한 이 폴더의 ignored .env는 스테이징 상태다. 다음 실행 전 대상 환경을 확인한다.
+
 ## 2026-12-15 · DL-17535 치과앱 2.2.7 환경별 CodePush 호환성
 
 - **최종 결정은 배포 보류다.** 사용자는 재빌드를 제외하고 다른 사용자의 앱에 영향이 없을 때만 반영하기를 원했다. 현재 치과앱 스크립트는 같은 환경·OS의 2.2.7에 필수 업데이트를 보내므로 본인 기기나 최신 빌드만 선택할 수 없다. 오늘 Android 개발용 빌드에는 이미 수정 코드가 있다. 개발·스테이징 모두 CodePush와 재빌드를 실행하지 않았고 추가 요청까지 대기한다.
