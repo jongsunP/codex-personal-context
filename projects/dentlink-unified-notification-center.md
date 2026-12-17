@@ -2,6 +2,7 @@
 
 ## 2026-12-17 · DL-17535 보류 주문 상단 Edit 추가 · Ready for Deploy
 
+- **16:30 세션 정리** · 사용자 지시로 기존 조사 시각은 모두 무효다. Codex 로컬 및 ChatGPT 예약을 확인했으며 해제할 항목이 없었다. 별도 재개 요청 전까지 자동 조사나 추적을 하지 않는다. 오늘 요청한 FE 구현·검증과 PR까지 완료했다. #389는 미머지, CodeRabbit 추가 지적 없음, Jira는 Ready for Deploy다. 13시대에 배포한 두 설치본에 보류 상단 Edit는 포함되지 않았다. 이후 승인 시 머지·스테이징 반영·실기기 QA를 구분한다. Android 재빌드 시 아래 임시 보완 이력을 먼저 확인한다.
 - 2.2.7 스테이징 등록 후 [상위 카드의 QA 제보와 답글](https://innovaid.atlassian.net/browse/DL-17527?focusedCommentId=45829)을 확인했다. 배포본은 초안·신규에만 상단 Edit를 표시하고 일반 보류 주문은 본문 Review Order만 열었다. 치과웹도 같은 조건이다. 제보한 실주문의 ID와 권한은 확인하지 못했다.
 - 치과앱 전용 경로 `~/Repository/dentlink-app-dl-17535/dentlink-app`의 `feat/DL-17535@a1d1f3f9`에서 OrderDetailActionButtons, OrderDetailApprovalRequestBox 테스트와 docs/migration/order-detail.md만 수정했다. 일반 보류 주문은 두 버튼 모두 동일 orderId와 reviewOrder로 3단계 옵션 → 4단계 재제출에 진입한다. 초안·신규와 권한·리메이크·InstaSmile Vision 제한을 유지했다. 웹·기공소는 변경하지 않았다.
 - 기존 코드에서 보류 Edit 누락을 테스트로 재현했다. 수정 후 관련 Jest 5개 묶음 110건, ESLint, diff 검사 통과. 확장 검사에서 기존 화면 테스트의 linear-gradient 로딩 실패와 환자 메모·리메이크 표시 기대값 불일치, 타입 오류 21건은 변경 전과 동일하다.
