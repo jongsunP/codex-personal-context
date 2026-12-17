@@ -2,10 +2,11 @@
 
 ## 2026-12-17 관리자 VOC 후속 QA · 릴리즈 PR #5092
 
-- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 최신 `origin/release/v1.97.0@9a0f6731d` 기준 새 브랜치 `feat/DL-17998`를 만들었다. [일반 PR #5092](https://github.com/Innvoaid/dentlink-client/pull/5092)는 릴리즈 대상이며 관리자 웹 4개 파일만 변경했다. 로컬·원격·PR의 최신 커밋은 `9929c8ef7`로 동일하고 작업 트리는 깨끗하다. 병합·배포 전이다.
+- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 최신 `origin/release/v1.97.0@9a0f6731d` 기준 새 브랜치 `feat/DL-17998`를 만들었다. [일반 PR #5092](https://github.com/Innvoaid/dentlink-client/pull/5092)는 릴리즈 대상이며 관리자 웹 6개 파일만 변경했다. 로컬·원격·PR의 최신 커밋은 `bd9da5e1f`로 동일하고 작업 트리는 깨끗하다. 병합·배포 전이다.
 - [DL-17998](https://innovaid.atlassian.net/browse/DL-17998?focusedCommentId=45825) · `15396d86d`. VOC 등록과 수정에서 DLOS 첨부 목록의 파일명이나 썸네일을 누르면 주문 상세와 같은 이미지 뷰어가 열린다. 노션 원본 읽기와 업로드를 분리해 주문 선택 전에도 미리 볼 수 있다. 등록 문항이 첨부를 지원해야 새 업로드를 시작한다. 뷰어의 지원 형식은 주문 상세와 동일하며 그 외에는 기존 이미지 썸네일과 저장 파일 링크를 유지한다.
 - [DL-17952 재요청](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45814) · `9929c8ef7`. 신·구 주문 상세에서 등록 클릭 시 voc-targets를 먼저 조회하고, 대상이 아니거나 조회 실패 시 안내 후 상세에 머문다. 첫 20건 밖일 수 있으면 등록 문항으로 확인한다. 폼에서 같은 조회 결과를 재사용한다. 회원 상세 경로는 그대로다. [FE 기록](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45824).
-- 두 건의 기록용 댓글과 Ready for Deploy 전환을 확인했다. 기존 DL-17953·17954는 완료다. 모의 응답을 사용한 임시 React 컴포넌트 검사 20건, 세 서비스 타입과 린트(기존 경고), DLOS 가드, 공유 패키지 테스트 298건과 커버리지 검사 통과. E2E 영향은 NO_IMPACT. 실제 브라우저·스테이징 연동과 실서버 E2E는 확인하지 않았다.
+- 앞선 두 건의 기록용 댓글과 Ready for Deploy 전환을 확인했다. 기존 DL-17953·17954는 완료다. 모의 응답을 사용한 임시 React 컴포넌트 검사 20건, 세 서비스 타입과 린트(기존 경고), DLOS 가드, 공유 패키지 테스트 298건과 커버리지 검사 통과. E2E 영향은 NO_IMPACT. 실제 브라우저·스테이징 연동과 실서버 E2E는 확인하지 않았다.
+- [DL-17999](https://innovaid.atlassian.net/browse/DL-17999?focusedCommentId=45826) · `bd9da5e1f`. 노션 조회 경고가 VOC 등록 폼 바깥에서 여백 없이 보였다. 입력란 아래로 옮기고 주문 상세의 DLOS 주황색 안내 스타일과 한글 단어 줄바꿈을 적용했다. 지연·완료 안내도 같은 위치에 표시한다. 별도 API 변경은 없다. 로컬 브라우저에서 모의 응답으로 기본 화면과 375px 너비, 빈 폼, 재조회 취소와 성공, 지연 중 직접 입력 유지 확인. 타입·변경 파일 린트·DLOS 가드·공유 검사 통과. E2E 영향 없음. 스테이징은 확인하지 않았다. #5092 본문과 Jira 기록용 댓글, Ready for Deploy 확인.
 - 사용자 요청으로 12월 17일 16시(KST) 한 차례 관리자 QA와 추가 댓글을 확인하도록 예약했다. DL-17290 하위 본인 담당 관리자 웹만 처리한다. 위 작업을 중복 처리하지 않는다. 새 요청이 있으면 PR 상태와 실제 브랜치를 먼저 확인하고, 열린 #5092가 있으면 이어서 커밋·푸시한다. 이미 병합됐으면 최신 릴리즈에서 새 QA 브랜치로 진행한다. 사용자가 병합·배포한다.
 
 ## 2026-12-16 관리자 QA 마감
