@@ -1,5 +1,12 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-17 · DL-17535 보류 주문 상단 Edit 추가 · Ready for Deploy
+
+- 2.2.7 스테이징 등록 후 [상위 카드의 QA 제보와 답글](https://innovaid.atlassian.net/browse/DL-17527?focusedCommentId=45829)을 확인했다. 배포본은 초안·신규에만 상단 Edit를 표시하고 일반 보류 주문은 본문 Review Order만 열었다. 치과웹도 같은 조건이다. 제보한 실주문의 ID와 권한은 확인하지 못했다.
+- 치과앱 전용 경로 `~/Repository/dentlink-app-dl-17535/dentlink-app`의 `feat/DL-17535@a1d1f3f9`에서 OrderDetailActionButtons, OrderDetailApprovalRequestBox 테스트와 docs/migration/order-detail.md만 수정했다. 일반 보류 주문은 두 버튼 모두 동일 orderId와 reviewOrder로 3단계 옵션 → 4단계 재제출에 진입한다. 초안·신규와 권한·리메이크·InstaSmile Vision 제한을 유지했다. 웹·기공소는 변경하지 않았다.
+- 기존 코드에서 보류 Edit 누락을 테스트로 재현했다. 수정 후 관련 Jest 5개 묶음 110건, ESLint, diff 검사 통과. 확장 검사에서 기존 화면 테스트의 linear-gradient 로딩 실패와 환자 메모·리메이크 표시 기대값 불일치, 타입 오류 21건은 변경 전과 동일하다.
+- [담당 하위 카드 기록](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45830)과 Ready for Deploy 상태를 확인했다. 상위 댓글은 유지했다. **앱 변경은 아직 로컬에만 있다.** 아래 12/17 스테이징 두 빌드에는 이번 수정이 없다. 별도 승인 후 제품 커밋·푸시, 릴리즈 반영과 배포, 양 OS 실기기에서 같은 일반 보류 주문의 두 진입점과 재제출 확인이 남았다.
+
 ## 2026-12-17 · DL-17535 치과앱 2.2.7 스테이징 재빌드 및 READY FOR QA
 
 - 최종 요청은 치과앱 스테이징 양 OS만이다. 개발은 다른 작업이 진행 중이라 제외했다. [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385) `6c5ec5d3`와 네이티브 변경 #378을 모두 포함한 `origin/release/v2.2.7@9c0ff8c4`에서 빌드했다. 12/2 설치본은 네이티브 변경 전이다. 같은 2.2.7을 쓰는 구형 설치본과 호환되지 않을 수 있으므로 이후 CodePush도 수신 범위를 다시 확인한다.

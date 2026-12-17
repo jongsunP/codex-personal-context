@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-17 치과앱 보류 주문 상단 Edit
+
+- [DL-17535](projects/dentlink-unified-notification-center.md)에 상위 카드의 QA 제보, 상단 Edit와 본문 Review Order 연결, 변경 전후 검증, Ready for Deploy와 스테이징 미반영 범위를 기록했다.
+
 ## 2026-12-17 치과앱 2.2.7 스테이징 재빌드
 
 - [DL-17535](projects/dentlink-unified-notification-center.md)에 TestFlight·Firebase 등록, 양쪽 주문 수정 코드 확인, 이번 빌드에 적용한 서명·영상 모듈 대응과 READY FOR QA 전환을 기록했다. 개발 배포는 제외했다.
