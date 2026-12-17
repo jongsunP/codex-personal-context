@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 19:27 KST 기공소 주문 상세 웹·앱 FE 작업 마감
+
+- Jira DL-17321·DL-17290 직속 본인 담당 전체 54건은 완료 45건, READY FOR QA 9건이다. 전체 집계에는 별도 업무도 포함된다. 주문 상세 웹·앱과 연관 피드백 범위에서 미처리 요청, 결정 대기, 추가 개발 또는 배포 대기는 없다. QA 대기 9건의 마지막 댓글을 확인했다. QA 통과 여부는 별도다.
+- QA 대기 9건은 DL-17935·17959 피드백 배치, DL-17973 리메이크 추가금, DL-17978 피드백 기본 펼침, DL-17988 Android 글자 잘림, DL-18012 디자인 건너뜀, DL-18013 다시 보지 않기, DL-18014 앱 피드백 위치, DL-18016 공휴일 크기다. [DL-17978](https://innovaid.atlassian.net/browse/DL-17978?focusedCommentId=45823) 정책은 반영되어 답변 대기에서 해제했다.
+- [DL-17959](https://innovaid.atlassian.net/browse/DL-17959?focusedCommentId=45738)와 [DL-17935](https://innovaid.atlassian.net/browse/DL-17935?focusedCommentId=45854)를 Jira에서 상호 연결하고 양쪽 기록을 보완했다. 웹·앱 최종 배치는 DL-17935 기준이다. DL-17988이 재발하면 아래 분리 원칙을 적용한다.
+- [웹 #5104](https://github.com/Innvoaid/dentlink-client/pull/5104) 5차 `92a8d8a16` 병합·사용자 배포, [앱 #81](https://github.com/Innvoaid/dentlink-lab-app/pull/81) 4차 `ed4ccbc` 병합·스테이징/개발 CodePush 활성화까지 완료. 양쪽 병합 및 작업 폴더 미커밋 변경 없음 확인. 이번 마감에서는 배포·기기 검증을 다시 실행하지 않았다.
+- 정기 조회 없이 사용자 추가 QA 요청까지 대기한다. 다음 수정은 대상 제품의 최신 릴리즈에서 기존 작업 폴더에 새 QA 브랜치와 PR을 만들어 누적한다. 링크톡 스티키 실험은 기존 보관 상태 유지.
+
 ## 2026-12-17 · DL-17988 재발 시 별도 이슈로 분리
 
 - [DL-17988 기록 45819](https://innovaid.atlassian.net/browse/DL-17988?focusedCommentId=45819)에 사용자 결정 추가. READY FOR QA 유지. Android 공용 Typography 보정(`a66aedb`) 이후에도 기공소앱에서 끝 글자 잘림·예기치 않은 줄바꿈이 남거나 재발했다는 피드백이 오면 주문 상세 QA에서 계속 추적하거나 보정을 누적하지 않는다. 주문 상세 외 알림 설정·밀링 목록에도 발생한 이력이 있어 기기·화면·문구 등 재현 정보를 별도 이슈로 분리해 DL-17988과 연결한다. 같은 현상을 다루는 기존 별건이 있으면 재사용한다. 현재 재발 보고나 신규 카드 생성은 없다.
