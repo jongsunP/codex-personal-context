@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 18:29 주문 상세 4차 QA · 웹과 앱 통합
+
+- [DL-17935 기록 45854](https://innovaid.atlassian.net/browse/DL-17935?focusedCommentId=45854) — 사용자 확인과 디자이너 댓글 45852·45853으로 18:06의 시안 차이 해소. 웹·앱 모두 [일반 폭](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=704-15079)과 [좁은 폭](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1139-30268)이 기준이다. DL-17959 당시 ‘최종안’보다 이번 합의가 우선이다. 카드 글자 배치만 변경. 주문번호가 있을 때만 맨 위 왼쪽, 다음 줄에 평가·키워드와 일시·수정됨·NEW를 양끝으로 정렬한다. 두 그룹이 들어가지 않을 때만 일시 묶음 전체가 다음 줄 왼쪽으로 간다. 고정 기준 너비 없이 실제 폭으로 결정한다.
+- [웹 #5101](https://github.com/Innvoaid/dentlink-client/pull/5101) `feat/v1.97.0-qa-4@e0e317a02` → `release/v1.97.0` (기준 ba12b0039). OrderFeedbackItem과 기존 배치 테스트만 수정. DLOS body3 주문번호·일시, body2 키워드와 14px 링크 아이콘. 읽음·정렬·더보기·첨부 로직 유지. Jest 22건·타입·변경 파일 린트·푸시 검사 통과, 전체 린트 기존 경고. 내장 브라우저에서 실제 웹 컴포넌트와 모의 데이터로 한국어·영어 각 12개 사례, 300~1112px 및 줄바꿈 경계·더보기·접기 확인. E2E 가드 NO_IMPACT, 실서버 E2E 생략. 검증 서버 종료.
+- [앱 #81](https://github.com/Innvoaid/dentlink-lab-app/pull/81) 피드백 배치와 [DL-18014 기록 45855](https://innovaid.atlassian.net/browse/DL-18014?focusedCommentId=45855) 리메이크 주문 순서 반영. 앱 검증 상세는 아래 항목. 웹은 이미 피드백이 리메이크 이력보다 위에 있다. 두 건 모두 기록용 댓글과 Ready for Deploy 확인. DL-17321·DL-17290 본인 하위 53건 중 진행 중·확인 요청·미착수 없음. 두 PR 원격과 일치, 리뷰 가능, 미병합·미배포. 사용자 요청 시 4차 PR에 추가 QA를 누적한다. 사용자가 병합한다.
+
 ## 2026-12-17 · 18:29 기공소앱 4차 QA 피드백
 
 - 기존 앱 전용 `worktrees/dentlink-lab-app-dl-17718`에서 #80 병합 직후의 `origin/release/v1.1.1@4c9cb3c`를 기준으로 `feat/v1.1.1-qa-4` 생성. [앱 #81](https://github.com/Innvoaid/dentlink-lab-app/pull/81) → `release/v1.1.1` 리뷰 가능 상태, 2커밋 4파일과 PR 본문 확인. 로컬·원격 `72a592d` 일치, clean. 병합·배포 전. Jira 기록은 웹 세션에서 통합한다. 후속은 이 PR이 열려 있으면 이어서 처리한다.
