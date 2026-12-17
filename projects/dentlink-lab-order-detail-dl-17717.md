@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 웹 2차 QA 누적 시작
+
+- [DL-17962 · 기록 45800](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45800) — 사용자가 CDN 이미지 교체를 확인했다. 기존 웹 작업 폴더에서 최신 `origin/release/v1.97.0@9a0f6731d` 기준으로 새 `feat/v1.97.0-qa-2` 생성. 첫 로컬 커밋 `a0c0d85e6`에서 FeedbackTutorialPopup.tsx의 기존 PNG 경로와 표시 크기는 유지하고 `?v=20261211`을 `?v=20261217`로 갱신했다.
+- 튜토리얼 Jest 14건, 치과·기공소·관리자 웹 타입 검사와 단일 변경 대조 통과. Jira Ready for Deploy와 태그 없는 기록 확인. 원본 전파와 캐시 무효화는 인프라 담당으로 화면 반영 여부는 판단하지 않았다.
+- 새 QA는 이 브랜치에 누적한다. 제품은 로컬 첫 커밋까지, 원격 푸시·PR·배포는 진행하지 않았다. 기존 대기 중 [DL-17978](https://innovaid.atlassian.net/browse/DL-17978?focusedCommentId=45766)은 이번 요청 범위 밖으로 추가 조회·수정하지 않았다.
+
 ## 2026-12-16 · 주문 상세 QA 배포와 다음 재개 조건
 
 - **웹** — 사용자 병합 [#5084](https://github.com/Innvoaid/dentlink-client/pull/5084) `866d84036` → `release/v1.97.0@798badd11f`. [튜토리얼 #5082](https://github.com/Innvoaid/dentlink-client/pull/5082)도 포함한다. 사용자가 웹 배포까지 완료했다고 알렸다. 별도 배포 실행이나 서버 결과 조회는 하지 않았다. 링크톡 스티키는 로컬 stash `3191cb83d`에 유지한다.
@@ -89,10 +95,9 @@
 
 - **12/16 마감** — #5082·#5084 병합, 웹 배포는 사용자 완료 확인. [진행 중인 두 건](#2026-12-16--주문-상세-qa-배포와-다음-재개-조건)부터 확인한다.
 
-### 사용자 직접 처리
+### 사용자 직접 처리 · 완료
 
-- [DL-17962 · 사용자 댓글 45736](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45736) — 개발·운영 CDN의 `universal/assets/images/onboarding/lab-order-detail-feedback.png` 교체는 사용자가 배포 전 처리한다. [45778](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45778)에 본인만 태그했다. 교체 완료 전까지 재태그하지 않는다.
-- **웹 후속** — 업로드 확정 후 에이전트가 FeedbackTutorialPopup.tsx의 `?v=20261211` 숫자만 기존 형식으로 갱신하고 검증한다. 사용자의 `?t=` 예시는 캐시 버전의 의미다. 먼저 변경해 이전 파일이 새 주소로 캐시되지 않도록 한다. 기존 튜토리얼 PR #5082 병합 여부와 허용된 브랜치를 재확인한다. 사용자 처리와 FE 후속이 끝나면 개인 할 일 목록도 정리한다.
+- 12/17 [DL-17962](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45800) CDN 교체 및 FE 캐시 버전 갱신 완료. 배포 준비 브랜치는 `feat/v1.97.0-qa-2`다. 재태그하지 않는다.
 
 ### 2026-12-16 · 19:39 웹·앱 누적 QA 병합 전 점검
 
