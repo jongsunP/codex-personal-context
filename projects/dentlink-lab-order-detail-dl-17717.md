@@ -8,7 +8,8 @@
 ## 2026-12-17 · 앱 DL-17978 피드백 기본 펼침
 
 - [기준 45815](https://innovaid.atlassian.net/browse/DL-17978?focusedCommentId=45815) · [기공소앱 PR #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) `feat/v1.1.1-qa-2@384fd96` → `release/v1.1.1` 커밋·푸시·본문 반영. 이전 12/10 기준을 대체한다. 완료(COMPLETED)는 현재 주문 피드백만, 검토 중(NEW)은 연관 주문 피드백만 기본 펼침. 취소 리메이크 포함 그 외 상태는 둘 다 접는다. 기본 펼침 대상이 비어 있어도 다른 영역은 접어 둔다.
-- 표시 가능하면 두 영역을 모두 조회하고 펼쳐진 영역만 읽는다. 수동 토글·N/NEW·알림에서 섹션으로 이동하는 흐름 유지. 주문 상세·링크·알림 Jest 23개 묶음 348건 및 변경 코드 ESLint·Prettier 통과, 기존 타입 오류 24건 동일. 초기 조건만 바꿔 기기·실서버 재실행 생략. 앱 추가 조치 없음. Jira는 웹 세션 통합, 병합·배포 안 함.
+- [DL-17955](https://innovaid.atlassian.net/browse/DL-17955) 알림 예외 · `5f65f4a`로 #74 추가 푸시 및 본문 갱신. [PRD 169행](https://github.com/Innvoaid/dentlink-studio/blob/main/workspaces/DL-17290/prd.md#L169)에 따라 푸시·인박스에서 `section=feedback`으로 진입하면 현재 피드백을 한 번 펼친다. 연관만 있으면 기본 조건을 따르고 모두 없으면 이동하지 않는다. 같은 직원·주문의 현재 피드백이 늦게 도착해도 먼저 직접 조작·이탈한 경우에는 열지 않는다.
+- [양 OS 모의 검증](/Users/parkjongsun/.codex/visualizations/2026/12/14/01a272c6-d15c-7913-9406-bf76d60c7c51/DL-17718-QA2/DL-17978) — iPhone·Android에서 동일 취소 주문 일반 진입과 알림 재진입, 현재 피드백 지연, 연관만 있는 검토 중·취소, 빈 응답을 대조했다. Android 직접 스크롤 후 자동 펼침·읽음 취소 확인. 실제 주문 상세·피드백 컴포넌트에 모의 라우트·응답·주변 영역을 사용했다. 실제 푸시·인박스 수신과 실서버는 미실행. 관련 Jest 23개 묶음 356건과 변경 코드 ESLint·Prettier 통과, 기존 타입 오류 24건 동일. Jira는 웹 세션 통합, 병합·배포 안 함.
 
 ## 2026-12-17 · 11:51 추가 QA 확인 및 12:14 후속 정리
 
