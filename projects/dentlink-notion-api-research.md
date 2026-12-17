@@ -1,5 +1,13 @@
 # 관리자 VOC 등록 DL-17765 · 수정 DL-17896
 
+## 2026-12-17 DL-17999 로딩·안내 후속 · 릴리즈 PR 대기
+
+- [댓글 45843](https://innovaid.atlassian.net/browse/DL-17999?focusedCommentId=45843)에서 첫 조회 로딩과 비슷한 표시도 함께 처리하도록 요청했다. 관리자 VOC의 안내 위치를 바꿀 때 등록·수정 화면의 초기 로딩, 지연·완료·실패, 중복·제한, 재시도 중과 결과까지 같은 기준으로 확인한다.
+- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 `origin/release/v1.97.0@eb1ee463b` 기준으로 `feat/DL-17999` 생성. [PR #5098](https://github.com/Innvoaid/dentlink-client/pull/5098)은 `release/v1.97.0` 대상 일반 PR이며 원격 HEAD `73254446d`, 커밋 2개, 관리자 파일 6개, 생성 직후 충돌 없음. 이전 #5092 배포에는 이 후속 변경이 포함되지 않았다.
+- `553a805e7`에서 DLOS 기반 FeedbackFormLoading과 FeedbackFormNotice로 양쪽 첫 로딩과 노션·회원·주문·문항·첨부 안내를 통일했다. 중복 등록과 확인 실패 안내는 주문 검색 카드의 기존 피드백 표 위로 옮겼다. 목록·상세 패널은 이미 해당 영역에 표시된다. `73254446d`에서 추가 주문 재조회 중 오류와 버튼이 남는 현상을 수정했다. API·권한·저장 조건은 유지했다.
+- 실제 등록·수정 컴포넌트와 DLOS에 로컬 모의 응답을 연결해 첫 로딩, 5초 지연 뒤 입력과 요약 추가, 조회 실패, 중복, 회원·문항·기존 피드백 재시도, 첨부 제한과 삭제, 다음 주문 재시도 중 안내·재실패·성공 후 선택을 확인했다. 레이아웃·표·파일 항목 등 일부는 대체했다. 실제 서버 연동·파일 전송·E2E는 미실행. 타입·변경 파일 린트·서식·DLOS·푸시 훅 통과, 전체 린트 경고만 있음. E2E 영향 가드 NO_IMPACT. 임시 서버와 검증 탭 종료.
+- DL-17290 하위 본인 담당 DL-17999만 [기록 댓글 45845](https://innovaid.atlassian.net/browse/DL-17999?focusedCommentId=45845)과 **Ready for Deploy**를 재확인했다. 병합·배포는 사용자가 담당한다. 이후 요청 시 해당 PR과 배포 여부를 확인하고 이 카드만 QA 전환 대상인지 검토한다. 예약 확인은 종료 상태다.
+
 ## 2026-12-17 관리자 VOC 후속 QA · 릴리즈 병합과 배포 완료
 
 - [PR #5092](https://github.com/Innvoaid/dentlink-client/pull/5092)는 16시 43분(KST)에 `feat/DL-17998@bd9da5e1f`에서 `release/v1.97.0`으로 병합됐다. GitHub와 원격 릴리즈에서 병합 커밋 `ceac2d2be`를 확인했고 관리자 변경 파일 6개가 PR과 일치한다. 배포 완료는 사용자가 확인했다. 배포 환경에서 별도 재검증은 하지 않았다.
