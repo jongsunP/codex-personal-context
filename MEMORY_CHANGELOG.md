@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-17 관리자 VOC 후속 QA
+
+- [관리자 VOC](projects/dentlink-notion-api-research.md) 이미지 미리보기와 주문 상세 등록 대상 확인을 릴리즈 PR #5092에 반영했다. DL-17998·17952는 Ready for Deploy이며 당일 16시 한 번 더 확인한다.
+
 ## 2026-12-16 기공소 웹·앱 주문 상세 QA 배포
 
 - [웹 #5084·앱 #72](projects/dentlink-lab-order-detail-dl-17717.md) 병합 확인. 웹 사용자 배포, 앱 1.1.1 스테이징·개발 CodePush 완료. 27건 READY FOR QA 전환. DL-17962 이미지 교체 및 DL-17978 기획 답변 대기.
