@@ -5,7 +5,7 @@
 
 ## 2026-12-17 치과앱 보류 주문 상단 Edit
 
-- [DL-17535](projects/dentlink-unified-notification-center.md)에 상위 카드의 QA 제보, 상단 Edit와 본문 Review Order 연결, 변경 전후 검증, Ready for Deploy와 스테이징 미반영 범위를 기록했다.
+- [DL-17535](projects/dentlink-unified-notification-center.md)에 상위 카드의 QA 제보, 상단 Edit와 본문 Review Order 연결, 변경 전후 검증, Ready for Deploy와 스테이징 미반영 범위를 기록했다. [치과앱 #389](https://github.com/Innvoaid/dentlink-app/pull/389)의 2.2.7 대상과 단일 커밋을 확인했다.
 
 ## 2026-12-17 치과앱 2.2.7 스테이징 재빌드
 

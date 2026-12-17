@@ -5,7 +5,9 @@
 - 2.2.7 스테이징 등록 후 [상위 카드의 QA 제보와 답글](https://innovaid.atlassian.net/browse/DL-17527?focusedCommentId=45829)을 확인했다. 배포본은 초안·신규에만 상단 Edit를 표시하고 일반 보류 주문은 본문 Review Order만 열었다. 치과웹도 같은 조건이다. 제보한 실주문의 ID와 권한은 확인하지 못했다.
 - 치과앱 전용 경로 `~/Repository/dentlink-app-dl-17535/dentlink-app`의 `feat/DL-17535@a1d1f3f9`에서 OrderDetailActionButtons, OrderDetailApprovalRequestBox 테스트와 docs/migration/order-detail.md만 수정했다. 일반 보류 주문은 두 버튼 모두 동일 orderId와 reviewOrder로 3단계 옵션 → 4단계 재제출에 진입한다. 초안·신규와 권한·리메이크·InstaSmile Vision 제한을 유지했다. 웹·기공소는 변경하지 않았다.
 - 기존 코드에서 보류 Edit 누락을 테스트로 재현했다. 수정 후 관련 Jest 5개 묶음 110건, ESLint, diff 검사 통과. 확장 검사에서 기존 화면 테스트의 linear-gradient 로딩 실패와 환자 메모·리메이크 표시 기대값 불일치, 타입 오류 21건은 변경 전과 동일하다.
-- [담당 하위 카드 기록](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45830)과 Ready for Deploy 상태를 확인했다. 상위 댓글은 유지했다. **앱 변경은 아직 로컬에만 있다.** 아래 12/17 스테이징 두 빌드에는 이번 수정이 없다. 별도 승인 후 제품 커밋·푸시, 릴리즈 반영과 배포, 양 OS 실기기에서 같은 일반 보류 주문의 두 진입점과 재제출 확인이 남았다.
+- [담당 하위 카드 기록](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45830)과 Ready for Deploy 상태를 확인했다. 상위 댓글은 유지했다. 일반 주문 상단 Edit는 네이티브 전환 전 제공되던 기능이다. 보류 주문은 웹에서 Review Order로 수정했고, 네이티브 전환 당시 앱은 해당 버튼에 미지원 안내를 연결했다. 이번에는 같은 상단 버튼을 재사용했다.
+- 사용자 승인 범위는 PR까지다. 앞선 #385가 스쿼시 머지되어 이전 커밋 12개가 다시 표시되는 것을 피하려고 기존 폴더에서 `origin/release/v2.2.7@9c0ff8c4` 기반 `feat/DL-17535-hold-edit`로 QA 변경만 분리했다. 원래 브랜치는 보존했다. `a6916856` 커밋·푸시 후 [치과앱 #389](https://github.com/Innvoaid/dentlink-app/pull/389)을 Ready for review로 열었다. 자동화 후 대상 2.2.7, 커밋 1개, 위 3개 파일(+29/−11)과 로컬 diff 일치 확인. Jira 제목이 웹을 포함하나 이번 PR은 치과앱만이다. 릴리즈 기준 110건과 린트 통과, 타입 진단 21건 동일.
+- 머지·배포·CodePush는 하지 않았다. 아래 12/17 스테이징 두 빌드에는 이번 수정이 없다. 이후 별도 요청 시 리뷰·릴리즈 반영·배포 및 양 OS 실기기에서 두 진입점과 재제출 확인이 남았다.
 
 ## 2026-12-17 · DL-17535 치과앱 2.2.7 스테이징 재빌드 및 READY FOR QA
 
