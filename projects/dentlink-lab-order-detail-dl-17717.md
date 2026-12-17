@@ -1,5 +1,10 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 앱 DL-17978 피드백 기본 펼침
+
+- [기준 45815](https://innovaid.atlassian.net/browse/DL-17978?focusedCommentId=45815) · [기공소앱 PR #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) `feat/v1.1.1-qa-2@384fd96` → `release/v1.1.1` 커밋·푸시·본문 반영. 이전 12/10 기준을 대체한다. 완료(COMPLETED)는 현재 주문 피드백만, 검토 중(NEW)은 연관 주문 피드백만 기본 펼침. 취소 리메이크 포함 그 외 상태는 둘 다 접는다. 기본 펼침 대상이 비어 있어도 다른 영역은 접어 둔다.
+- 표시 가능하면 두 영역을 모두 조회하고 펼쳐진 영역만 읽는다. 수동 토글·N/NEW·알림에서 섹션으로 이동하는 흐름 유지. 주문 상세·링크·알림 Jest 23개 묶음 348건 및 변경 코드 ESLint·Prettier 통과, 기존 타입 오류 24건 동일. 초기 조건만 바꿔 기기·실서버 재실행 생략. 앱 추가 조치 없음. Jira는 웹 세션 통합, 병합·배포 안 함.
+
 ## 2026-12-17 · 11:51 추가 QA 확인 및 12:14 후속 정리
 
 - [DL-17961 사용자 재현 댓글 45813](https://innovaid.atlassian.net/browse/DL-17961?focusedCommentId=45813) 확인. 동일 스테이징 주문에서 Android는 스크롤 후 탭이 작동하지 않고 iOS는 정상이다. CHECK REQUEST에서 진행 중으로 전환한 뒤 [기획자가 12:03에 기존 스테이징 동작을 확인하고 완료](https://innovaid.atlassian.net/browse/DL-17961?focusedCommentId=45816)했다. 12:11에 커밋한 미세 이동 시 클릭 취소 수정의 배포 증거는 아니다. 완료를 유지하고 [작업 기록 45818](https://innovaid.atlassian.net/browse/DL-17961?focusedCommentId=45818)만 추가했다. DL-17988은 사용자가 앱에 별도로 요청한 공용 보정 [기록 45819](https://innovaid.atlassian.net/browse/DL-17988?focusedCommentId=45819) 추가, Ready for Deploy 유지. 공통 지침 DEVELOPMENT_STYLE.md의 Existing UI First에 특정 플랫폼 재현 시 원인을 분리하고 범위가 크게 넓어질 때 사용자 결정 후 진행하도록 기록했다.
