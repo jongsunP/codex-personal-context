@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 11:51 추가 QA 확인 및 12:14 후속 정리
+
+- [DL-17961 사용자 재현 댓글 45813](https://innovaid.atlassian.net/browse/DL-17961?focusedCommentId=45813) 확인. 동일 스테이징 주문에서 Android는 스크롤 후 탭이 작동하지 않고 iOS는 정상이다. CHECK REQUEST에서 진행 중으로 전환한 뒤 [기획자가 12:03에 기존 스테이징 동작을 확인하고 완료](https://innovaid.atlassian.net/browse/DL-17961?focusedCommentId=45816)했다. 12:11에 커밋한 미세 이동 시 클릭 취소 수정의 배포 증거는 아니다. 완료를 유지하고 [작업 기록 45818](https://innovaid.atlassian.net/browse/DL-17961?focusedCommentId=45818)만 추가했다. DL-17988은 사용자가 앱에 별도로 요청한 공용 보정 [기록 45819](https://innovaid.atlassian.net/browse/DL-17988?focusedCommentId=45819) 추가, Ready for Deploy 유지. 공통 지침 DEVELOPMENT_STYLE.md의 Existing UI First에 특정 플랫폼 재현 시 원인을 분리하고 범위가 크게 넓어질 때 사용자 결정 후 진행하도록 기록했다.
+- 11:51 기준 새 담당 건과 대기 답변 없음. DL-17955·17962·17968은 QA 완료. [DL-17962 45812](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45812) CDN 이미지 교체와 스테이징 캐시 숫자는 구분한다. #5089에 갱신이 포함된다. DL-17952는 관리자 작업이므로 이 세션에서 수정하지 않는다. DL-17978은 기존 기획 답변 대기.
+- 예약에 날마다 반복하는 일정은 없다. 12/17 13~17시 한국시간 30분 간격 9회만 실행한다. 첫 회는 11:50부터 조회하고 이후엔 직전 회차와 조금 겹쳐 읽는다. 매회 웹·앱 Figma의 새 댓글·답글, Jira 신규 작업·재배정·멘션 활동·상태 및 기존 완료 건의 변경·사용자 재현 댓글 등을 카드 목록과 별도로 확인한다. 현재 커넥터는 Jira 알림함 전체 조회를 제공하지 않으므로 활동·관련 Jira 알림 메일·원문으로 교차 확인한다. 사용자 브라우저와 읽음 상태는 그대로 둔다. 작업·댓글은 기존 담당 범위에 한정한다.
+
 ## 2026-12-17 · 앱 2차 QA 공용 글자 잘림과 Android 고정 탭
 
 - [앱 PR #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) `feat/v1.1.1-qa-2@fc27b82` → `release/v1.1.1` 열린 상태. 커밋·푸시·본문 반영, 로컬과 원격 일치. 앱에서 Jira 수정, 병합, 배포 없음.
