@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 18:06 주문 상세 3차 QA 병합과 앱 CodePush, 웹 피드백 재확인
+
+- [앱 #80](https://github.com/Innvoaid/dentlink-lab-app/pull/80) 사용자 병합. `release/v1.1.1@4c9cb3c`와 검증한 `5cf5280`의 트리 일치. DL-18008·18012 주문 자동 진행 안내와 디자인 단계 건너뜀 관련 문구·번역 7개 파일만 바뀌었다. 기존 검증 107건과 한·영 모의 렌더 결과를 사용했다.
+- 기공소앱 1.1.1 스테이징 iOS v94·Android v93 양쪽 확인 후 개발 iOS v61·Android v60 실행. Revopush 이력에서 네 건 모두 4c9cb3c 필수 100% 활성 확인. 네이티브·의존성 변경 없음. 실기기 수신 및 실서버 주문은 미확인. 운영·스토어 제외.
+- [웹 #5099](https://github.com/Innvoaid/dentlink-client/pull/5099) 사용자 병합 `release/v1.97.0@f2c8ab13a`. 웹 배포는 사용자 담당. DL-18008·18012·18013의 Jira 전환은 이번 요청에 포함되지 않았다.
+- [DL-17935 댓글 45852](https://innovaid.atlassian.net/browse/DL-17935?focusedCommentId=45852) CHECK REQUEST. 웹 주문·연관 피드백 디자인 재확인 요청. [카드 지정 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=706-15363)은 연관 주문번호 왼쪽 위, 평가 행 오른쪽에 일시·NEW. [좁은 폭](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1139-30268)은 일시가 평가 아래로 이동한다. 같은 화면에서도 주문번호가 없는 예시의 일시 위치가 혼재한다.
+- [DL-17959](https://innovaid.atlassian.net/browse/DL-17959) 반영 당시 [최종안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1768-36419)은 왼쪽 NEW·일시, 오른쪽 주문번호, 다음 줄 평가다. 릴리즈 `ba12b0039`의 OrderFeedbackItem과 일치하는 배치다. 두 시안 중 우선 기준 확인이 필요하다. 실제 배포 화면 미확인. 조회만 진행해 웹 코드·Jira 변경 없음. 웹 후속 작업 시 최신 `origin/release/v1.97.0`에서 새 QA 브랜치로 시작한다.
+
 ## 2026-12-17 · 17:51 주문 상세 3차 QA 추가 반영
 
 - [DL-18012 · 기록 45851](https://innovaid.atlassian.net/browse/DL-18012?focusedCommentId=45851) 웹 `5909e26e9`·앱 `5cf5280` — DESIGN + SKIP만 ‘디자인 단계 건너뜀’으로 변경. 같은 회차 데이터를 쓰는 리메이크 이력에서도 제목 ‘디자인 단계’와 상태 ‘건너뜀’을 한 번씩 표시한다. 일반 디자인 승인과 시술 승인, 클릭 제한은 유지한다.
