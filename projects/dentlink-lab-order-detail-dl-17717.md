@@ -1,5 +1,12 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 기공소 웹 주문 상세 5차 QA
+
+- 4차 병합 후 같은 웹 워크트리에서 `origin/release/v1.97.0@562588e25` 기준으로 `feat/v1.97.0-qa-5` 생성. [웹 #5104](https://github.com/Innvoaid/dentlink-client/pull/5104) → release/v1.97.0, Ready, 원격 HEAD 35322154c와 로컬 일치, clean. 두 카드 모두 기록용 댓글과 Ready for Deploy 재조회. 사용자가 병합·웹 배포한다. 병합 전 추가 QA는 이 PR에 누적한다.
+- [DL-17973](https://innovaid.atlassian.net/browse/DL-17973?focusedCommentId=45858) d767917ad. [변경 시안](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1826-32264)과 45856에 따라 이전 회차만 있어도 목록이 먼저다. 현재 건 → 접힌 이력 → 추가금 등록. 이전만 회차명, 취소·만료는 비활성 아이콘, 등록 시 폼 단독. 웹 본문 시안에 없는 상단 뒤로가기는 기존 앱 동작에서 가져왔다. 입력 전 요청 비활성 유지, 입력 중 취소 가능, 목록 복귀 시 이력 펼침 유지. 데이터가 전혀 없으면 자동 폼. 시안의 예시 요청 건수와 실제 행 수가 달라 실제 배열 길이 유지. 앱은 기존 구현.
+- [DL-18016](https://innovaid.atlassian.net/browse/DL-18016?focusedCommentId=45859) 35322154c. 2차 QA에서 주문 상세만 기존 DLDS 달력에 14px을 지정해 공휴일이 일반 16px보다 작아졌다. 지정 및 공용 크기 분기를 제거했다. 공휴일 색상·비활성 및 다른 화면 기본값 유지. DLOS 달력은 자체 크기를 날짜 모두에 사용. 앱은 body1 공통. 유사 수정 시 색상을 맞춰도 크기는 해당 달력의 일반 날짜와 나란히 비교한다.
+- 모의 웹 컴포넌트 확인. 패널 400폭 목록 242·764, 폼 약 463(시안 462, 헤더 제외). 뒤로·취소·수량/금액·모의 등록 성공 확인. 12/25·1/1 휴일 숫자 수정 전 14→16px, 색과 선택 불가 유지, 대조군은 계속 16px. 실제 서버 주문 변경·전체 E2E 미실행. 관련 Lab 37·DLDS 28건, 타입 및 푸시 훅 통과(기존 lint 경고). E2E 가드 NO_IMPACT. 임시 서버 종료.
+
 ## 2026-12-17 · 18:45 주문 상세 4차 QA 병합과 기공소앱 CodePush
 
 - 사용자가 [앱 #81](https://github.com/Innvoaid/dentlink-lab-app/pull/81)·[웹 #5101](https://github.com/Innvoaid/dentlink-client/pull/5101)을 병합했다. 앱 `release/v1.1.1@ed4ccbc`와 검증한 `87404ef`의 Git 트리가 같다. 이전 배포 이후 DL-17935 피드백 제목·평가·일시 배치와 DL-18014 피드백·리메이크 이력 순서에 관한 TSX 4개 및 테스트만 변경됐다. 네이티브·의존성 변경 없음.
