@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 16:51 웹·앱 2차 QA 배포 후 Jira 정리 완료
+
+- [웹 #5089](https://github.com/Innvoaid/dentlink-client/pull/5089) `release/v1.97.0@68a1d4e04`, [기공소앱 #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) `release/v1.1.1@1b27a0f` 병합 확인. 웹 배포는 사용자가 완료를 알려줬다. 앱은 1.1.1 스테이징 iOS v93·Android v92, 개발 iOS v60·Android v59 활성화 확인. 실기기 수신 여부는 별도다.
+- 본인 담당 기공소 주문 상세 하위 카드 5건만 Ready for Deploy에서 READY FOR QA로 전환하고 각 카드 원문과 목록에서 재확인했다. 웹·앱 공통 [DL-17978](https://innovaid.atlassian.net/browse/DL-17978) 피드백 펼침과 [DL-17993](https://innovaid.atlassian.net/browse/DL-17993) 공휴일, 앱 [DL-17988](https://innovaid.atlassian.net/browse/DL-17988) 글자 잘림과 [DL-17989](https://innovaid.atlassian.net/browse/DL-17989) 치과 의사 선택, 웹 [DL-17994](https://innovaid.atlassian.net/browse/DL-17994) 레일 기본 접힘이다.
+- DL-17955·17961·17962·17968은 완료 유지. 별도 세션 관리자 카드, 상위 카드, 댓글은 변경하지 않았다. 이번 주문 상세 2차 QA의 Ready for Deploy 잔여 0건. 예약은 종료했다. 새 QA 요청이 오면 두 제품의 기존 작업 폴더를 재사용하고 병합된 PR에 추가 푸시하지 않는다.
+
 ## 2026-12-17 · 16:48 기공소앱 2차 QA CodePush 완료
 
 - 사용자 병합 [기공소앱 #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) `5f65f4a` → `release/v1.1.1@1b27a0f`. 병합 트리 `d1cc940`은 앞서 검토한 결과와 동일하다. 기존 앱 작업 폴더를 릴리즈로 전환해 fast-forward했고 작업 트리는 깨끗하다. 어제 배포한 `f385e20` 이후 네이티브·의존성 변경 없음. 릴리즈에 포함된 링크톡 문의·리메이크 디자인 조회·주문 목록과 대시보드 QA도 함께 반영된다.
