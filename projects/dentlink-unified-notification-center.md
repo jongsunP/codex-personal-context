@@ -1,5 +1,10 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-17 · DL-17535 완료 확인
+
+- Jira에서 [DL-17535](https://innovaid.atlassian.net/browse/DL-17535)와 상위 [DL-17527](https://innovaid.atlassian.net/browse/DL-17527) 모두 17:45 KST 완료 확인. 16:49 하위 카드 안내 이후 두 카드에 추가 댓글 없음. 아래 PM 답변 대기 기록은 종료한다.
+- 사용자가 머지 후 개발·스테이징 배포와 전달을 마쳤다고 알렸다. 재검증 여부는 별도로 추정하지 않는다. 사용자 기준에 따라 완료로 종결하며 추가 확인·연락·예약 작업은 없다. 새 이슈가 접수되면 그때 재개한다.
+
 ## 2026-12-17 · DL-17535 릴리즈 반영 확인 및 대기
 
 - 19:30 KST 사용자 머지 완료 안내 후 GitHub와 원격 릴리즈를 대조했다. DL-17535는 [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385) 6c5ec5d3와 [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056) e142f008a가 각 release/v2.2.7과 release/v1.97.0에 포함돼 있다. 보류 상단 Edit를 추가하는 #389는 미머지 종료 상태다.
