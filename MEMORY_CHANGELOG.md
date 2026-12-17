@@ -5,7 +5,7 @@
 
 ## 2026-12-17 관리자 VOC 안내 후속
 
-- [DL-17999](projects/dentlink-notion-api-research.md)의 등록·수정 로딩과 조회·재시도 안내를 함께 정리했다. 릴리즈 PR #5098과 Ready for Deploy를 확인했다. 병합·배포 대기.
+- [DL-17999](projects/dentlink-notion-api-research.md)의 등록·수정 로딩과 조회·재시도 안내를 함께 정리했다. 릴리즈 PR #5098과 Ready for Deploy를 확인했다. 리뷰 후속으로 재조회 표시를 수정하고 두 스레드를 해결했다. 병합·배포 대기.
 
 ## 2026-12-17 주문 수정 PM 전달 및 대기
 

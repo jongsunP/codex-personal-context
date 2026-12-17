@@ -2,8 +2,10 @@
 
 ## 2026-12-17 DL-17999 로딩·안내 후속 · 릴리즈 PR 대기
 
+- [PR #5098](https://github.com/Innvoaid/dentlink-client/pull/5098) CodeRabbit 후속으로 `34702b355`를 푸시했다. 기존 피드백과 주문 상세·문항 조회를 다시 시도할 때 안내가 사라지는 현상을 재현하고 두 컴포넌트에서 조회 중 안내를 우선했다. 세미콜론 제거는 저장소 `.prettierrc` 5행과 충돌해 유지했다. 두 스레드 모두 답글 후 해결했다.
+- 실제 조회 훅과 로컬 모의 API로 단독·동시 실패, 실패한 요청만 재시도, 버튼 복구, 성공 및 본인 중복 등록 차단을 확인했다. 타입, 변경 파일 린트·서식, DLOS, 공유 테스트 333건, 푸시 훅 통과. E2E 가드 NO_IMPACT. 실제 서버·E2E 미실행. 최종 확인 당시 PR은 충돌 없이 열려 있고 미해결 스레드 0건. 사람 승인과 완료된 CodeRabbit 리뷰는 `73254446d` 기준이며 최신 커밋 검사는 진행 중이었다. 별도 재리뷰 요청·병합·배포는 하지 않았다.
 - [댓글 45843](https://innovaid.atlassian.net/browse/DL-17999?focusedCommentId=45843)에서 첫 조회 로딩과 비슷한 표시도 함께 처리하도록 요청했다. 관리자 VOC의 안내 위치를 바꿀 때 등록·수정 화면의 초기 로딩, 지연·완료·실패, 중복·제한, 재시도 중과 결과까지 같은 기준으로 확인한다.
-- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 `origin/release/v1.97.0@eb1ee463b` 기준으로 `feat/DL-17999` 생성. [PR #5098](https://github.com/Innvoaid/dentlink-client/pull/5098)은 `release/v1.97.0` 대상 일반 PR이며 원격 HEAD `73254446d`, 커밋 2개, 관리자 파일 6개, 생성 직후 충돌 없음. 이전 #5092 배포에는 이 후속 변경이 포함되지 않았다.
+- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 `origin/release/v1.97.0@eb1ee463b` 기준으로 `feat/DL-17999` 생성. [PR #5098](https://github.com/Innvoaid/dentlink-client/pull/5098)은 `release/v1.97.0` 대상 일반 PR이며 생성 시 HEAD `73254446d`, 커밋 2개, 관리자 파일 6개, 생성 직후 충돌 없음. 이전 #5092 배포에는 이 후속 변경이 포함되지 않았다.
 - `553a805e7`에서 DLOS 기반 FeedbackFormLoading과 FeedbackFormNotice로 양쪽 첫 로딩과 노션·회원·주문·문항·첨부 안내를 통일했다. 중복 등록과 확인 실패 안내는 주문 검색 카드의 기존 피드백 표 위로 옮겼다. 목록·상세 패널은 이미 해당 영역에 표시된다. `73254446d`에서 추가 주문 재조회 중 오류와 버튼이 남는 현상을 수정했다. API·권한·저장 조건은 유지했다.
 - 실제 등록·수정 컴포넌트와 DLOS에 로컬 모의 응답을 연결해 첫 로딩, 5초 지연 뒤 입력과 요약 추가, 조회 실패, 중복, 회원·문항·기존 피드백 재시도, 첨부 제한과 삭제, 다음 주문 재시도 중 안내·재실패·성공 후 선택을 확인했다. 레이아웃·표·파일 항목 등 일부는 대체했다. 실제 서버 연동·파일 전송·E2E는 미실행. 타입·변경 파일 린트·서식·DLOS·푸시 훅 통과, 전체 린트 경고만 있음. E2E 영향 가드 NO_IMPACT. 임시 서버와 검증 탭 종료.
 - DL-17290 하위 본인 담당 DL-17999만 [기록 댓글 45845](https://innovaid.atlassian.net/browse/DL-17999?focusedCommentId=45845)과 **Ready for Deploy**를 재확인했다. 병합·배포는 사용자가 담당한다. 이후 요청 시 해당 PR과 배포 여부를 확인하고 이 카드만 QA 전환 대상인지 검토한다. 예약 확인은 종료 상태다.
