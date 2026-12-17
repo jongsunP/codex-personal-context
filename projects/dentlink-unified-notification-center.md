@@ -1,5 +1,11 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+## 2026-12-17 · DL-17535 릴리즈 반영 확인 및 대기
+
+- 19:30 KST 사용자 머지 완료 안내 후 GitHub와 원격 릴리즈를 대조했다. DL-17535는 [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385) 6c5ec5d3와 [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056) e142f008a가 각 release/v2.2.7과 release/v1.97.0에 포함돼 있다. 보류 상단 Edit를 추가하는 #389는 미머지 종료 상태다.
+- 직전까지 열려 있던 Joy의 [치과앱 #383](https://github.com/Innvoaid/dentlink-app/pull/383)은 18:15 KST에 release/v2.2.7로 머지됐다(4c937a10). 이번 스테이징에서 임시 처리했던 Android worklets-core 빌드 참조 제거 및 Media3 1.9.0 호환용 react-native-video 6.20.0 적용을 릴리즈에서 확인했다. 앞서 배포한 9c0ff8c4 스테이징과 구분한다. 이번에 새로 빌드·배포하거나 실기기 검증하지 않았다.
+- [DL-17535](https://innovaid.atlassian.net/browse/DL-17535)는 17:16에 READY FOR QA 전환 확인. 이후 Jira 변경 없음. 사용자 요청대로 자동 확인 없이 대기한다. PM 답변이 오면 사용자가 공유한 주문·권한·설치본으로 본문 Review Order 제보를 이어서 확인한다.
+
 ## 2026-12-17 · DL-17535 웹·앱 및 PM 제보 재검토
 
 - [Yoonie의 13:57 Slack 답글](https://innovaidhq.slack.com/archives/C0C651ZAX2A/p1797483459302769?thread_ts=1797482081.911899&cid=C0C651ZAX2A)은 **본문 Review Order가 보이지 않는다**고 명시했다. 상단 Edit로 해석했던 판단을 정정한다. 상단 버튼을 추가하는 #389는 이 제보를 해결하지 않으며 미머지 종료를 유지한다. [16:49 Frankie의 하위 Jira 답글](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45837)에서 Yoonie에게 일반 주문 조건과 앱 리메이크 제외를 설명하고 주문번호나 화면을 요청했다. 상위 45829와 하위 45830은 당시 상단 Edit 추가를 전제로 한 과거 기록이다. 이후 PM의 제보 주문·기기·권한·설치본 확인은 남았다.
