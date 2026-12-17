@@ -180,6 +180,16 @@ appear nowhere else in the app.
   controls or unresolved product policy. An apparent bug in the shared component
   must be distinguished from a feature-specific override and assessed by its
   actual affected consumers before changing the global behavior.
+- For a platform-specific report (2026-12-17), reproduce the same action
+  and input on the failing and unaffected platforms. Isolate the first
+  difference in the screen, shared component or platform behavior. Check
+  comparable consumers before deciding where to fix it. For example, test
+  both a stationary tap and small finger movement after a tab sticks.
+  Fix local causes locally. For a shared cause, address it at the narrowest
+  reliable common boundary and verify representative affected and unaffected
+  uses. If that would materially broaden the approved scope, explain the
+  evidence, affected screens, options and regression risk to the user and
+  wait for their decision before applying the broader change.
 - When a user reports an issue in one product, also inspect the equivalent web
   or app flow if it shares the same behavior or credible failure mode. Keep the
   review limited to that related scope, even when the user named only the web.
