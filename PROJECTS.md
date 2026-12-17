@@ -32,7 +32,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
-- 2026-12-17 [4차 QA](projects/dentlink-lab-order-detail-dl-17717.md) · [웹 #5101](https://github.com/Innvoaid/dentlink-client/pull/5101)·[앱 #81](https://github.com/Innvoaid/dentlink-lab-app/pull/81) DL-17935 웹·앱 피드백 배치와 DL-18014 앱 리메이크 순서 반영. 두 건 Ready for Deploy. 병합·배포 전.
+- 2026-12-17 [4차 QA](projects/dentlink-lab-order-detail-dl-17717.md) · [웹 #5101](https://github.com/Innvoaid/dentlink-client/pull/5101)·[앱 #81](https://github.com/Innvoaid/dentlink-lab-app/pull/81) DL-17935 웹·앱 피드백 배치와 DL-18014 앱 리메이크 순서 반영. 양쪽 병합. 기공소앱 1.1.1 `ed4ccbc` 스테이징 iOS v95·Android v94 → 개발 iOS v62·Android v61 활성화. 웹 배포 사용자 담당.
 - 2026-12-17 [3차 QA](projects/dentlink-lab-order-detail-dl-17717.md) · [웹 #5099](https://github.com/Innvoaid/dentlink-client/pull/5099)·[앱 #80](https://github.com/Innvoaid/dentlink-lab-app/pull/80) 병합. DL-18008·18012 및 웹 DL-18013. 기공소앱 1.1.1 `4c9cb3c` 스테이징 iOS v94·Android v93 → 개발 iOS v61·Android v60 활성화. 웹 배포는 사용자 담당.
 - 2026-12-17 [기공소앱 2차 QA #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) 사용자 병합, `release/v1.1.1@1b27a0f` 스테이징 iOS v93·Android v92 → 개발 iOS v60·Android v59 CodePush 필수 100% 활성화.
 - 2026-12-17 [주문 상세 2차 QA](projects/dentlink-lab-order-detail-dl-17717.md) · [웹 #5089](https://github.com/Innvoaid/dentlink-client/pull/5089) `68a1d4e04` 병합·사용자 배포 확인. 웹·앱 DL-17978·17988·17989·17993·17994 READY FOR QA 전환, DL-17955·17961·17962·17968 완료 유지. 정기 점검 종료, 추가 QA 요청 대기.

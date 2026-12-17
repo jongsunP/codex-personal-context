@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 18:45 주문 상세 4차 QA 병합과 기공소앱 CodePush
+
+- 사용자가 [앱 #81](https://github.com/Innvoaid/dentlink-lab-app/pull/81)·[웹 #5101](https://github.com/Innvoaid/dentlink-client/pull/5101)을 병합했다. 앱 `release/v1.1.1@ed4ccbc`와 검증한 `87404ef`의 Git 트리가 같다. 이전 배포 이후 DL-17935 피드백 제목·평가·일시 배치와 DL-18014 피드백·리메이크 이력 순서에 관한 TSX 4개 및 테스트만 변경됐다. 네이티브·의존성 변경 없음.
+- 기공소앱 1.1.1 스테이징 iOS v95·Android v94 확인 후 개발 iOS v62·Android v61 배포. Revopush에서 네 건 모두 `ed4ccbc`, 필수 업데이트 100% 활성 확인. 사전 양 OS 모의 검증에서 해당 흐름의 새 종료 문제 없음. 실기기 OTA 수신은 미확인. 운영·스토어 제외.
+- 웹 `release/v1.97.0@562588e25` 병합 확인. 웹 배포는 사용자 담당, 이번에는 앱 CodePush만 수행했다. Jira 상태 유지. 다음 QA는 요청 시 최신 병합 릴리즈에서 시작한다.
+
 ## 2026-12-17 · 18:39 DL-17935 앱 제목 한 줄 보완
 
 - 사용자 확정으로 [앱 #81](https://github.com/Innvoaid/dentlink-lab-app/pull/81)에 `87404ef` 추가. `feat/v1.1.1-qa-4` → `release/v1.1.1`, PR 본문 및 원격 일치, clean. 병합·배포 전. 앞서 제외했던 Android 320 폭의 마지막 글자 줄바꿈을 해결했다.
