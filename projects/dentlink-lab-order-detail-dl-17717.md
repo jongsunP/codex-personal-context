@@ -1,5 +1,12 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 17:51 주문 상세 3차 QA 추가 반영
+
+- [DL-18012 · 기록 45851](https://innovaid.atlassian.net/browse/DL-18012?focusedCommentId=45851) 웹 `5909e26e9`·앱 `5cf5280` — DESIGN + SKIP만 ‘디자인 단계 건너뜀’으로 변경. 같은 회차 데이터를 쓰는 리메이크 이력에서도 제목 ‘디자인 단계’와 상태 ‘건너뜀’을 한 번씩 표시한다. 일반 디자인 승인과 시술 승인, 클릭 제한은 유지한다.
+- [DL-18013 · 기록 45850](https://innovaid.atlassian.net/browse/DL-18013?focusedCommentId=45850) 웹 `1e1b16489` — 재방문 안내에서 ‘다시 보지 않기’를 누르면 즉시 직원별 hidden 저장 후 종료. 기존 다음·닫기 시 저장과 이전으로 돌아가 선택 해제하는 흐름을 대체한다. 일반 닫기는 현재 진입만, 저장 실패 시 이번 안내만 닫는다. 첫 안내, 스크롤 복귀, 12/29 00시 KST 종료 유지.
+- 두 카드 Ready for Deploy와 기록 확인. [웹 #5099](https://github.com/Innvoaid/dentlink-client/pull/5099) `feat/v1.97.0-qa-3@1e1b16489` 및 [앱 #80](https://github.com/Innvoaid/dentlink-lab-app/pull/80) `feat/v1.1.1-qa-3@5cf5280` 푸시·본문 갱신, 원격 일치. 둘 다 열림, 병합·배포 전. 추가 QA는 요청 시 기존 PR에 누적한다.
+- 웹 관련 Jest 50건, 앱 107건, 한·영 모의 렌더와 변경 파일 린트 확인. 웹 타입·푸시 훅 통과(기존 린트 경고). 앱 타입 오류 22건은 릴리즈 원본과 동일. E2E 가드 NO_IMPACT. 실서버 E2E·기기 검증은 생략했다.
+
 ## 2026-12-17 · 17:39 기공소 주문 상세 3차 QA 시작
 
 - [DL-18008](https://innovaid.atlassian.net/browse/DL-18008) · 웹·앱 디자인 업로드 팝업 한·영 안내를 업로드 24시간 후 자동 진행으로 통일했다. 웹의 상태명 삽입과 강조를 제거하고 앱 번역 등록을 갱신했다. Jira 변경 요청은 업로드 안내 문구로 한정했다. 승인·업로드 동작, 남은 시간 배너, 기존 링크톡 메시지와 버튼 조건은 유지했다. [기록용 댓글 45847](https://innovaid.atlassian.net/browse/DL-18008?focusedCommentId=45847) 및 Ready for Deploy 확인.
