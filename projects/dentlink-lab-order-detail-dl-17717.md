@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 17:39 기공소 주문 상세 3차 QA 시작
+
+- [DL-18008](https://innovaid.atlassian.net/browse/DL-18008) · 웹·앱 디자인 업로드 팝업 한·영 안내를 업로드 24시간 후 자동 진행으로 통일했다. 웹의 상태명 삽입과 강조를 제거하고 앱 번역 등록을 갱신했다. Jira 변경 요청은 업로드 안내 문구로 한정했다. 승인·업로드 동작, 남은 시간 배너, 기존 링크톡 메시지와 버튼 조건은 유지했다. [기록용 댓글 45847](https://innovaid.atlassian.net/browse/DL-18008?focusedCommentId=45847) 및 Ready for Deploy 확인.
+- 기존 작업 폴더에서 새 누적 브랜치를 만들었다. [웹 #5099](https://github.com/Innvoaid/dentlink-client/pull/5099) `feat/v1.97.0-qa-3@b5cfbc367` → `release/v1.97.0@eb1ee463b`, [앱 #80](https://github.com/Innvoaid/dentlink-lab-app/pull/80) `feat/v1.1.1-qa-3@c551448` → `release/v1.1.1@1b27a0f`. 두 PR 모두 리뷰 가능, 원격과 로컬 일치, 미병합·미배포. 추가 주문 상세 QA는 요청 시 열린 3차 PR에 누적한다. 다른 담당 DL-18007·18009는 제외했다.
+- 웹 Jest 33건과 타입 검사·푸시 훅 통과(기존 경고), ESLint 플러그인 충돌로 루트·패키지 설정별 검사, E2E 가드 NO_IMPACT. 앱 Jest 70건, 변경 파일 린트 통과. 앱 타입 오류 22건은 원본 릴리즈와 동일. 한·영 모의 입력으로 팝업 문구와 수동 승인 분기 확인. 실제 기기·실서버 업로드·E2E 미실행.
+
 ## 2026-12-17 · 16:51 웹·앱 2차 QA 배포 후 Jira 정리 완료
 
 - [웹 #5089](https://github.com/Innvoaid/dentlink-client/pull/5089) `release/v1.97.0@68a1d4e04`, [기공소앱 #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) `release/v1.1.1@1b27a0f` 병합 확인. 웹 배포는 사용자가 완료를 알려줬다. 앱은 1.1.1 스테이징 iOS v93·Android v92, 개발 iOS v60·Android v59 활성화 확인. 실기기 수신 여부는 별도다.
