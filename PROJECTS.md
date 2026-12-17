@@ -30,7 +30,7 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
-- 2026-12-17 [주문 상세 2차 QA](projects/dentlink-lab-order-detail-dl-17717.md) · [웹 #5089](https://github.com/Innvoaid/dentlink-client/pull/5089) `d2841c551`·[앱 #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) `fe28c1c` 누적. DL-17962·17988·17989·17993 Ready for Deploy. DL-17978 기획 답변 대기.
+- 2026-12-17 [주문 상세 2차 QA](projects/dentlink-lab-order-detail-dl-17717.md) · [웹 #5089](https://github.com/Innvoaid/dentlink-client/pull/5089) `17cb883fc`·[앱 #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) `fe28c1c` 누적. DL-17962·17988·17989·17993·17994 Ready for Deploy. DL-17978 기획 답변 대기.
 - 2026-12-16 기공소 웹 주문 상세 · [QA #5084](https://github.com/Innvoaid/dentlink-client/pull/5084)·[튜토리얼 #5082](https://github.com/Innvoaid/dentlink-client/pull/5082) 병합, 사용자 배포 완료. [링크톡 스티키 별도 보관](projects/dentlink-lab-order-detail-dl-17717.md#링크톡-스티키-보관과-재개).
 - 2026-12-16 기공소앱 주문 상세 · [QA #72](https://github.com/Innvoaid/dentlink-lab-app/pull/72) 병합. 1.1.1 스테이징 iOS v90·Android v89, 개발 iOS v59·Android v58 활성화. [웹·앱 QA 27건 전환 이력](projects/dentlink-lab-order-detail-dl-17717.md).
 - 2026-12-15 [기공소앱 리메이크 배정 문구 PR #71](https://github.com/Innvoaid/dentlink-lab-app/pull/71) · `release/v1.1.1@df2cdf3` 병합. 스테이징 iOS v88·Android v87, 개발 iOS v58·Android v57 CodePush 100% 활성화. [검증 범위](projects/dentlink-lab-order-detail-dl-17717.md). 사용자 반영 확인, 정식 QA 대기.
