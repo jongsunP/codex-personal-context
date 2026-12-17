@@ -21,7 +21,7 @@
 
 ## 2026-12-17 관리자 VOC 후속 QA
 
-- [관리자 VOC](projects/dentlink-notion-api-research.md) 이미지 미리보기, 주문 상세 등록 대상 확인, 노션 경고 위치 수정을 릴리즈 PR #5092에 반영했다. DL-17998·17952·17999는 Ready for Deploy이며 당일 16시 추가 요청 없이 점검을 마치고 예약을 삭제했다.
+- [관리자 VOC](projects/dentlink-notion-api-research.md) 릴리즈 PR #5092 병합과 사용자 배포 완료 확인 후 DL-17952·17998·17999를 READY FOR QA로 전환했다. 자동 확인은 종료했다.
 
 ## 2026-12-16 기공소 웹·앱 주문 상세 QA 배포
 
