@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-17 · 앱 2차 QA 공용 글자 잘림과 Android 고정 탭
+
+- [앱 PR #74](https://github.com/Innvoaid/dentlink-lab-app/pull/74) `feat/v1.1.1-qa-2@fc27b82` → `release/v1.1.1` 열린 상태. 커밋·푸시·본문 반영, 로컬과 원격 일치. 앱에서 Jira 수정, 병합, 배포 없음.
+- [DL-17988](https://innovaid.atlassian.net/browse/DL-17988) · `a66aedb` — 사용자가 다른 태블릿 화면에서도 발생했다고 알려 공용 원인과 영향을 대조했다. 800×1340 Android 모의 검증에서 알림 설정 ‘주문 업데이트’(160dpi), 밀링 목록 ‘서울덴탈코리아’·‘지르코니아’(220dpi)도 재진입 시 끝 글자가 잘렸다. RN Text 대조군에도 발생해 DLOS 고유 오류로 단정할 수 없다. Android 휴대폰·iPhone·iPad 표본에서는 같은 증상 미재현.
+- 공용 Typography에서 Android `flexShrink={1}`인 글자에 물리 픽셀 1/4의 측정 여유, 오른쪽 정렬은 1px 이동을 상쇄하는 여백을 적용했다. 별도 flex·numberOfLines·maxWidth·좌우 마진·밑줄을 지정한 경우는 제외한다. `fe28c1c`의 주문 상세 중복 보정은 제거하고 첫 주문 안내의 남은 폭 사용은 유지. [모의 화면과 정렬 실측](/Users/parkjongsun/.codex/visualizations/2026/12/14/01a272c6-d15c-7913-9406-bf76d60c7c51/DL-17718-QA2/DL-17988/typography)에서 160·200·213·220dpi의 끝 글자·우측 정렬과 홈·알림·밀링 대표 사용처를 비교했다. JS 보완이며 Lenovo 실기기, 미측정 밀도·문자열·줄바꿈 경계와 공용을 쓰지 않는 화면까지 보장하지 않는다.
+- [DL-17961 재오픈](https://innovaid.atlassian.net/browse/DL-17961?focusedCommentId=45813) · `fc27b82` — Android에서 제품 요약 이동 후 의사 정보 탭의 y=124dp 터치를 고정 전 영역 −777~−731dp와 대조해 미세 이동 시 취소했다. 정지 탭만으로 놓치는 증상이다. 앱 내 본문 고정 가로 탭은 주문 상세에 한정되어 기존 제스처 라이브러리의 Pressable을 해당 Android 탭에만 적용했다. iOS·공용 터치·다른 시트·앵커 위치와 기존 짧은 주문 임시 여백은 유지.
+- [탭 전후 화면과 모의 이벤트](/Users/parkjongsun/.codex/visualizations/2026/12/14/01a272c6-d15c-7913-9406-bf76d60c7c51/DL-17718-QA2/DL-17961) — 실제 주문 상세 컴포넌트에 모의 주문·인증·API와 미사용 시트 대역을 사용했다. Android에서 1~3px 이동하는 터치와 정지 탭, 짧은 주문과 가로로 넘치는 리메이크 탭, 드래그 미집계를 확인했다. 양 OS에서 본문 스와이프 후 탭 선택과 제품 요약 → 의사 정보 → 피드백 → 배송 정보 이동 확인. STG 실주문·실물 기기 미검증. 주문 상세 Jest 20개 묶음 278건 통과, 기본 Jest 44개 묶음 522건 통과. 기존 App.test.tsx의 RNGestureHandlerModule 초기화 실패와 기존 타입 오류 24건 유지. 변경 파일 ESLint·Prettier·diff 검사 통과.
+
 ## 2026-12-17 · 11:28 수동 추가 확인
 
 - [DL-17962 · 45809](https://innovaid.atlassian.net/browse/DL-17962?focusedCommentId=45809) 사용자가 교체된 이미지 표시를 직접 확인하고 READY FOR QA로 전환했다. CDN 원본 교체 이력만 추가했다. 45800은 캐시 버전 변경 기록이다. 기존 상태와 사용자 댓글 유지.
