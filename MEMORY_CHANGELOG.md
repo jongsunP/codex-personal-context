@@ -5,7 +5,7 @@
 
 ## 2026-12-17 관리자 VOC 안내 후속
 
-- [DL-17999](projects/dentlink-notion-api-research.md) 등록·수정 로딩 및 재조회 안내 개선. #5098 릴리즈 병합 후 최종 커밋의 파일 6개 일치, CodeRabbit 미해결 0건과 Jira 완료를 확인했다.
+- [DL-17999](projects/dentlink-notion-api-research.md) 등록·수정 로딩 및 재조회 안내 개선. #5098 릴리즈 병합 후 최종 커밋의 파일 6개 일치, CodeRabbit 미해결 0건과 Jira 완료를 확인했다. 사용자가 개발·스테이징 배포 완료를 알렸다.
 
 ## 2026-12-17 주문 수정 PM 전달 및 대기
 
