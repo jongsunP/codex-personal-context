@@ -6,7 +6,7 @@
 - [Frankie가 Yoonie·Leo·Oli에게 공유한 iOS 영상](https://innovaidhq.slack.com/archives/C0C651ZAX2A/p1797482081911899)은 일반 보류 주문 7000013060의 목록 진입 → 11초 Review Order → 옵션 → Save Changes → 17초대 In Review를 보여 준다. PM과 동일 주문인지, 실제 알림 탭, 옵션 값 변화, 저장 뒤 주문 번호, 첨부 보존 및 Android 실기기까지 입증하지는 않는다. 이전 DEV 단일 크라운 교차 확인과 별개다. 새 QA 카드는 확인되지 않았다.
 - [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385) 스테이징 9c0ff8c4 및 [웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056) 기준 관련 Jest 앱 112건·웹 108건 통과. 앱 로컬 작업 폴더에 남은 #389의 버튼과 테스트는 배포본 파일로 대체해 검사했다. 스테이징 서명본 iOS 2.2.7(2)·Android 2.2.7(137, 12/17 13:24) 양쪽 번들에서 Review Order 확인. 웹 [스테이징 #739](https://github.com/Innvoaid/dentlink-client/actions/runs/49778356431) 성공본에 포함됐고 이후 #740은 별개 배포다. 기능 자체의 추가 머지·CodePush 근거는 없다. 앱은 리메이크·ISV·권한 제한 시 수정 버튼과 안내를 숨긴다. 웹은 권한 제한 시에도 보류 안내 문구는 보일 수 있다.
 - [FE 재빌드 예고](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797480225191669)는 확인했다. 스테이징 빌드에서만 처리한 Android 문제 두 건은 Joy의 [#383](https://github.com/Innvoaid/dentlink-app/pull/383)에도 각각 수정이 있다(eee8f96e 영상 라이브러리 6.20.0, 7304f9e1 worklets-core 참조 제거). [Daniel에게 리뷰 요청](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797399457606159)했고 현재 release/v2.2.7에는 미머지다. 이번 임시 빌드와 차이를 따로 인계했다는 근거는 확인하지 못했다. 다음 정식 빌드 전에 반영 여부와 영상·카메라 동작을 확인한다. 이번 검토에서 제품·PR·배포 변경이나 Slack 발송은 없다.
-- Jira에서 DL-17527 하위 DL-17535의 Frankie 담당, Ready for Deploy, READY FOR QA 직접 전환 가능을 확인했다. 스테이징에 반영된 범위와 남은 PM 확인을 고려해 READY FOR QA를 권했다. 이번 검토에서는 상태 변경 의사를 확인 중이며 댓글은 남기지 않았다.
+- 17:16 KST 사용자 요청으로 DL-17527 하위 Frankie 담당 [DL-17535](https://innovaid.atlassian.net/browse/DL-17535)만 Ready for Deploy → READY FOR QA로 전환하고 재조회했다. 댓글 추가와 상위 카드 변경은 없었다. PM 답변이 오면 사용자가 다시 알려 주기로 했다. 자동 확인 없이 대기한다.
 
 ## 2026-12-17 · DL-17535 PM 전달 확인 및 사용자 재개 대기
 
