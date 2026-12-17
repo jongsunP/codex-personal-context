@@ -3,6 +3,10 @@
 최근 지침·체크포인트 변경의 요약입니다. 현재 정책/상태의 정본은 해당 문서이며, 이 로그 전체를 매 시작에 읽지 않습니다.
 [2026-10-16 이전 변경 이력](archive/memory-changelog-through-2026-10-16.md)은 필요한 과거 경위를 찾을 때만 읽습니다.
 
+## 2026-12-17 주문 수정 PM 전달 및 대기
+
+- [DL-17535](projects/dentlink-unified-notification-center.md) 사용자 답글 45837과 웹 배포 완료, 앱 별도 CodePush 미실행을 기록했다. PM 답변 후 사용자 요청으로 재개한다.
+
 ## 2026-12-17 치과앱 수정 조건 정정
 
 - [DL-17535](projects/dentlink-unified-notification-center.md)에서 웹과 일치하는 현 배포본과 앱에만 보류 상단 Edit를 추가하는 #389를 구분하고 머지 권고를 철회했다. 사용자 요청으로 #389를 머지 없이 닫았다.
