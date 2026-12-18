@@ -1,5 +1,13 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-18 · 주문 상세 QA 양쪽 병합 · 앱 배포 완료 · 웹 배포 판단 대기
+
+- [웹 #5107](https://github.com/Innvoaid/dentlink-client/pull/5107) 및 [앱 #83](https://github.com/Innvoaid/dentlink-lab-app/pull/83)은 각각 직전 릴리즈 `92a8d8a16`, `0cd38b3`에서 분기. 14:28:20 웹 최종 푸시 20분 후 14:48:28 재확인. 웹은 CodeRabbit 최신 커밋 검토 완료, 2건 해결. 앱은 검토 실행 근거 없음, 미해결 리뷰 없음. 신규 Jira·Figma 추가 요청 없음. 보류 키보드 제외. 명시 승인으로 두 PR 관리자 스쿼시 병합. 웹 `63ee8a92c` → `release/v1.97.0@b76f3a5d5`, 앱 `3fbcd1f` → `release/v1.1.1@0c64eae`, 각각 단일 부모와 트리 동일 확인.
+- DL-18027 웹·앱 검토 중 리메이크의 희망 배송일이 다르면 일정 → 리메이크 요청 → 현재 회차 이력 → 주문 공통 날짜 순으로 표시. 모의 응답에서 수정 전 불일치 재현 후 요약·달력 및 이전 회차 제외 확인. 웹 110건, 타입 검사 3서비스와 push 훅 통과(기존 경고 있음), 앱 128건. CAD의 나머지 아이콘은 기존 앱 WebView 분기에만 해당해 유지. Jira 45869 기록용 댓글에 우선순위 반영.
+- 기공소앱 1.1.1 스테이징 iOS v97·Android v96 → 개발 iOS v63·Android v62 필수 활성화 100%. 개발에는 #82 포함. 실제 단말 수신·실주문 미확인. 치과앱 배포 대상 없음.
+- 웹 증분 8개 파일 E2E NO_IMPACT. master부터 릴리즈 전체 569개 파일은 IMPACT. [12/17 STG 실행](https://github.com/Innvoaid/dentlink-client/actions/runs/50033885794) 89 passed·3 failed. 치과 ISV가 [#5081](https://github.com/Innvoaid/dentlink-client/pull/5081)에서 앱 안내로 바뀌어 instasmile·step4-ui-state가 .selected-products를 찾지 못함. denture 색상 드롭다운도 대기 실패, 원인 미확정. 이전 stage/develop 모두 `92a8d8a16`와 같은 트리. 이번 QA와 별개다.
+- 사용자는 원격 stage·develop을 최신 master로 재생성 후 릴리즈 배포 승인. e2e-guard 4단계에 따라 ISV 영향 처리 선택을 사용자에게 질문한 상태. 웹 원격 두 브랜치는 변경하지 않음. 수락 시 기존 E2E 영향만 명시해 IMPACT_ACCEPTED 기록 후 진행. 원격·동시 PR·rules·보호·diff 재검사 및 이전 SHA 복구점, 기대 SHA 삭제와 미존재 조건 재생성, 릴리즈 → stage와 develop 일반 병합, 최종 푸시 SHA 기준 각 배포 시작만 확인. 이전 stage `455dc48a7`, develop `9d8cbc674`, master `d77c0b80d`. 세 카드 모두 웹 포함이므로 DL-18026·18027·18029는 Ready for Deploy 유지, 웹 반영 뒤 하위 담당 여부 재검증 후 READY FOR QA 전환. 별도 추가 모니터링 없음.
+
 ## 2026-12-18 · 14:54 KST 기공소앱 5차 QA #83 병합 및 CodePush 완료
 
 - [앱 #83](https://github.com/Innvoaid/dentlink-lab-app/pull/83) 스쿼시 병합 후 기존 앱 작업 폴더의 `release/v1.1.1`을 `0c64eaeb94734d8fa6e4dc6a753ab71a381686b9`로 fast-forward했다. QA 최종 `3fbcd1f`와 트리 동일, 배포 후 로컬·원격 일치 및 clean 확인. DL-18026 상단 배너 및 DL-18027 리메이크 일정·이력, 동일 회차 희망일 우선 반영. 개발 이전 활성본 `ed4ccbc` 대비 [#82 홈 제목·링크톡 서포트](https://github.com/Innvoaid/dentlink-lab-app/pull/82)도 포함된다.
