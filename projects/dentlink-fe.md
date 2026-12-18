@@ -1,5 +1,9 @@
 # Dentlink Frontend Coordination
 
+## 12/21 배포 전 확인
+
+[DL-18046](https://innovaid.atlassian.net/browse/DL-18046) · 12/21(월) 배포 전 본인 담당 상위 작업 1건을 생성했다(해야 할 일). [ISV 주문 배너](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797580522397239) S3 업로드·표시 확인과 [DL-18045 치과앱](https://innovaid.atlassian.net/browse/DL-18045) QA·배포 대상 확인 및 배포를 챙긴다. 이번에는 카드만 생성했다.
+
 ## DL-18036 · 치과 알림 설정 멤버 병원명 · 웹 STG 시작, 앱 병합 완료
 
 [전용 세션 기록](dentlink-notification-member-dl-18044.md) · 작업 폴더 `01a2888c-e8df-7953-8225-02af693f6a57`. [웹 DL-18044](https://innovaid.atlassian.net/browse/DL-18044) [#5114](https://github.com/Innvoaid/dentlink-client/pull/5114) → v1.97.0, [앱 DL-18045](https://innovaid.atlassian.net/browse/DL-18045) [#395](https://github.com/Innvoaid/dentlink-app/pull/395) → v2.2.7. 두 PR 관리자 스쿼시 병합. 웹 [#5115](https://github.com/Innvoaid/dentlink-client/pull/5115) stage 일반 병합 후 세 서비스 배포 대기열 등록 확인. 앱은 사용자 지시로 CodePush 없이 병합만 완료했다. 하위 두 건 READY FOR QA. 배포 완료 추적 없이 대기.
