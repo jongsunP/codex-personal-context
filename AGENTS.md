@@ -308,6 +308,12 @@
   If the current selection cannot be verified or matched, ask before creation;
   verify the actual applied settings afterward. This 2026-11-24 update applies
   to future sessions only; keep existing sessions unchanged.
+- For each new delegated work chat, also apply **New Session Permission
+  Matching** in `AI_WORKFLOW.md`. Match the main's live execution permissions
+  and approval policy at creation wherever supported. Put the expected values
+  in the first instruction and check the actual turn before any work. On a
+  mismatch, correct it once in the same chat or report the blocker once.
+  Preserve all separate user authorization and screen-control rules.
 - All agents (2026-11-12): every agent's main session stays general and routes
   each large feature to one standing feature session that owns the whole
   feature; after handoff the main does not track, poll or re-verify (see

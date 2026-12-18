@@ -99,6 +99,35 @@ for the task.
 - This update applies to future creation only. Keep already-created sessions
   and global app settings unchanged unless the user separately requests it.
 
+### New Session Permission Matching
+
+For each authorized new work chat, match the main chat's execution permissions
+alongside its model and reasoning, unless the user specifies another scope.
+
+1. Check the main chat's current permission profile (including filesystem and
+   network access), approval policy and reviewer when relevant. Keep the
+   approved host and project. Never assume a fixed privilege level or infer
+   effective permissions from a shared Mac, working directory or config file.
+2. Set the matching values before the first turn when the creation tool
+   supports them. On a compatible [App Server](https://developers.openai.com/codex/app-server/)
+   use `thread/start` with `approvalPolicy` and the matching `permissions`
+   profile or `sandbox`, then verify the response. Only use a route that
+   preserves the actual desktop project, host and chat registration.
+3. Include the expected values in the first instruction. If the desktop tool
+   has no permission arguments, use the same chat's first turn to compare its
+   effective settings before any command, including bootstrap and Git. The
+   prompt itself cannot grant permissions. Continue immediately on a match.
+   Check once during normal registration. Do not poll.
+4. If different or unverifiable, pause before work. Use the supported chat
+   settings to match the main if available. If user action is needed, explain
+   the mismatch and the one required step once. Ask before taking screen
+   control. Verify on the next turn. A saved change may leave the running
+   turn under its previous policy. Avoid repeated escalation, interrupting
+   active work, duplicate chats, global changes and editing internal state.
+5. Matching execution permissions never expands the approved task or removes
+   independent Git, deployment, connector, browser, OS or screen approvals.
+   Leave unrelated and existing sessions alone unless explicitly requested.
+
 ## Context Hierarchy
 
 Trust context in this order:

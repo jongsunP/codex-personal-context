@@ -4,6 +4,8 @@
 
 [전용 세션 기록](dentlink-notification-member-dl-18044.md) · 작업 폴더 `01a2888c-e8df-7953-8225-02af693f6a57`. [웹 DL-18044](https://innovaid.atlassian.net/browse/DL-18044) [#5114](https://github.com/Innvoaid/dentlink-client/pull/5114) → v1.97.0, [앱 DL-18045](https://innovaid.atlassian.net/browse/DL-18045) [#395](https://github.com/Innvoaid/dentlink-app/pull/395) → v2.2.7. 두 하위 Ready for Deploy. 기공소 영향 없음. 병합·배포 없이 승인 범위 종료.
 
+DL-18044는 같은 Mac에서 첫 실행만 `workspace-write`·`on-request`로 시작했다. 설정 변경 후 두 차례 후속 실행에서 메인과 같은 `danger-full-access`·`never`를 확인했다. 새 채팅은 [생성 시 실행 권한 대조](../AI_WORKFLOW.md#new-session-permission-matching)를 적용한다.
+
 ## 2026-12-14 기공소 주문 상세 Amplitude 조사 인계
 
 메인에서 [슬랙 요청](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797218248265759)과 노션·코드를 대조해 기존 웹 DL-17717과 기공소앱 DL-17718 채팅에 [조사 결과와 확인 사항](dentlink-lab-order-detail-dl-17717.md)을 전달했다. 추가 구현은 사용자 지시 대기이며 앱은 명세 확정도 필요하다. 기획 문의는 사용자가 필요시 직접 진행한다.
@@ -561,10 +563,9 @@ Notion API로 기존 페이지를 조회하는 FE 사전조사를 작업 폴더�
   repository, branch, and worktree. A shared feature scope does not combine Git
   histories or permit writing from an ambiguous directory.
 - 2026-12-03 신규 Jira 접수 기본은 작업 폴더의 새 세션과 전용 워크트리다. 링크만 받으면 먼저 확인하고, 이미 같은 방식으로 요청했으면 바로 준비한다. 담당 세션은 전용 워크트리의 실제 Git 최상위·등록 경로를 확인하고 조사 결과부터 사용자에게 보고한 뒤 다음 지시를 기다린다. [신규 업무 접수 지침](../SESSION_WORKFLOW.md#new-work-intake-and-session-routing)
-- 2026-10-06 사용자 추가 지침: 새 작업 세션은 별도 지정이 없으면 메인세션과 같은
-  모델·추론 수준을 명시하고 실제 적용값도 확인한다. 같은 설정을 사용할 수 없으면
-  사용 가능한 최고 등급을 선택하며, 상세 정본은
-  [모델·추론 기본값](../AI_WORKFLOW.md#new-session-model-and-reasoning-default)이다.
+- 새 작업 세션은 별도 지정이 없으면 생성 시점 메인의
+  [모델·추론](../AI_WORKFLOW.md#new-session-model-and-reasoning-default)과
+  [실행 권한·승인 정책](../AI_WORKFLOW.md#new-session-permission-matching)을 맞추고 실제 적용값을 확인한다.
 - Keep one active writing session per worktree. Repository main-checkout
   sessions are optional helpers for branch/worktree/release administration,
   not permanent web-versus-app session boundaries.

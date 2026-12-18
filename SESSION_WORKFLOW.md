@@ -469,8 +469,13 @@ implement needs no second approval.
    detail for follow-up.
    Wait after the report for the user's instruction to implement or take
    action. Intake and setup approval covers investigation and setup only.
-4. Include this instruction in the new session's startup prompt:
-   “원본은 이 기기의 Repository(또는 repository) 바로 아래에 두세요. 새 워크트리는
+4. Include this instruction in the new session's startup prompt. Replace the
+   permission placeholders with the main's verified current values:
+   “메인 실행 권한은 <권한 프로필과 파일·네트워크 범위>, 명령 승인 정책은
+   <승인 정책 및 해당 시 승인 주체>입니다. 첫 명령 전에 이번 실행 설정과 비교하세요.
+   같으면 바로 진행하세요. 다르거나 확인할 수 없으면 작업을 시작하지 말고 차이와
+   필요한 조치만 한 번 알려주세요. 명령마다 권한을 다시 요청하지 마세요.
+   원본은 이 기기의 Repository(또는 repository) 바로 아래에 두세요. 새 워크트리는
    메인이 지정한 `<저장소 루트>/worktrees/<저장소명>-<작업명>`에 만드세요.
    그 폴더 바로 아래에 소스가 있어야 합니다. 지정한 폴더에서 Git 최상위와
    워크트리 등록 경로가 일치하는지 확인하세요. 파일은 그 폴더 기준으로 열고,
@@ -514,6 +519,8 @@ implement needs no second approval.
    applied values. Do not use fixed maximums or old turn settings. If current
    values cannot be verified or matched, ask before creation. Task size or a
    new project folder does not justify independently changing either setting.
+   Also apply [New Session Permission Matching](AI_WORKFLOW.md#new-session-permission-matching)
+   at creation and check the first turn's actual permissions during registration.
 7. Apply **Phone Remote Continuity** below: verify the new session's normal
    registration, project, host, and initial turn, then save its initial
    Git-backed checkpoint without waiting for a separate memory request.
@@ -1164,8 +1171,8 @@ to proceed. Reuse the already prepared session and checkout where applicable.
    app work in that session by default; use **New Work Intake And Session
    Routing** for justified exceptions instead of splitting by repository or
    execution device alone.
-   For a new session, explicitly select and verify its model and reasoning
-   under the canonical default in `AI_WORKFLOW.md`.
+   For a new session, match and verify the main's model, reasoning, execution
+   permissions and approval policy under the creation rules in `AI_WORKFLOW.md`.
 6. From the main session, give the feature session a copyable startup prompt
    containing the user's common working style, personal-context read order,
    repository and permission boundaries, validation/reporting rules, exact
