@@ -5,7 +5,8 @@
 - [슬랙 제보](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797574384964759)와 중복되는 카드가 없어 DL-17321 아래 Frankie 담당 [DL-18035](https://innovaid.atlassian.net/browse/DL-18035)를 생성했다. #5095의 일괄 출고 개편에서 개별 팝업도 쓰는 `shipping:policy.description`이 빠졌다. 한·영 모두 MISSING 재현 후 master 문구를 복원했다. 건수가 포함되는 일괄 출고 문구와 요청 로직은 유지했다.
 - 사용자 요청으로 같은 유형도 점검했다. 기공소에서 쓰는 비밀번호·드롭다운 아이콘 접근성 번역을 추가하고 설비 수량은 영문에서 빈 단위를 조회하지 않도록 했다. 치과 전용 분기, 공용 라이브러리, 앱은 변경하지 않았다.
 - `dentlink-client`의 `feat/DL-18035`는 QA 대상 `release/v1.97.0@b76f3a5d5`에서 분기했다. `ee011b4d7` 커밋·푸시, [#5110](https://github.com/Innvoaid/dentlink-client/pull/5110). 개별 팝업 한·영 안내와 1회 제출 회귀 테스트 추가. 배송·설비 Jest 14개 묶음 148건 통과, 보조 렌더링 검사로 아이콘·수량을 확인했다. 누락된 로컬 jszip은 잠금 파일 기준으로 복구했다. 세 서비스 타입과 push 검사 통과(기존 lint 경고), E2E 정적 검토 NO_IMPACT. 실서버에서 배송을 생성하지 않았다.
-- [직전 치과 STG 배포](https://github.com/Innvoaid/dentlink-client/actions/runs/50237516217)는 두 리전 및 검증까지 성공했다. Jira 45882 기록, Ready for Deploy. #5110은 충돌 없이 필수 승인 1건 대기다. 관리자 병합 여부를 사용자에게 확인 중이다. 미병합·미배포이며 stage·develop 원격은 그대로다. 재개 시 최신 리뷰와 동시 배포·원격 단독 변경을 재확인한 뒤 승인 범위에서 진행한다.
+- #5110은 동료 승인과 CodeRabbit 검사 후 관리자 강제 병합 없이 release/v1.97.0에 스쿼시 병합(2ee291c16)했다. 이전 배포 6건 성공 및 동시 배포 없음 확인. 사용자 최종 범위는 STG만이다. 기존 stage 0caeda15a를 refs/recovery/stage-before-v1.97.0-dl18035-20261218로 보존하고 원격 stage 삭제 후 최신 master d77c0b80d에서 재생성했다.
+- [#5112](https://github.com/Innvoaid/dentlink-client/pull/5112) 일반 병합으로 stage e63bf6d50에 반영했다. 릴리즈와 트리 일치, 직전 STG 대비 기공소 웹 6개 파일만 변경. 해당 SHA의 STG 배포 요청 확인(최초 조회 시 대기열) [기공소 50262254000](https://github.com/Innvoaid/dentlink-client/actions/runs/50262254000)·[치과 50262254019](https://github.com/Innvoaid/dentlink-client/actions/runs/50262254019)·[어드민 50262253990](https://github.com/Innvoaid/dentlink-client/actions/runs/50262253990). 최종 성공과 사용자 QA는 미확인. 기존 치과 ISV E2E 영향은 이전과 동일하다. DEV·상용·앱 미배포. Jira 45882 기록 유지, READY FOR QA.
 
 ## 현재 상태 — 2026-11-23 main 반영·로컬 인증 잔여 정리 완료
 
