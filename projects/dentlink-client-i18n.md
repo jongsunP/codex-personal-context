@@ -1,5 +1,12 @@
 # Dentlink i18n and typography delivery checkpoint — 2026-08-25
 
+## 2026-12-18 · DL-18035 기공소 웹 개별 배송 라벨 안내 누락
+
+- [슬랙 제보](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797574384964759)와 중복되는 카드가 없어 DL-17321 아래 Frankie 담당 [DL-18035](https://innovaid.atlassian.net/browse/DL-18035)를 생성했다. #5095의 일괄 출고 개편에서 개별 팝업도 쓰는 `shipping:policy.description`이 빠졌다. 한·영 모두 MISSING 재현 후 master 문구를 복원했다. 건수가 포함되는 일괄 출고 문구와 요청 로직은 유지했다.
+- 사용자 요청으로 같은 유형도 점검했다. 기공소에서 쓰는 비밀번호·드롭다운 아이콘 접근성 번역을 추가하고 설비 수량은 영문에서 빈 단위를 조회하지 않도록 했다. 치과 전용 분기, 공용 라이브러리, 앱은 변경하지 않았다.
+- `dentlink-client`의 `feat/DL-18035`는 QA 대상 `release/v1.97.0@b76f3a5d5`에서 분기했다. `ee011b4d7` 커밋·푸시, [#5110](https://github.com/Innvoaid/dentlink-client/pull/5110). 개별 팝업 한·영 안내와 1회 제출 회귀 테스트 추가. 배송·설비 Jest 14개 묶음 148건 통과, 보조 렌더링 검사로 아이콘·수량을 확인했다. 누락된 로컬 jszip은 잠금 파일 기준으로 복구했다. 세 서비스 타입과 push 검사 통과(기존 lint 경고), E2E 정적 검토 NO_IMPACT. 실서버에서 배송을 생성하지 않았다.
+- [직전 치과 STG 배포](https://github.com/Innvoaid/dentlink-client/actions/runs/50237516217)는 두 리전 및 검증까지 성공했다. Jira 45882 기록, Ready for Deploy. #5110은 충돌 없이 필수 승인 1건 대기다. 관리자 병합 여부를 사용자에게 확인 중이다. 미병합·미배포이며 stage·develop 원격은 그대로다. 재개 시 최신 리뷰와 동시 배포·원격 단독 변경을 재확인한 뒤 승인 범위에서 진행한다.
+
 ## 현재 상태 — 2026-11-23 main 반영·로컬 인증 잔여 정리 완료
 
 - 사용자가 [PR #4928](https://github.com/Innvoaid/dentlink-client/pull/4928)을 직접 머지: MERGED 2026-11-20 16:41 KST, mergedBy `jongsunP`, squash `471e4032b` → `release/v1.94.0`. 머지 결과가 feature HEAD `c0cb9b998`과 변경 경로 기준 동일함을 확인.
