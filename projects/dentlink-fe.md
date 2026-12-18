@@ -1,8 +1,8 @@
 # Dentlink Frontend Coordination
 
-## DL-18036 · 치과 알림 설정 멤버 권한 병원 노출 인계
+## DL-18036 · 치과 알림 설정 멤버 권한 병원명 수정 PR 완료
 
-[상위 DL-18036](https://innovaid.atlassian.net/browse/DL-18036)의 [담당 하위 DL-18044](https://innovaid.atlassian.net/browse/DL-18044)는 작업 폴더의 전용 세션 `01a2888c-e8df-7953-8225-02af693f6a57`에서 진행한다. 접수 시 웹·앱 통합 카드였다. 메인과 동일한 모델·추론 및 지시 전달을 확인했다. 먼저 웹·치과앱·기공소앱의 실제 영향 범위를 비교하고, 필요한 제품만 별도 워크트리에서 구현·검증·푸시 후 PR까지 진행한다. PR 대상은 웹 v1.97.0, 치과앱 v2.2.7, 기공소앱 v1.1.1이다. 이번 위임에 병합과 배포는 포함되지 않는다.
+[전용 세션 기록](dentlink-notification-member-dl-18044.md) · 작업 폴더 `01a2888c-e8df-7953-8225-02af693f6a57`. [웹 DL-18044](https://innovaid.atlassian.net/browse/DL-18044) [#5114](https://github.com/Innvoaid/dentlink-client/pull/5114) → v1.97.0, [앱 DL-18045](https://innovaid.atlassian.net/browse/DL-18045) [#395](https://github.com/Innvoaid/dentlink-app/pull/395) → v2.2.7. 두 하위 Ready for Deploy. 기공소 영향 없음. 병합·배포 없이 승인 범위 종료.
 
 ## 2026-12-14 기공소 주문 상세 Amplitude 조사 인계
 
