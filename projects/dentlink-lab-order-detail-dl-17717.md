@@ -11,6 +11,7 @@
 
 ## 2026-12-18 · DL-17718 기공소앱 주문 상세 5차 QA [PR #83](https://github.com/Innvoaid/dentlink-lab-app/pull/83)
 
+- **DL-18027 후속 `3fbcd1f`** — 웹 리뷰의 날짜 우선순위 문제를 앱에서도 재현했다. 실물 리메이크 NEW 희망일은 turnaroundDate → officeRemakeDeliveryRequestAt → 같은 회차 deliveryRequestAt → officeDeliveryRequestAt 순이다. 앱 #83 본문·HEAD 갱신, Jest 128건·모의 렌더 10건(배송 요약·달력 포함) 통과. 앱 자체 리뷰·댓글은 당시 0건이며 CodeRabbit 완료 근거 없음. 후속 통합 확인은 웹에서 담당한다.
 - #81 병합 후 기존 `worktrees/dentlink-lab-app-dl-17718`에서 최신 `origin/release/v1.1.1@0cd38b3` 기준으로 `feat/v1.1.1-qa-5` 생성. 두 건 각각 커밋·푸시, 같은 릴리즈 대상 Ready PR #83. 로컬·원격·PR head `c9bd202` 일치, 변경 4파일. 후속 앱 QA는 열려 있는 동안 같은 PR에 누적한다.
 - [DL-18026](https://innovaid.atlassian.net/browse/DL-18026) `16430b2` — 취소 후 승인 데이터가 남아도 상단 디자인·시술 승인 요청 상태 배너는 숨긴다. 취소 사유, 보류, 리메이크 이력과 CAD 조회는 유지한다.
 - [DL-18027](https://innovaid.atlassian.net/browse/DL-18027) `c9bd202` — 실물 리메이크 검토 중(NEW, isRemake 또는 remakeCount 양수)에는 희망 배송일, 리메이크 픽업일만 기존 일정 상자와 달력에 표시한다. 원주문 additional.pickUpDate·officePickUpAt은 제외하고 remakePickUpAt 또는 회차가 일치하는 이력의 pickUpAt을 쓴다. 출고 목록은 회차가 없어 날짜로 추정하지 않는다. 기존 요약으로 빠졌던 발급 운송장도 이전 배송에 남긴다. 승인 대기 예정일·제작 중 선발급·출고 후·디지털은 유지한다.
