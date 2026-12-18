@@ -286,8 +286,11 @@
   browser and other tasks. Keep real displayed-window/app verification when
   required. This is the user's 2026-11-13 clarification of the 2026-11-06 rule.
 - For new Dentlink work, follow **New Work Intake And Session Routing** in
-  `SESSION_WORKFLOW.md`: use one session per logical feature or bug by default,
-  including coordinated Web, Office app, and Lab app work. When a new Jira
+  `SESSION_WORKFLOW.md`: prefer a separate work chat even for small tasks.
+  Route assigned cross-product work out of the main chat without requiring
+  another routing request. Use one chat per shared feature or bug across Web,
+  Office app and Lab app. The main may handle a genuinely trivial, clearly
+  bounded single-product task directly within the approved scope. When a new Jira
   link arrives alone, confirm a new session and a dedicated worktree before
   creating either. An explicit same-setup request counts as confirmation.
   Pass the exact final path `<repository-root>/worktrees/<repo>-<task>` in

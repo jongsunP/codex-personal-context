@@ -557,7 +557,7 @@ Notion API로 기존 페이지를 조회하는 FE 사전조사를 작업 폴더�
   메인 프로젝트에 속한 기능 세션은 필요한 제품 worktree를 Repository 아래
   둘 수 있다. 앱 그룹과 실제 경로를 혼동하지 않으며, 복구용 임시 관리
   worktree의 연결·정리 상태는 최상단 체크포인트를 따른다.
-- **2026-11-09 세션 배정 재확인:** 동일 기능·버그는 웹·Office·Lab을 한 기능 세션에서 관리하는 것이 기본이다. 제품별 목적·요구사항·일정·독립 책임 때문에 분리할 실익이 있을 때만 나눈다. 저장소·검증·PR·배포와 제품별 Jira 카드의 경계는 그대로 유지하며 카드 수가 세션 수를 결정하지 않는다. 상세 정본은 [업무 접수·세션 배정 지침](../SESSION_WORKFLOW.md#new-work-intake-and-session-routing)이다.
+- **세션 배정:** 작은 작업도 메인과 분리하는 것이 우선이다. 범위가 명확한 단일 제품의 아주 간단한 건만 메인에서 직접 처리할 수 있다. 웹·앱 등 여러 제품에 걸친 동일 기능·버그는 별도 요청이 없어도 작업 세션 하나에 맡긴다. 후속은 기존 담당 세션에서 잇는다. 목적·일정·책임이 독립적일 때만 제품별로 세션을 나누며 저장소·검증·PR·배포·Jira는 제품별로 구분한다. [업무 접수·세션 배정 지침](../SESSION_WORKFLOW.md#new-work-intake-and-session-routing)
 - 기존 치과 웹·앱 완료/취소 주문 지연 라벨 두 세션은 사용자 지시대로 유지한다. 이번 지침 보완으로 기존 세션을 병합·재생성·보관하거나 완료 상태를 재조회하지 않는다.
 - Every code or Git mutation must still name and confirm the exact product
   repository, branch, and worktree. A shared feature scope does not combine Git

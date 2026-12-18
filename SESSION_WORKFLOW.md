@@ -317,10 +317,8 @@ responsibilities rather than forcing the whole product into one checkout.
 - The top-level session may inspect the relevant repositories, but it must not treat
   them as one Git repository or edit them from an ambiguous working directory.
   Before a mutation, confirm the exact repository and authorization boundary.
-- Route implementation to a separate feature session by default, including
-  small tasks. The user strongly prefers the main session to remain the
-  intake and coordination center. Direct implementation in the main session
-  is an exception when the user chooses it, not the default for small changes.
+- Keep the main focused on intake and coordination. Apply **New Work Intake
+  And Session Routing** even to small tasks and follow-ups.
 - **Handoff ends automatic monitoring (user instruction, 2026-11-05):**
   Either perform the authorized work in the main session or hand it over and
   let the assigned session own implementation, verification and reporting.
@@ -417,6 +415,14 @@ section applies to each of them.
   Dentlink FE main session, not to ordinary authorized feature-session cleanup.
 
 ### New Work Intake And Session Routing
+
+Prefer a separate work session even for small tasks. Reuse the existing
+feature owner for follow-ups. When the user assigns work spanning web and
+an app or multiple products, route it to one dedicated feature session
+without waiting for a separate request to split it from the main. Only
+genuinely trivial, self-contained, single-product work may stay in the main
+at the coordinator's discretion. Prefer delegation if in doubt about size.
+Respect explicit user choices and the existing investigation and action limits.
 
 User clarification, 2026-12-03: when the main session receives a new Jira
 link, default to a new work session in 작업 폴더 and a dedicated product
