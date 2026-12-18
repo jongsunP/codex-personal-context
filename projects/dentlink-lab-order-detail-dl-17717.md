@@ -1,5 +1,11 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-18 · 14:54 KST 기공소앱 5차 QA #83 병합 및 CodePush 완료
+
+- [앱 #83](https://github.com/Innvoaid/dentlink-lab-app/pull/83) 스쿼시 병합 후 기존 앱 작업 폴더의 `release/v1.1.1`을 `0c64eaeb94734d8fa6e4dc6a753ab71a381686b9`로 fast-forward했다. QA 최종 `3fbcd1f`와 트리 동일, 배포 후 로컬·원격 일치 및 clean 확인. DL-18026 상단 배너 및 DL-18027 리메이크 일정·이력, 동일 회차 희망일 우선 반영. 개발 이전 활성본 `ed4ccbc` 대비 [#82 홈 제목·링크톡 서포트](https://github.com/Innvoaid/dentlink-lab-app/pull/82)도 포함된다.
+- `yarn codepush-force:staging --mute` iOS v97·Android v96 활성 확인 후 `yarn codepush-force:dev --mute` iOS v63·Android v62 완료. 각 스크립트 iOS → Android 순차 실행, 종료 코드 0. 네 건 모두 Revopush 대상 1.1.1, 설명 `release/v1.1.1@0c64eae`, 필수·활성·100% 확인. Slack 발송·네이티브 빌드·상용·스토어 없음.
+- 병합 전 관련 Jest 128건·React 모의 렌더 10건 통과. 네이티브·의존성 변경 없음. 실기기 OTA 수신과 실주문·운송사 응답은 미확인. 필요 시 취소 사유와 배너, 검토 중 리메이크 희망일·PVS와 이전 배송, 제작 중 선발급 조회를 구분한다. Jira와 최종 통합은 웹 담당. 다음 앱 QA는 사용자 요청 시 최신 릴리즈 기준 새 브랜치로 진행한다.
+
 ## 2026-12-18 · 신규 QA 3건 · [웹 #5107](https://github.com/Innvoaid/dentlink-client/pull/5107) / [앱 #83](https://github.com/Innvoaid/dentlink-lab-app/pull/83)
 
 - 14:03 KST 기준 웹 `feat/v1.97.0-qa-6@3facd59f8` → `release/v1.97.0@92a8d8a16`(기존 DL-17717 워크트리), 앱 `feat/v1.1.1-qa-5@c9bd202` → `release/v1.1.1@0cd38b3`. 두 PR 모두 Ready for review, 충돌 없음. 사용자가 병합·배포할 때까지 대기한다.
