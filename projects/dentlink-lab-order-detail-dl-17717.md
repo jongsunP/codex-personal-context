@@ -1,6 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
-## 2026-12-18 · 주문 상세 QA 양쪽 병합 · 앱 배포 완료 · 웹 배포 판단 대기
+## 2026-12-18 · 15:08 KST 웹 스테이징·개발 배포 시작 및 QA 인계
+
+- 사용자가 명시한 배포 순서는 본인 [#5105](https://github.com/Innvoaid/dentlink-client/pull/5105)·[#5106](https://github.com/Innvoaid/dentlink-client/pull/5106)과 동일하다. QA → 릴리즈는 스쿼시, 원격 stage·develop은 삭제 후 최신 master 기준 재생성, release/v1.97.0 → 각 환경은 일반 병합. 기존 치과 E2E 영향과 이번 기공소 QA의 영향을 구분한다. 해당 영향을 알린 뒤 사용자가 기존 방식대로 진행하도록 정정하여 릴리즈 전체 가드는 IMPACT_ACCEPTED로 기록했다. 검토된 기존 장애의 재확인 때문에 이번 웹 배포를 다시 보류하지 않는다. 새 코드 회귀·다른 작업 혼입·미승인 E2E 변경은 별개다.
+- 단독 변경·보호·연결 PR 없음 확인. 기존 stage 455dc48a7, develop 9d8cbc674를 각각 로컬 refs/recovery/{stage,develop}-before-v1.97.0-dl17717-20261218에 보존했다. 원격 SHA 일치 조건으로 두 브랜치를 삭제하고 미존재 조건으로 최신 master d77c0b80d에서 재생성했다.
+- [stage #5108](https://github.com/Innvoaid/dentlink-client/pull/5108) 0caeda15a, [develop #5109](https://github.com/Innvoaid/dentlink-client/pull/5109) a8fe3d32a 순서로 일반 병합. 각 PR 569개 파일 일치. 최초 300개에 기공소 206·치과 18·관리자 61개 경로 포함. 두 커밋 모두 부모는 master d77c0b80d 및 release/v1.97.0 b76f3a5d5이고 릴리즈와 트리가 같다.
+- GitHub Actions 최초 확인. STG [기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/50237516250)·치과 50237516217·관리자 50237516289 실행 중. DEV [기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/50237526025)와 관리자 50237526087 대기열, 치과 50237526110 실행 중. 모두 실제 병합 SHA의 push 실행이다. 최종 성공, 서비스 반영 및 별도 E2E 결과는 미확인. 추가 자동 모니터링 없음.
+- 기공소앱 STG·DEV CodePush 활성화 완료. 치과앱 대상 없음. DL-18026·18027·18029 담당 하위 세 건만 READY FOR QA 전환 재확인. 기록용 댓글 45868~45870 유지. 키보드 DL-18000·18001은 별도 보류. 다음 사용자 지시나 신규 QA 때 재개한다.
+
+## 2026-12-18 · 14:55 KST 양쪽 QA 병합과 웹 배포 전 영향 검토
 
 - [웹 #5107](https://github.com/Innvoaid/dentlink-client/pull/5107) 및 [앱 #83](https://github.com/Innvoaid/dentlink-lab-app/pull/83)은 각각 직전 릴리즈 `92a8d8a16`, `0cd38b3`에서 분기. 14:28:20 웹 최종 푸시 20분 후 14:48:28 재확인. 웹은 CodeRabbit 최신 커밋 검토 완료, 2건 해결. 앱은 검토 실행 근거 없음, 미해결 리뷰 없음. 신규 Jira·Figma 추가 요청 없음. 보류 키보드 제외. 명시 승인으로 두 PR 관리자 스쿼시 병합. 웹 `63ee8a92c` → `release/v1.97.0@b76f3a5d5`, 앱 `3fbcd1f` → `release/v1.1.1@0c64eae`, 각각 단일 부모와 트리 동일 확인.
 - DL-18027 웹·앱 검토 중 리메이크의 희망 배송일이 다르면 일정 → 리메이크 요청 → 현재 회차 이력 → 주문 공통 날짜 순으로 표시. 모의 응답에서 수정 전 불일치 재현 후 요약·달력 및 이전 회차 제외 확인. 웹 110건, 타입 검사 3서비스와 push 훅 통과(기존 경고 있음), 앱 128건. CAD의 나머지 아이콘은 기존 앱 WebView 분기에만 해당해 유지. Jira 45869 기록용 댓글에 우선순위 반영.
