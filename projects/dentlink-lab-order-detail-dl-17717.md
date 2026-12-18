@@ -1,5 +1,14 @@
 # 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+## 2026-12-18 · 신규 QA 3건 · [웹 #5107](https://github.com/Innvoaid/dentlink-client/pull/5107) / [앱 #83](https://github.com/Innvoaid/dentlink-lab-app/pull/83)
+
+- 14:03 KST 기준 웹 `feat/v1.97.0-qa-6@3facd59f8` → `release/v1.97.0@92a8d8a16`(기존 DL-17717 워크트리), 앱 `feat/v1.1.1-qa-5@c9bd202` → `release/v1.1.1@0cd38b3`. 두 PR 모두 Ready for review, 충돌 없음. 사용자가 병합·배포할 때까지 대기한다.
+- [DL-18026](https://innovaid.atlassian.net/browse/DL-18026) 웹 `80bf4b6a3`, 앱 `16430b2`. 취소 주문에서는 상단 디자인·시술 승인 배너만 숨긴다. 취소 사유, 리메이크 승인 이력 및 CAD 조회 유지.
+- [DL-18027](https://innovaid.atlassian.net/browse/DL-18027) 웹 `99ba09a84`·`5301d2b7b`, 앱 `c9bd202`. 실물 리메이크 NEW는 기존 요약이 별도로 빼던 최근 조회 가능 출고 운송장도 이력에 포함한다. 요약·달력은 희망 배송일과 현재 리메이크 픽업일만 사용한다. 원주문 PVS 날짜를 대신 쓰지 않으며 날짜로 배송 회차를 추정하지 않는다. 제작 중 운송장 선발급 경로 유지. 해당 STG 주문 7000004653은 로그인 필요로 실제 응답·운송장 ID·1/12 귀속 미확인.
+- [DL-18029](https://innovaid.atlassian.net/browse/DL-18029) 웹 전용 `3facd59f8`. 접힌 피드백 DLOS Primary/100 hover, 추가금 안내는 이전 시안 12px보다 최근 Jira 우선으로 body3 13px, 주문상세 CAD와 피드백은 20px ChevronDown 공유. 레거시 CAD는 그대로 둔다.
+- 웹 Jest 109건, 3서비스 타입 검사, 변경 파일 ESLint·Prettier 및 push 훅 통과(전체 lint 경고 있음). E2E 영향 NO_IMPACT, 실데이터 E2E 미실행. 로컬 모의 화면에서 이력 4건과 선택 운송장 연결, PVS 유무, 펼침·접힘·아이콘·색·크기 확인 후 종료. 앱 Jest 127건 및 모의 렌더 8건. 실제 기기와 운송사 조회 미실행.
+- 담당 하위 3건만 Ready for Deploy 및 기록용 댓글 45868·45869·45870 저장 확인. Jira 알림함·신규 카드·댓글과 웹·앱 Figma 최신 댓글 대조. DL-17978은 디자이너 확인 후 완료, 새 관리자·기타 담당 요청 없음. 사용자 지시로 키보드 DL-18000·18001 보류 유지. 이후 요청 시 병합·배포 여부부터 재확인한다.
+
 ## 2026-12-18 · DL-17718 기공소앱 주문 상세 5차 QA [PR #83](https://github.com/Innvoaid/dentlink-lab-app/pull/83)
 
 - #81 병합 후 기존 `worktrees/dentlink-lab-app-dl-17718`에서 최신 `origin/release/v1.1.1@0cd38b3` 기준으로 `feat/v1.1.1-qa-5` 생성. 두 건 각각 커밋·푸시, 같은 릴리즈 대상 Ready PR #83. 로컬·원격·PR head `c9bd202` 일치, 변경 4파일. 후속 앱 QA는 열려 있는 동안 같은 PR에 누적한다.
