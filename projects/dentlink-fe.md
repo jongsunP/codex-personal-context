@@ -1,8 +1,8 @@
 # Dentlink Frontend Coordination
 
-## DL-18036 · 치과 알림 설정 멤버 권한 병원명 수정 PR 완료
+## DL-18036 · 치과 알림 설정 멤버 병원명 · 웹 STG 시작, 앱 병합 완료
 
-[전용 세션 기록](dentlink-notification-member-dl-18044.md) · 작업 폴더 `01a2888c-e8df-7953-8225-02af693f6a57`. [웹 DL-18044](https://innovaid.atlassian.net/browse/DL-18044) [#5114](https://github.com/Innvoaid/dentlink-client/pull/5114) → v1.97.0, [앱 DL-18045](https://innovaid.atlassian.net/browse/DL-18045) [#395](https://github.com/Innvoaid/dentlink-app/pull/395) → v2.2.7. 두 하위 Ready for Deploy. 기공소 영향 없음. 병합·배포 없이 승인 범위 종료.
+[전용 세션 기록](dentlink-notification-member-dl-18044.md) · 작업 폴더 `01a2888c-e8df-7953-8225-02af693f6a57`. [웹 DL-18044](https://innovaid.atlassian.net/browse/DL-18044) [#5114](https://github.com/Innvoaid/dentlink-client/pull/5114) → v1.97.0, [앱 DL-18045](https://innovaid.atlassian.net/browse/DL-18045) [#395](https://github.com/Innvoaid/dentlink-app/pull/395) → v2.2.7. 두 PR 관리자 스쿼시 병합. 웹 [#5115](https://github.com/Innvoaid/dentlink-client/pull/5115) stage 일반 병합 후 세 서비스 배포 대기열 등록 확인. 앱은 사용자 지시로 CodePush 없이 병합만 완료했다. 하위 두 건 READY FOR QA. 배포 완료 추적 없이 대기.
 
 DL-18044는 같은 Mac에서 첫 실행만 `workspace-write`·`on-request`로 시작했다. 설정 변경 후 두 차례 후속 실행에서 메인과 같은 `danger-full-access`·`never`를 확인했다. 새 채팅은 [생성 시 실행 권한 대조](../AI_WORKFLOW.md#new-session-permission-matching)를 적용한다.
 
