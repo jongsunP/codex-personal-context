@@ -98,3 +98,9 @@
 - [#5118](https://github.com/Innvoaid/dentlink-client/pull/5118) 원본 `91cc4a0ca`의 CodeRabbit 지적 5건(스레드 4개)을 모두 반영해 `f2ecc9bf1`로 푸시했다. 일반 Scan 체크와 선택·드롭다운 검증을 유지한다. 피드백 저장·수정 후 Edit 또는 Tell Us Why 클릭 전 같은 주문의 상세 GET 대기를 등록하고 서버의 평점·키워드·댓글·첨부 ID와 화면까지 확인한 뒤에만 지연을 판정한다. 픽업 취소 성공 후 목록 이동 중 잠금이 풀리는 문제를 수정 전 재현했다. 이동 완료까지 잠금을 유지하고 이동 실패·중단 시 상세를 재조회하며 같은 취소 요청 없이 이동만 재시도한다. SSE 업데이트 내역 변경 없음.
 - `e2e-runs/qa-1221-pr5118-review-dev` 로컬 웹 + DEV 연동 22/22 통과(스캐너 6·기공소 배송 6·피드백 10). 수집·실행 일치, 실패·재시도·제외·미실행·목록 지연 0. Lab 픽업·업데이트 내역 단위 28건, E2E 검사 258건, 타입·lint·포맷·DLOS·커버리지·영향 가드 통과. 기존 QA 위젯 /api/qa-users 500과 공용 .coderabbit.yml의 reviews.guidelines 인식 경고는 별도다.
 - 원격 PR head·base 확인, 4개 답변과 해결 상태 확인. 마지막 조회 시 미해결 0개, 새 커밋 CodeRabbit 검토 pending. PR 열림, 새 STG 전체 실행·병합·배포 없음. 별도 요청 전 추가 추적하지 않는다.
+
+### 12/21 기공소 홈 주문 현황 [DL-18043](https://innovaid.atlassian.net/browse/DL-18043) · [#5118](https://github.com/Innvoaid/dentlink-client/pull/5118)
+
+- DL-17321의 사용자 담당 하위 QA. 사용자는 난이도·영향이 작으면 진행 중인 #5118에 별도 커밋으로 함께 반영하고 디자인을 따르도록 승인했다. 연결된 Figma ym8uOJWIJevDHW3D2FhNNt 206:32027 두 유형의 Default→Hover, icon/chevron_right Regular 34:2432 도형과 색·간격을 확인했다. 실제 화면은 배경만 바뀌었다. 기공소 웹 DashboardOrderStatus에서 기존 공용 SvgChevronRight 16px, DLOS neutral.cool[200] 배경, mono[900] 화살표를 적용했다. 새로운 주문 6px·범례 6개 8px 간격. 긴 영문 범례는 아이콘 폭과 간격을 먼저 확보했다. 기존 상태명 색·조회·이동·막대 툴팁은 유지했다.
+- 실제 컴포넌트와 Pretendard, 예시 건수를 사용한 격리 Chromium에서 1024·1240·1440·1441·1920 폭 한국어/영어의 hover 전후, 7개 버튼별 아이콘·색·간격·높이·클릭 결과 확인. 1441 영문 줄바꿈으로 높이가 바뀌던 경계를 수정 후 재확인. 관련 Jest 17건과 타입·lint·포맷·영향 가드·푸시 훅 통과. 이번 변경은 홈 UI와 테스트 두 파일이고 기존 E2E 대상에 변화 없음. 전체 서비스와 STG에서 재실행하지 않았다.
+- `feat/v1.97.0-qa-8`의 `78888bc67` 푸시, 원격 #5118 제목·본문에 DL-18043 반영. release/v1.97.0 대상, 3커밋·37파일, 열림·병합 가능 확인. PR까지 진행했고 병합·배포·Jira 변경은 하지 않았다.
