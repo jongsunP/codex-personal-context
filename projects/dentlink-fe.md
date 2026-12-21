@@ -1,6 +1,10 @@
 # Dentlink Frontend Coordination
 
-## 2026-12-21 배포 전 로컬 정리
+## 2026-12-21 배포 QA 전담 세션
+
+[12월 21일 QA 인계와 제품별 기준](dentlink-release-qa-20261221.md) · 오전 정리 이후 작업 폴더에 웹·치과앱·기공소앱을 함께 맡는 세션 하나를 만들었다. 신규 Jira QA 카드는 그 세션에서 조사하고 사용자에게 먼저 보고한다. 메인은 인계로 종료한다. 보류한 DL-18000·18001과 기존 로컬 브랜치 정리는 별개다.
+
+## 2026-12-21 배포 전 로컬 정리 · QA 세션 생성 전
 
 - 작업 폴더에서 DL-17717·17718·17765·17535·18044 대화 5개를 보관하고 메인세션만 활성으로 남겼다. 일반 폴더(DL-18000·18001 포함)는 변경하지 않았다. 사용자가 상용 배포를 담당하며, 배포와 QA 완료 여부는 별도로 확인한다.
 - 담당 Jira 62건 중 61건 완료. [치과앱 DL-18045](https://innovaid.atlassian.net/browse/DL-18045)만 READY FOR QA. 웹 DL-18044, 메인에서 처리한 [DL-18035](dentlink-client-i18n.md), 배포 전 확인 DL-18046은 완료다. 사용자 답변과 기존 상태를 유지했다.
@@ -8,7 +12,7 @@
 - 로컬에서 DL-17535와 DL-18044·18045의 웹·치과앱 워크트리 4개, 원격과 같은 파생 브랜치 20개(웹 12·치과앱 2·기공소앱 6)를 정리했다. DEV #5047의 마지막 수정은 #5052에 포함된 커밋과 패치가 같고, 치과앱 #389는 철회한 제안이다. 제품 원격·태그·stash 및 복구 참조는 유지했다.
 - 원본 기능 브랜치 6개(웹 DL-17535·17717·17765·17896, 치과앱 DL-17535, 기공소앱 DL-17718)는 상용 전 보존했다. 세션 보관 후 웹 DL-17717·17765 작업본은 사라져 있었고, 남은 빈 상위 폴더와 빈 pnpm 캐시를 정리했다. VOC 전용 환경 파일의 별도 보존 여부는 미확인이다.
 - DL-17718 기공소앱 전용 워크트리는 제거했다. 상용 배포 전 보존한 로컬 `feat/DL-17718`과 `release/v1.1.1`은 배포 후 사용자가 별도로 정리를 요청할 때만 배포 반영·고유 변경·사용 여부를 확인하고 정리한다. 자동 추적이나 삭제는 하지 않는다. 정리 당시 로컬 릴리즈는 원격보다 한 커밋 뒤였다.
-- 최종 확인 결과, `Repository/`에는 원본 프로젝트 5개와 `worktrees/`가 있고 파생 워크트리는 0개다. [경로 규칙](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)에 따라 새 작업은 `worktrees/<repo>-<task>/`가 곧 Git 루트다.
+- 오전 정리 직후 `Repository/`에는 원본 프로젝트 5개와 `worktrees/`가 있고 파생 워크트리는 0개다. [경로 규칙](../SESSION_WORKFLOW.md#git-repository-and-worktree-location)에 따라 새 작업은 `worktrees/<repo>-<task>/`가 곧 Git 루트다.
 - 후속 QA는 [주문 상세](dentlink-lab-order-detail-dl-17717.md) · [관리자 VOC](dentlink-notion-api-research.md) · [보류 주문](dentlink-unified-notification-center.md) · [알림 설정](dentlink-notification-member-dl-18044.md) 기록에서 시작한다. 실제 배포 기준을 확인한 뒤 새 QA 브랜치를 사용한다.
 
 ## 12/21 오전 배포 전 확인 · FE 검토 완료
