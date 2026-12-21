@@ -1995,7 +1995,11 @@ personal context, and local setup within the authorized scope.
   still used for delivery, and any path needed by a saved chat. Check ignored
   local configuration for recoverability without displaying values. If a
   distinct local file cannot be reproduced, leave that checkout in place and
-  explain why. Verify both Git registration and the actual path after removal.
+  explain why. Before archiving, account for any worktree the app may remove
+  with the chat. After archival and removal, verify both Git registration and
+  the actual paths. Remove obsolete task wrappers only after confirming they
+  contain nothing except disposable metadata. Keep the shared worktrees/
+  parent and use the task directory itself as the Git root on the next setup.
   Archiving a chat does not change Jira QA status or confirm production.
 - For authorized local cleanup after production delivery, remove unused clean
   worktrees and local task branches once all their changes are in the deployed
