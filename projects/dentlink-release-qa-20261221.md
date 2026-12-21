@@ -40,3 +40,8 @@
 - 사용자 승인으로 `feat/v1.97.0-qa-7`에 `6f2a604c9`를 커밋·푸시하고 [PR #5117](https://github.com/Innvoaid/dentlink-client/pull/5117)을 열었다. `release/v1.97.0@60fa529d3` 대상, 리뷰 가능한 상태, 1커밋·9파일 및 원격과 로컬 일치, 작업본 clean 확인. 앱 변경 없음.
 - 이 워크트리에서 Husky와 누락된 치과·어드민 Next 타입을 로컬로 준비했다. 커버리지 기준 파일도 없어 릴리스와 트리가 같은 shared/configs·hooks의 측정값으로 생성했다. 훅 재실행 시 웹 3개 타입, 린트(경고만), 어드민 DLOS 검사, 공통 커버리지 통과. E2E 가드는 주문 안내를 클릭하는 배송·상태·피드백 흐름에 영향 없음. DEV·STG E2E 미실행.
 - [DL-18048](https://innovaid.atlassian.net/browse/DL-18048) 본인 담당 하위 카드만 제목·요구사항·구현 댓글 45899를 정리하고 Ready for Deploy를 확인했다. 병합·배포 전이며 별도 지시를 기다린다. 병합 후 이 브랜치를 재사용하지 않는다.
+
+### DL-18048 PR #5117 CodeRabbit · 12/21
+
+- `6f2a604c9` 리뷰의 Major 1건은 첫 진입·이전 복귀 중 창 정리로 안내가 종료될 수 있다는 지적이다. 실제 컴포넌트와 모의 주문, Chromium·WebKit에서 스크롤 600px부터 첫 방문과 재방문을 확인했다. 두 창의 정리 이벤트는 DOM에서 분리된 뒤 도착했고 Strict Mode 재개 시에는 열린 상태였다. 잘못된 종료가 재현되지 않아 제품 동작은 유지했다. 브라우저가 실제로 닫은 안내는 첫 방문도 잠금을 풀어야 한다.
+- 테스트 2파일만 `4a2b753e6`으로 푸시했다. 지연된 close 뒤 종료 0회·완료 1회, 실제 FeedbackTutorialPopup의 다음 버튼 Enter 1회, scrollY를 반영한 상단 복귀·직접 스크롤 중단을 검증했다. Lab 20·DLOS 66건과 웹 3개·DLOS 타입, 훅 통과. 린트 경고만 있고 E2E 영향 없음. PR 본문 갱신 및 [답변](https://github.com/Innvoaid/dentlink-client/pull/5117#discussion_r4997302636)·해결 확인. 미해결 스레드 0개, 새 커밋은 마지막 확인 시 봇 검토 중이며 사람 승인 전이다. 병합·배포·추가 Jira 변경 없이 대기한다.
