@@ -6,7 +6,6 @@
 
 | 기능과 Jira | 서비스 | 현재 단계와 남은 일 |
 |---|---|---|
-| [DL-17321](https://innovaid.atlassian.net/browse/DL-17321) 주문 상세·대시보드 | 기공소 웹·앱 | DL-17717·17718 및 배송 문구 DL-18035 완료. 웹 v1.97.0·앱 1.1.1 상용 대기. 앱 STG 확인본(v97·v96) 이후 원격에 #84가 추가돼 배포 전 기준 커밋 확인. |
 | [DL-17290](https://innovaid.atlassian.net/browse/DL-17290) 피드백·관리자 VOC | 어드민·기공소 웹·앱 | 본인 담당 DL-17765 등 완료. 기존 Draft #5030은 닫혔고 #5052 및 후속이 웹 v1.97.0에 포함. 기공소앱 포함 상용 대기. |
 | [DL-17535](https://innovaid.atlassian.net/browse/DL-17535) 보류 주문 수정·재제출 | 치과 웹·앱 | Jira 완료. 웹 #5056·앱 #385 병합. 오늘 웹 v1.97.0·치과앱 2.2.7 상용 대기. |
 | [DL-18001](https://innovaid.atlassian.net/browse/DL-18001) 기공소 주문·링크톡 필터 검색 키보드 | Android | 상위 DL-18000. 일반 폴더에서 별도 보류, 이번 정리 제외. |
@@ -15,6 +14,8 @@
 [DL-17469](https://innovaid.atlassian.net/browse/DL-17469)는 Jira 보관, DL-17683은 실제 VOC 시 재개로 확인해 현재 할 일에서 제외했다.
 
 ## 12/21 사용자 배포 · [로컬 정리 기록](dentlink-fe.md)
+
+[DL-17321 주문 상세·대시보드](dentlink-release-qa-20261221.md) · DL-17717·17718·18035 후속 및 웹 QA #5117·#5118 마감. 사용자 확인으로 상용 외 배포 완료. 상용은 사용자 담당, 새 QA 요청 시 재개한다.
 
 [알림 설정](dentlink-notification-member-dl-18044.md) · 웹 DL-18044 완료, [치과앱 DL-18045](https://innovaid.atlassian.net/browse/DL-18045) READY FOR QA. 배포 전 확인 DL-18046 완료. FE 추가 요청이 오면 재개한다. 상용 배포는 사용자가 진행한다.
 
