@@ -34,3 +34,9 @@
 - 사용자가 단계·방문별 액션과 입력 방식의 분리 방향을 확인하고, 동작을 유지한 공통화를 요청했다. 웹 `feat/v1.97.0-qa-7@60fa529d3e`의 위 수정에 이어 DLOS `tutorialKeyboard.utils.ts`에 키와 액션 연결, 반복·조합 입력 처리, 첫 모달의 배경 클릭·포커스와 Esc 처리를 모았다. `Tutorial keyboardNavigation`과 `getTutorialModalProps`는 같은 매핑을 쓴다. 다른 화면에서는 단계와 허용할 함수만 지정한다. 옵션을 끈 기존 사용처의 위아래 스크롤은 유지한다. DLOS README 사용 예시 추가.
 - 최종 Lab Jest 19건, DLOS Vitest 66건, DLOS와 기공소 웹 일반 타입 검사 통과. 이번에는 next-env.d.ts가 존재해 별도 타입 보완 없이 통과했다. ESLint 기존 경고 4건 외 오류 없음, Prettier·diff 검사 통과. 모의 주문·실제 컴포넌트로 Chromium과 WebKit 각각 11개 시나리오 통과. Firefox·실제 DEV·상용 검증은 별도다.
 - 제품 변경은 새 유틸리티 1개 포함 로컬 9파일이다. 향후 커밋할 때 추적 전인 `shared/dlos/src/utils/tutorialKeyboard.utils.ts`도 포함한다. 제품 커밋·푸시·PR·배포·Jira 변경 없음.
+
+### DL-18048 웹 PR 및 Jira 정리 · 12/21
+
+- 사용자 승인으로 `feat/v1.97.0-qa-7`에 `6f2a604c9`를 커밋·푸시하고 [PR #5117](https://github.com/Innvoaid/dentlink-client/pull/5117)을 열었다. `release/v1.97.0@60fa529d3` 대상, 리뷰 가능한 상태, 1커밋·9파일 및 원격과 로컬 일치, 작업본 clean 확인. 앱 변경 없음.
+- 이 워크트리에서 Husky와 누락된 치과·어드민 Next 타입을 로컬로 준비했다. 커버리지 기준 파일도 없어 릴리스와 트리가 같은 shared/configs·hooks의 측정값으로 생성했다. 훅 재실행 시 웹 3개 타입, 린트(경고만), 어드민 DLOS 검사, 공통 커버리지 통과. E2E 가드는 주문 안내를 클릭하는 배송·상태·피드백 흐름에 영향 없음. DEV·STG E2E 미실행.
+- [DL-18048](https://innovaid.atlassian.net/browse/DL-18048) 본인 담당 하위 카드만 제목·요구사항·구현 댓글 45899를 정리하고 Ready for Deploy를 확인했다. 병합·배포 전이며 별도 지시를 기다린다. 병합 후 이 브랜치를 재사용하지 않는다.
