@@ -28,3 +28,9 @@
 - Lab OrderDetailTutorial·FeedbackTutorialPopup과 DLOS Tutorial·useTutorialLayout·index 및 양쪽 테스트 7개 파일이다. 첫 단계의 다음 포커스, 배경 클릭 후 입력 유지, 공통 키 처리, 브라우저 close에 따른 상태·잠금 해제를 반영했다. 긴 카드는 휠·터치·Page Up/Down을 남긴다. 기본 smooth 상단 복귀 중 첫 휠 무시도 양쪽에서 확인했다. 기존 DLOS createTutorialScroll을 재사용해 직접 스크롤 시 자동 이동을 멈추고 동작 줄이기·피드백 알림의 기존 이동 방식은 유지했다.
 - 실제 소스와 모의 대상의 격리 브라우저 테스트. Chromium·WebKit에서 첫 방문 Esc 연타 차단, 이전·다음·완료·건너뛴 담당자·배경·X·Esc·다시 보지 않기·강제 close·긴 내용·상단 이동 중 첫 휠·모의 피드백 위치 이동을 확인했다. WebKit은 이전 버튼에 직접 포커스 후 Enter, Chromium은 Shift+Tab으로 이전을 선택했다. Firefox는 로컬 실행 권한 오류로 미검증. 실제 DEV 계정·배포본 미확인.
 - Lab Jest 19건과 DLOS Vitest 64건 통과. DLOS 타입 정상. Lab 기본 tsc는 새 폴더의 next-env.d.ts 부재로 기존 PNG 타입이 누락돼 설치된 next/image-types/global.d.ts를 검사에만 추가해 5,189파일 진단 0건. ESLint 오류 0·기존 경고 4, Prettier·git diff --check 통과. 제품 커밋·푸시·PR·배포·Jira 변경은 하지 않았다. 다음은 사용자 지시 후 이 웹 작업본에서 계속한다.
+
+### DL-18048 키보드 공통화 · 12/21
+
+- 사용자가 단계·방문별 액션과 입력 방식의 분리 방향을 확인하고, 동작을 유지한 공통화를 요청했다. 웹 `feat/v1.97.0-qa-7@60fa529d3e`의 위 수정에 이어 DLOS `tutorialKeyboard.utils.ts`에 키와 액션 연결, 반복·조합 입력 처리, 첫 모달의 배경 클릭·포커스와 Esc 처리를 모았다. `Tutorial keyboardNavigation`과 `getTutorialModalProps`는 같은 매핑을 쓴다. 다른 화면에서는 단계와 허용할 함수만 지정한다. 옵션을 끈 기존 사용처의 위아래 스크롤은 유지한다. DLOS README 사용 예시 추가.
+- 최종 Lab Jest 19건, DLOS Vitest 66건, DLOS와 기공소 웹 일반 타입 검사 통과. 이번에는 next-env.d.ts가 존재해 별도 타입 보완 없이 통과했다. ESLint 기존 경고 4건 외 오류 없음, Prettier·diff 검사 통과. 모의 주문·실제 컴포넌트로 Chromium과 WebKit 각각 11개 시나리오 통과. Firefox·실제 DEV·상용 검증은 별도다.
+- 제품 변경은 새 유틸리티 1개 포함 로컬 9파일이다. 향후 커밋할 때 추적 전인 `shared/dlos/src/utils/tutorialKeyboard.utils.ts`도 포함한다. 제품 커밋·푸시·PR·배포·Jira 변경 없음.
