@@ -1,5 +1,7 @@
 # Dentlink 통합알림센터 — 현재 체크포인트
 
+**12/21 DL-17535 마감** · 웹 #5056·치과앱 #385 병합, Jira 완료. 두 로컬 워크트리를 정리했다. #389는 미병합으로 종료한 제안이다. 후속 QA는 [FE 정리 기록](dentlink-fe.md)에서 배포 기준을 확인한다.
+
 ## 2026-12-18 · DL-17535 치과앱 릴리즈 노트 전달 완료
 
 - [치과앱 2.2.7](https://innovaid.atlassian.net/projects/DL/versions/15348/tab/release-report-all-issues) 설명은 Jira 관리자 권한이 필요해 직접 수정하지 못했다. 사용자가 [Daniel의 요청](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797561370217299)에 맞춰 ‘기존 주문 수정 및 보류 주문 옵션 변경·재제출 기능 지원’ 추가를 요청하고 종결했다. 실제 반영 여부는 미확인이며 추가 추적하지 않는다. 기공소앱은 주문 상세 개편이 이미 기재돼 있었다.

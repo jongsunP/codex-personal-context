@@ -1990,6 +1990,13 @@ personal context, and local setup within the authorized scope.
   items actually removed from items already clean, and preserve unrelated or
   active work, needed development setup, and recovery evidence. Do not restore
   completed work from an old cross-device setup list.
+- For an explicit **pre-release** closeout, record the release and PR needed
+  for fresh QA before archiving. Keep the original feature refs, any checkout
+  still used for delivery, and any path needed by a saved chat. Check ignored
+  local configuration for recoverability without displaying values. If a
+  distinct local file cannot be reproduced, leave that checkout in place and
+  explain why. Verify both Git registration and the actual path after removal.
+  Archiving a chat does not change Jira QA status or confirm production.
 - For authorized local cleanup after production delivery, remove unused clean
   worktrees and local task branches once all their changes are in the deployed
   revision. If squash or cherry-pick changed the commit IDs, verify the patches.

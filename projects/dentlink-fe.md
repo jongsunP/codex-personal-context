@@ -1,6 +1,15 @@
 # Dentlink Frontend Coordination
 
-## 12/21 배포 전 확인 · FE 검토 완료
+## 2026-12-21 배포 전 로컬 정리
+
+- 작업 폴더에서 DL-17717·17718·17765·17535·18044 대화 5개를 보관하고 메인세션만 활성으로 남겼다. 일반 폴더(DL-18000·18001 포함)는 변경하지 않았다. 사용자가 상용 배포를 담당하며, 배포와 QA 완료 여부는 별도로 확인한다.
+- 담당 Jira 62건 중 61건 완료. [치과앱 DL-18045](https://innovaid.atlassian.net/browse/DL-18045)만 READY FOR QA. 웹 DL-18044, 메인에서 처리한 [DL-18035](dentlink-client-i18n.md), 배포 전 확인 DL-18046은 완료다. 사용자 답변과 기존 상태를 유지했다.
+- 웹 v1.97.0 `60fa529d3`, 치과앱 v2.2.7 `d085483c`, 기공소앱 v1.1.1 `1b5a876`의 병합 이력을 대조했다. **기공소앱**은 로컬 릴리즈 `0c64eae` 이후 원격에 [#84](https://github.com/Innvoaid/dentlink-lab-app/pull/84) DL-18031 링크톡 문구 변경이 추가됐다. 배포 직전 실제 사용 경로와 커밋을 확인한다.
+- 로컬에서 DL-17535와 DL-18044·18045의 웹·치과앱 워크트리 4개, 원격과 같은 파생 브랜치 20개(웹 12·치과앱 2·기공소앱 6)를 정리했다. DEV #5047의 마지막 수정은 #5052에 포함된 커밋과 패치가 같고, 치과앱 #389는 철회한 제안이다. 제품 원격·태그·stash 및 복구 참조는 유지했다.
+- 원본 기능 브랜치 6개(웹 DL-17535·17717·17765·17896, 치과앱 DL-17535, 기공소앱 DL-17718)는 상용 전 보존했다. 워크트리 3개는 웹 DL-17717(대화 경로, `feat/v1.97.0-qa-6`), 관리자 DL-17765(원본과 다른 로컬 환경 파일, `feat/DL-17999`), 기공소앱 DL-17718(배포용 `release/v1.1.1`)이다.
+- 후속 QA는 [주문 상세](dentlink-lab-order-detail-dl-17717.md) · [관리자 VOC](dentlink-notion-api-research.md) · [보류 주문](dentlink-unified-notification-center.md) · [알림 설정](dentlink-notification-member-dl-18044.md) 기록에서 시작한다. 실제 배포 기준을 확인한 뒤 새 QA 브랜치를 사용한다. 보존한 로컬 경로는 확인 없이 재사용하거나 삭제하지 않는다.
+
+## 12/21 오전 배포 전 확인 · FE 검토 완료
 
 [DL-18036](https://innovaid.atlassian.net/browse/DL-18036) · 치과 웹 DL-18044·앱 DL-18045 권한별 FE 검토 완료. 정상 응답 기준 추가 개발 없음. 사용자가 앱 멤버 병원명 미노출을 확인했고 배포는 직접 진행한다. [DL-18046](https://innovaid.atlassian.net/browse/DL-18046)은 Jira 완료. 상용 반영 완료로 간주하지 않는다. [검토 근거](dentlink-notification-member-dl-18044.md)
 
