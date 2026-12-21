@@ -2,25 +2,23 @@
 
 요청할 때만 [work-todo](../skills/work-todo/SKILL.md)를 실행한다. 기본 출력은 아래 활성 업무 전체이며, 새 요청·답변을 업무별로 합친다. 종결 또는 이관 근거가 확인되면 해당 행을 뺀다.
 
-## 현재 챙기는 업무 · 2026-12-07
-
-Jira에서 완료된 FE 업무는 [배포 전 최종 대조](dentlink-fe.md)에 남겼다. 아래는 계속 확인할 업무다. 채널별 마지막 조회 시각은 기존 확인 시점을 유지한다.
+## 현재 챙기는 업무 · 2026-12-21 오전
 
 | 기능과 Jira | 서비스 | 현재 단계와 남은 일 |
 |---|---|---|
-| 관리자 VOC 등록 · [DL-17765](https://innovaid.atlassian.net/browse/DL-17765) | 어드민 웹 | [Draft PR #5030](https://github.com/Innvoaid/dentlink-client/pull/5030) 열림. 전담 채팅 유지. |
-| 보류 주문 수정 연동 · [DL-17535](https://innovaid.atlassian.net/browse/DL-17535) | 치과 웹·앱 | 12/14 [치과웹 #5056](https://github.com/Innvoaid/dentlink-client/pull/5056) → 1.97.0, [치과앱 #385](https://github.com/Innvoaid/dentlink-app/pull/385) → 2.2.7. 웹 승인, 앱 리뷰 수정 17c7280a 반영. 앱 승인·실기기 QA·릴리즈 머지·배포 대기. [정정 기록](https://innovaid.atlassian.net/browse/DL-17535?focusedCommentId=45646) |
-| 국내 주소 검색 도메인 변경 · [DL-17594](https://innovaid.atlassian.net/browse/DL-17594) | 기공소 웹 | 웹 v1.96.0에 병합. Jira는 READY FOR QA. 채팅과 로컬 작업본은 정리했고, 새 QA 수정 요청은 [작업 기록](dentlink-lab-signup-postcode-dl-17594.md)에서 재개한다. |
-| 알림센터 후속 정리 · [DL-17469](https://innovaid.atlassian.net/browse/DL-17469) | 웹·치과앱·기공소앱 | 후속 카드·우선순위 관리 중. 개발 재개는 별도 결정. |
+| [DL-18046](https://innovaid.atlassian.net/browse/DL-18046) · [DL-18036](https://innovaid.atlassian.net/browse/DL-18036) 알림 설정 멤버 병원명 | 치과 웹·앱 | ISV 배너는 사용자 업로드 후 CDN 200 확인. DL-18044·18045는 READY FOR QA. 웹 v1.97.0 STG 성공. 앱 2.2.7 스테이징 iOS v368·Android v367은 같은 릴리즈지만 배포물 확인이 필요하다. 멤버·병원 전환·원장 표시 QA와 스토어 제출본 포함 여부 확인 후, 빠졌으면 상용 CodePush 조율. [근거](dentlink-fe.md) |
+| [DL-17321](https://innovaid.atlassian.net/browse/DL-17321) 주문 상세·대시보드 | 기공소 웹·앱 | DL-17717·17718 및 배송 문구 DL-18035 완료. 웹 v1.97.0, 기공소앱 1.1.1 스테이징 v97·v96 반영. 운영 웹·앱(예정 1.1.1.25) 대기. |
+| [DL-17290](https://innovaid.atlassian.net/browse/DL-17290) 피드백·관리자 VOC | 어드민·기공소 웹·앱 | 본인 담당 DL-17765 등 완료. 기존 Draft #5030은 닫혔고 #5052 및 후속이 웹 v1.97.0에 포함. 기공소앱 포함 상용 대기. |
+| [DL-17535](https://innovaid.atlassian.net/browse/DL-17535) 보류 주문 수정·재제출 | 치과 웹·앱 | Jira 완료. 웹 #5056·앱 #385 병합. 오늘 웹 v1.97.0·치과앱 2.2.7 상용 대기. |
+| [DL-18001](https://innovaid.atlassian.net/browse/DL-18001) 기공소 주문·링크톡 필터 검색 키보드 | Android | 상위 DL-18000, 별도 보류. 이번 수정 버전 미지정. |
+| [DL-17594](https://innovaid.atlassian.net/browse/DL-17594) 주소 검색 도메인 | 기공소 웹 | 이전 v1.96.0 병합, Jira READY FOR QA. 추가 QA 요청 시 재개. |
 
-## 사용자 직접 처리
-
-현재 없음.
+[DL-17469](https://innovaid.atlassian.net/browse/DL-17469)는 Jira 보관, DL-17683은 실제 VOC 시 재개로 확인해 현재 할 일에서 제외했다.
 
 ## 마지막 조회와 다음 시작점
 
-- 2026-11-30 11:31:59 KST까지 확인. 직전 조회와 겹치는 11:22부터의 Jira 멘션·배정, Slack 개인 멘션·업무 DM·피드백 대기 스레드 2개, 회사 Gmail에서 추가 요청·답은 확인되지 않았다. 연결된 Notion 댓글과 Figma 파일의 최근 본인 멘션에도 이 구간의 새 항목은 없었다. 전체 Notion·Figma 알림함을 조회한 범위는 아니다.
-- 다음에는 이 시각부터 겹쳐 새 소식을 확인하고, 위 활성 목록은 그대로 출발점으로 사용한다. 첫 실행의 과거 DM·자동 메일 일부 미조회 범위는 아래 기록과 같다.
+- 12/21 10:44:55 KST 기준. 회사 캘린더에서 11:30 스크럼, 11:45 기능 리뷰, 18:00 정기배포 확인. [릴리즈 뉴스](https://app.notion.com/p/437ce072e82f803e81b0ffaf2df6cb06).
+- 11/30 11:22부터 Jira 담당·언급 활동 79건 중 첫 12건과 본인 미완료 JQL·오늘 3개 버전·관련 하위를 대조. Slack 멘션 16건·DM 10건·배포 관련 스레드, 회사 메일 첫 18건과 연결된 Notion 릴리즈 문서 확인. 과거 활동·메시지의 나머지 페이지와 Figma·Notion 전체 알림은 미조회. 기존 대기 항목 중 새 디자인 결정이 필요한 건은 확인되지 않았다. 다음에는 위 시각과 겹쳐 확인한다.
 
 ## 2026-11-30 첫 실행
 
