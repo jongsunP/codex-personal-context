@@ -33,3 +33,7 @@
 ## 2026-12-21 로컬 실행 종료
 
 사용자 요청으로 DL-18052 미리보기를 종료했다. iPhone 17 Pro와 Dentlink_API_36의 앱 프로세스 및 기기, Device Hub, Reactotron, 전용 Terminal 2개와 Metro를 종료했다. 앱 메모리의 미작성 모의와 저장 차단은 함께 해제됐다. 에뮬레이터 해상도 원복과 ADB reverse 해제, 전용 작업 경로 Watchman 등록 제거, 다른 연결이 없는 세션 ADB 종료 및 8152·9090·5572·5037 포트 해제를 확인했다. 워크트리와 브랜치, PR #397, 비교 캡처는 유지했다.
+
+## 2026-12-21 병합 전 기록 정리
+
+사용자 요청으로 [하위 DL-18052](https://innovaid.atlassian.net/browse/DL-18052)와 [PR #397](https://github.com/Innvoaid/dentlink-app/pull/397)의 제목·본문을 치과앱 Case Preference 소개 문구 누락과 Start 버튼 겹침 기준으로 정리했다. 푸시는 Android 제보 경로다. 양 OS의 높이 재계산 조건을 재현했으며 실제 푸시에서의 계기는 미확정이다. 직접 진입 딥링크는 6/29부터 있었고 실제 발송 시작 시점은 확인하지 않았다. 상위 DL-18051 원문·첨부와 자동 요약 보존. 하위 Ready for Deploy, [FE 기록 45903](https://innovaid.atlassian.net/browse/DL-18052?focusedCommentId=45903) 무멘션·접두어 확인. PR은 기존 `6b759d27` → `release/v2.2.7`, 검사 5개 성공·충돌 없음, 확인 당시 REVIEW_REQUIRED로 일반 병합 대기. 사용자 직접 병합 예정이며 코드 변경·병합·배포·추적 없음.
