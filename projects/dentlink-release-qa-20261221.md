@@ -53,3 +53,10 @@
 - [DL-17928](https://innovaid.atlassian.net/browse/DL-17928) 이후 ISV는 치과 웹에서 Product에 앱 안내만 표시한다. 배너 HTTP 200과 화면까지 확인했다. 기존 주문·Step4 검사 둘 다 선택 상품을 기다리다 실패했다. 틀니의 동일한 STG 2929 상품 옵션 응답은 [12/14](https://github.com/Innvoaid/dentlink-client/actions/runs/49272235059)에는 DENTURE_SHADE_GUIDE가 있었지만 12/21에는 없다. 1-6 teeth 선택·가격·다음 버튼은 정상이다. [상품 구성 변경](https://innovaid.atlassian.net/browse/DL-17681)은 확인했지만 색상 제거 주체는 미확인.
 - E2E 6파일 변경. instasmile.spec에서 앱 안내 이미지 로드와 선택 상품·Next 미노출, Product 유지 확인. step4-ui-state.spec에서 웹 신규 주문으로 도달하지 않는 ISV 검사 제거, 일반 스캐너 검사는 유지. 기존 ISV 설정 파일 삭제. denture.ts는 DEV 재료·A2와 STG 1-6 teeth를 분리했다. README 및 scripts/e2e-lifecycle.test.js 갱신. 기존 ISV 7개 대신 2개로 DEV·STG 수집 109→104. 새 skip·재시도·판정 변경 없음.
 - E2E 타입, 포맷, diff, pnpm e2e:check 252건 통과. 모의 STG 틀니 저장 200 진행·400 오류 유지 확인. 승인받은 실제 DEV 연동 3파일 실행은 첫 로그 필터 오류로 서버 준비 때 중단 후 공식 명령으로 새로 실행했다. `e2e-runs/qa-20261221-order-dev-02/summary.md`와 plan/report/verdict 대조. 13건 중 틀니 4·ISV 3·기본 스캐너 3 통과, 미설정 계정 3 기존 허용 제외, 실패·미실행·flaky 0. 별도 QA 위젯 /api/qa-users 500과 DEV 빈 이름 매핑 경고 관찰. 제품 변경·커밋·푸시·PR·Jira 수정·STG 실행 없음. 다음은 사용자 지시 후 반영하고 STG 전체 결과를 따로 확인한다.
+
+### 12/21 사용자 STG UI 실행 및 허용 제외 개선 조사
+
+- 15:08에 끝난 UI 선택 실행(세션 `2026-12-21T06-01-43-738Z-88e8fd9c`)의 run.json·report.json을 대조했다. 104건 중 93건 통과(ISV 3, 틀니 4 포함), 허용 제외 11건, 실패·flaky·추가 미실행 0건. 공식 STG 전체 검증 판정은 별도다.
+- 추천 가입은 기존 `?recommender`와 $250 문구가 현재 경로와 다르다. STG 테스트 계정의 사용자 조회 응답에서 추천 코드 존재·활성 상태를 확인했다. 실제 `/referral/{code}` 진입 후 가입 첫 화면의 초대와 250 크레딧을 확인하는 방안을 제안한다. BP는 현재 일반 가입도 통과하는 검사다. 가입 1단계 진입과 파트너 키 유지까지 검증할 수 있고 실제 BP 귀속 검증에는 유효한 키가 필요하다.
+- 배송 첫 주문 7000013623의 옵션 저장은 HTTP 400, 4010이다. Night Guards 2402 옵션 4쌍이 허용 조건과 일치한다. 어드민 상품 가격 변동 내역과 적용 가격표에서 CASE인 Durasoft (Hybrid) 4705·ondo° Standard 7005부터 확인하고 가격이 유효하면 BE 조회 조건을 대조한다. 원인 미확정. 정상화 시 6건 자동 실행 대상이다.
+- 스캐너 3건은 미설정 전용 계정·인증·팀 분리와 명시적 제외 해제가 필요하다. 기존 계정 수정·모킹은 피한다. 이번 확인은 저장된 결과와 코드로만 진행했으며 추가 실행·코드·설정 변경은 없다.
