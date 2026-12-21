@@ -25,3 +25,7 @@
 - `yarn install --immutable` 완료. `yarn test --config jest.config.js --runInBand --watchman=false --runTestsByPath`로 casePreferenceApi/useNavigationConfig/deepLink 3개 스위트 75개 통과. 두 파일 ESLint·diff --check 통과. typecheck 20건은 컴파일러에 HEAD 원문을 대입한 결과와 메시지까지 같다. 개발 중 훅 추가 직후 Fast Refresh 오류가 있어 양쪽 앱 완전 재실행 후 정상 재검증했다. Android 시작 시 dev loading window 등 비치명 로그가 있었고 재실행한 앱 PID에서 fatal 0이다.
 - 외부 Terminal 소유 Metro 8152(`yarn start`의 미지원 --experimental-debugger 대신 `yarn react-native start --port 8152`), Dentlink_API_36 emulator-5572(DEV 2.2.4, 8081→8152·9090 reverse), Device Hub iPhone 17 Pro 5C0E7639-2345-4B3F-9979-56AFDDA1C708(DEV 2.2.5, 실행 인수 -RCT_jsLocation localhost:8152)와 Reactotron 연결 2개·타임라인 유지. 두 기기 모두 같은 작업 트리 JS, 원래 높이 복원, 소개 화면 미리보기. 현재 프로세스에서만 미작성 모의와 저장 차단 유지, 전체 Reload 시 해제된다. iOS 앱 재시작은 위 실행 인수 필요. 설치 바이너리는 이번 릴리즈와 다르다. Codex 재시작 실험은 하지 않았다.
 - 비교 화면 `/Users/parkjongsun/.codex/visualizations/2026/12/21/01a29763-611e-7003-9244-19a0b1e12716/comparison.html`. 제품 커밋·푸시·PR·배포·Jira 변경은 하지 않았다. 다음은 사용자의 로컬 확인 및 후속 지시다.
+
+## 2026-12-21 치과앱 릴리즈 PR
+
+사용자 요청으로 `feat/DL-18052`의 `6b759d27`(fix: Case Preference 소개 화면 겹침과 스크롤 위치 수정)을 푸시해 [PR #397](https://github.com/Innvoaid/dentlink-app/pull/397)을 열었다. GitHub에서 base `release/v2.2.7@6a200f40`, head `feat/DL-18052@6b759d27`, OPEN·Ready for review·충돌 없음, CasePreferenceScreen.tsx와 CasePreferenceIntroSection.tsx 두 파일만 +8/−3 확인. 작업 트리 clean. Android 제보와 같은 문구 누락·겹침을 iOS 시뮬레이터에서도 표시 영역 축소로 재현했다. 치과앱 공통 TSX 변경이며 iOS 실푸시 재현과 구분한다. PR까지만 요청한 상태로 병합·배포·Jira 변경·리뷰 추적 없이 대기한다.
