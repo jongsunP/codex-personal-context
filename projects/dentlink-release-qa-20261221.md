@@ -92,3 +92,9 @@
 
 - 사용자 요청에 따라 `dentlink-client-v1.97.0-qa`의 변경 웹 코드로 실제 DEV 전체를 한 번 실행했다. `e2e-runs/qa-1221-dev-web-full`의 plan·report·verdict·요약 일치. 수집·실행·통과 104건(배송 6·피드백 10 포함), 실패·재시도·제외·미실행·목록 반영 지연 0. 실행 전후 소스 동일. 별도 QA 위젯 /api/qa-users 500은 기존 Jira 서버 설정 누락으로 남아 있다. 웹 Jest 18건과 E2E 검사 257건, E2E 타입·포맷, 웹 3종 타입·lint(경고만), DLOS·공유 커버리지·E2E 영향 가드 IMPACT_FIXED 통과.
 - `feat/v1.97.0-qa-8` 커밋 `91cc4a0ca` 푸시, [PR #5118](https://github.com/Innvoaid/dentlink-client/pull/5118) → `release/v1.97.0`(`85a127334`) 리뷰 가능 상태. 원격 파일 35개·커밋 1개 일치. STG 전체 104건 통과는 기존 배포 웹 + 변경 E2E 기준이다. 병합·배포·Slack/Jira 변경은 하지 않았다. 변경 웹의 STG 검증은 배포 후 별도 진행한다.
+
+### 12/21 웹 PR #5118 CodeRabbit
+
+- [#5118](https://github.com/Innvoaid/dentlink-client/pull/5118) 원본 `91cc4a0ca`의 CodeRabbit 지적 5건(스레드 4개)을 모두 반영해 `f2ecc9bf1`로 푸시했다. 일반 Scan 체크와 선택·드롭다운 검증을 유지한다. 피드백 저장·수정 후 Edit 또는 Tell Us Why 클릭 전 같은 주문의 상세 GET 대기를 등록하고 서버의 평점·키워드·댓글·첨부 ID와 화면까지 확인한 뒤에만 지연을 판정한다. 픽업 취소 성공 후 목록 이동 중 잠금이 풀리는 문제를 수정 전 재현했다. 이동 완료까지 잠금을 유지하고 이동 실패·중단 시 상세를 재조회하며 같은 취소 요청 없이 이동만 재시도한다. SSE 업데이트 내역 변경 없음.
+- `e2e-runs/qa-1221-pr5118-review-dev` 로컬 웹 + DEV 연동 22/22 통과(스캐너 6·기공소 배송 6·피드백 10). 수집·실행 일치, 실패·재시도·제외·미실행·목록 지연 0. Lab 픽업·업데이트 내역 단위 28건, E2E 검사 258건, 타입·lint·포맷·DLOS·커버리지·영향 가드 통과. 기존 QA 위젯 /api/qa-users 500과 공용 .coderabbit.yml의 reviews.guidelines 인식 경고는 별도다.
+- 원격 PR head·base 확인, 4개 답변과 해결 상태 확인. 마지막 조회 시 미해결 0개, 새 커밋 CodeRabbit 검토 pending. PR 열림, 새 STG 전체 실행·병합·배포 없음. 별도 요청 전 추가 추적하지 않는다.
