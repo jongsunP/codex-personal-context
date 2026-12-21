@@ -21,6 +21,9 @@ SYNC_PATHS=(
   "projects/action-sports-journal-app.md"
   "projects/README.md"
   "skills/dentlink-web-e2e/SKILL.md"
+  "skills/revopush-cleanup/SKILL.md"
+  "skills/revopush-cleanup/agents/openai.yaml"
+  "skills/revopush-cleanup/scripts/plan.py"
   "skills/work-todo/SKILL.md"
   "skills/work-todo/agents/openai.yaml"
 )

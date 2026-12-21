@@ -1,0 +1,4 @@
+interface:
+  display_name: "레보푸시 구버전 정리"
+  short_description: "치과·기공소 앱의 개발·스테이징에서 최신 버전과 필요한 기반 버전을 보존합니다"
+  default_prompt: "$revopush-cleanup 치과·기공소 앱의 개발과 스테이징 구버전을 정리해줘."

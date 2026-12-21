@@ -31,3 +31,9 @@
 !skills/work-todo/SKILL.md
 !skills/work-todo/agents/
 !skills/work-todo/agents/openai.yaml
+!skills/revopush-cleanup/
+!skills/revopush-cleanup/SKILL.md
+!skills/revopush-cleanup/agents/
+!skills/revopush-cleanup/agents/openai.yaml
+!skills/revopush-cleanup/scripts/
+!skills/revopush-cleanup/scripts/plan.py
