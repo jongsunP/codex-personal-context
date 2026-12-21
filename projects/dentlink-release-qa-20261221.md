@@ -87,3 +87,8 @@
 - `08_orderFeedback` 7·8번은 실제 PUT 답변과 직전 상세, 목록, 화면을 대조한다. 같은 주문의 이전 답변과 UI가 함께 남고 상세 재진입에서 수정값을 확인한 경우만 `feedback_list_delayed`로 집계한다. 테스트는 계속 실행하고 통과·실패·skip 집계와 분리한다. 다른 실패가 없으면 경고만 표시하고 전체 검증 완료는 보류한다. 재시도 성공, 응답과 다른 UI, 저장·재조회 오류와 미실행은 계속 실패한다. 이전 STG 웹 `qa-1221-stg-feedback-verify`에서 7번 지연 1건, 나머지 9건 통과, 8~10번 실행 확인.
 - 로컬 변경 코드와 DEV 서버를 연동한 `qa-1221-dev-web-feedback-pickup`은 배송 6건 통과 후 피드백 준비 주문에서 DEV Only Design의 필수 수량 Test1 누락으로 1건 실패·9건 미실행이었다. 실제 카탈로그에 해당 필수 수량이 있으면 1개 선택하도록 고쳐 `qa-1221-dev-feedback-catalog` 피드백 10건 통과. DEV QA 위젯의 /api/qa-users 500은 Jira 서버 설정 누락 응답이며 별개다. 웹 Jest 18건(이전 응답·저장 실패·소속 전환·픽업 취소 재시도 등), E2E 검사 257건, 양쪽 웹과 E2E 타입·변경 웹 lint·포맷·diff 검사 통과.
 - 마지막 `e2e-runs/qa-1221-stg-web-final`로 배포된 STG 웹의 수집·실행 104건이 모두 일치했다. 배송 6·피드백 10 포함 104통과, 실패·재시도·제외·미실행·반영 지연 0, staging_full_verified=true. 실행 중 소스·버전 동일. Clinic VtGWKDAp0gJoF4uxI2meR, Lab HlmzNC2xFbZfJMFVblImS, Admin 8Ce2ozo5ZOTcwJAaxVChR. 아직 새 웹 코드는 배포되지 않아 이 결과는 기존 STG 웹과 새 E2E 기준이다. 제품 변경은 웹 QA 워크트리에만 있고 공유 저장소 커밋·푸시·PR, 배포, Jira·Slack 변경은 하지 않았다. 이후 커밋·PR 승인 시 웹 코드가 포함되므로 E2E 영향 가드를 확인하고 배포 후 별도 검증한다.
+
+### 12/21 DEV 전체 검증과 웹 PR #5118
+
+- 사용자 요청에 따라 `dentlink-client-v1.97.0-qa`의 변경 웹 코드로 실제 DEV 전체를 한 번 실행했다. `e2e-runs/qa-1221-dev-web-full`의 plan·report·verdict·요약 일치. 수집·실행·통과 104건(배송 6·피드백 10 포함), 실패·재시도·제외·미실행·목록 반영 지연 0. 실행 전후 소스 동일. 별도 QA 위젯 /api/qa-users 500은 기존 Jira 서버 설정 누락으로 남아 있다. 웹 Jest 18건과 E2E 검사 257건, E2E 타입·포맷, 웹 3종 타입·lint(경고만), DLOS·공유 커버리지·E2E 영향 가드 IMPACT_FIXED 통과.
+- `feat/v1.97.0-qa-8` 커밋 `91cc4a0ca` 푸시, [PR #5118](https://github.com/Innvoaid/dentlink-client/pull/5118) → `release/v1.97.0`(`85a127334`) 리뷰 가능 상태. 원격 파일 35개·커밋 1개 일치. STG 전체 104건 통과는 기존 배포 웹 + 변경 E2E 기준이다. 병합·배포·Slack/Jira 변경은 하지 않았다. 변경 웹의 STG 검증은 배포 후 별도 진행한다.
