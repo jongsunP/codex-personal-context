@@ -54,16 +54,49 @@ def plan(history):
         if label in protected and label in bases:
             protected.add(bases[label])
     fields = ("appVersion", "packageHash", "isDisabled", "isMandatory", "rollout")
-    return {
-        "keep": [
-            {"label": label, "base": bases.get(label), **{k: versions[label][k] for k in fields}}
-            for label in ordered if label in protected
-        ],
-        "candidates": [
-            {"label": label, "appVersion": versions[label]["appVersion"], "base": bases.get(label)}
-            for label in ordered if label not in protected
-        ],
-    }
+    summary = {"keep": [], "candidates": []}
+    for label in ordered:
+        group = "keep" if label in protected else "candidates"
+        summary[group].append({
+            "label": label, "base": bases.get(label), **{k: versions[label][k] for k in fields}
+        })
+    return summary
+
+
+def cli(*args):
+    return subprocess.run(
+        ["revopush", *args], capture_output=True, text=True, check=True, timeout=30,
+    ).stdout
+
+
+def check_owner(apps, visible_email=None):
+    # Compare a visible work account locally. Never return the CLI identity or key.
+    identity = cli("whoami").strip()
+    match = re.fullmatch(r"([^\s@]+@[^\s@]+)\s+\(Google\)", identity)
+    if not match or (visible_email is not None and
+                     visible_email.strip().casefold() != match[1].casefold()):
+        return False
+    owned = set()
+    for app in json.loads(cli("app", "list", "--format", "json")):
+        if app["name"] not in apps:
+            continue
+        for email, account in app["collaborators"].items():
+            if (account.get("isCurrentAccount") is True and account.get("permission") == "Owner"
+                    and email.casefold() == match[1].casefold()):
+                owned.add(app["name"])
+    return owned == apps
+
+
+def compare(previous, current):
+    if previous.get("keep") != current["keep"]:
+        raise ValueError("보존 대상 변경 또는 이전 조회 실패")
+    before = {r["label"]: r for r in previous["candidates"]}
+    if len(before) != len(previous["candidates"]) or any(
+        before.get(r["label"]) != r for r in current["candidates"]
+    ):
+        raise ValueError("삭제 후보 추가 또는 변경")
+    remaining = {r["label"] for r in current["candidates"]}
+    return [label for label in before if label not in remaining]
 
 
 def main():
@@ -71,19 +104,37 @@ def main():
     parser.add_argument("--product", choices=PRODUCTS)
     parser.add_argument("--os", choices=PLATFORMS)
     parser.add_argument("--env", choices=ENVIRONMENTS)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check-owner", action="store_true", help="Check CLI Google ownership only")
+    modes.add_argument("--match-owner", action="store_true", help="Compare visible Google email on stdin")
+    modes.add_argument("--resume", action="store_true", help="Compare with prior JSON lines on stdin")
     args = parser.parse_args()
     products = [args.product] if args.product else PRODUCTS
     platforms = [args.os] if args.os else PLATFORMS
     environments = [args.env] if args.env else ENVIRONMENTS
-    failed = False
-    for name, platform, env in product(products, platforms, environments):
-        app = f"Dentlink-{name}-{platform}"
+    apps = [f"Dentlink-{name}-{platform}" for name, platform in product(products, platforms)]
+    if args.check_owner or args.match_owner:
         try:
-            result = subprocess.run(
-                ["revopush", "deployment", "history", app, env, "--format", "json"],
-                capture_output=True, text=True, check=True, timeout=30,
-            )
-            summary = plan(json.loads(result.stdout))
+            matched = check_owner(set(apps), sys.stdin.readline() if args.match_owner else None)
+        except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError, AttributeError):
+            matched = False
+        print(json.dumps({"googleOwnerVerified": matched}))
+        return int(not matched)
+    scope = list(product(apps, environments))
+    if args.resume:
+        try:
+            snapshots = [json.loads(line) for line in sys.stdin if line.strip()]
+            prior = {(row["app"], row["environment"]): row for row in snapshots}
+            if len(prior) != len(snapshots) or set(prior) != set(scope):
+                raise ValueError
+        except (ValueError, KeyError, TypeError):
+            parser.error("재개할 조회 결과와 요청 범위 확인 필요")
+    failed = False
+    for app, env in scope:
+        try:
+            summary = plan(json.loads(cli("deployment", "history", app, env, "--format", "json")))
+            if args.resume:
+                summary["absent"] = compare(prior[app, env], summary)
         except (OSError, subprocess.SubprocessError):
             summary = {"skip": "CLI 실행·인증·조회 상태 확인 필요"}
         except (KeyError, TypeError, json.JSONDecodeError):

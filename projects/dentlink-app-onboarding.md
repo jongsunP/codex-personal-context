@@ -157,6 +157,7 @@ PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*] = $(DL_TEST_PROFILE_$(TARGET_NAME:
 
 - 사용자가 “레보푸시 정리해줘”라고 요청할 때 [revopush-cleanup](../skills/revopush-cleanup/SKILL.md)을 한 번 실행한다. 기본은 치과·기공소 양 OS의 개발·스테이징이다. 앱·OS·환경을 지정하면 그 범위로 좁힌다. 상용은 별도 명시 요청이 있어야 다룬다.
 - 최신본과 필요한 기반 버전을 보존하고 [팀 가이드](https://app.notion.com/p/23ace072e82f80a88079fd00af3f1548)의 Owner 웹 화면에서 삭제 가능한 구버전만 정리한다. 보존 개수는 의존 관계에 따라 달라진다. [기공소앱 정리 이력](dentlink-lab-app.md)
+- 웹 로그인 만료 시 CLI에서 대상 앱의 Owner를 검증하고 같은 Google 세션으로 재로그인을 시도한다. 추가 본인 확인만 사용자에게 맡긴다. 스킬의 `--resume`으로 최초 계획과 다시 대조해 이번에 승인받은 잔여분만 처리한다. CLI 전체 삭제는 금지한다.
 
 ### 웹과 앱의 Git 태그 역할 — 2026-11-09 확인
 
