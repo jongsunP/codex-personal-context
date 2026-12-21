@@ -13,3 +13,9 @@
 - 기본 경로는 `~/Repository`다. 각 작업 폴더 자체가 Git 루트이며 원격 릴리즈와 HEAD 일치, clean, 로컬 환경 파일 상속과 ignore(웹 6개·앱 각 1개)를 확인했다. 의존성 설치·실행 검증 전이다. 기존 QA 브랜치와 PR을 재사용하지 않았다.
 - 첫 단계는 사용자가 오늘 직접 생성한 Jira QA 카드를 현재 Atlassian 연결로 확인하고 근거·범위·착수 가능 여부·난이도·미확정 사항을 이 전담 대화에서 보고하는 것이다. 카드 번호는 지정되지 않았다. 구현 지시 전에는 조사만 한다.
 - 메인은 제품 원격·PR·Jira·배포를 변경하지 않았다. 실제 상용 반영과 QA 완료는 별도 확인 대상이다. [직전 FE 기록](dentlink-fe.md) 참고.
+
+## 12/21 · [DL-18048](https://innovaid.atlassian.net/browse/DL-18048) 기공소 웹 주문 상세 튜토리얼
+
+- 12/21 KST 생성자 또는 보고자가 본인인 DL 이슈는 한 건이다. DL-17321 하위로 생성자·보고자·담당자 모두 본인, 해야 할 일, 수정 버전 없음. 제목 외 본문·댓글·첨부에 세부 조건 없음. 세 제품의 전용 Git 루트·등록·브랜치·HEAD·원격 릴리즈와 clean 상태를 대조했다. 현재 웹에서 DLOS Tutorial을 사용하는 곳은 기공소 주문 상세뿐이다. 보류한 앱 키보드 이슈와 별개다.
+- 웹 `60fa529d3e` 기준 첫 방문은 안내 모달과 말풍선 모두 X·Esc 종료를 막고 재방문부터 허용한다. [DL-17920](https://innovaid.atlassian.net/browse/DL-17920)은 첫 방문 닫기 버튼 숨김 요청이다. `OrderDetailTutorial.tsx`의 방문 조건과 DLOS `Tutorial.tsx`의 cancel·잠금 코드를 분리해 Node에서 네 조건을 모의 확인했다. 첫 방문에 [취소할 수 없는 닫기 요청](https://html.spec.whatwg.org/multipage/interaction.html#close-watcher-request-close)이 오면 네이티브 dialog만 닫히고 React의 안내 상태와 body 잠금 1개가 남는다. 재방문은 두 경우 모두 해제된다. 기존 테스트는 취소 가능한 cancel만 전달한다. 제보 환경의 실제 키 입력과 화면은 미검증이다.
+- 사용자가 직접 만든 카드는 의도를 먼저 사용자에게 묻고 나머지는 담당 세션이 조사한다. 키별 동작과 첫 방문 종료 정책을 질문했다. FE 난이도 중간. 구현 승인 전이며 제품·Jira·PR·배포 변경 없음.
