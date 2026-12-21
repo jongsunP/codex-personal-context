@@ -29,3 +29,7 @@
 ## 2026-12-21 치과앱 릴리즈 PR
 
 사용자 요청으로 `feat/DL-18052`의 `6b759d27`(fix: Case Preference 소개 화면 겹침과 스크롤 위치 수정)을 푸시해 [PR #397](https://github.com/Innvoaid/dentlink-app/pull/397)을 열었다. GitHub에서 base `release/v2.2.7@6a200f40`, head `feat/DL-18052@6b759d27`, OPEN·Ready for review·충돌 없음, CasePreferenceScreen.tsx와 CasePreferenceIntroSection.tsx 두 파일만 +8/−3 확인. 작업 트리 clean. Android 제보와 같은 문구 누락·겹침을 iOS 시뮬레이터에서도 표시 영역 축소로 재현했다. 치과앱 공통 TSX 변경이며 iOS 실푸시 재현과 구분한다. PR까지만 요청한 상태로 병합·배포·Jira 변경·리뷰 추적 없이 대기한다.
+
+## 2026-12-21 로컬 실행 종료
+
+사용자 요청으로 DL-18052 미리보기를 종료했다. iPhone 17 Pro와 Dentlink_API_36의 앱 프로세스 및 기기, Device Hub, Reactotron, 전용 Terminal 2개와 Metro를 종료했다. 앱 메모리의 미작성 모의와 저장 차단은 함께 해제됐다. 에뮬레이터 해상도 원복과 ADB reverse 해제, 전용 작업 경로 Watchman 등록 제거, 다른 연결이 없는 세션 ADB 종료 및 8152·9090·5572·5037 포트 해제를 확인했다. 워크트리와 브랜치, PR #397, 비교 캡처는 유지했다.
