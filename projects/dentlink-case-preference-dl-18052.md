@@ -1,4 +1,12 @@
-# 치과앱 Case Preference 푸시 첫 진입 화면 오류
+# 치과앱 Case Preference 소개 화면 문구 누락과 Start 버튼 겹침
+
+## 2026-12-21 스테이징 배포 완료 · QA 대기
+
+- 사용자 병합 후 [PR #397](https://github.com/Innvoaid/dentlink-app/pull/397)의 `release/v2.2.7@fa9bf848`과 원격 최신 커밋이 같았다. 직전 `6a200f40` 대비 치과앱 소개 화면 TSX 두 파일만 바뀌었고 검증한 `6b759d27`의 기능 코드와 일치했다. 웹·기공소앱·네이티브 변경 없음.
+- 사용자 지정 **스테이징만** `yarn codepush-force:staging-mute`로 순차 배포했다. Revopush Dentlink-Office 2.2.7 iOS **v371**, Android **v370** 모두 활성, 필수, 100% 확인. 기존 `isv-logo.png` 572.93 KiB 크기 경고는 이전 릴리즈와 동일한 파일이다. 개발·상용 배포, 새 바이너리·태그, Slack 전송 없음.
+- 메인 체크아웃에서 릴리즈 브랜치를 사용 중이라 전용 작업 폴더에서만 인덱스와 파일을 릴리즈 커밋에 임시로 맞췄다. 배포 내역의 브랜치 표시는 `feat/DL-18052`, 변경사항에 실제 소스 `release/v2.2.7 @ fa9bf848` 명시. 배포 전후 Git 트리 `0c5327c9` 일치와 미추적 소스 없음, `yarn install --immutable`, `yarn validate:versions`, 대상과 알림 생략을 확인했다. 종료 시 `feat/DL-18052@6b759d27`의 원래 파일과 의존성 복원, clean 확인. 임시 번들 및 해당 Watchman 등록 정리.
+- 본인 담당 [DL-18052](https://innovaid.atlassian.net/browse/DL-18052)만 Ready for Deploy → **READY FOR QA** 전환 후 재조회했다. FE 기록 45903 유지, 상위 DL-18051 변경 없음.
+- 푸시는 제보 경로다. 기존 양 OS 공통 레이아웃에서 화면 높이 재계산으로 겹침을 재현했다. 작은 화면에서만 필요한 스크롤과 첫 질문 맨 위 복귀 포함. 로컬 양 OS와 테스트 75개에서 새 크래시·회귀가 관찰되지 않았다. 실기기 OTA 수신과 종료 상태에서 미작성 계정의 실제 푸시 진입은 미확인이다. QA에서는 문구·그림·Start 배치와 작은 화면 하단 안내까지 스크롤 후 Start → 첫 질문 상단을 확인한다. 사용자 요청으로 추가 추적 없이 대기한다.
 
 ## 2026-12-21 메인 인계
 
