@@ -45,3 +45,11 @@
 
 - `6f2a604c9` 리뷰의 Major 1건은 첫 진입·이전 복귀 중 창 정리로 안내가 종료될 수 있다는 지적이다. 실제 컴포넌트와 모의 주문, Chromium·WebKit에서 스크롤 600px부터 첫 방문과 재방문을 확인했다. 두 창의 정리 이벤트는 DOM에서 분리된 뒤 도착했고 Strict Mode 재개 시에는 열린 상태였다. 잘못된 종료가 재현되지 않아 제품 동작은 유지했다. 브라우저가 실제로 닫은 안내는 첫 방문도 잠금을 풀어야 한다.
 - 테스트 2파일만 `4a2b753e6`으로 푸시했다. 지연된 close 뒤 종료 0회·완료 1회, 실제 FeedbackTutorialPopup의 다음 버튼 Enter 1회, scrollY를 반영한 상단 복귀·직접 스크롤 중단을 검증했다. Lab 20·DLOS 66건과 웹 3개·DLOS 타입, 훅 통과. 린트 경고만 있고 E2E 영향 없음. PR 본문 갱신 및 [답변](https://github.com/Innvoaid/dentlink-client/pull/5117#discussion_r4997302636)·해결 확인. 미해결 스레드 0개, 새 커밋은 마지막 확인 시 봇 검토 중이며 사람 승인 전이다. 병합·배포·추가 Jira 변경 없이 대기한다.
+
+### STG 치과 주문 E2E 3건 · 12/21
+
+- 사용자 병합 및 GitHub 확인. #5117은 `release/v1.97.0@85a127334`에 병합됐다. 사용자 승인으로 같은 웹 QA 워크트리에서 이 커밋 기준 새 로컬 `feat/v1.97.0-qa-8`을 만들었다. 이전 -7은 재사용하지 않는다.
+- [Slack 알림](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797818416380159)과 [STG 실행 50708617894](https://github.com/Innvoaid/dentlink-client/actions/runs/50708617894) 확인. #5117 이전 `b2dd00f4d`였고 등록 109, 통과 89, 실패 3, 후속 미실행 6, 허용 제외 11(배송 4010 등), flaky 0이다. 세 번씩 같은 지점에서 실패했다. 주문 FE 회귀 근거 없음.
+- [DL-17928](https://innovaid.atlassian.net/browse/DL-17928) 이후 ISV는 치과 웹에서 Product에 앱 안내만 표시한다. 배너 HTTP 200과 화면까지 확인했다. 기존 주문·Step4 검사 둘 다 선택 상품을 기다리다 실패했다. 틀니의 동일한 STG 2929 상품 옵션 응답은 [12/14](https://github.com/Innvoaid/dentlink-client/actions/runs/49272235059)에는 DENTURE_SHADE_GUIDE가 있었지만 12/21에는 없다. 1-6 teeth 선택·가격·다음 버튼은 정상이다. [상품 구성 변경](https://innovaid.atlassian.net/browse/DL-17681)은 확인했지만 색상 제거 주체는 미확인.
+- E2E 6파일 변경. instasmile.spec에서 앱 안내 이미지 로드와 선택 상품·Next 미노출, Product 유지 확인. step4-ui-state.spec에서 웹 신규 주문으로 도달하지 않는 ISV 검사 제거, 일반 스캐너 검사는 유지. 기존 ISV 설정 파일 삭제. denture.ts는 DEV 재료·A2와 STG 1-6 teeth를 분리했다. README 및 scripts/e2e-lifecycle.test.js 갱신. 기존 ISV 7개 대신 2개로 DEV·STG 수집 109→104. 새 skip·재시도·판정 변경 없음.
+- E2E 타입, 포맷, diff, pnpm e2e:check 252건 통과. 모의 STG 틀니 저장 200 진행·400 오류 유지 확인. 승인받은 실제 DEV 연동 3파일 실행은 첫 로그 필터 오류로 서버 준비 때 중단 후 공식 명령으로 새로 실행했다. `e2e-runs/qa-20261221-order-dev-02/summary.md`와 plan/report/verdict 대조. 13건 중 틀니 4·ISV 3·기본 스캐너 3 통과, 미설정 계정 3 기존 허용 제외, 실패·미실행·flaky 0. 별도 QA 위젯 /api/qa-users 500과 DEV 빈 이름 매핑 경고 관찰. 제품 변경·커밋·푸시·PR·Jira 수정·STG 실행 없음. 다음은 사용자 지시 후 반영하고 STG 전체 결과를 따로 확인한다.
