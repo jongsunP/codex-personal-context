@@ -6,7 +6,6 @@
 
 | 기능과 Jira | 서비스 | 현재 단계와 남은 일 |
 |---|---|---|
-| [DL-18046](https://innovaid.atlassian.net/browse/DL-18046) · [DL-18036](https://innovaid.atlassian.net/browse/DL-18036) 알림 설정 멤버 병원명 | 치과 웹·앱 | ISV 배너는 사용자 업로드 후 CDN 200 확인. DL-18044·18045는 READY FOR QA. 웹 v1.97.0 STG 성공. 앱 2.2.7 스테이징 iOS v368·Android v367은 같은 릴리즈지만 배포물 확인이 필요하다. 멤버·병원 전환·원장 표시 QA와 스토어 제출본 포함 여부 확인 후, 빠졌으면 상용 CodePush 조율. [근거](dentlink-fe.md) |
 | [DL-17321](https://innovaid.atlassian.net/browse/DL-17321) 주문 상세·대시보드 | 기공소 웹·앱 | DL-17717·17718 및 배송 문구 DL-18035 완료. 웹 v1.97.0, 기공소앱 1.1.1 스테이징 v97·v96 반영. 운영 웹·앱(예정 1.1.1.25) 대기. |
 | [DL-17290](https://innovaid.atlassian.net/browse/DL-17290) 피드백·관리자 VOC | 어드민·기공소 웹·앱 | 본인 담당 DL-17765 등 완료. 기존 Draft #5030은 닫혔고 #5052 및 후속이 웹 v1.97.0에 포함. 기공소앱 포함 상용 대기. |
 | [DL-17535](https://innovaid.atlassian.net/browse/DL-17535) 보류 주문 수정·재제출 | 치과 웹·앱 | Jira 완료. 웹 #5056·앱 #385 병합. 오늘 웹 v1.97.0·치과앱 2.2.7 상용 대기. |
@@ -14,6 +13,10 @@
 | [DL-17594](https://innovaid.atlassian.net/browse/DL-17594) 주소 검색 도메인 | 기공소 웹 | 이전 v1.96.0 병합, Jira READY FOR QA. 추가 QA 요청 시 재개. |
 
 [DL-17469](https://innovaid.atlassian.net/browse/DL-17469)는 Jira 보관, DL-17683은 실제 VOC 시 재개로 확인해 현재 할 일에서 제외했다.
+
+## 12/21 사용자 직접 처리
+
+[DL-18036](https://innovaid.atlassian.net/browse/DL-18036) · 치과 웹 DL-18044·앱 DL-18045 권한별 FE 검토 완료. 정상 응답 기준 추가 개발 없음. 사용자가 앱 멤버 병원명 미노출을 확인했고 배포는 직접 진행한다. [DL-18046](https://innovaid.atlassian.net/browse/DL-18046)은 Jira 완료. 상용 반영 완료로 간주하지 않는다. [검토 기록](dentlink-notification-member-dl-18044.md)
 
 ## 마지막 조회와 다음 시작점
 

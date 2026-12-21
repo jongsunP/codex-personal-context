@@ -1,13 +1,14 @@
 # Dentlink Frontend Coordination
 
-## 12/21 배포 전 확인 · 오전
+## 12/21 배포 전 확인 · FE 검토 완료
 
-[DL-18046](https://innovaid.atlassian.net/browse/DL-18046) · 사용자가 [ISV 배너](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797580522397239)를 올렸다. CDN PNG 응답 200, 814004바이트(10:42 KST). 남은 항목은 [DL-18045](https://innovaid.atlassian.net/browse/DL-18045) 치과앱 QA 및 상용 반영 확인이다. 메인에서 Jira·제품·배포 변경 없음.
+[DL-18036](https://innovaid.atlassian.net/browse/DL-18036) · 치과 웹 DL-18044·앱 DL-18045 권한별 FE 검토 완료. 정상 응답 기준 추가 개발 없음. 사용자가 앱 멤버 병원명 미노출을 확인했고 배포는 직접 진행한다. [DL-18046](https://innovaid.atlassian.net/browse/DL-18046)은 Jira 완료. 상용 반영 완료로 간주하지 않는다. [검토 근거](dentlink-notification-member-dl-18044.md)
 
-- [금요일 14:38 심사 준비 안내](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797572334187149) 후 19:13 [#395](https://github.com/Innvoaid/dentlink-app/pull/395)가 병합됐다. 오늘 release/v2.2.7 d085483c의 직전 커밋은 cf6f8401. [10:22 STG](https://innovaidhq.slack.com/archives/C0CC487CPRQ/p1797816143325809)는 같은 릴리즈의 ISV QA(iOS v368·Android v367). 정확한 빌드 SHA가 없고 번들 조회는 403. 최신 STG에서 멤버 숨김·전환 중 이전 병원명 미노출·원장 표시 유지 확인 후, 스토어 제출본에 없으면 다른 변경을 포함한 2.2.7 상용 CodePush를 배포 담당자와 조율한다. 당시 양 OS 상용 OTA는 2.2.6 v91. 중복 배포가 필요하다는 근거는 없다. DL-18036에는 웹 버전만 지정됐고 앱 하위 수정 버전은 비어 있다.
+- 사용자가 [ISV 배너](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797580522397239)를 올렸다. CDN PNG 응답 200, 814004바이트(10:42 KST).
+- [금요일 14:38 심사 준비 안내](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797572334187149) 후 19:13 [#395](https://github.com/Innvoaid/dentlink-app/pull/395)가 병합됐다. 오늘 release/v2.2.7 d085483c의 직전 커밋은 cf6f8401. [10:22 STG](https://innovaidhq.slack.com/archives/C0CC487CPRQ/p1797816143325809)는 같은 릴리즈의 ISV QA(iOS v368·Android v367). 정확한 빌드 SHA가 없고 번들 조회는 403. 당시 양 OS 상용 OTA는 2.2.6 v91. 중복 배포가 필요하다는 근거는 없다. DL-18036에는 웹 버전만 지정됐고 앱 하위 수정 버전은 비어 있다.
 - 웹 release/v1.97.0 60fa529d3과 stage b2dd00f4d 트리 동일. 치과·어드민 12/21, 기공소 12/18 STG Actions 성공. 기공소앱 release/v1.1.1 0c64eae STG iOS v97·Android v96, 양쪽 상용 v24. 오늘 세 버전 모두 Jira 미출시. [업무별 목록](work-todo-checkpoint.md).
 
-## DL-18036 · 치과 알림 설정 멤버 병원명 · 웹 STG 시작, 앱 병합 완료
+## 12/18 DL-18036 · 치과 알림 설정 멤버 병원명 · 웹 STG 시작, 앱 병합 완료
 
 [전용 세션 기록](dentlink-notification-member-dl-18044.md) · 작업 폴더 `01a2888c-e8df-7953-8225-02af693f6a57`. [웹 DL-18044](https://innovaid.atlassian.net/browse/DL-18044) [#5114](https://github.com/Innvoaid/dentlink-client/pull/5114) → v1.97.0, [앱 DL-18045](https://innovaid.atlassian.net/browse/DL-18045) [#395](https://github.com/Innvoaid/dentlink-app/pull/395) → v2.2.7. 두 PR 관리자 스쿼시 병합. 웹 [#5115](https://github.com/Innvoaid/dentlink-client/pull/5115) stage 일반 병합 후 세 서비스 배포 대기열 등록 확인. 앱은 사용자 지시로 CodePush 없이 병합만 완료했다. 하위 두 건 READY FOR QA. 배포 완료 추적 없이 대기.
 
