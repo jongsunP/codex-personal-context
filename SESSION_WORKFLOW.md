@@ -990,6 +990,13 @@ recovery and cleanup, not only to where folders are displayed.
   screen control, CLI restart, manual setup request or follow-up polling.
   Only an explicit request to match the saved cwd calls for separately setting
   and reading it back. A genuinely missing directory is handled below.
+- When giving the user a checkout location or run instructions (2026-12-21),
+  verify the Git root with `git rev-parse --show-toplevel` and `git worktree
+  list --porcelain`. Read `git branch --show-current` in that checkout.
+  Show **워크트리** (exact path) and **브랜치** (current name) on separate
+  lines. Use the verified path in links and `cd` commands. Switching branches
+  leaves the folder name unchanged. Never derive a path from a branch name
+  or copy a branch suffix such as `-8` into the reported path.
 - User report, 2026-11-25: after relocation a chat may show "현재 작업
   디렉토리가 없습니다" when an old directory reference remains. Treat this
   as an incomplete chat connection to fix through supported attachment/project
