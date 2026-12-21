@@ -20,7 +20,8 @@ description: "Dentlink 레보푸시(레보푸쉬, RevoPush, CodePush) 구버전 
 - 조회와 개별 삭제 인증을 구분한다. [CLI 세션](https://docs.revopush.org/cli/getting-started)이 유효하면 웹 로그인 없이 계획과 결과를 조회한다. CLI의 `deployment clear`는 [전체 이력 삭제](https://docs.revopush.org/cli/release-history)라서 절대 사용하지 않는다.
 - 후보가 있을 때만 같은 범위 옵션으로 `python3 scripts/plan.py --check-owner`를 실행한다. 이 Mac의 CLI에 로그인한 Google 계정이 대상 앱 모두의 Owner인지 확인한다. CLI도 만료되면 사용자가 로컬 터미널에서 `revopush login`을 완료한 뒤 재개한다. 계정 변경·별도 키 발급·로그아웃은 하지 않는다.
 - [관리 화면](https://app.revopush.org/applications)의 기존 세션을 우선 사용한다. 로그인이 풀렸으면 같은 브라우저에서 Google 로그인을 선택한다. 계정 선택 화면에 기존 업무 계정이 보이면 그 주소 한 줄만 `python3 scripts/plan.py --match-owner`의 표준입력으로 비교한다. 같은 범위 옵션을 쓰고 `googleOwnerVerified`가 true인 계정만 선택한다. 개인 계정이나 목록의 첫 항목을 임의 선택하지 않는다.
-- 로그인 후 관리 화면의 계정도 같은 방식으로 확인한다. 릴리스 작성자와 로그인 계정을 혼동하지 않는다. 다른 계정이거나 새 권한 동의, 비밀번호, 본인 확인 등이 필요하면 해당 단계만 사용자에게 맡긴다. 비밀번호·키·쿠키·인증 코드를 가져오거나 채팅·파일·로그에 남기지 않는다.
+- Google 인증 직후 RevoPush 복귀 화면에 404가 뜨면 **Back Home**을 한 번 선택한다. 로그인 여부는 **Settings → Profile**의 계정이 CLI Owner와 일치하고 **Applications**에서 대상 앱이 보이는지로 확인한다. 릴리스 작성자와 로그인 계정을 혼동하지 않는다.
+- 기존 Google 세션이 유효하면 비밀번호 입력 없이 재로그인할 수 있다. 다른 계정이거나 새 권한 동의, 비밀번호, 본인 확인 등이 필요하면 해당 단계만 사용자에게 맡긴다. 비밀번호·키·쿠키·인증 코드를 가져오거나 채팅·파일·로그에 남기지 않는다.
 - **중단 후 재개** 시 이번 요청에서 확인한 최초 계획의 JSON 줄들을 같은 범위의 `python3 scripts/plan.py --resume` 표준입력으로 전달한다. 이 명령은 서버를 다시 조회한다. `absent`는 이미 목록에서 사라진 후보이고 `candidates`는 남은 후보다. 기존 승인과 일치하는 잔여분만 이어서 처리한다. 보존본 또는 후보 변경으로 `skip`된 환경은 보류한다. 계획이 유실되면 새로 대조한다. 계획 파일만으로 승인을 대신하지 않는다.
 
 ## 개별 삭제와 검증
