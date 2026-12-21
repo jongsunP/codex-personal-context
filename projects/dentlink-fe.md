@@ -1,8 +1,10 @@
 # Dentlink Frontend Coordination
 
-## 2026-12-21 DL-18051 · 치과앱 Case Preference 푸시 진입 오류
+## 2026-12-21 DL-18051 · 치과앱 Case Preference 소개 화면 수정 마감
 
-[담당 하위 DL-18052와 재개 위치](dentlink-case-preference-dl-18052.md) · 사용자 지시로 오늘 배포 QA와 분리했다. 새 치과앱 세션에서 조사 결과를 먼저 보고한다. 메인은 초기 인계까지 담당한다.
+[DL-18052 상세 기록](dentlink-case-preference-dl-18052.md) · #397 릴리즈 병합과 스테이징 배포 완료. 양 OS 실기기 직접 진입 정상, 푸시 탭 미확인. PM이 상태를 변경하도록 READY FOR QA 유지. 상용 반영 미확인. 전용 작업본과 로컬 브랜치는 사용자 요청으로 삭제했고 원격은 유지했다.
+
+치과앱 `main@a29d84bc`와 `release/v2.2.7@fa9bf848`, 기공소앱 `main@797ccef`와 `release/v1.1.1@1b5a876`을 최신화하고 원격과 일치 확인. 기존 체크아웃은 치과앱 `release/v2.2.7`, 기공소앱 `release/v1.1.0@b1ece9e`을 유지했다. 두 곳 모두 clean이며 통합 QA 워크트리는 변경하지 않았다.
 
 ## 2026-12-21 배포 QA 전담 세션
 
