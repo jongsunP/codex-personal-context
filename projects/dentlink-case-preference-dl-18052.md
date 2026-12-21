@@ -7,3 +7,12 @@
 - 상위 첨부 32255·32256을 비교하면 USER_CASE_PREFERENCE_REQUEST 푸시 첫 진입에서 안내 문구가 보이지 않고 Start 버튼과 이미지가 겹친다. Android 화면이며 앱의 실행 상태와 실제 푸시 URL은 미확인이다.
 - 치과앱 `casePreference/:employerId` 경로는 CasePreferenceScreen으로 연결된다. CasePreferenceIntroSection과 일반 진입 경로를 대조한다. 접수 당시 main과 v2.2.7의 src/features/casePreference에는 차이가 없었다. 원인·재현·플랫폼별 영향은 전담 세션에서 확인한다.
 - 첫 단계는 조사 후 사용자 보고다. 구현과 Jira 변경은 승인 전이며, 세션 생성과 로컬 준비 외에 메인에서 제품 코드·원격·Jira 변경은 하지 않았다.
+
+## 2026-12-21 전담 조사 결과
+
+- 사용자는 원인 조사만 요청했다. 제품 변경·기기 실행·Jira 변경·배포 없음. 로컬 `feat/DL-18052@a29d84bc` clean. `origin/main`(RN 0.82.1)과 `origin/release/v2.2.7@6a200f40`(RN 0.87.1)의 Case Preference 화면·설문 훅·StepTransition은 같다. 배포 QA와 별도이며 보고된 설치 빌드는 미확인이다.
+- Jira 상위 본문은 USER_CASE_PREFERENCE_REQUEST 첫 랜딩을 명시한다. 댓글은 자동 알림 1건뿐이고 하위 댓글은 없다. Android 원본 1080×2340을 실측했다. 이미지와 Start 상단 y가 정상 32256에서 580·1205px(차이 625px), 오류 32255에서 418·444px(26px)이다.
+- 프로필 Preferences → Case Preferences는 navigate, 표준 푸시는 data.deeplink를 변환해 `casePreference/:employerId`이면 같은 네이티브 CasePreferenceScreen으로 연결한다. Android 최초 실행·기존 액티비티는 MainActivity의 onCreate·onNewIntent로 처리한다. 소속 경로는 초기 준비 전에는 보류 후 이동, 준비 뒤에는 소속 확인 후 스택을 reset할 수 있다. 주문 번호와 모달 플래그가 더 붙으면 OrderDetailScreen이다. 실제 수신 URL은 확보되지 않았고 표준 경로에 WebView는 없다.
+- 조회 2개가 isFetched가 되면 진행 상태에 따라 소개 또는 설문으로 넘어간다. 소개의 제목·설명·안내·이미지·Start는 함께 렌더링되는 정적 요소다. 최초 소개는 별도 등장 애니메이션이 없다. `CasePreferenceScreen.tsx:199`의 소개 StepTransition에만 질문·완료의 transitionContentStyle이 없고 `CasePreferenceIntroSection.tsx:56` 안쪽은 flex: 1이다.
+- 같은 두 RN 버전의 캐시에서 Yoga를 각각 빌드해 화면 계층과 스타일을 따로 구성했다. 문자는 예상 줄 높이를 제약에 맞춰 제한했고 버튼 여백으로 추정한 2.625배를 사용했다. 로딩 때 높이를 바꾼 후 소개를 그리면 정상이다. 소개 표시 후 가용 높이를 755→754 또는 756dp로 바꾸면 소개와 문구 높이가 0이 되고 고정 크기 이미지와 버튼은 남는다. 이미지와 Start 상단 간격이 625→26px로 원본과 일치했다. 소개 안쪽 flex: 1 제거 또는 기존 transitionContentStyle 적용 시 각각 정상 유지. 첫 후보는 소개 안쪽 flex: 1만 제거해 콘텐츠 높이를 쓰는 것이다. 공통 푸시나 애니메이션 수정 근거는 없다.
+- 실기기 푸시 재현은 아니다. 최초 진입 때 실제 가용 높이 변경 여부와 원인은 미확정이다. 푸시 전용 현상이나 RN 업그레이드 회귀로 단정하지 않는다. iOS도 같은 코드이나 발생 여부 미확인. 추가 확인 시 제보자 Yoonie에게 앱 종료/백그라운드 여부, 정상 캡처 진입 경로와 설치 버전을 확인한다. 승인 후 Android 동일 미시작 계정으로 종료·백그라운드 푸시와 프로필을 비교하고 소개 표시 시점과 가용 높이 변화를 본다. iOS는 동일 경로 회귀를 확인한다.
