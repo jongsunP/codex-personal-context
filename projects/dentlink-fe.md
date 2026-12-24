@@ -1,5 +1,14 @@
 # Dentlink Frontend Coordination
 
+## 2026-12-24 치과 웹 주문 관련 조사 2건
+
+사용자 승인 범위는 전용 워크트리 준비와 조사까지다. 사무실 Mac의 작업 폴더에서 각각 시작했다. 두 세션 모두 메인과 같은 모델·추론·실행 권한을 확인했다. 각 세션이 `dentlink-client`의 최신 `origin/master`(접수 시 `867da7245`)에서 브랜치 없이 아래 경로로 워크트리를 준비하고, Git 등록·로컬 환경 파일 상속 확인 후 사용자에게 직접 조사 결과를 보고한다. 구현과 Jira 변경은 보류한다.
+
+| 담당 카드 | 확인할 내용 | 전담 세션 | 지정 경로 (Repository 기준) |
+|---|---|---|---|
+| [DL-17014](https://innovaid.atlassian.net/browse/DL-17014?focusedCommentId=45934) · 상위 DL-17013 | 리메이크 임시 주문 재진입 및 Next에서 현재 선택 불가한 납기일 검증 | `01a2a615-2216-7551-8cb2-e5b114dd2943` | `worktrees/dentlink-client-dl-17014` |
+| [DL-17236](https://innovaid.atlassian.net/browse/DL-17236?focusedCommentId=45935) · 상위 DL-17103 | 결제수단 미등록·주문 제한 시 홈에서 진입한 주문 2단계의 카테고리 펼침과 기존 안내 노출 | `01a2a615-44f7-7873-96c3-22602227e1c3` | `worktrees/dentlink-client-dl-17236` |
+
 ## 2026-12-24 DL-18097 기공소 웹 리메이크 배송 정보
 
 [전담 세션 인계](dentlink-remake-shipping-dl-18097.md) · 사용자가 하위 DL-18097을 직접 본인에게 배정했다. DL-18096은 상위 제보로만 두고 실제 조사·브랜치·기록은 DL-18097에 맞췄다. 스테이징 제보의 상용 영향부터 전담 세션에서 확인한다.
