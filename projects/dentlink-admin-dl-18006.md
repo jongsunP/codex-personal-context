@@ -1,5 +1,7 @@
 # DL-18006 어드민 웹알림 발송 이력
 
+**12/24 마감** · [#5131](https://github.com/Innvoaid/dentlink-client/pull/5131)이 최종 `release/v1.97.1@d06299522`에 병합됐다. [어드민 상용 배포](https://github.com/Innvoaid/dentlink-client/actions/runs/51551738332)와 1.98.0 통합, Jira 완료 확인. 전용 작업본과 로컬 브랜치를 제거하고 웹 원격은 보존했다. [최종 정리](dentlink-clinic-dl-17014.md).
+
 ## 2026-12-24 DEV 연동 확인, PR 생성 및 CodeRabbit 리뷰 확인
 
 [Leo 답변](https://innovaid.atlassian.net/browse/DL-18006?focusedCommentId=45959) 기준으로 구현했다. Frankie 담당 하위 카드의 [FE] 표기를 유지하고 제목과 설명에 어드민 범위를 반영했다. [구현 기록](https://innovaid.atlassian.net/browse/DL-18006?focusedCommentId=45964)과 Ready for Deploy 전환을 확인했다. 상위 DL-17543 메일 보드는 제외했다.
@@ -12,4 +14,4 @@
 - 사용자가 로그인한 인앱 브라우저의 로컬 Admin(18006)에서 실제 DEV API 검증. 단독·조합 검색 4건, 서로 맞지 않는 코드 0건, 선택 유지, 페이지 이동, 잘못된 코드의 `Unknown eventType` 안내와 수정·초기화 확인. 내려받은 CSV 12열·4건의 코드가 일치했고 CRM 웹알림 제목·본문·읽음 상태도 대조했다. 검증 CSV는 휴지통으로 옮기고 전용 서버를 종료했다.
 - Clinic·Lab은 `next typegen`으로 누락된 로컬 선언을 생성했다. 세 서비스 타입·린트, DLOS 가드, 공유 테스트·커버리지 명령, Prettier·diff 검사 통과. 린트 오류 0, 변경 파일 기존 경고 7. 미변경 shared/configs 함수 커버리지는 4월 기준보다 3.2%p 낮음. E2E 영향 가드는 NO_IMPACT로 등록 시나리오 실행 생략. URL 복원, 400(1007), CRM 30일 조회, 기존 이메일 선택은 모의 검증도 완료했다.
 - [CodeRabbit](https://github.com/Innvoaid/dentlink-client/pull/5131#issuecomment-8021384079)이 최신 `7e647778d`까지 리뷰 완료했다. 수정 요청·스레드 0건으로 추가 코드 변경은 없었다. 공통 `.coderabbit.yml`의 `reviews.guidelines` 미인식 경고는 범위 밖으로 유지했다.
-- PR은 열려 있고 사람의 승인·머지·배포는 별도다. 후속 요청 전까지 대기한다. 기존 3개월 선택이 최대 90일을 넘길 수 있는 별개 문제는 유지했다.
+- 기존 3개월 선택이 최대 90일을 넘길 수 있는 별개 문제는 유지했다.

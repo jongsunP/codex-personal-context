@@ -1,5 +1,9 @@
 # DL-17236 · 치과 웹 주문 2단계 결제수단 안내
 
+**12/24 마감** · [#5128](https://github.com/Innvoaid/dentlink-client/pull/5128)이 최종 `release/v1.97.1@1f8c537b1`에 병합됐다. 상용 서울·오하이오 배포와 1.98.0 통합, Jira 완료 확인. 전용 작업본과 로컬 브랜치를 제거하고 웹 원격은 보존했다. [최종 정리](dentlink-clinic-dl-17014.md).
+
+## 접수 및 구현 당시 기록
+
 2026-12-24 · [상위 하단 To-be](https://innovaid.atlassian.net/browse/DL-17103)와 [담당자 댓글 45935](https://innovaid.atlassian.net/browse/DL-17236?focusedCommentId=45935) 검토 후 홈 자동 선택 생략 방안을 구현했다. 커밋·푸시·PR 승인으로 [#5128](https://github.com/Innvoaid/dentlink-client/pull/5128)을 열었다. 병합·배포·Jira 변경은 하지 않았다.
 
 - 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17236`

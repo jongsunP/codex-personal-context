@@ -4,11 +4,12 @@
 
 - 웹 [#5144](https://github.com/Innvoaid/dentlink-client/pull/5144)로 `master@c91ecce71`에 반영했다. 상용 1.97.1 태그 `8fa0a71df`와 트리가 같다. [치과 서울·오하이오](https://github.com/Innvoaid/dentlink-client/actions/runs/51551450879)와 [기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/51551661580) 배포 성공을 확인했다. #5127은 치과 납기일, #5126·#5142는 기공소 리메이크와 주문 상세다.
 - 기공소앱 1.1.1 상용 iOS·Android v26은 `b9493189`로 필수·100% 활성 상태다. [#96](https://github.com/Innvoaid/dentlink-lab-app/pull/96)으로 `main@be12c3b5`에 병합했고, [v1.1.1.26](https://github.com/Innvoaid/dentlink-lab-app/releases/tag/v1.1.1.26) 태그와 정식 릴리스가 생성됐다. 상용 코드와 최종 트리가 같다. [#91](https://github.com/Innvoaid/dentlink-lab-app/pull/91)로 1.1.2에도 반영했다. 프로필은 앱 버전에 실행 중인 CodePush 라벨 번호를 붙인다. 상용에서 1.1.1.26 표시는 v26을 뜻한다. 1.1.2 배포나 기기 직접 점검은 하지 않았다.
-- DL-17014·17717·17718·18097·18099 모두 Jira 완료 확인. 상태와 댓글은 유지했다. [웹 #5145](https://github.com/Innvoaid/dentlink-client/pull/5145)는 1.98.0 통합용으로 충돌만 해소했다. 확인 당시 열려 있고 병합 가능했다. 추가 요청 전 병합·추적하지 않는다.
-- 승인받은 [기공소앱 RevoPush 정리](dentlink-lab-app.md)와 앱 작업 브랜치 3개 원격 삭제를 마쳤다. 웹 원격 6개는 정리 전후 SHA가 같다. 공용 릴리스와 타인 브랜치를 유지했다.
-- 배포본과 패치 또는 트리를 대조하고 전용 워크트리 3개(웹 DL-17014·18097, 앱 DL-18099)의 Git 등록과 실제 경로를 제거했다. 무시 환경 파일은 각 원본과 동일했고 잔여 프로세스가 없었다. 이 작업에서 웹·앱 환경 키 추가는 없다. 별도 Admin 설정 변경은 건드리지 않았다.
-- 로컬 웹 `feat/DL-17014`, `feat/DL-17717`, `feat/DL-18097`, `feat/v1.97.0-qa-6`, `feat/v1.97.1-qa`, `release/v1.97.1`과 앱 작업 브랜치 4개·로컬 `release/v1.1.1`을 정리했다. 원본은 웹 master, 앱 release/v1.1.0을 유지하고 로컬 master·main을 원격과 맞췄다.
-- [링크톡 실험](dentlink-lab-order-detail-dl-17717.md#링크톡-스티키-보관과-재개) 등 기존 스태시와 QA 자료를 보존했다. 사무실 Mac의 `~/.local/share/codex-closeout/20261224-lab-orders/`에 기존 저장소용 Git 번들 2개와 원격 비교 기록이 있다. 후속은 최신 원격과 배포 버전을 확인해 시작한다.
+- 사용자가 최종 병합한 [웹 #5145](https://github.com/Innvoaid/dentlink-client/pull/5145)는 `release/v1.98.0@9eaf5bcce`다. 상용 태그 이후 버전 충돌만 해소한 `c39508b16`이 포함됐다. 이번 FE 기능 PR은 전부 병합됐고 미해결 스레드가 없다. #5145의 [공급망 관제 리뷰 10건](https://github.com/Innvoaid/dentlink-client/pull/5145/files)은 #5130·5137·5143 관련 별도 작업이다. [ECS 설정의 키 처리 지적](https://github.com/Innvoaid/dentlink-client/pull/5145#discussion_r5044498113)을 포함해 코드·리뷰 상태를 그대로 뒀다.
+- DL-17014·17236·17717·17718·18006·18097·18099의 제목·설명·상태·개발 이력 확인. 모두 완료다. 기공소 [웹](https://innovaid.atlassian.net/browse/DL-17717?focusedCommentId=45969)·[앱](https://innovaid.atlassian.net/browse/DL-17718?focusedCommentId=45970) 주문 상세에 복원 범위와 구현 기록을 보완했다. 상위 카드·기존 댓글·상태는 유지했다.
+- [기공소앱 RevoPush 정리](dentlink-lab-app.md)와 앱 원격 작업 브랜치 3개 삭제 완료. 공용 릴리스와 타인 브랜치를 보존했다. 원격에 남은 11개는 동일하다. 웹 원격은 변경하지 않았다.
+- 배포본과 패치 또는 트리를 대조한 뒤 웹 DL-17014·17236·18006·18097, 앱 DL-18099 전용 워크트리 5개를 제거했다. 무시 환경 파일은 원본과 같았고 전용 프로세스가 없었다. 제품 원본만 남았으며 웹 master, 기공소앱 release/v1.1.0 체크아웃을 유지했다. 로컬 master·main은 원격과 동기화했다.
+- 웹 로컬 12개와 앱 로컬 5개를 정리했다. 웹은 DL-17014·17236·17535·17717·17765·17896·17999·18006·18097과 `feat/v1.97.0-qa-6`, `feat/v1.97.1-qa`, `release/v1.97.1`이다. 앱은 작업 브랜치 4개와 로컬 `release/v1.1.1`이다.
+- [링크톡 실험](dentlink-lab-order-detail-dl-17717.md#링크톡-스티키-보관과-재개) 등 기존 스태시와 QA 증거를 보존했다. 사무실 Mac의 `~/.local/share/codex-closeout/20261224-lab-orders/`에 기존 저장소용 Git 번들 3개와 원격 비교 기록이 있다. [세션별 정본](dentlink-fe.md)을 확인해 후속 요청만 진행한다.
 
 ## 12/24 진행 이력 · 아래 작업 경로와 대기 상태는 당시 기준
 
