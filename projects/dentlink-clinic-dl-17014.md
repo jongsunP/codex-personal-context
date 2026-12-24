@@ -12,4 +12,10 @@
 - 12/24 [PR #5127](https://github.com/Innvoaid/dentlink-client/pull/5127) Ready for review. Jira 양쪽 fixVersion 미지정으로 최신 master를 포함한 유일한 웹 릴리스 `release/v1.98.0`을 대상으로 선정했다. 원격 head, 대상, 커밋 1개와 파일 9개 일치 확인.
 - 3개 웹 타입·lint 통과(경고 있음). 첫 푸시에서 로컬 커버리지 기준 파일이 없어 중단됐다. master와 동일한 shared/configs·hooks의 테스트 결과로 로컬 기준을 생성하고 재검사 통과(333개). 기존 E2E에 리메이크 접수 경로가 없어 가드 NO_IMPACT, DEV·STG E2E 미실행.
 - 12/24 [CodeRabbit 검토](https://github.com/Innvoaid/dentlink-client/pull/5127#issuecomment-8020725930) 완료. 최신 `a73e20e8f`와 검토 커밋 일치, 수정 요청·미해결 스레드 0건. 공통 설정 `reviews.guidelines` 인식 경고는 대상 브랜치에도 있어 변경하지 않았다. 추가 제품 커밋 없이 동료 승인 대기.
-- Jira 변경·머지·배포 없음. 추가 요청 시 같은 브랜치에서 이어간다. 치과앱 `origin/main@8d203e53`에는 동일 접수 경로가 확인되지 않았다.
+- 12/24 [DL-17014](https://innovaid.atlassian.net/browse/DL-17014?focusedCommentId=45960) 제목·본문·구현 댓글 및 Ready for Deploy 확인. #5127은 최종 `release/v1.97.1@f70760028`로 병합됐다. 해당 커밋을 포함한 웹 STG·DEV 배포 실행 중 확인 후 추적 종료. 치과앱에는 동일 접수 경로가 확인되지 않았다.
+
+## 2026-12-24 이 채팅에서 별도 요청한 기공소앱 DL-18099 핫픽스
+
+- [배송 정보 작업](dentlink-remake-shipping-dl-18097.md) [#90](https://github.com/Innvoaid/dentlink-lab-app/pull/90) 사용자 머지. `release/v1.1.1@fabffbe`와 검증본 `4520e51`의 트리 일치, 버전 검사와 배송 정보 테스트 27개 통과. 네이티브 변경 없음. 기존 `dentlink-lab-app-dl-18099` 워크트리는 배포 후 `feat/DL-18099`로 복귀.
+- `yarn codepush-force:staging --mute` iOS v99·Android v98 활성 확인 후 `yarn codepush-force:dev --mute` iOS v64·Android v63. 개발에는 기존 DL-18031 문구 수정도 포함. 네 건 모두 1.1.1 한정 필수·활성 100%, 설명 fabffbe 확인. 소스 빌드 번호 iOS STG 152·DEV 151, Android 12. 실기기 수신 미확인. 상용·1.1.2 배포 및 Slack 발송 없음.
+- [#91](https://github.com/Innvoaid/dentlink-lab-app/pull/91) 자동화가 바꾼 main 대상을 복구해 `release/v1.1.1@fabffbe` → `release/v1.1.2@c27e976` 확인. 배송 정보 파일 1개·커밋 1개, 미병합, 자동 머지 꺼짐. 생성까지만 승인.
