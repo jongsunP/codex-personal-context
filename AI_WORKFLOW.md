@@ -501,8 +501,12 @@ Dentlink-specific intake rules remain limited to Dentlink.
   runs. Preserve user edits, tags and replies. For an explicitly requested
   retrospective, include completed cards and check who wrote each comment.
   Backfill missing implementation facts without restoring deleted correspondence.
-- Give the user's child issue a concrete title that identifies the work;
-  a title containing only `FE` or `[FE]` is not sufficient.
+- For “지라 업데이트” (user clarification, 2026-12-24), check each authorized
+  child's title, description, status and implementation comments against the
+  final agreed scope. A title should identify the product and work. Correct
+  missing or outdated scope in the title and description, including agreed
+  follow-up fixes that the original report omitted. Verify the saved fields.
+  Honor requests limited to specific fields.
 - Use the description for the stable definition of the work: purpose, scope,
   requirements, and initial preparation or agreed approach. Update it when
   that definition changes, not each time progress changes. Preserve sufficient

@@ -1,5 +1,10 @@
 # 기공소 웹·앱 리메이크 주문 배송 정보 · DL-18097 / DL-18099
 
+## 2026-12-24 Jira 개발 기록 반영
+
+- [웹 DL-18097](https://innovaid.atlassian.net/browse/DL-18097?focusedCommentId=45961)과 [앱 DL-18099](https://innovaid.atlassian.net/browse/DL-18099?focusedCommentId=45962)에 개발 이력을 한 건씩 기록하고 Ready for Deploy로 변경했다. 제목과 설명에도 출고 예정일 유지, 현재 회차 PVS 픽업일, 회차와 무관한 배송 조회 및 유지할 동작을 반영하고 저장값을 확인했다.
+- 상위 DL-18096과 두 PR은 변경하지 않았다. 병합은 사용자가 직접 진행한다.
+
 ## 2026-12-24 픽업 버튼 복원 후 CodeRabbit 재확인
 
 - 푸시 15분 후 [웹 #5126](https://github.com/Innvoaid/dentlink-client/pull/5126#issuecomment-8019120318)은 `ec7c25cdd`까지 Review completed, 수정 요청 없음. 봇이 언급한 이전 회차 픽업 조회는 의도된 동작이며 두 PR 본문에 이미 명시돼 있다. 웹 자동 요약의 제작 중 조회 설명은 부정확하다. 제작 중 선발급 조회는 유지한다.
