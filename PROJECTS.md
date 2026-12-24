@@ -140,7 +140,7 @@ Check this folder first when finding or continuing local projects.
 - [ASJ 운영 원칙과 재개 기록](projects/action-sports-journal-app.md) ·
   [앱 소스와 제품 문서](https://github.com/jongsunP/action-sports-journal-app)
 
-### Wake Ride
+### SUWONJSPARK88
 
 - 개인 웨이크보드 게임입니다. ASJ 메인세션에서 작업하고 소스와 공개 범위는 별도로 관리합니다.
 - [공개 게임](https://wake-ride.parkjongsunfrankie.chatgpt.site) · [소스 위치와 시연 기록](projects/wake-ride.md)
