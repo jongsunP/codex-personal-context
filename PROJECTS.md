@@ -142,7 +142,7 @@ Check this folder first when finding or continuing local projects.
 
 ### SUWONJSPARK88
 
-- 개인 웨이크보드 게임입니다. ASJ 메인세션에서 작업하고 소스와 공개 범위는 별도로 관리합니다.
+- 로그인 없이 플레이하는 개인 웨이크보드 웹게임입니다. ASJ 메인세션에서 작업하고 게임 소스와 공개 범위를 별도로 관리합니다.
 - [공개 게임](https://wake-ride.parkjongsunfrankie.chatgpt.site) · [소스 위치와 시연 기록](projects/wake-ride.md)
 
 ### Dentlink Frontend Coordination
