@@ -1,5 +1,17 @@
 # 치과 웹 리메이크 임시 주문 납기일 · DL-17014
 
+## 2026-12-24 상용 반영 및 정리 완료
+
+- 웹 [#5144](https://github.com/Innvoaid/dentlink-client/pull/5144)로 `master@c91ecce71`에 반영했다. 상용 1.97.1 태그 `8fa0a71df`와 트리가 같다. [치과 서울·오하이오](https://github.com/Innvoaid/dentlink-client/actions/runs/51551450879)와 [기공소](https://github.com/Innvoaid/dentlink-client/actions/runs/51551661580) 배포 성공을 확인했다. #5127은 치과 납기일, #5126·#5142는 기공소 리메이크와 주문 상세다.
+- 기공소앱 1.1.1 상용 iOS·Android v26은 `b9493189`로 필수·100% 활성 상태다. [#96](https://github.com/Innvoaid/dentlink-lab-app/pull/96)으로 `main@be12c3b5`에 병합했고, [v1.1.1.26](https://github.com/Innvoaid/dentlink-lab-app/releases/tag/v1.1.1.26) 태그와 정식 릴리스가 생성됐다. 상용 코드와 최종 트리가 같다. [#91](https://github.com/Innvoaid/dentlink-lab-app/pull/91)로 1.1.2에도 반영했다. 프로필은 앱 버전에 실행 중인 CodePush 라벨 번호를 붙인다. 상용에서 1.1.1.26 표시는 v26을 뜻한다. 1.1.2 배포나 기기 직접 점검은 하지 않았다.
+- DL-17014·17717·17718·18097·18099 모두 Jira 완료 확인. 상태와 댓글은 유지했다. [웹 #5145](https://github.com/Innvoaid/dentlink-client/pull/5145)는 1.98.0 통합용으로 충돌만 해소했다. 확인 당시 열려 있고 병합 가능했다. 추가 요청 전 병합·추적하지 않는다.
+- 승인받은 [기공소앱 RevoPush 정리](dentlink-lab-app.md)와 앱 작업 브랜치 3개 원격 삭제를 마쳤다. 웹 원격 6개는 정리 전후 SHA가 같다. 공용 릴리스와 타인 브랜치를 유지했다.
+- 배포본과 패치 또는 트리를 대조하고 전용 워크트리 3개(웹 DL-17014·18097, 앱 DL-18099)의 Git 등록과 실제 경로를 제거했다. 무시 환경 파일은 각 원본과 동일했고 잔여 프로세스가 없었다. 이 작업에서 웹·앱 환경 키 추가는 없다. 별도 Admin 설정 변경은 건드리지 않았다.
+- 로컬 웹 `feat/DL-17014`, `feat/DL-17717`, `feat/DL-18097`, `feat/v1.97.0-qa-6`, `feat/v1.97.1-qa`, `release/v1.97.1`과 앱 작업 브랜치 4개·로컬 `release/v1.1.1`을 정리했다. 원본은 웹 master, 앱 release/v1.1.0을 유지하고 로컬 master·main을 원격과 맞췄다.
+- [링크톡 실험](dentlink-lab-order-detail-dl-17717.md#링크톡-스티키-보관과-재개) 등 기존 스태시와 QA 자료를 보존했다. 사무실 Mac의 `~/.local/share/codex-closeout/20261224-lab-orders/`에 기존 저장소용 Git 번들 2개와 원격 비교 기록이 있다. 후속은 최신 원격과 배포 버전을 확인해 시작한다.
+
+## 12/24 진행 이력 · 아래 작업 경로와 대기 상태는 당시 기준
+
 2026-12-24 · [상위 요청](https://innovaid.atlassian.net/browse/DL-17013)과 [담당자 댓글 45934](https://innovaid.atlassian.net/browse/DL-17014?focusedCommentId=45934). 사용자 승인에 따라 치과 웹 임시 주문 재진입·Next만 로컬 구현했다. Done, 기존 주문 수정, 기공소·관리자 동작은 범위 밖이다.
 
 - 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17014`

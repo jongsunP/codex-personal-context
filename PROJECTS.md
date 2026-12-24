@@ -32,6 +32,8 @@ Check this folder first when finding or continuing local projects.
 
 ### Dentlink 기공소 전용 주문 상세 · DL-17717·DL-17718
 
+[치과 리메이크 납기일과 기공소 주문 상세 후속 기록](projects/dentlink-clinic-dl-17014.md) · [리메이크 배송 정보](projects/dentlink-remake-shipping-dl-18097.md)
+
 - 2026-12-18 [신규 QA 3건](projects/dentlink-lab-order-detail-dl-17717.md) · [웹 #5107](https://github.com/Innvoaid/dentlink-client/pull/5107)·[앱 #83](https://github.com/Innvoaid/dentlink-lab-app/pull/83) 병합. 앱 STG·DEV 활성, 웹 [stage #5108](https://github.com/Innvoaid/dentlink-client/pull/5108)·[develop #5109](https://github.com/Innvoaid/dentlink-client/pull/5109) 배포 시작. Jira 3건 READY FOR QA.
 - 2026-12-17 [웹·앱 FE 마감](projects/dentlink-lab-order-detail-dl-17717.md) · [웹 #5104](https://github.com/Innvoaid/dentlink-client/pull/5104) 5차 병합·사용자 배포. 앱은 4차 유지. QA 대기 9건, 추가 FE 조치 없음. 최종 배치 DL-17935, DL-17988 재발 시 별건 분리.
 - 2026-12-17 [4차 QA](projects/dentlink-lab-order-detail-dl-17717.md) · [웹 #5101](https://github.com/Innvoaid/dentlink-client/pull/5101)·[앱 #81](https://github.com/Innvoaid/dentlink-lab-app/pull/81) DL-17935 웹·앱 피드백 배치와 DL-18014 앱 리메이크 순서 반영. 양쪽 병합. 기공소앱 1.1.1 `ed4ccbc` 스테이징 iOS v95·Android v94 → 개발 iOS v62·Android v61 활성화. 웹 배포 사용자 담당.

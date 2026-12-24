@@ -1,5 +1,11 @@
 # Dentlink Lab App
 
+## 2026-12-24 기공소 주문 상세 1.1.1.26 배포 및 정리 완료
+
+- 상용 양 OS v26 활성, [main 반영 및 1.1.2 통합 기록](dentlink-clinic-dl-17014.md). [#96](https://github.com/Innvoaid/dentlink-lab-app/pull/96) 병합 후 `main`과 `v1.1.1.26`은 `be12c3b5`다.
+- 승인 1회로 Android 개발 v63·62, 스테이징 v98·97, iOS 개발 v64·63, 스테이징 v99·98을 삭제했다. 최신본과 기반은 Android 개발 v64·56, 스테이징 v99·86, iOS 개발 v65·57, 스테이징 v100·86이다. 8개 모두 해시·버전·활성·필수·배포 비율 유지 확인. 상용과 치과앱은 정리 대상에서 제외했다.
+- 원격과 로컬에서 #90 `feat/DL-18099@4520e514`, #93 `feat/v1.1.1-qa-6@898f391d`, #95 `feat/v1.1.1-qa-7@e2aede16`을 정리했다. 나머지 원격 11개는 동일하다. 이전에 보존한 로컬 #70 `feat/DL-17718@12f9f6b4`와 원격과 같은 로컬 `release/v1.1.1@b9493189`도 정리했다. 아래 기록은 배포 전 이력이다.
+
 ## 2026-12-24 기공소앱 미사용 원격 브랜치 정리
 
 - [Daniel의 요청](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797916357243339)에 따라 종선님 브랜치 중 PR 최종 커밋이 일치하고 `v1.1.1.25`에 들어간 7개를 삭제했다. `feat/DL-17718@12f9f6b4` #70, `feat/DL-17718-assignee-copy@423821ce` #71, `feat/v1.1.1-qa@a373fa6d` #72, `feat/v1.1.1-qa-2@5f65f4ad` #74, `feat/v1.1.1-qa-3@5cf5280d` #80, `feat/v1.1.1-qa-4@87404ef0` #81, `feat/v1.1.1-qa-5@3fbcd1f4` #83.

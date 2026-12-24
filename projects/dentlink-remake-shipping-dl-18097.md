@@ -1,5 +1,7 @@
 # 기공소 웹·앱 리메이크 주문 배송 정보 · DL-18097 / DL-18099
 
+**12/24 마감** · 웹 [#5126](https://github.com/Innvoaid/dentlink-client/pull/5126)과 앱 [#90](https://github.com/Innvoaid/dentlink-lab-app/pull/90)은 각각 웹 1.97.1과 기공소앱 1.1.1.26에 상용 반영됐다. Jira 두 건 완료, 전용 작업본 정리 완료. [후속 수정과 배포 기록](dentlink-clinic-dl-17014.md). 아래는 진행 당시의 이력이다.
+
 ## 2026-12-24 Jira 개발 기록 반영
 
 - [웹 DL-18097](https://innovaid.atlassian.net/browse/DL-18097?focusedCommentId=45961)과 [앱 DL-18099](https://innovaid.atlassian.net/browse/DL-18099?focusedCommentId=45962)에 개발 이력을 한 건씩 기록하고 Ready for Deploy로 변경했다. 제목과 설명에도 출고 예정일 유지, 현재 회차 PVS 픽업일, 회차와 무관한 배송 조회 및 유지할 동작을 반영하고 저장값을 확인했다.
