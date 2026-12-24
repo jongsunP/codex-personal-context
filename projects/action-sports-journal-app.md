@@ -43,6 +43,17 @@ project documentation only when stable information needed by the team changes.
   정본 문서에 유지합니다. 다른 프로젝트의 기록은 ASJ 업무에 가져오지 않습니다.
   같은 Mac과 계정에서 운영 범위를 구분하며 접근 권한 자체는 공유됩니다.
 
+## 개인 게임 분리 (2026-12-24, 재개 준비 이후)
+
+- 게임은 [Wake Ride](wake-ride.md)의 별도 소스에서 작업합니다. 이 대화에서 함께 진행하며
+  현재 공개 범위는 게임 웹페이지뿐입니다. ASJ 분석 기능과 계정은 제외합니다.
+- 아래 준비 당시와 달리 현재 로컬 `master`의 `c755d6f` 위에 초기 게임 메뉴와
+  연결 작업이 남아 있습니다. `App.tsx`, `package*.json`, `src/features/settings/SettingsScreen.tsx`,
+  `src/navigation/types.ts`, `src/features/wakeRide/`를 그대로 보존했습니다.
+  타입 검사 통과 후 시뮬레이터에서 계정 설정 부재로 로그인 화면까지 확인했습니다.
+  웹 전용으로 전환해 앱 쪽 변경은 커밋·푸시하지 않았고 네이티브 빌드를 실행하지 않았습니다.
+  앱 내 게임 문서는 공개 웹보다 이전 버전입니다. 추후 앱 연동을 재개할 때 다시 확인합니다.
+
 ## 재개 준비 기록 (2026-12-24, 기본 Mac)
 
 - `ASJ 메인세션`(`01a2a67f-a070-75b0-bad8-61e18ff533bd`)이 ASJ의 유일한
