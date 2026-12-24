@@ -4,8 +4,8 @@
 
 - ASJ 메인세션에서 이어가는 개인용 3D 웨이크보드 게임입니다. 기본 Mac의 게임 전용 폴더는
   `~/Repository/wake-ride`입니다. 코드는 [개인 GitHub 비공개 저장소](https://github.com/jongsunP/wake-ride) `main`에서 보고
-  공개판은 개인 ChatGPT Sites의 게임 전용 Git `main`에서 배포합니다.
-  Sites 프로젝트 ID는 `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5`입니다.
+  기본판과 V2는 개인 ChatGPT Sites에서 각각 배포합니다.
+  기본판은 `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5`, V2는 `appgprj_6b2d26f0cf7481918311bfcdce778b81`입니다.
   계정명은 유지합니다. 공개 주소에 포함되는 계정명은 사용자가 허용했습니다.
 - [공개 게임](https://wake-ride.parkjongsunfrankie.chatgpt.site)에는 게임만 배포합니다.
   ASJ 원본, 분석 기능, 계정, 영상, 회사 자료는 제외합니다. 게임은 로그인 없이 실행되고
@@ -14,6 +14,15 @@
 - 한국 강변의 프로 대회를 기준으로 인보트, 수면, 보트와 선수의 동작을 다듬습니다.
   장비는 차분한 색으로 유지하고 물안경, 유원지 장식, 중계진은 넣지 않습니다.
   추후 개인 스탠스·장소·선수 설정과 앱 출시를 검토합니다. 영상 분석은 별도 과제입니다.
+
+## 2026-12-24 23:16 KST · 기본판 v24와 고해상도 V2 공개
+
+- 사용자가 원격에서 보고 있어 Mac의 127.0.0.1은 미리보기 전달용으로 쓸 수 없습니다. 테스트 URL을 별도로 만들고 V2도 로그인 없이 공개하라고 승인했습니다. 사용자 본인이 링크를 공유하며 기존 게임에서 V2로 연결하지 않습니다. V2에 검색 제외 메타 태그를 넣었지만 비공개가 아니므로 URL을 아는 사람은 열 수 있습니다.
+- [기본판 v24](https://wake-ride.parkjongsunfrankie.chatgpt.site/)는 기존 선수와 자유 라이딩, 접촉 범위를 유지한 작은 조작 배경 및 상단 정리, 연습 강조 대비를 적용했습니다. 90초·5회 대회, 시간·보상 UI, 사용자 리플레이 및 영상 비교·녹화·공유는 제거했습니다. 기술·스타일·계열 점수 및 기록 파일, 자동 기술과 연습은 유지합니다.
+- [V2 고해상도](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/)는 같은 게임에서 모든 시점에 새 선수와 그에 맞는 Tantrum 핸들·팔꿈치 보정만 적용합니다. 일시정지 표기는 V2 · v24. [모델 비교](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/compare/)에서 자세와 시점, 표준·경량·고해상도 조합을 고를 수 있습니다. [V2 경량판](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/lite/)은 별도 URL입니다. 자동 전환은 하지 않습니다.
+- **버전 관리**는 개인 GitHub [jongsunP/wake-ride 6adf3d6](https://github.com/jongsunP/wake-ride/commit/6adf3d6ed6fead07b76d1c3beb327ecf7b0412e1) 및 기본 Sites Git bf7a902d5a90633dfe651895b7926d2259370a17로 동일 트리 047dace0d6f26918a47ccf697dc189d8909a229d. 이력 분리 유지. 기본 Sites 버전 24 배포 appgdep_6b2d28db54c0819187712dd6366608ac, V2 Sites 버전 1 배포 appgdep_6b2d28f09e94819192e6c919df1b2f6f 모두 succeeded. ASJ 원본 앱·회사 프로젝트·계정명은 변경 없음.
+- **빌드와 재개**는 ~/Repository/wake-ride main 하나에서 진행합니다. 모델과 비교 정본은 src/v2이고 qa/lab은 실험 자료입니다. npm run build → dist/만 기본판에 게시하며 npm run build:v2 → dist-v2/의 최종 파일 3개만 별도 Sites 전용 Git ~/Repository/wake-ride-lab main의 dist/로 반영합니다. V2의 URL slug는 wake-ride-v2이고 해당 Sites 최초 커밋은 59c3cbd12fad3ff9f4ca078db4a6af38a21d7b9e입니다. 두 프로젝트의 .openai/hosting.json과 이력을 섞지 않습니다. 배포 승인 범위에 맞춰 공개 대상은 각각 확인합니다.
+- **검증**은 349개 자동 테스트 통과, 14개 시범과 양쪽 스탠스 총 6,584개 V2 고해상도 자세에서 로프 중심선과 검사 삼각형 교차 0회입니다. 인앱 브라우저 667×375에서 두 판 모두 Tantrum 435점, 버전 구분, V2 보트 줌·모자 해제, 비교 화면 세로·가로 확인. 로그인 정보 없는 네 주소의 HTTP 200과 각 배포물의 본문·JS·CSS 일치 확인. 휴대폰 실기기 동시 터치와 장시간 발열·프레임, 빠른 핸들 패스의 연속성은 미확인입니다.
 
 ## 2026-12-24 23:04 KST · 리플레이 제거와 실시간 고해상도 선수 검증
 
