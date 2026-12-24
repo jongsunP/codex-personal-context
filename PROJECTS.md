@@ -133,7 +133,7 @@ Check this folder first when finding or continuing local projects.
 - 라이딩 기록을 중심으로 영상과 AI 코칭을 제공하는 iOS 우선 개인 앱입니다.
   기록 흐름은 `ActivityGroup → Session → AnalysisResult → ShareResult`입니다.
   실제 사용자 흐름을 먼저 검증하고 인프라는 필요한 단계에 확장합니다.
-- `개인앱 메인세션`에서 기획·기술 판단과 기능별 개발 세션을 총괄합니다.
+- `ASJ 메인세션` 하나에서 기획, 기술 판단, 승인된 개발, QA와 기록을 맡습니다.
   회사 업무 배정·보고·정리 범위에서 제외합니다.
 - [ASJ 운영 원칙과 재개 기록](projects/action-sports-journal-app.md) ·
   [앱 소스와 제품 문서](https://github.com/jongsunP/action-sports-journal-app)

@@ -25,16 +25,15 @@ project documentation only when stable information needed by the team changes.
 - Platform: iOS-first React Native / Expo app
 - Current Expo SDK: `~54.0.35`
 
-## 개인앱 메인세션 운영
+## ASJ 메인세션 운영 (2026-12-24 사용자 결정)
 
-- 사용자가 2026-12-24에 지정한 기존 대화 `개인앱 메인세션`이 개인 앱 총괄입니다.
-  현재 대상은 Action Sports Journal(ASJ)입니다. 사용자가 제품 방향을 정하고
-  메인은 CTO 역할로 우선순위, 기술 판단, QA 해석, 작업 배정과 기록을 담당합니다.
-  재개 시 이 대화를 먼저 찾고 같은 용도의 메인을 새로 만들지 않습니다.
-- 기능별로 승인된 작업은 해당 ASJ 개발 대화 하나에 맡기고 후속 작업도 같은
-  대화에서 이어갑니다. 새 대화는 개인앱 메인의 당시 모델·추론·권한을 맞추고
-  등록과 인계를 확인합니다. 인계 뒤에는 요청 없이 진행 상황을 추적하지 않습니다.
-  아래 CTO 승인 범위를 유지합니다.
+- 당장은 병행 개발 계획이 없어 기존 `ASJ 메인세션` 하나에서 기획, 기술 판단,
+  승인된 앱·서버 구현과 검증, QA, 기록을 맡습니다. 사용자가 제품 방향을 정합니다.
+  이전의 CTO·개발 세션 분리 방식과 부트스트랩 예시는 병행 작업이 필요해져
+  사용자가 분리를 요청할 때만 적용합니다. 재개할 때 별도 대화를 만들거나
+  보관된 세션을 자동으로 복원하지 않습니다.
+- 개발을 이 대화에서 진행하더라도 아래 실행 승인 기준은 유지합니다.
+  이 결정은 ASJ에만 적용합니다.
 - 회사 메인·작업 대화와 개인 앱의 배정, 보고, 정리, 브랜치, 환경변수, 계정,
   서명 자산과 실행 프로세스를 섞지 않습니다. 회사 업무 도구 및 배포 절차는
   ASJ에 적용하지 않습니다. 포트가 겹치면 ASJ 전용 포트를 선택하며, 소유자가
@@ -46,18 +45,15 @@ project documentation only when stable information needed by the team changes.
 
 ## 재개 준비 기록 (2026-12-24, 기본 Mac)
 
-- 현재 대화 ID `01a2a67f-a070-75b0-bad8-61e18ff533bd`를 유지하고
-  `개인앱 메인세션`으로 변경해 고정했습니다.
-- 로컬 프로젝트 `action-sports-journal-app`의 유일한 소스는 위 ASJ 경로입니다.
-  여기에 `ASJ 개발세션`(`01a2a68f-f3a3-7863-8bd3-e04270e8b40a`)을
-  등록했습니다. 첫 턴의 작업 경로가 위 경로이며 모델, 추론 수준과 실행 권한이
-  개인앱 메인과 일치했습니다. 이번 배정은 준비 확인과 대기까지입니다.
-- 메인 대화는 App Server의 ASJ 프로젝트 목록에 등록됐으나 데스크톱 목록에서는
-  `일반 폴더`로 표시됐습니다. 저장된 작업 경로는 상위 `Repository`입니다.
-  실행 중인 대화의 경로 변경은 거절됐습니다. 상위 폴더를 프로젝트 소스에
-  추가하지 않습니다. 대화 소속 확인이 필요하면 해당 Mac에서 다시 대조합니다.
-  메인은 ASJ 명령에 위 Git 루트를 명시하고, 새 개발 대화는 메인 소속을
-  자동 상속하지 말고 ASJ 경로 하나만 등록된 로컬 프로젝트를 직접 지정합니다.
+- `ASJ 메인세션`(`01a2a67f-a070-75b0-bad8-61e18ff533bd`)이 ASJ의 유일한
+  활성 대화입니다. 사이드바에서 이동한 후 메인의 작업 경로가 위 Git 루트와
+  일치합니다. 고정은 해제했습니다.
+- `ASJ 개발세션`(`01a2a68f-f3a3-7863-8bd3-e04270e8b40a`)은 2026-12-24에
+  보관 목록에서 확인했습니다. 초기 설정 확인에서 멈췄고 인계할 개발 변경은 없습니다.
+- App Server에 저장한 이름은 `ASJ`이고 데스크톱 목록에는
+  `action-sports-journal-app`으로 표시됐습니다. 이동 당시 프로젝트 소스에
+  상위 `~/Repository`도 연결됐습니다. 이 연결은 그대로 두었으며 앱 작업은
+  ASJ 경로로 한정합니다.
 - 위 경로에 원본을 클론했습니다. Git 루트와 등록 경로가 일치하며
   `master`와 `origin/master`는 `c755d6f`로 동일했습니다. 소스 변경 없음.
 - Mac 기본 Node를 유지하고 `mise exec node@22 -- npm ci`로 설치했습니다.
@@ -179,44 +175,24 @@ When work resumes:
 4. Treat the billing notes above as a dated checkpoint and verify current
    provider settings before incurring new costs.
 
-## CTO Session Boundary
+## 실행 승인 기준
 
-For ASJ, the CTO session is the Founder-facing coordination lane. It should
-interpret QA, classify product priorities, keep the stable list aligned, update
-durable documentation when appropriate, and provide copyable prompts for the
-development session.
-
-Do not treat "계속해줘", "진행해", or similar continuation phrases in the CTO
-session as permission to implement ASJ app/server code directly. Those phrases
-mean to continue the CTO workflow unless the Founder explicitly asks this
-session to execute code changes here.
-
-Actual ASJ app/server implementation, migrations, validation commands, commits,
-pushes, and EAS builds belong in the separate development session by default.
-If this boundary is missed, recover by returning to this personal project
-checkpoint, the relevant stable team-owned docs, and the `SESSION_WORKFLOW.md`
-CTO contract.
-
-Hard gate: the CTO session must separate "needed" from "approved". EAS builds,
-Render deploys, DB writes/migrations, build-number changes, project code
-commits/pushes, and cost-incurring AI/API calls require explicit Founder
-approval for that exact action before the CTO session gives executable
-instructions to a development session. Vague continuation phrases such as
-"계속해줘", "진행해", "고", or "좋아" are not enough for these actions. Sync,
-read-only investigation, or readiness-check prompts should explicitly say
-"검증만 / 수정 금지 / 빌드 금지" unless execution has been approved.
+- 사용자가 승인한 범위에서 이 대화가 직접 구현하고 검증합니다. 설계 논의나
+  세션 정리 요청만으로 제품 변경을 시작하지 않습니다.
+- 빌드(EAS 및 로컬 네이티브), 빌드 번호 변경, 배포(Render 포함), DB 쓰기·
+  마이그레이션, 앱 저장소 커밋·푸시·PR, 유료 AI/API 호출 및 결제 재개는 각각
+  해당 작업에 대한 명시적 승인이 필요합니다. 단순한 “진행”, “계속”, “좋아”로
+  권한을 확대하지 않습니다. 개인 기록의 동기화는 공통 마무리 지침을 따릅니다.
 
 ## CTO Handoff Behavior
 
-- Keep the CTO session in coordination, judgment, QA interpretation,
-  documentation, and prompt-handoff mode by default.
-- In the CTO session, vague continuation phrases continue the CTO workflow; they
-  do not authorize app/server code, migrations, project commits or pushes,
-  deploys, builds, database writes, or paid AI calls.
-- Separate recommendation from execution. A needed build, deploy, or migration
-  must be explained before an execution prompt is issued.
-- Development-session prompts default to read-only investigation and no build
-  unless the Founder approved that exact implementation or execution step.
+Apply this section only when the user requests separate sessions for parallel work.
+
+- Keep the main session responsible for coordination and give each approved
+  feature one owner. Match the main's current model, reasoning and permissions.
+  Confirm registration and handoff, then leave follow-up to the assigned owner.
+- State the approval scope before handing off execution. For a read-only check,
+  use "검증만 / 수정 금지 / 빌드 금지".
 - If the Founder asks a question after a proposed prompt, pause the handoff and
   answer the question without repeating the prompt. Provide one revised final
   prompt when the Founder asks to continue.
