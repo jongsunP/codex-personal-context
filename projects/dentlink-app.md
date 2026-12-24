@@ -13,7 +13,7 @@
 **2026-12-24 치과앱 미사용 원격 브랜치 정리**
 
 - [Daniel의 요청](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797916357243339)에 따라 종선님 브랜치 중 PR 최종 커밋이 일치하고 릴리스에 들어간 5개를 삭제했다. `feat/DL-17535@a1d1f3f9` #385, `feat/DL-17674@68c3666f` #374, `feat/DL-18045@299d9ef1` #395, `feat/DL-18052@6b759d27` #397, `feat/feedback-comment-placeholder@49c1cbb2` #377. #377은 릴리스 병합본 `f70e0fb4`와 main의 `a29d84bc` 패치가 같다. 모두 `v2.2.7.92`에 반영됐다.
-- 원격 33개에서 28개로 줄었고 나머지 커밋은 동일하다. [#389](https://github.com/Innvoaid/dentlink-app/pull/389)는 미병합 종료라 `feat/DL-17535-hold-edit@a6916856`을 보존했다. 공용·릴리스·타인 브랜치와 로컬 작업본은 그대로다. [기공소앱 7개](dentlink-lab-app.md) 포함 12개 완료.
+- 최초 5개 삭제 후 사용자가 별도로 지정한 `feat/DL-17535-hold-edit@a6916856`도 추가 삭제했다. 미병합 종료한 [#389](https://github.com/Innvoaid/dentlink-app/pull/389)와 최종 커밋이 같고, 삭제 후 원격 브랜치 부재와 PR 참조 유지를 확인했다. 치과앱 6개와 [기공소앱 7개](dentlink-lab-app.md)로 총 13개다. 공용·릴리스·타인 브랜치와 로컬 작업본은 그대로다.
 
 **2026-12-21 RevoPush 개발·스테이징 정리 완료**
 
