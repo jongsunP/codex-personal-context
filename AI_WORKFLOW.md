@@ -397,6 +397,11 @@ Dentlink-specific intake rules remain limited to Dentlink.
   Routine product-card preparation and updates are included in authorized
   intake; do not repeat the same permission question for each missing card.
   An explicit read-only, setup-only, or pause request still limits mutations.
+- For an individual Dentlink issue with a matching child, use the user's
+  assigned child key for the work chat, worktree, task branch and FE records.
+  When Jira creates a child automatically, check its assignee before setup.
+  If it belongs to someone else, clarify ownership before choosing a key.
+  Do not fall back to the parent key, duplicate the child or reassign it.
 - Do not always create three cards. Record unaffected products with the
   reason, keep uncertain impact pending, and ask only for missing scope or
   ownership decisions. Check existing children and linked issues before
