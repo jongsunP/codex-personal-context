@@ -68,3 +68,10 @@
 - 위 앱 2건을 승인받아 같은 `dentlink-lab-app-dl-18099` 작업 폴더에서 `release/v1.1.1@eeae0da9` 기준 `feat/v1.1.1-qa-7`로 수정·푸시했다. [앱 #95](https://github.com/Innvoaid/dentlink-lab-app/pull/95) 자동화 완료 후 1.1.2에서 1.1.1로 대상을 복원했다. 원격·로컬 HEAD 동일, 2커밋·2파일 일치, OPEN·리뷰 가능·충돌 없음.
 - `a390089e` 이전 배송 FedEx 번호 누락·공백 시 `FEDEX -`. `e2aede16` 캐시된 케이스 제목 다음에 현재 주문이 늦게 들어오면 한 번 더 이동한다. 재조회·직접 접기 후 이동을 막고 이미 바뀐 행의 측정 결과를 무시한다. 링크톡·네이티브·API 변경 없음.
 - 주문 상세 304건, 변경 파일 ESLint·Prettier·diff 통과. 전체 타입 오류는 기존 22건과 진단 내용까지 동일. 모의 배송 자료와 환자 컴포넌트에서 정상·지연·수동 접기·재진입·늦은 측정까지 확인했다. 기기 재실행·실서버 검증 없음. 머지·CodePush·Jira 변경 없이 사용자 검토 대기.
+
+## 2026-12-24 오늘 목표 완료 · 웹 릴리즈 충돌, 기공소앱 1.1.1 배포와 1.1.2 반영
+
+- [웹 #5145](https://github.com/Innvoaid/dentlink-client/pull/5145) `release/v1.97.1` → `release/v1.98.0`. 이미 #5144로 master에 들어간 8fa0a71df 위에 `c39508b16`으로 admin·clinic·lab package.json의 version 3줄만 1.98.0으로 정리해 푸시했다. GitHub가 직접 푸시를 보호 규칙 예외로 허용한 것으로 표시. 관리자 의존성 유지, 대상 기능 역병합 없음. 타입·푸시 검사 통과, 웹 E2E 정적 영향 없음. GitHub 충돌 해소 확인 당시 필수 승인 대기. 웹 PR은 직접 머지하지 않았다. 작업본은 feat/v1.97.1-qa로 복귀.
+- 사용자 머지 [앱 #95](https://github.com/Innvoaid/dentlink-lab-app/pull/95) 포함 `release/v1.1.1@b9493189`는 검증한 e2aede16과 트리 일치. v1.1.1.25 태그 이후 #90·#93·#95, 직전 STG·DEV 이후 #93·#95. 네이티브 변경 없음. 버전 일치, 기존 JS 의존성 punycode 2.3.1 확인. 소스상 iOS 상용·개발 151, STG 152, Android 12.
+- 사용자 지정 순서로 1.1.1 한정 양 OS 필수·활성·100% 확인. 상용 양쪽 v26 비활성 업로드 후 라벨별 활성화, Staging iOS v100·Android v99, Development iOS v65·Android v64. 배포 설명 b9493189. 격리한 TMPDIR에서 순차 빌드했고 Slack 전송 없음. 단말 수신·실서버 화면은 미확인.
+- [앱 #91](https://github.com/Innvoaid/dentlink-lab-app/pull/91) 사용자 지시로 18:17 KST `release/v1.1.1@b9493189` → `release/v1.1.2@5f663359` 병합 완료. GitHub 시험 병합본 b73fdaab와 최종 26a4f12e의 트리 19a937ff 일치. 1.1.2 네이티브·버전·의존성 업그레이드·파일 업로드 유지. 같은 로컬 의존성에서 시험 병합본 버전 검사와 주문 상세 304건 통과, 타입 오류 대상과 동일 20건. 1.1.1 원격 그대로, 1.1.2 CodePush·스토어·태그 작업 없음. 앱 작업본 feat/v1.1.1-qa-7로 복귀. 요청 범위 완료.
