@@ -1,5 +1,10 @@
 # Dentlink Lab App
 
+## 2026-12-24 기공소앱 미사용 원격 브랜치 정리
+
+- [Daniel의 요청](https://innovaidhq.slack.com/archives/C09613TBE5A/p1797916357243339)에 따라 종선님 브랜치 중 PR 최종 커밋이 일치하고 `v1.1.1.25`에 들어간 7개를 삭제했다. `feat/DL-17718@12f9f6b4` #70, `feat/DL-17718-assignee-copy@423821ce` #71, `feat/v1.1.1-qa@a373fa6d` #72, `feat/v1.1.1-qa-2@5f65f4ad` #74, `feat/v1.1.1-qa-3@5cf5280d` #80, `feat/v1.1.1-qa-4@87404ef0` #81, `feat/v1.1.1-qa-5@3fbcd1f4` #83.
+- 원격 21개에서 14개로 줄었고 나머지 커밋은 동일하다. [#90](https://github.com/Innvoaid/dentlink-lab-app/pull/90)은 `release/v1.1.1`에 병합됐으나 아직 배포 진행 건이라 `feat/DL-18099@4520e514`을 보존했다. 다음 요청 때 배포·후속 작업 여부를 다시 확인한다. 공용·릴리스·타인 브랜치와 로컬 작업본은 그대로다.
+
 ## 2026-12-21 기공소앱 RevoPush 개발·스테이징 정리 완료
 
 - 개발 Android v61, iOS v62 삭제. Android v62와 기반 v56, iOS v63과 기반 v57을 보존했다. 스테이징은 Android v97과 기반 v86, iOS v98과 기반 v86으로 정리할 대상이 없었다. 4개 환경의 보존본 8개 모두 CLI 재조회 결과 해시·대상·배포 설정이 이전과 같다. 상용 변경 없음. [치과앱 결과와 다음 요청 시 로그인 복구 절차](dentlink-app.md)
