@@ -2,8 +2,9 @@
 
 ## 개인 프로젝트 운영
 
-- ASJ 메인세션에서 이어가는 개인용 3D 웨이크보드 게임입니다. 소스는 기본 Mac의
-  `~/Repository/wake-ride`와 개인 ChatGPT Sites의 게임 전용 Git `main`에 둡니다.
+- ASJ 메인세션에서 이어가는 개인용 3D 웨이크보드 게임입니다. 기본 Mac의 게임 전용 폴더는
+  `~/Repository/wake-ride`입니다. 코드는 [개인 GitHub 비공개 저장소](https://github.com/jongsunP/wake-ride) `main`에서 보고
+  공개판은 개인 ChatGPT Sites의 게임 전용 Git `main`에서 배포합니다.
   Sites 프로젝트 ID는 `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5`입니다.
   계정명은 유지합니다. 공개 주소에 포함되는 계정명은 사용자가 허용했습니다.
 - [공개 게임](https://wake-ride.parkjongsunfrankie.chatgpt.site)에는 게임만 배포합니다.
@@ -12,6 +13,30 @@
 - 한국 강변의 프로 대회를 기준으로 인보트, 수면, 보트와 선수의 동작을 다듬습니다.
   장비는 차분한 색으로 유지하고 물안경, 유원지 장식, 중계진은 넣지 않습니다.
   추후 개인 스탠스·장소·선수 설정과 앱 출시를 검토합니다. 영상 분석은 별도 과제입니다.
+
+## 2026-12-24 19:54 KST · v13 공개 및 개인 GitHub 저장
+
+- 사용자가 다른 기기에서 직접 코드를 확인할 수 있도록 게임을 독립 저장소로 보관했습니다.
+  [README](https://github.com/jongsunP/wake-ride#readme)에 기능별 코드 위치와 로컬 실행법이 있습니다.
+  GitHub `main`의 v12 `5b55f5b`와 [v13 `5434d39`](https://github.com/jongsunP/wake-ride/commit/5434d393ebeb067f6883e8e19e55115a2396cadf)는 각각
+  Sites `41d4c75`, `bbaa9061e1bf34dff0b8634953e0675fcf1fd7a4`와 파일 트리가 일치합니다.
+- 기존 공유 주소에 게임만 배포했습니다. Sites 버전 13 `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5~appgver_e6fe32a6b63881919f5156c230944f93`,
+  배포 `appgdep_6b2cf9ace03c8191bb6e4a35c105e53b` 성공. 비로그인 HTTP 200과 배포 파일의 본문·스크립트·스타일 일치 확인.
+- 처음 약 4.35초 동안 도크에서 로프가 팽팽해지고 앞발이 들리면서 자동 점프 후 카메라가 라이딩 시점으로 연결됩니다.
+  탭으로 건너뛸 수 있고 동작 줄이기 설정을 따릅니다. 오프닝은 점수·시간·착지·리플레이에 포함되지 않으며 재시작과 90초 도전에는 반복되지 않습니다.
+- 197개 테스트 통과 및 웹 빌드 성공. 로컬 모바일 크기별 확인 후 공개판에서도 오프닝 → 수동 조작 → 일시정지 메뉴의 v13, 0점·착지 0/0을 확인했습니다.
+  실물 휴대폰 양손 조작 및 장시간 성능은 미검증입니다. ASJ 앱의 기존 로컬 변경은 그대로 뒀습니다.
+- 다음 개발은 아래 v12 검토의 수동 턴·드래그, 역순 로프 관통, 90초 도전 채점과 모바일 복귀·좁은 가로 화면 개선부터입니다. v13에서는 이 항목들을 수정하지 않았습니다.
+
+### 게임 소스와 배포판 동기화
+
+기존 Sites 이력에 회사 이메일이 들어 있어 GitHub에는 개인 계정의 비공개 이메일로 v12부터 별도 이력을 만들었습니다.
+기존 게임 폴더의 로컬 `main`은 Sites 이력이며 GitHub 리모트 이름은 `github`입니다. GitHub와 Sites는 자동 연동되지 않습니다.
+재개 시 두 원격의 변경을 확인하고 `git fetch github main` 후 `git diff github/main HEAD`로 비교합니다.
+서로 다른 이력을 합치거나 Sites 이력 전체를 GitHub에 밀지 않습니다.
+양쪽에 새 버전을 반영할 때는 직전 GitHub 원격과 대응하는 Sites 버전에 차이가 없는지 확인한 뒤
+게임 폴더에서 `git commit-tree 'HEAD^{tree}' -p github/main -m '버전 및 변경 요약'`으로 GitHub용 커밋을 만들고
+해당 커밋만 `git push github <sha>:refs/heads/main`으로 올립니다. 두 파일 트리와 공개 응답을 각각 확인합니다.
 
 ## 2026-12-24 19:43 KST · 공개 버전 12 추가 검토
 
@@ -27,7 +52,7 @@
 
 ## 2026-12-24 19:37 KST · 버전 12 공개 완료
 
-- **현재 공개판은 버전 12**입니다. 사용자의 후속 배포 지시로 버전 11 유지 결정을 갱신했습니다.
+- 당시 버전 12를 공개했습니다. 사용자의 후속 배포 지시로 버전 11 유지 결정을 갱신했습니다.
   [SUWONJSPARK88](https://wake-ride.parkjongsunfrankie.chatgpt.site)의 기존 주소와 공개 범위를 유지했습니다. 게임만 배포했고 ASJ 분석, 회사 자료, 계정 변경은 없습니다.
 - Sites Git `main` `41d4c756df79358ac9f6bc75d9e8cb6b48df19fe`에 게임 소스 7개와 테스트 4개를 반영했습니다.
   버전 ID `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5~appgver_6780ca99c2a88191a1896ca78c1aad22`,
