@@ -1,6 +1,6 @@
 # DL-17236 · 치과 웹 주문 2단계 결제수단 안내
 
-2026-12-24 · [상위 하단 To-be](https://innovaid.atlassian.net/browse/DL-17103)와 [담당자 댓글 45935](https://innovaid.atlassian.net/browse/DL-17236?focusedCommentId=45935) 검토 후 사용자가 홈 자동 선택 생략 방안의 구현을 승인했다. 치과 웹 로컬 구현 완료. 제품 커밋·푸시·PR·배포와 Jira 변경은 하지 않았다.
+2026-12-24 · [상위 하단 To-be](https://innovaid.atlassian.net/browse/DL-17103)와 [담당자 댓글 45935](https://innovaid.atlassian.net/browse/DL-17236?focusedCommentId=45935) 검토 후 홈 자동 선택 생략 방안을 구현했다. 커밋·푸시·PR 승인으로 [#5128](https://github.com/Innvoaid/dentlink-client/pull/5128)을 열었다. 병합·배포·Jira 변경은 하지 않았다.
 
 - 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17236`
 - 브랜치 `feat/DL-17236` · `origin/master@867da7245` 기준. Git 등록과 환경 파일 6개 상속 확인.
@@ -9,4 +9,6 @@
 - 같은 폴더의 새 `OrderForm.test.tsx`에서 수정 전 자동 선택과 조회 지연 시 상품 노출을 각각 재현했다. 모의 데이터로 펼침·재토글, 샘플, 권한별 경로, 정상 주문, 저장값, 제한 사유와 우선 팝업을 검증했다. 신규 13건 포함 관련 Jest 11개 스위트 123건, 치과 웹 타입 검사, 포맷 및 diff 검사 통과. ESLint 오류 0, 원본과 같은 경고 2건.
 - 수정본을 내부 브라우저에서 DEV 치과 두 곳(미사용 샘플, OWNER)으로 검증했다. 로그인과 소속 목록 우선순위 등은 로컬에서 처리하고, 결제·주문 가능 상태와 임시 주문·카탈로그는 DEV를 사용했다. 수정 전 브라우저 재현과 상품 저장 이후는 검증하지 않았다.
 - 결제 미등록·주문 불가 치과에서 홈 Restorations 클릭 → 환자 입력 → Next로 2단계까지 categoryId가 전달됐다. 처음부터 Category가 펼쳐지고 등록 안내와 Add Now가 보였다. 접으면 안내도 숨고 다시 열면 복원됐다. 상품 선택·Next와 상품 조회는 없었다. Order List → Place Order에서도 2단계 안내를 확인했다.
-- 주문 가능 치과는 홈 퀵메뉴에서 Restorations 상품이 자동으로 열렸다. 일반 Place Order는 Category부터 열리고 수동 선택 시 같은 상품이 보였다. Crown & Bridge 선택 후 Teeth 및 Next 노출 확인. 검증용 DEV 임시 주문 5건 삭제, 로그아웃과 서버 종료 완료. 제품 변경은 로컬 두 파일에만 있으며 이후 제품 Git·Jira 작업은 별도 승인 대기.
+- 주문 가능 치과는 홈 퀵메뉴에서 Restorations 상품이 자동으로 열렸다. 일반 Place Order는 Category부터 열리고 수동 선택 시 같은 상품이 보였다. Crown & Bridge 선택 후 Teeth 및 Next 노출 확인. 검증용 DEV 임시 주문 5건 삭제, 로그아웃과 서버 종료 완료.
+- `c161fe80a` → `release/v1.98.0`(상·하위 Jira fixVersion 미지정, master 이후 유일한 웹 릴리즈). PR 검토 가능, 병합 가능, 대상·커밋·변경 두 파일 및 로컬/원격 일치 확인. 타입 3종·lint·DLOS·공용 커버리지 통과. 기존 E2E는 직접 선택하므로 정적 NO_IMPACT, 전체 실행 안 함.
+- 접기 외 조작을 점검했다. 치과 정보를 재조회해도 홈 값은 복원되지 않는다. 별개로 일반 카테고리 위 차단 안내가 포인터만 막아 Tab → Enter로 상품 선택창이 열리는 현상을 임시 컴포넌트 테스트로 확인(브라우저 재현·저장 미검증). 해당 수정은 사용자 승인 대기. PR 본문에 구분해 기록했다.
