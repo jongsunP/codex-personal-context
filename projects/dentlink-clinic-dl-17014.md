@@ -19,3 +19,9 @@
 - [배송 정보 작업](dentlink-remake-shipping-dl-18097.md) [#90](https://github.com/Innvoaid/dentlink-lab-app/pull/90) 사용자 머지. `release/v1.1.1@fabffbe`와 검증본 `4520e51`의 트리 일치, 버전 검사와 배송 정보 테스트 27개 통과. 네이티브 변경 없음. 기존 `dentlink-lab-app-dl-18099` 워크트리는 배포 후 `feat/DL-18099`로 복귀.
 - `yarn codepush-force:staging --mute` iOS v99·Android v98 활성 확인 후 `yarn codepush-force:dev --mute` iOS v64·Android v63. 개발에는 기존 DL-18031 문구 수정도 포함. 네 건 모두 1.1.1 한정 필수·활성 100%, 설명 fabffbe 확인. 소스 빌드 번호 iOS STG 152·DEV 151, Android 12. 실기기 수신 미확인. 상용·1.1.2 배포 및 Slack 발송 없음.
 - [#91](https://github.com/Innvoaid/dentlink-lab-app/pull/91) 자동화가 바꾼 main 대상을 복구해 `release/v1.1.1@fabffbe` → `release/v1.1.2@c27e976` 확인. 배송 정보 파일 1개·커밋 1개, 미병합, 자동 머지 꺼짐. 생성까지만 승인.
+
+## 2026-12-24 별도 후속 · 기공소 웹·앱 주문 상세
+
+- 사용자가 개편 범위 밖으로 지적한 ‘이전 배송 조회’ 카드 가운데 줄만 로컬 복구했다. `~/Repository/worktrees/dentlink-client-dl-18097`의 `feat/DL-18097@ec7c25cdd`와 `dentlink-lab-app-dl-18099`의 `feat/DL-18099@4520e51`에 미커밋 상태다. 기존 핫픽스와 #91에 포함되지 않으며 추가 수정·커밋·푸시·배포 승인은 없다.
+- 개편 전 `e460fd9f3`의 FedEx 번호 우선, 그 외 IN_TRANSIT·DELIVER_TO_CARRIER는 ‘운송장 생성’ 문구, 나머지 위치 → 설명 → 대시 순서다. 번호 필드 누락 시 원본의 `FEDEX undefined` 가능성도 동일하다. 양 언어 1,890조합 일치, 웹 163·앱 308 테스트 및 변경 파일 lint 통과. 웹 타입 통과, 앱은 기존과 같은 오류 22건. 실제 주문·기기 미실행.
+- [개편 전후 검토서(사무실 Mac)](/Users/parkjongsun/.codex/visualizations/2026/12/24/01a2a615-2216-7551-8cb2-e5b114dd2943/lab-order-detail-review.md). 웹 생년월일 오표시와 앱 승인 URL 검사 차이는 함수로 재현했다. 모바일 웹에서 미지원 안내 전에 주문 생성 가능성, 앱 배송 조회 실패 시 대기 상태 오표시는 코드상 위험이다. 환자 주문하기·케이스, 제품 요약, PVS 국가, 카드 상단 상태, 취소 사유는 변경 지시 미확인. 이력 시각과 최신 FedEx 클릭은 시안 근거가 일부 있다. 모두 검토만 했다.
