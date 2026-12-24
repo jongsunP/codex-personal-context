@@ -25,6 +25,55 @@ project documentation only when stable information needed by the team changes.
 - Platform: iOS-first React Native / Expo app
 - Current Expo SDK: `~54.0.35`
 
+## 개인앱 메인세션 운영
+
+- 사용자가 2026-12-24에 지정한 기존 대화 `개인앱 메인세션`이 개인 앱 총괄입니다.
+  현재 대상은 Action Sports Journal(ASJ)입니다. 사용자가 제품 방향을 정하고
+  메인은 CTO 역할로 우선순위, 기술 판단, QA 해석, 작업 배정과 기록을 담당합니다.
+  재개 시 이 대화를 먼저 찾고 같은 용도의 메인을 새로 만들지 않습니다.
+- 기능별로 승인된 작업은 해당 ASJ 개발 대화 하나에 맡기고 후속 작업도 같은
+  대화에서 이어갑니다. 새 대화는 개인앱 메인의 당시 모델·추론·권한을 맞추고
+  등록과 인계를 확인합니다. 인계 뒤에는 요청 없이 진행 상황을 추적하지 않습니다.
+  아래 CTO 승인 범위를 유지합니다.
+- 회사 메인·작업 대화와 개인 앱의 배정, 보고, 정리, 브랜치, 환경변수, 계정,
+  서명 자산과 실행 프로세스를 섞지 않습니다. 회사 업무 도구 및 배포 절차는
+  ASJ에 적용하지 않습니다. 포트가 겹치면 ASJ 전용 포트를 선택하며, 소유자가
+  확인되지 않은 프로세스는 종료하지 않습니다.
+- 공통 작업 지침과 개인 기록은 기존 `codex-personal-context` 한 곳을 사용합니다.
+  ASJ 세션 이력과 결정은 이 문서에, 제품 현황·작업 목록은 ASJ 저장소의
+  정본 문서에 유지합니다. 다른 프로젝트의 기록은 ASJ 업무에 가져오지 않습니다.
+  같은 Mac과 계정에서 운영 범위를 구분하며 접근 권한 자체는 공유됩니다.
+
+## 재개 준비 기록 (2026-12-24, 기본 Mac)
+
+- 현재 대화 ID `01a2a67f-a070-75b0-bad8-61e18ff533bd`를 유지하고
+  `개인앱 메인세션`으로 변경해 고정했습니다.
+- 로컬 프로젝트 `action-sports-journal-app`의 유일한 소스는 위 ASJ 경로입니다.
+  여기에 `ASJ 개발세션`(`01a2a68f-f3a3-7863-8bd3-e04270e8b40a`)을
+  등록했습니다. 첫 턴의 작업 경로가 위 경로이며 모델, 추론 수준과 실행 권한이
+  개인앱 메인과 일치했습니다. 이번 배정은 준비 확인과 대기까지입니다.
+- 메인 대화는 App Server의 ASJ 프로젝트 목록에 등록됐으나 데스크톱 목록에서는
+  `일반 폴더`로 표시됐습니다. 저장된 작업 경로는 상위 `Repository`입니다.
+  실행 중인 대화의 경로 변경은 거절됐습니다. 상위 폴더를 프로젝트 소스에
+  추가하지 않습니다. 대화 소속 확인이 필요하면 해당 Mac에서 다시 대조합니다.
+  메인은 ASJ 명령에 위 Git 루트를 명시하고, 새 개발 대화는 메인 소속을
+  자동 상속하지 말고 ASJ 경로 하나만 등록된 로컬 프로젝트를 직접 지정합니다.
+- 위 경로에 원본을 클론했습니다. Git 루트와 등록 경로가 일치하며
+  `master`와 `origin/master`는 `c755d6f`로 동일했습니다. 소스 변경 없음.
+- Mac 기본 Node를 유지하고 `mise exec node@22 -- npm ci`로 설치했습니다.
+  Node 22.24.0, npm 10.9.9에서 `npm run typecheck` 통과, 오프라인 Expo
+  설정 확인(SDK 54, iOS 106). 재개할 때도 ASJ 명령에만 Node 22를 사용합니다.
+- `npm run qa:local-readiness`는 분석 서버 주소 누락으로 실패했습니다.
+  iPhone 미연결은 경고입니다. 실연동 전에 ASJ 전용 `.env.local`의
+  `EXPO_PUBLIC_AI_ANALYSIS_ENDPOINT`, `EXPO_PUBLIC_SUPABASE_URL`,
+  `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 권한이 있는 출처에서 복원하고
+  대상 환경을 확인합니다. 예제 주소와 과거 서버 상태를 그대로 사용하지 않습니다.
+- 과거 `SETUP.md`의 기기 등록 예시에 회사 Apple 팀이 있습니다. 현재 서명 팀은
+  미확인입니다. 빌드 전 개인 Apple 팀과 ASJ의 앱 식별자 및 인증서를 확인합니다.
+  실기기 실행, 서버·DB 접속, 빌드, 결제 재개 및 유료 AI 호출은 하지 않았습니다.
+- 제품 작업은 아직 재개하지 않았습니다. 다음 판단은 `docs/HANDOFF.md`의
+  기준 영상 세트와 TS/HS 근거 검토 범위입니다. 실제 분석 실행은 별도 승인합니다.
+
 ## Start/Resume Read Order
 
 When resuming ASJ work, first pull both repositories, then read this exact
@@ -49,7 +98,8 @@ The ASJ stable workstream list must be read from:
 action-sports-journal-app/docs/PROJECT_MEMORY.md
 ```
 
-Use the `Current stable workstream list` block from that file. Do not maintain
+Use the current grouped list (the `Current grouped listup view` block at this
+checkpoint) in that file. Do not use the detailed historical list or maintain
 or answer from a duplicated list in this personal-context file.
 
 When the Founder asks for the list, list-up, "리스트업", "현재 리스트업",
@@ -96,16 +146,7 @@ CTO session for the development-session setup prompt.
 
 Do not keep second copies of these prompts here.
 
-## Current Checkpoint Rule
-
-Use this file for personal ASJ progress and history, but never treat a dated
-checkpoint as live proof. Pull the ASJ repository and reconcile branch, HEAD,
-remote divergence, worktree, code, and stable team docs before answering current
-status. This storage-boundary reorganization occurred during Dentlink work, so
-refresh the ASJ progress section during the next ASJ session rather than
-guessing its current state here.
-
-## Temporary Pause Checkpoint
+## Temporary Pause Checkpoint (2026-07-31, history)
 
 As of 2026-07-31, the Founder has temporarily paused ASJ work and intends to
 resume it later. This is a pause, not a cancellation of the project.

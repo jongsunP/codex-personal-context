@@ -130,35 +130,13 @@ Check this folder first when finding or continuing local projects.
 
 ### Action Sports Journal
 
-- Repository: `https://github.com/jongsunP/action-sports-journal-app`
-- Local path: `/Users/parkjongsun/Repository/action-sports-journal-app`
-- Product: action sports life log platform
-- Current design center: Session
-
-Domain flow:
-
-```text
-ActivityGroup -> Session -> AnalysisResult -> ShareResult
-```
-
-Important principle:
-
-AI is one product feature, not the whole product.
-
-Current preference:
-
-- MVP-centered development
-- Validate real user flow before large infrastructure
-- Do not prematurely add database, login, production backend, RAG, coupons,
-  expenses, calendar, or unrelated product features
-
-For detailed current state, read:
-
-- Personal current checkpoint and history:
-  `projects/action-sports-journal-app.md`
-- Cross-project personal continuation context: `HANDOFF.md`
-- Stable team-owned project documentation when relevant:
-  project-local `README.md`, `AGENTS.md`, and architecture/product docs
+- 라이딩 기록을 중심으로 영상과 AI 코칭을 제공하는 iOS 우선 개인 앱입니다.
+  기록 흐름은 `ActivityGroup → Session → AnalysisResult → ShareResult`입니다.
+  실제 사용자 흐름을 먼저 검증하고 인프라는 필요한 단계에 확장합니다.
+- `개인앱 메인세션`에서 기획·기술 판단과 기능별 개발 세션을 총괄합니다.
+  회사 업무 배정·보고·정리 범위에서 제외합니다.
+- [ASJ 운영 원칙과 재개 기록](projects/action-sports-journal-app.md) ·
+  [앱 소스와 제품 문서](https://github.com/jongsunP/action-sports-journal-app)
 
 ### Dentlink Frontend Coordination
 
