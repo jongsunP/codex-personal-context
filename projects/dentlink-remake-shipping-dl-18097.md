@@ -1,5 +1,11 @@
 # 기공소 웹·앱 리메이크 주문 배송 정보 · DL-18097 / DL-18099
 
+## 2026-12-24 CodeRabbit 및 픽업일 확인
+
+- [웹 #5126 리뷰](https://github.com/Innvoaid/dentlink-client/pull/5126#issuecomment-8019120318)는 최신 `90e4d4d62`까지 완료, 수정 요청·스레드 없음. [앱 #90](https://github.com/Innvoaid/dentlink-lab-app/pull/90) `717c1ab`에는 CodeRabbit 상태·리뷰·댓글이 없어 직접 검토했다. 두 PR의 피드백은 종료 시 재확인해 동일했고 사람 승인 기록도 없다. 강제 리뷰 요청이나 제품 변경·병합·배포 없음.
+- 웹 요약의 픽업일 잔존 우려는 백엔드 main `a6c14b227` 소스로 대조했다. [주문과 회차로 연결](https://github.com/Innvoaid/dentlink-backend/blob/a6c14b227a595ac30d4d90179f64dcdd73a8a570/src/main/java/com/innovaid/dentlink/order/adapter/out/persistence/OrderEntity.java#L206-L211)하고 해당 이력의 픽업일 또는 null을 읽는다(같은 파일 375, 461행). [회차 변경](https://github.com/Innvoaid/dentlink-backend/blob/a6c14b227a595ac30d4d90179f64dcdd73a8a570/src/main/java/com/innovaid/dentlink/order/domain/Order.java#L1618-L1628)에서도 새 이력의 값을 대입한다. 별도 FE 보정 근거 없음. 실환경 응답은 미확인.
+- 웹·앱 동일 모의 입력 105개(7단계 × 픽업일 조건 5개 × 운송장 조합 3개), 웹 Jest 200건·앱 304건, 변경 파일 ESLint 통과. 웹 봇은 의존성 문제로 ESLint를 생략하고 기존 `.coderabbit.yml`의 `reviews.guidelines`를 무시했다. 공유 설정은 건드리지 않았다.
+
 ## 2026-12-24 기공소 웹·앱 릴리즈 PR 생성 완료
 
 - 사용자가 제보와 추가 수정 범위가 완료됐으면 커밋·푸시·릴리즈 PR 생성을 승인했다. 각 제품에서 배송 정보 표시 수정 한 커밋으로 묶었다. [웹 #5126](https://github.com/Innvoaid/dentlink-client/pull/5126) `feat/DL-18097@90e4d4d62` → `release/v1.98.0@2749c6b64` (OrderDelivery.tsx, OrderDelivery.test.tsx). [앱 #90](https://github.com/Innvoaid/dentlink-lab-app/pull/90) `feat/DL-18099@717c1ab` → `release/v1.1.2@c27e976` (orderDetailDelivery.ts). 앱 자동 제목 적용 후에도 대상 유지. 두 PR OPEN, Ready for review, MERGEABLE. 원격과 로컬 HEAD 일치, 작업본 clean, 변경 파일·이슈 링크 확인.
