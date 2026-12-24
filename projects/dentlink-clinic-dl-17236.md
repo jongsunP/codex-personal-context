@@ -14,3 +14,4 @@
 - 추가 검증에서 관련 Jest 11개 스위트 126건, 타입 3종·lint·DLOS·공용 커버리지 통과. 공용 UI는 Storybook 플러그인 충돌로 루트·패키지 ESLint 설정을 따로 실행해 각각 기존 경고 1건, 오류 0건. E2E 정적 NO_IMPACT, 전체 실행 안 함.
 - 같은 내부 브라우저·DEV 조건에서 홈 퀵메뉴와 일반 주문을 재검증했다. 제한 치과는 일반 버튼 13개를 건너뛰고 샘플 ↔ Add Now로 포커스 이동, 샘플 선택과 등록 화면 진입 확인. 정상 치과는 키보드로 Restorations 선택 후 상품·치아·Next 표시, 홈 자동 선택 유지. 이번 임시 주문 4건도 삭제하고 서버 종료. 실제 등록·주문은 하지 않았다.
 - `c161fe80a`와 `f1dd88b79`를 같은 [#5128](https://github.com/Innvoaid/dentlink-client/pull/5128)에 푸시했다. `release/v1.98.0` 대상(상·하위 Jira fixVersion 미지정, master 이후 유일한 웹 릴리즈). OPEN, 검토·병합 가능, 4개 파일, 로컬·원격·PR HEAD 일치. 사용자 요청으로 PR 본문에 홈 자동 선택·키보드 차단 수정과 검증 결과를 반영하고 저장본을 확인했다. 병합·배포·Jira 변경은 하지 않았다.
+- [CodeRabbit 검토](https://github.com/Innvoaid/dentlink-client/pull/5128#issuecomment-8020779148)가 최신 `f1dd88b79`까지 완료됐다. Merge Risk Minimal, 조치 요청·스레드·사람 승인 0건. 봇 환경에서 ESLint 3개 파일이 생략돼 로컬 변경 4개 파일을 확인했다(오류 0, 기존 경고 3). 기존 `.coderabbit.yml`의 reviews.guidelines 인식 경고는 이번 변경 범위 밖이다. 후속 제품 수정·병합·배포 없이 종료.
