@@ -1,8 +1,10 @@
 # 치과 웹 리메이크 임시 주문 납기일 · DL-17014
 
-2026-12-24 · [상위 요청](https://innovaid.atlassian.net/browse/DL-17013)과 [담당자 댓글 45934](https://innovaid.atlassian.net/browse/DL-17014?focusedCommentId=45934)을 대조했다. 조사 완료, 구현 승인 대기. 실화면 재현·제품 변경·Jira 변경 없음.
+2026-12-24 · [상위 요청](https://innovaid.atlassian.net/browse/DL-17013)과 [담당자 댓글 45934](https://innovaid.atlassian.net/browse/DL-17014?focusedCommentId=45934). 사용자 승인에 따라 치과 웹 임시 주문 재진입·Next만 로컬 구현했다. Done, 기존 주문 수정, 기공소·관리자 동작은 범위 밖이다.
 
 - 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17014`
-- 브랜치 없음 · `origin/master`의 `867da7245`에서 분리. Git 등록·루트와 환경 파일 6개 상속 확인.
-- `shared/ui/src/RemakeUI/info/RemakeInfoUI.tsx`에서 최소일이 상세보다 먼저 오면 이전 최소일 참조 때문에 비교가 빠진다. 사유 목록 도착으로 폼이 재설정되면 지웠던 원본 날짜가 복원될 수 있다. `clinic/src/lib/Remake/info`의 Next는 날짜 필수 여부만 검증한다.
-- 승인 후 치과 웹 임시 주문(OFFICE·CREATE) 재진입과 Next에서 기존 DLDS 달력 기준을 일치시킨다. 치과 시간대 기준 조회, 최소일 당일, 주말·지역 휴일, 픽업 변경 후 재조회와 새로 고른 유효일 보존을 확인한다. 기존 주문 수정·기공소·관리자 동작 유지. 치과앱 `origin/main@8d203e53`에 동일 접수 경로는 확인되지 않았다.
+- 브랜치 `feat/DL-17014` · `origin/master@867da7245` 기반, 미커밋. Git 등록·루트와 환경 파일 6개 상속 확인.
+- `RemakeInfoUI`의 OFFICE·CREATE에서 조회 순서 및 사유 목록 reset으로 만료일이 복원되거나 재선택한 날짜가 덮이는 문제를 수정했다. 재진입 시 최신 상세를 기다리고, `remakeTurnaroundDate.ts`에서 DLDS 달력과 같은 현지 날짜·최소일·주말·휴일 기준을 사용한다.
+- `clinic/src/pages/remakes/[order_id]/info`와 `useRemakeInfoCreate`에서 Next에 최소일과 휴일을 재조회한다. 불가일은 Not selected와 기존 필수 오류로 막고 조회 실패 시 선택값을 유지해 재시도할 수 있다. 픽업 처리 중에는 Next를 막는다.
+- 변경 전 모의 테스트 5개로 오류 재현. 변경 후 서울 40개 통과, 날짜 관련 15개는 LA에서도 통과. React Query 캐시와 최신 응답 차이, 정상 재선택 후 저장·다음 화면 전환까지 모의 검증했다. 치과 웹 타입 검사·diff 검사 통과, ESLint 기존 경고 11건 유지. 실계정·브라우저·DEV 연동 미확인.
+- Jira 변경, 제품 커밋·푸시·PR·배포 없음. 이후 승인 시 같은 워크트리에서 새 파일 3개를 포함해 확인한다. 치과앱 `origin/main@8d203e53`에는 동일 접수 경로가 확인되지 않았다.
