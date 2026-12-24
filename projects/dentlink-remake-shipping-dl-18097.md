@@ -1,5 +1,10 @@
 # 기공소 웹·앱 리메이크 주문 배송 정보 · DL-18097 / DL-18099
 
+## 2026-12-24 픽업 버튼 복원 후 CodeRabbit 재확인
+
+- 푸시 15분 후 [웹 #5126](https://github.com/Innvoaid/dentlink-client/pull/5126#issuecomment-8019120318)은 `ec7c25cdd`까지 Review completed, 수정 요청 없음. 봇이 언급한 이전 회차 픽업 조회는 의도된 동작이며 두 PR 본문에 이미 명시돼 있다. 웹 자동 요약의 제작 중 조회 설명은 부정확하다. 제작 중 선발급 조회는 유지한다.
+- [앱 #90](https://github.com/Innvoaid/dentlink-lab-app/pull/90) `4520e51`은 add-labels만 실행돼 직접 검토했다. 두 PR 모두 사람 승인·미해결 스레드 없음. 웹 봇이 생략한 ESLint를 포함해 변경 파일 린트와 웹 36건·앱 33건 통과. 앱 모의 렌더링에서 두 상태의 지연 응답, 복수 픽업 상세·FedEx, 이전 배송, 픽업 없는 회차 전환 및 선발급 조회도 통과했다. 추가 수정·강제 리뷰·병합·배포 없이 팀 리뷰 대기.
+
 ## 2026-12-24 리메이크 PVS 픽업일 옆 배송 조회 버튼 복원
 
 - 사용자 요청으로 웹 [#5126](https://github.com/Innvoaid/dentlink-client/pull/5126) `ec7c25cdd` → `release/v1.98.0`, 앱 [#90](https://github.com/Innvoaid/dentlink-lab-app/pull/90) `4520e51` → `release/v1.1.2`에 버튼 숨김만 되돌려 푸시했다. PR 본문·원격 커밋·병합 가능 상태를 확인했다. 확인 시 웹 CodeRabbit 자동 요약은 이전 숨김 설명이 남아 있었다.
