@@ -50,23 +50,26 @@ project documentation only when stable information needed by the team changes.
   일치합니다. 고정은 해제했습니다.
 - `ASJ 개발세션`(`01a2a68f-f3a3-7863-8bd3-e04270e8b40a`)은 2026-12-24에
   보관 목록에서 확인했습니다. 초기 설정 확인에서 멈췄고 인계할 개발 변경은 없습니다.
-- App Server에 저장한 이름은 `ASJ`이고 데스크톱 목록에는
-  `action-sports-journal-app`으로 표시됐습니다. 이동 당시 프로젝트 소스에
-  상위 `~/Repository`도 연결됐습니다. 이 연결은 그대로 두었으며 앱 작업은
-  ASJ 경로로 한정합니다.
-- 위 경로에 원본을 클론했습니다. Git 루트와 등록 경로가 일치하며
-  `master`와 `origin/master`는 `c755d6f`로 동일했습니다. 소스 변경 없음.
-- Mac 기본 Node를 유지하고 `mise exec node@22 -- npm ci`로 설치했습니다.
-  Node 22.24.0, npm 10.9.9에서 `npm run typecheck` 통과, 오프라인 Expo
-  설정 확인(SDK 54, iOS 106). 재개할 때도 ASJ 명령에만 Node 22를 사용합니다.
-- `npm run qa:local-readiness`는 분석 서버 주소 누락으로 실패했습니다.
-  iPhone 미연결은 경고입니다. 실연동 전에 ASJ 전용 `.env.local`의
-  `EXPO_PUBLIC_AI_ANALYSIS_ENDPOINT`, `EXPO_PUBLIC_SUPABASE_URL`,
-  `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 권한이 있는 출처에서 복원하고
-  대상 환경을 확인합니다. 예제 주소와 과거 서버 상태를 그대로 사용하지 않습니다.
-- 과거 `SETUP.md`의 기기 등록 예시에 회사 Apple 팀이 있습니다. 현재 서명 팀은
-  미확인입니다. 빌드 전 개인 Apple 팀과 ASJ의 앱 식별자 및 인증서를 확인합니다.
-  실기기 실행, 서버·DB 접속, 빌드, 결제 재개 및 유료 AI 호출은 하지 않았습니다.
+- 사용자가 변경한 데스크톱 프로젝트명 `ASJ`와 메인 소속을 확인했습니다.
+  프로젝트 소스에는 상위 `~/Repository`도 연결돼 있어 경로 접근이 격리되지는
+  않습니다. 앱 작업은 위 ASJ 경로로 한정합니다.
+- 원본 워크트리 한 개, 로컬 `master`와 `origin/master` 모두 `c755d6f`입니다.
+  미커밋 변경과 로컬 stash는 없습니다. 기존 원격 prototype 브랜치는 보존합니다.
+- `mise exec node@22 -- npm ci`로 설치했습니다. Mac 기본 Node 24가 npm
+  하위 명령에 잡히면 ASJ 명령에만 Node 22의 bin 경로를 PATH 맨 앞에 지정합니다.
+  Node 22.24.0, npm 10.9.9에서 직접 의존성 40개가 잠금 파일과 일치했습니다.
+  타입 검사, 오프라인 Expo 설정(SDK 54, iOS 106), 웨이크보드 지식 규칙과
+  코칭 프롬프트의 로컬 예제 테스트가 통과했습니다. 실제 영상 정확도는 미검증입니다.
+- `npm run qa:local-readiness`에서 분석 서버 주소 누락으로 실패했습니다.
+  앱 실연동 전에 ASJ 전용 `.env.local`의 `EXPO_PUBLIC_AI_ANALYSIS_ENDPOINT`,
+  `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를
+  승인된 출처에서 복원하고 대상 환경을 확인합니다. Supabase 두 값은 이 점검 명령에서
+  검사하지 않습니다. 푸시 QA에는 `EXPO_PUBLIC_ENABLE_ANALYSIS_PUSH_NOTIFICATIONS`
+  설정도 확인합니다. 과거 예제 주소를 그대로 사용하지 않습니다.
+- 재점검에서 iPhone을 감지했고 유효한 Apple Development 인증서 한 개의 팀이
+  `SETUP.md`의 개인 팀과 일치했습니다. 과거 회사 팀의 기기 등록 예시는 사용하지
+  않습니다. 실제 빌드 시 선택할 팀과 프로비저닝은 별도 확인합니다.
+  앱 실행, 서버·DB 접속, 빌드, 결제 재개 및 유료 AI 호출은 하지 않았습니다.
 - 제품 작업은 아직 재개하지 않았습니다. 다음 판단은 `docs/HANDOFF.md`의
   기준 영상 세트와 TS/HS 근거 검토 범위입니다. 실제 분석 실행은 별도 승인합니다.
 
