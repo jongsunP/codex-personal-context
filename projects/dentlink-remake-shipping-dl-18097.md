@@ -1,5 +1,11 @@
 # 기공소 웹·앱 리메이크 주문 배송 정보 · DL-18097 / DL-18099
 
+## 2026-12-24 재확인 · 배송 전체 이력과 픽업 바로가기 구분
+
+- [제보](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1798076696500919)는 디자인 진행 중 상단 요약의 출고 예정일이다. [기존 디자인 합의](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2036459272)는 상단 조회 노출 시 최근 배송을 열자는 내용이다. [중복 PVS 댓글](https://www.figma.com/file/ym8uOJWIJevDHW3D2FhNNt#2034634829)은 최신 한 건만 표시하는 방안을 재고한 기록이다. 회차별 픽업 운송장 선별이나 리메이크 바로가기 숨김이 기존 필수 요건이라는 근거는 없다.
+- [서버 조회](https://github.com/Innvoaid/dentlink-backend/blob/a6c14b227a595ac30d4d90179f64dcdd73a8a570/src/main/java/com/innovaid/dentlink/shipment/adapter/out/persistence/ShipmentRepositoryImpl.java#L182-L203)는 주문 번호 기준으로 삭제되지 않은 배송을 회차와 무관하게 읽는다. 현재 회차 운송장 한 건만 연결해야 한다고 전제해 API 보완이나 우회가 필요하다고 안내한 것은 잘못이다. 일정 표시와 주문 전체 추적은 기존 API로 충족한다.
+- 웹 #5126·앱 #90 각 부모와 PR 커밋에 동일 모의 입력 8종을 비교했다. 사용자가 별도 지시한 리메이크 픽업 바로가기 숨김은 한 건이어도 적용된다. 모의 입력에서 조회 가능한 운송장 집합은 같고, 픽업을 열려면 이력을 펼쳐야 한다. 날짜가 등록된 디자인·제작 대기에는 상단 출고도 이력으로 이동했다. 실제 주문은 미확인. 이번 재점검으로 제품·PR 변경 없음.
+
 ## 2026-12-24 CodeRabbit 및 픽업일 확인
 
 - [웹 #5126 리뷰](https://github.com/Innvoaid/dentlink-client/pull/5126#issuecomment-8019120318)는 최신 `90e4d4d62`까지 완료, 수정 요청·스레드 없음. [앱 #90](https://github.com/Innvoaid/dentlink-lab-app/pull/90) `717c1ab`에는 CodeRabbit 상태·리뷰·댓글이 없어 직접 검토했다. 두 PR의 피드백은 종료 시 재확인해 동일했고 사람 승인 기록도 없다. 강제 리뷰 요청이나 제품 변경·병합·배포 없음.
