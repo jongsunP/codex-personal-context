@@ -34,6 +34,13 @@
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
 
+## 2026-12-25 21:01 KST · v54 마네킹 훈련실과 관절·진입 자세 조정
+
+- [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/)만 Sites 31 c2b82bcc 배포. 상용 v50(Sites 43 df8737d3)은 원본과 동일. [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/10de8c9f64b784239d4384665338d7186f3941b2)과 로컬 main e3a4a6d 동일 트리. 로컬은 상용 Sites보다 4커밋 앞서므로 보존. ASJ 앱·회사 업무 제외.
+- 캐릭터를 마네킹으로 선택하거나 [/mannequin/](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/mannequin/)로 열면 오리지널 격자 훈련실. 회색 벽·바닥에 중심선과 눈금, 웨이크 경사·이동 표시, 접지 그림자와 궤적. 강변 반사 패스와 물보라를 생략합니다. 보트·출발대·로프와 기존 시점·조작·물리는 공유. 남성·여성으로 바꾸면 강변으로 복귀. /compare/는 동작 대조용 단색 배경 유지.
+- 마네킹의 관절 위치와 팔 길이는 보존하고 어깨 안쪽만 조끼에 붙이도록 표면을 조정했습니다. 위팔·아래팔의 과도한 근육 볼륨과 접힘 완화. 기본 남성 모델 어깨 단면의 뼈 축 이탈 약 21.5→3.7mm. 무릎은 지상에서 조금 더 굽히고 이전보다 얕은 다운을 유지합니다. 슬라럼 말미에 시선을 돌려 ‘준비!’ 첫 프레임부터 배 방향을 향합니다. 힐 진입은 하체 엣지를 유지하며 흉곽을 세우고 토 진입은 어깨 열림을 유지하면서 상체를 뒷발 쪽으로 약 3cm 더 옮겼습니다. 게임 수치로 실사 분석을 판정하지 않습니다.
+- npm test 560개, 고급 기술 400착지, 인체 추가 로프 검사 5개 통과. 64개 기술 양 스탠스와 기본자세의 남녀 High/Lite 양팔 총 4,104개 표본에서 어깨·위팔·아래팔 단면 중심의 축 이탈 최대 3.8mm. 인앱 브라우저 860×412와 812×375에서 훈련실 출발대, 세 시점, 캐릭터 변경과 강변 복귀, Crow Mobe 진입·정점·착지 확인. 개발 4개 공개 경로와 상용 비로그인 HTTP 200 및 파일 대조 통과. 실기기 성능과 모든 프레임의 관통은 미검증. 다음은 개발판 기준 피드백 반영.
+
 ## 2026-12-25 20:48 KST · v53 개발판 캐릭터 선택과 어프로치 자세 개선
 
 - [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/)만 Sites 30 421bcc49로 배포. 상용 v50(Sites 43 df8737d3)은 이전 파일과 일치. [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/889b056d38fcecad694fde36967da11417946567)과 로컬 main c49775f 동일 트리. 로컬은 상용 Sites보다 3커밋 앞서므로 보존. ASJ 앱과 회사 자료는 변경하지 않았습니다.
