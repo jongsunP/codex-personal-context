@@ -34,8 +34,16 @@
 5. **활강과 착지**. Raley, Batwing, Hoochie Glide, Blind Judge, Hoochie to Blind는 강한 진입, 몸이 길게 펴지는 시기, 정점 이후 활강, 다리 회수와 착지 위치를 함께 봅니다. 비거리만으로 판정하지 않습니다. 착수는 착지 스탠스와 수면 경사, 뒷발에서 앞발로 넘어가는 하중, 기본 자세로의 복귀를 봅니다.
 6. **로프와 핸들**. 메인 로프, 삼각 연결부(브라이들) 양쪽, 손에 쥐는 가로 그립을 구분합니다. 그립에 닿는 손과 떨어지는 손, 패스 전후와 가림 여부를 기록합니다. 게임 장비의 색상은 실제 영상 분류의 조건이 아닙니다.
 7. **다음 검증**. [세계 대회](https://www.youtube.com/watch?v=YXXwGZxmmFk)·[한국 대회](https://www.youtube.com/watch?v=Z37jTTPVIJ8)는 전체 경기의 동작 참고용입니다. ASJ 재개 시 여러 실제 영상에서 좌우 스탠스, 카메라별로 위 단서가 관찰되는지 먼저 대조합니다. 가리거나 이륙이 안 보이는 경우 불확실성을 남깁니다. 이번에는 교범 초안을 저장했고 앱 분석 엔진에는 아직 적용하지 않았습니다.
+8. **체형과 의상에 따른 가림**. v57에서 같은 스탠스·성별·시점·프레임의 v56 인체와 MPFB를 비교하면 관절 좌표가 같아도 조끼 끝, 팔꿈치 안쪽, 무릎 및 부츠 입구 윤곽이 달라집니다. 실제 영상에서는 어깨–팔꿈치–손목과 골반–무릎–발목의 중심을 앞뒤 프레임에서 추적합니다. 핸들·부츠·데크 접촉과 옷자락을 구분하고 가려진 쪽은 미확인으로 둡니다. 마네킹·인체 비교는 관절 추정의 외형 민감도를 점검할 합성 사례입니다. 실사 정확도는 별도로 검증합니다.
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
+
+## 2026-12-25 21:54 KST · v57 개발판 MPFB 인체와 기존 인체·마네킹 비교
+
+- [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/)만 Sites 34 bf8b227c로 배포. 기본과 [/external/](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/external/)은 v57 · MPFB로 시작하고 [/human/](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/human/), /mannequin/, /lite/는 v56 기준입니다. [/compare/](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/compare/)에서 세 모델과 두 모델 조합을 같은 동작·프레임·시점으로 확인할 수 있습니다. [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/c61fb6e7386897904c9f855ca67b3174854f8fb3)과 게임 작업 폴더 114191a의 트리가 일치합니다. 개발판 6경로 HTTP 200, 배포 파일 일치. 상용 Sites 44 v56은 기존 963,484바이트와 일치. ASJ 앱 및 회사 프로젝트 변경 없음.
+- [MPFB2 코어](https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data) 원본 7종 해시와 [CC0 게임 이용 조건](https://static.makehumancommunity.org/mpfb/faq/use_in_closed_source.html) 확인. scripts/pack-mpfb.mjs로 hm08 몸통·팔·다리, 남녀 체형과 게임용 관절 가중치를 변환했습니다. 3,705정점·7,354삼각형으로 연결된 표면을 기존 관절에 맞추고 어깨·팔꿈치·무릎의 구겨짐과 부츠 입구를 보정했습니다. 얼굴·머리·그립 손·조끼·반바지·부츠는 기존 게임 자산입니다. 유료 모델 구매나 외부 모션, 런타임 서버 의존성은 없습니다. 원본 HTML은 v56 인체 대비 약 138KB 증가했습니다.
+- npm test 565개, 고급 기술 400착지 통과. 64개 자동 시연 × 양 스탠스 × 남녀, 256조합의 3,840프레임 표본에서 v56 관절 중심·회전 및 그립 위치가 일치했습니다. 인앱 브라우저에서 토 진입, 랠리, Indy, Front Roll, Wrapped Dum Dum 등 확대와 전신 비교, 844×390 보트 시점·일시정지·남성→마네킹→여성 및 흰 조끼, 390×844와 667×375 비교 화면 및 재생을 확인했습니다. 실물 휴대폰 FPS, 모든 프레임의 장비 접촉면, 실제 영상 정확도는 미검증입니다.
+- ASJ 관찰 기준 8번에 동일 관절/다른 표면 비교를 추가했습니다. 이 버전에서 기술 동작·물리·판정은 바꾸지 않았습니다. 다음에는 토사이드 진입과 Indy, Raley에서 팔꿈치·어깨·허벅지 실루엣을 v56과 확대 비교하고 휴대폰 실측 후 채택 여부를 결정합니다. 명시적 상용 전환 요청 전에는 v56을 유지합니다.
 
 ## 2026-12-25 21:41 KST · v56 마네킹 기반 인체·양손 그립·준비 표시를 개발과 공개판에 동시 반영
 
