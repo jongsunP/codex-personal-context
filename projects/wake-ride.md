@@ -4,7 +4,7 @@
 
 - ASJ 메인세션에서 이어가는 개인용 3D 웨이크보드 게임입니다. 기본 Mac의 게임 전용 폴더는
   `~/Repository/wake-ride`입니다. 코드는 [개인 GitHub 비공개 저장소](https://github.com/jongsunP/wake-ride) `main`에서 보고
-  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 2026-12-25 사용자 변경 지시로 별도 요청 전까지 매번 V2에서 먼저 검증한 뒤 같은 게임 버전을 상용에도 함께 배포합니다. 두 공개 주소에서 실제 반영과 내용 일치를 확인합니다.
+  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 2026-12-25 사용자 변경 지시로 별도 요청 전까지 매번 V2에서 먼저 검증한 뒤 같은 게임 버전을 상용에도 함께 배포합니다. 두 공개 주소에서 실제 반영과 내용 일치를 확인합니다. 단, 이후 사용자 지시로 v51 관절형 마네킹 실험은 개발 V2에만 두고 상용은 v50으로 유지합니다. 마네킹의 상용 전환은 별도 요청을 기다립니다.
   기본판은 `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5`, V2는 `appgprj_6b2d26f0cf7481918311bfcdce778b81`입니다.
   계정명은 유지합니다. 공개 주소에 포함되는 계정명은 사용자가 허용했습니다.
 - [공개 게임](https://wake-ride.parkjongsunfrankie.chatgpt.site)에는 게임만 배포합니다.
@@ -33,6 +33,12 @@
 7. **다음 검증**. [세계 대회](https://www.youtube.com/watch?v=YXXwGZxmmFk)·[한국 대회](https://www.youtube.com/watch?v=Z37jTTPVIJ8)는 전체 경기의 동작 참고용입니다. ASJ 재개 시 여러 실제 영상에서 좌우 스탠스, 카메라별로 위 단서가 관찰되는지 먼저 대조합니다. 가리거나 이륙이 안 보이는 경우 불확실성을 남깁니다. 이번에는 교범 초안을 저장했고 앱 분석 엔진에는 아직 적용하지 않았습니다.
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
+
+## 2026-12-25 20:11 KST · v51 개발 전용 관절형 마네킹
+
+- 사용자 요청으로 상용 v50(Sites 43, df8737d3)은 배포·소스 저장 없이 유지. [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/)만 Sites 28 e7fb05e3으로 배포. [GitHub main](https://github.com/jongsunP/wake-ride/commit/0ab5b304ff73a6847b29c0c06bbd266bc5ce1bf8)과 로컬 wake-ride main 4a186338은 같은 트리이며 로컬은 상용 Sites 소스보다 1커밋 앞섬. 다음 작업 시 이를 보존합니다. ASJ 앱과 회사 프로젝트는 범위 밖입니다.
+- 인스타그램 릴의 관절 표현을 참고해 손·부츠·데크·핸들과 기존 자세 계산은 유지하고 무광 몸체와 회전축을 새로 제작했습니다. 골반·복부·흉곽·머리가 따로 움직이고 팔꿈치와 무릎이 굽는 면에 맞춰 관절 축이 따라갑니다. build:v2 및 /lite/에만 마네킹 적용, 조끼 색상 선택 숨김. [비교](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/compare/)는 v50 선수와 마네킹을 같은 프레임에서 보여줍니다. 기본 자세 17개와 자동 64종, 방향·구피·확대·프레임 이동·재생 지원.
+- npm test 544개 및 고급 기술 400착지 통과. 자동 기술 양 스탠스의 주요 프레임과 경량판 수동 4종에서 양측 12관절, 데크와 핸들·로프 기준점 대조. 별도 102,756개 프레임에서 상완·전완·허벅지·정강이 길이 일정. 인앱 브라우저 844×390에서 수동 Jump→Indy와 Crow Mobe 보트 정점·측면 착지 확인, 배포본에서 Tantrum to Blind 비교 재생 확인. 기본·경량·비교와 상용 모두 비로그인 HTTP 200, 호스트 삽입 코드 제외 각각 빌드와 일치. 상용 998,881바이트 유지, 개발 기본 738,357바이트. 실기기 성능과 전 프레임 가림은 미확인. 다음은 사용자의 동작 피드백을 기다립니다.
 
 ## 2026-12-25 20:00 KST · v50 라이더 모델 개선과 모바일 렌더링
 
