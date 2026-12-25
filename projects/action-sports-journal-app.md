@@ -47,6 +47,7 @@ project documentation only when stable information needed by the team changes.
 
 - 게임은 [SUWONJSPARK88](wake-ride.md)의 별도 소스에서 작업합니다. 이 대화에서 함께 진행하며
   현재 공개 범위는 게임 웹페이지뿐입니다. ASJ 분석 기능과 계정은 제외합니다.
+- 게임에서 정리한 [웨이크보드 관찰 기준](wake-ride.md#asj-영상-분석용-웨이크보드-관찰-기준)은 향후 영상 분석 설계 시 참고합니다. 실전 영상 검증과 분석 엔진 반영은 별도입니다.
 - 아래 준비 당시와 달리 현재 로컬 `master`의 `c755d6f` 위에 초기 게임 메뉴와
   연결 작업이 남아 있습니다. `App.tsx`, `package*.json`, `src/features/settings/SettingsScreen.tsx`,
   `src/navigation/types.ts`, `src/features/wakeRide/`를 그대로 보존했습니다.
