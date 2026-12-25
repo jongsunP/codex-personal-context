@@ -34,6 +34,30 @@
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
 
+## Wrapped
+
+2026-12-25 보트 웨이크보드 명칭 조사. 게임은 [v46](https://github.com/jongsunP/wake-ride/commit/7ebbdd2e7e8653a25eba48e64b785c73d95f8300) 그대로입니다. 자동 시범은 14개이고 KGB·Crow Mobe·Tantrum to Blind 등을 구분합니다. 등 뒤에 미리 감고 진입하는 동작과 머리 위로 넘기는 경로는 아직 별도로 구현하지 않았습니다. 아래는 [기술 사전](https://www.wakeboard.com/)과 [보트 심판 교육용 기술표](https://jugewake.wordpress.com/wp-content/uploads/2013/03/b-trick-list-wakejudge1.pdf)에서 대조한 통용명입니다. 공식 점수표로 쓰지 않습니다.
+
+- **진입**. [Wrapped](https://www.wakeboardingmag.com/how-to-wrapping-up/)는 이륙 전부터 감은 상태입니다. 대표적인 BS 랩은 뒷손이 등 뒤로 메인 핸들을 잡고 앞손이 작은 랩 핸들을 잡습니다. 팝 후 보조 핸들을 놓으면서 풀립니다. 회전 방향과 잡는 손을 같이 기록합니다. 두 손이 모두 등 뒤에 있으면 Cuffed, 앞손이 메인 바를 잡고 팔을 교차한 랩은 Mummy Wrapped로 구별합니다. [그립 사진 및 대회 클립](https://www.wakeboard.com/grabs)
+- **공중**. Handle Pass는 손 사이에서 바를 넘기고 Olé는 핸들을 머리 위로 돌립니다. 핸들 경로와 손의 교체 시점을 확인합니다. 스핀 방향은 FS·BS로 별도 기록합니다.
+- **착지**. Blind는 핸들을 등 뒤에 든 채 착수합니다. 랩 진입과 블라인드 착지는 한 기술에 모두 있을 수 있습니다. 대회 영상에 나온 [3 to 1](https://www.wakeboard.com/tricks/wkb46-3-to-1)은 HS FS 360 뒤에 BS 180을 되돌리는 동작입니다. [실제 예](https://www.wakeboard.com/grabs)에는 랩 진입, Stalefish, 블라인드 착지가 함께 붙습니다. 순회전량만으로 이름을 정하면 구분할 수 없습니다.
+
+| 기본 동작 | 추가 동작과 핸들 경로 | 통용명 |
+|---|---|---|
+| HS Tantrum | BS 360 패스 / 앞손 Olé / 랩 진입 | [Moby Dick](https://www.wakeboard.com/tricks/wkb96-moby-dick) / [Whirlybird](https://www.wakeboard.com/tricks/wkb101-whirlybird) / [Wrapped Moby Dick](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2009/05/15/how-to-bring-back-wrap-moves/) |
+| HS Tantrum | BS 720 전부 머리 위 / 첫 360만 머리 위, 다음 360은 패스 | Whirlybird 720 / [Whirlydick](https://www.wakeboard.com/tricks/wkb104-whirlydick) |
+| HS Back Roll | BS 360 패스 / Olé / 랩 진입 | KGB / [Big Mac](https://www.wakeboard.com/tricks/wkb85-big-mac) / [Wrapped KGB](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2004/05/19/wrapped-kgb/) |
+| HS Back Roll | 랩 진입으로 Back Roll / 랩 진입으로 Back Mobe 540 | Blender / [Discombobulator](https://www.wakeboard.com/tricks/wkb88-discombobulator) |
+| HS Front Flip | FS 360 / 랩 진입 FS 360 | Slim Chance / [Remix](https://www.wakeboard.com/tricks/wkb114-remix) |
+| TS Back Roll | FS 360 / BS 360 / 랩 BS 180 / 랩 BS 360 | Pete Rose / [Blind Pete](https://www.wakeboard.com/tricks/wkb67-blind-pete) / [Special K](https://www.wakeboard.com/tricks/wkb69-special-k) / [Slurpee](https://www.wakeboard.com/tricks/wkb70-slurpee) |
+| TS Front Roll | BS 180 동시 패스 / 뒤늦은 BS 180 / BS 360 | [Tootsie Roll](https://www.wakeboard.com/tricks/wkb56-tootsie-roll) / [Late Tootsie](https://www.wakeboard.com/tricks/wkb388-late-tootsie) / [Dum Dum](https://www.wakeboard.com/tricks/wkb57-dum-dum) |
+| TS Front Roll | FS 360 / 스위치 진입 FS 360 | Crow Mobe / Skeezer |
+| HS Raley | FS 360 패스 / BS 360 패스 / BS 360 머리 위 | 313 / Backside 313 / [S-Bend](https://www.wakeboard.com/tricks/wkb143-s-bend) |
+
+[Iron Cross](https://www.wakeboard.com/tricks/wkb99-iron-cross)와 [Wrecking Ball](https://www.wakeboard.com/tricks/wkb100-wrecking-ball)은 같은 사전에 HS Wrapped Tantrum + BS 360으로 실려 있습니다. 추가 차이가 확인될 때까지 별도 동작으로 단정하지 않습니다. Wrapped KGB는 선수 교습에서 Mexican Back Roll을 쓰는 사례도 있어 기존 KGB에 랩 핸들만 추가하면 되는지 영상 대조가 필요합니다.
+
+[WWA 2023 세계선수권 기록](https://www.thewwa.com/cory-teunissen-and-zahra-kell-win-the-2023-nautique-wwa-wakeboard-world-championships-presented-by-gm-marine/)에 Wrapped KGB, Tail Grab Wrapped HS 540, Nose Grab Crow Mobe 540, Blind Pete, Whirly 7이 등장합니다. 다음 검토는 [Wrapped TS BS 180과 HS FS 360](https://www.wakeboardingmag.com/how-to-wrapping-up/)으로 진입과 풀림을 먼저 구분하고 기존 KGB와 Wrapped KGB를 나란히 보는 순서를 제안합니다. 사용자 확정 전이며 구현과 배포는 진행하지 않았습니다.
+
 ## 2026-12-25 18:13 KST · v46 텐트럼·토백롤 팝과 공중 자세
 
 - [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/) Sites 23, 배포 appgdep_6b2e33126b288191932d1918227c5fd5, 소스 7c7c8ef2f2e2cdefde6ba5c4bd93c631e5a3962a. [상용](https://wake-ride.parkjongsunfrankie.chatgpt.site/) Sites 39, 배포 appgdep_6b2e334b72888191bb792c626aa513ef, 소스 b382fc32685b5b474fb7b113b17d159a2e4fa9ec. [GitHub main](https://github.com/jongsunP/wake-ride/commit/7ebbdd2e7e8653a25eba48e64b785c73d95f8300)과 상용 트리 일치. V2 확인 후 상용 배포. 두 곳 모두 비로그인 HTTP 200과 v46 확인. 호스팅 삽입 스크립트 제외 빌드 일치, 두 기본판 간 차이는 V2 제목과 검색 제외 메타입니다.
