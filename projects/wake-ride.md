@@ -47,6 +47,32 @@
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
 
+## v63 이후 3D 표현 조사
+
+2026-12-26 · [v63 소스](https://github.com/jongsunP/wake-ride/tree/4d87a5e00f428b5529b096c6c2307ab2ef096284)와 기존 보트·측면·얼굴 캡처를 공개 제작 자료와 대조했습니다. 아래는 검토 후보입니다. 구현·배포·실기기 성능 측정은 하지 않았습니다. [ASJ 실전 영상 검토표](action-sports-journal-app.md#asj-실전-영상-검토표)는 따로 정리했습니다.
+
+**판단 기준**. 스포츠 중계 거리에서도 선수의 시선, 앞팔, 핸들, 데크가 읽히고 확대했을 때 스튜디오에서 정돈한 헤어와 얼굴의 깊이가 보이는 것이 목표입니다. v63 측면 844×390 기본 배율에서 선수 높이는 화면의 약 32.3%로, 표시 높이는 약 126 CSS 픽셀입니다. 이는 측면 구도 측정값입니다. 보트 시점과 확대 화면에서는 별도로 비교해야 합니다.
+
+| 우선순위 | 현재 관찰 | 다음 비교 후보 |
+|---|---|---|
+| 1. 보트 시점의 입체감 | 팔이 검정 조끼를 가로지를 때 상박·소매·몸통이 한 덩어리처럼 보이는 각도가 있습니다. | 턱 밑, 조끼의 겨드랑이 쪽, 소매 끝은 조금 어둡게 하고, 물에서 올라오는 빛은 앞팔과 턱의 아랫면에만 약하게 남깁니다. 지퍼·패드·네오프렌의 반사 폭을 달리합니다. 흰 조끼에서도 손과 핸들이 묻히지 않는지 봅니다. |
+| 2. 남녀 헤어와 옆얼굴 | 머릿결과 눈가 색, 홍채 반사점은 이미 있습니다. 확대하면 남성 앞머리의 반복된 골과 여성 귀 뒤의 연결선이 보입니다. | 먼저 검은 실루엣만 정면·45도·측면·후면에서 비교합니다. 앞머리와 옆머리가 만나는 높이, 가르마 양옆의 양감, 귀 뒤와 목선을 조각한 뒤 모발 방향을 따라 넓고 끊기는 윤기를 줍니다. 눈 크기를 더 키우기 전 눈썹뼈·윗눈꺼풀의 그늘과 코·볼의 밝은 면을 조절합니다. |
+| 3. 움직일 때의 관절과 표정 | 세 모델은 같은 관절을 쓰며 MPFB에 관절 주변 완화 처리가 있습니다. | 마네킹과 인체의 뼈 위치가 같은데 토 진입의 앞어깨나 핸들 패스에서 소매가 꺾여 보일 경우, 해당 각도에서만 겨드랑이와 팔꿈치 안쪽 표면을 보정합니다. 도크 근접 화면에서만 짧은 눈 깜빡임과 미세한 눈꺼풀 변화의 효과를 비교합니다. |
+| 4. 물과 배경의 깊이 | 반사, 파봉의 투과색, 시간에 따라 퍼지는 거품, 그림자와 비말이 이미 구현돼 있습니다. 측면에서는 흰 파봉이 길게 이어져 손잡이와 겹칩니다. | 새 물보라, 립 거품과 지난 항적이 서로 다른 밝기·입자 크기로 사라지게 조절합니다. 먼 강변의 명암을 한 단계 낮추고, 데크가 닿는 지점과 팝 직후 남는 흔적을 비교합니다. 실제 웨이크 판정·높이·로프 물리는 유지합니다. |
+
+**참고한 제작 방법**
+
+- [Valve의 캐릭터 가독성 가이드](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935)는 작은 화면에서 실루엣과 밝기 차이로 방향을 읽게 합니다. [명조 제작진 인터뷰](https://www.unrealengine.com/developer-interviews/exploring-the-post-apocalyptic-charm-of-asg-open-worlds-in-wuthering-waves?lang=en-au)는 환경과 인물의 빛을 조율하고 얼굴에 별도 그림자를 주는 방법을 다룹니다.
+- [Donghyun Lee 작가의 얼굴과 헤어 제작 과정](https://80.lv/articles/breakdown-3d-fantasy-priestess-character-with-east-asian-aesthetics), [Disney의 Tonic](https://disneyanimation.com/technology/tonic/), [Jasper Ritsema의 조형과 모발 반사](https://80.lv/articles/stylized-character-from-2d-to-3d)를 참고했습니다. 큰 볼륨에서 잔머리로 진행하는 순서와 여러 각도의 검토 방식을 활용할 수 있습니다. 영화·포트폴리오의 렌더링 비용을 모바일 성능으로 해석하지 않습니다.
+- [Autodesk의 자세별 표면 보정](https://help.autodesk.com/view/MAYAUL/2026/ENU/?guid=GUID-45D389D6-B8E4-4225-B27B-9927BB61C28D)과 [Three.js 표정·관절 애니메이션 예제](https://threejs.org/examples/webgl_animation_skinning_morph)는 공통 자세를 유지하면서 표면만 보정할 때 참고할 수 있습니다.
+- [Rare의 SIGGRAPH 수면 발표](https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf)는 파봉과 물체 접촉 지점의 거품, 소멸 표현을 설명합니다. [Windland의 Three.js 제작기](https://tympanus.net/codrops/2022/04/25/case-study-windland-an-immersive-three-js-experience/)는 고정된 배경의 명암을 미리 계산하는 사례입니다.
+
+**모바일 웹 검증 순서**
+
+1. v63과 같은 장면에서 보트 기본 배율로 기본·HS·TS·핸들 패스를 보고, 근접·측면·후면에서 헤어 경계와 표정도 봅니다. 같은 조끼와 같은 조명으로 한 요소씩 바꾸며 흑백 축소 화면에서도 팔·핸들·데크가 구분되는지 비교합니다.
+2. 우선 기존 정점색과 재질을 조정합니다. [Three.js 물리 재질 문서](https://threejs.org/docs/pages/MeshPhysicalMaterial.html)와 [Android 게임 텍스처 가이드](https://developer.android.com/games/optimize/textures)를 고려해 모든 재질을 일괄 전환하거나 전면 고해상도화하는 접근은 보류합니다. 확대해도 납작한 외곽선이 남으면 머리와 헤어만 별도 제작해 기존 머리 관절에 장착하는 방안을 검토합니다.
+3. 실제 휴대폰에서 같은 기술 반복 구간의 프레임 시간 중앙값·95백분위, 내부 렌더 해상도, 그리기 호출 횟수, 초기 다운로드 용량을 비교합니다. 현재 게임은 부하가 높으면 해상도를 낮추므로 FPS만 유지돼도 화질이 나빠질 수 있습니다. 화면에서 로프의 깜빡임, 소매·긴 머리 관통, 피부색과 흰 거품의 밝은 부분이 날아가는지도 점검합니다.
+
 ## 2026-12-26 00:08 KST · v63 선수 헤어와 슈트, 어프로치와 측면 구도
 
 - 명시적 공개 지시에 따라 [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/4d87a5e00f428b5529b096c6c2307ab2ef096284) 4d87a5e를 반영하고 [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/) Sites 41 (57194e9), [상용](https://wake-ride.parkjongsunfrankie.chatgpt.site/) 50 (cf5a393) 순으로 공개했습니다. 두 루트와 개발 /external/·/human/·/mannequin/·/lite/·/compare/가 쿼리 없이 모두 HTTP 200이고 호스팅 삽입 부분을 제외하고 빌드와 일치합니다. 두 루트 게임 스크립트가 동일하고 상용 소스와 GitHub의 트리도 같습니다. 상용에서 로그인 없이 오프닝, 보트와 측면 전환, 남성에서 여성으로 교체, 일시정지 v63 · MPFB를 확인했습니다. 브라우저 오류 로그 없음. ASJ 앱과 회사 소스는 변경하지 않았습니다.
