@@ -4,9 +4,10 @@
 
 - ASJ 메인세션에서 이어가는 개인용 3D 웨이크보드 게임입니다. 기본 Mac의 게임 전용 폴더는
   `~/Repository/wake-ride`입니다. 코드는 [개인 GitHub 비공개 저장소](https://github.com/jongsunP/wake-ride) `main`에서 보고
-  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 최신 사용자 지시로 앞으로 모델과 자세 디테일은 개발 V2의 인체 모델 기준으로 조정하고, 마네킹도 일시정지 → 내 설정 → 성별에서 남성·여성과 함께 고르는 정식 캐릭터로 유지합니다. 상용은 v50 유지. 사용자가 명시적으로 상용 전환을 요청할 때만 올립니다.
+  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 최신 사용자 지시로 앞으로 모델과 자세 디테일은 개발 V2의 인체 모델 기준으로 조정하고, 마네킹도 일시정지 → 내 설정 → 성별에서 남성·여성과 함께 고르는 정식 캐릭터로 유지합니다. 공개 기준은 v56입니다. 사용자가 명시적으로 상용 전환을 요청할 때만 올립니다.
   기본판은 `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5`, V2는 `appgprj_6b2d26f0cf7481918311bfcdce778b81`입니다.
-  계정명은 유지합니다. 공개 주소에 포함되는 계정명은 사용자가 허용했습니다.
+- **배포마다 ASJ 기록**. 개발 또는 공개 게임을 배포할 때마다, 별도 요청이 없어도 아래 관찰 기준과 해당 버전 기록에 ASJ가 활용할 동작 단서, 예외, 검증 범위와 실제 영상에서 확인할 점을 남깁니다. 새 분석 단서가 없으면 그 사실과 변경의 성격만 간단히 적습니다. 게임용 수치와 합성 검증은 실사 검증과 분리합니다.
+- 계정명은 유지합니다. 공개 주소에 포함되는 계정명은 사용자가 허용했습니다.
 - [공개 게임](https://wake-ride.parkjongsunfrankie.chatgpt.site)에는 게임만 배포합니다.
   ASJ 원본, 분석 기능, 계정, 영상, 회사 자료는 제외합니다. 게임은 로그인 없이 실행되고
   새로고침 시 기록을 초기화합니다. 내부 프로젝트명 ASJ는 v26부터 게임, 도크, 탭, 사이트 제목에서 숨깁니다.
@@ -28,11 +29,20 @@
    - 토사이드 백롤은 토 엣지로 웨이크 끝까지 올라가며 몸을 위로 폅니다. 게임에서는 양손을 유지하다 이륙 후 뒷손을 엽니다. 실제 선수는 양손을 유지할 수도 있어 이 단서 하나로 기술을 확정하지 않습니다.
    - 분석 시 진입 엣지와 스탠스부터 확인하고 립, 초기 상승, 공중 중반, 착수의 연속 프레임에서 머리·흉곽·골반과 양발의 순서를 봅니다. 단일 프레임의 배면 모양만으로 자세의 질을 판정하지 않습니다. 추가 그랩과 스핀은 구분합니다. [Loopkicks의 백턱 오류](https://www.loopkickstricking.com/blog/2-common-back-tuck-mistakes)와 [국내 뒤공중돌기 연구](https://kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001621900)는 팝의 참고 자료입니다. 웨이크보드별 차이는 [Tantrum](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/problem-solvertantrum/)과 [Toeside Inverts](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2015/10/02/how-to-toeside-inverts/)를 참고합니다. 게임 각도와 시간은 분석의 실측 임계값으로 쓰지 않습니다.
 4. **TS Front Roll**. 사람 기준 정면 앞구르기. 턱과 가슴이 먼저 말리고 골반과 무릎, 데크가 뒤따릅니다. 사선 웨이크와 몸이 열린 각도 때문에 관찰 시점에 따라 약간 노즈 쪽으로 넘어가는 듯 보여도 데크 궤적만으로 Front Flip이라 판정하지 않습니다. Scarecrow는 같은 바탕에 FS 180°, Crow Mobe는 FS 360°가 겹칩니다. 공통 몸동작과 추가 회전을 따로 관찰합니다.
+   - v56에서 사용자가 지정한 기본형은 TS Front Roll과 Scarecrow 모두 공중에서 양손으로 그립을 유지합니다. 무릎을 접을 때 가로 그립도 가슴 쪽으로 당겨집니다. ASJ 관찰 후보는 팝·말아 들어가는 구간·정점·착수 직전 각각의 좌우 손과 핸들 접촉, 그립의 가슴 대비 높이, 회전량과 착지 스탠스입니다.
+   - 기술명은 손 모양 하나로 확정하지 않습니다. 그랩은 한 손이 데크로 이동하는지, 패스는 지지하는 손이 바뀌는지, 랩은 이륙 전부터 줄이 몸 뒤로 가는지 구분합니다. Crow Mobe는 중간까지 Scarecrow와 비슷해도 추가 회전과 핸들 이동을 끝까지 확인합니다. 손·삼각부가 몸에 가리면 미확인으로 둡니다. 게임의 손 간격, 팔 길이, 근육 표현, 웨이크 점선과 준비 색은 분석 판정값에서 제외합니다.
 5. **활강과 착지**. Raley, Batwing, Hoochie Glide, Blind Judge, Hoochie to Blind는 강한 진입, 몸이 길게 펴지는 시기, 정점 이후 활강, 다리 회수와 착지 위치를 함께 봅니다. 비거리만으로 판정하지 않습니다. 착수는 착지 스탠스와 수면 경사, 뒷발에서 앞발로 넘어가는 하중, 기본 자세로의 복귀를 봅니다.
 6. **로프와 핸들**. 메인 로프, 삼각 연결부(브라이들) 양쪽, 손에 쥐는 가로 그립을 구분합니다. 그립에 닿는 손과 떨어지는 손, 패스 전후와 가림 여부를 기록합니다. 게임 장비의 색상은 실제 영상 분류의 조건이 아닙니다.
 7. **다음 검증**. [세계 대회](https://www.youtube.com/watch?v=YXXwGZxmmFk)·[한국 대회](https://www.youtube.com/watch?v=Z37jTTPVIJ8)는 전체 경기의 동작 참고용입니다. ASJ 재개 시 여러 실제 영상에서 좌우 스탠스, 카메라별로 위 단서가 관찰되는지 먼저 대조합니다. 가리거나 이륙이 안 보이는 경우 불확실성을 남깁니다. 이번에는 교범 초안을 저장했고 앱 분석 엔진에는 아직 적용하지 않았습니다.
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
+
+## 2026-12-25 21:41 KST · v56 마네킹 기반 인체·양손 그립·준비 표시를 개발과 공개판에 동시 반영
+
+- 사용자의 공개 전환 요청으로 [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/) Sites 33 d5659f44와 [공개판](https://wake-ride.parkjongsunfrankie.chatgpt.site/) Sites 44 5c828a9e 배포 성공. [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/e8093cd61cb30eee479ac9f896059ce1c4e0d6a4)과 로컬 main 5c828a9의 소스 트리 일치. 공개판은 v51~55의 개발판 자세·웨이크 진입 판정·마네킹 훈련실까지 포함합니다. 두 기본 웹 게임은 제목과 검색 노출 설정만 다릅니다. 비교·Lite·마네킹 직행은 V2 전용이며 공개판에서도 일시정지 → 내 설정 → 성별에서 마네킹을 고를 수 있습니다. ASJ 앱·분석 코드·회사 업무 제외.
+- 인체와 마네킹이 상박·하박·종아리 단면을 공유합니다. 동작 때 부풀던 근육과 과한 명암을 제거하고 얼굴·팔꿈치 접힘과 조끼·허벅지의 가벼운 두께를 살렸습니다. 상박 29.575cm, 하박 29.393cm로 한쪽 팔은 v55 대비 약 2.59cm 짧아졌습니다. 블라인드 전환 때 손이 닿도록 핸들을 당깁니다. 준비!는 수면과 훈련실에서 구분되는 노란색과 남색 외곽선.
+- ASJ 관찰 기준 4번 갱신. Front Roll과 Scarecrow 기본형은 양손으로 잡고 말아 들어갈 때 무릎을 피해 핸들도 함께 올라갑니다. Scarecrow는 FS 180° 추가, Crow Mobe는 FS 360°와 핸들 패스를 구분합니다. 명시적 그랩·랩은 따로 추적합니다. 두 손 접촉과 손 전환, 가림, 스탠스를 실제 영상에서 대조하기 전까지 가설로 사용합니다. 23.4cm 그립 간격과 캐릭터 비율은 게임 연출값입니다.
+- 테스트 563개, 고급 기술 400착지, 로프 추가 검사 5개 통과. 양 스탠스와 64개 자동 기술에서 마네킹·여성 각 102,756프레임 팔 길이 검사 통과. 수동 그랩 96조합 7,968프레임에서 양손 접점 확인. TS Front Roll·Scarecrow 수동·시범 경로 16조합에서 공중 양손 접점과 브라이들·데크·조끼·다리 간섭 검사. 단독 Front Roll은 동작 비교용이고 자동 기술 메뉴는 복합기술만 유지합니다. 인앱 브라우저에서 인체 측면과 두 기술을 확인하고 844×390 공개판 빌드로 준비 표시·마네킹 전환 확인. 두 기본 주소와 V2 추가 3경로 비로그인 HTTP 200, 빌드 대조 통과. 실기기 성능과 전 조합 손가락 표면 관통은 미검증. 다음은 v56 기준 개발판 피드백 반영.
 
 ## 2026-12-25 21:26 KST · v55 힐 진입 자세·팔 비율과 공통 웨이크 진입 범위 조정
 
