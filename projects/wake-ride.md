@@ -34,6 +34,18 @@
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
 
+## Zero, Mobes and Olé
+
+2026-12-25 고유 기술명 후속 조사. 이름을 먼저 확인하는 단계이며 게임과 사이트는 v46 그대로입니다. 동작 설명은 보트 웨이크보드 기술표와 교습 자료 기준입니다. 대회 클립은 수록 정보만 확인했습니다. 한국어 통용 표기와 사용자가 기억하는 명칭은 미확정입니다.
+
+- **제로 후보**. [Zero 또는 3 to 3](https://www.wakeboard.com/tricks/wkb47-3-to-3-or-zero)은 HS FS 360을 한 뒤 공중에서 BS 360을 되감습니다. [Massi Piffaretti 인터뷰](https://alliancewake.com/wake/redbull-name-that-trick/)에서도 순회전 0°라 Zero를 제안합니다. 해당 사전의 대회 예시는 Wrapped 진입입니다. [Switch Zero](https://www.wakeboard.com/tricks/wkb216-switch-3-to-3-or-zero)도 있습니다. [3 to 1](https://www.wakeboard.com/tricks/wkb46-3-to-1)은 돌아오는 회전이 180°입니다. 별개 기술 [009](https://www.wakeboard.com/tricks/wkb172-009)는 TS FS Osmosis 540에서 Olé 360을 이어 갑니다.
+- **HS Back Roll**. [Back Mobe 또는 Mobius](https://www.wakeboard.com/tricks/wkb86-back-mobe)는 FS 360 패스입니다. KGB는 BS 360입니다.
+- **HS Front Flip**. [Front Mobe 또는 Slim Chance](https://www.wakeboard.com/tricks/wkb111-slim-chance)는 FS 360이고 [Front Blind Mobe](https://www.wakeboard.com/tricks/wkb117-front-blind-mobe)는 BS 360입니다.
+- **TS Front Roll**. [Scarecrow](https://www.wakeboard.com/tricks/wkb48-scarecrow)는 FS 180, [Crow Mobe](https://www.wakeboard.com/tricks/wkb50-crow-mobe)는 FS 360, [Dum Dum](https://www.wakeboard.com/tricks/wkb57-dum-dum)은 BS 360입니다. [Wrapped Dum Dum](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-wrapped-dum-dum/)과 [Skeezer](https://www.wakeboard.com/tricks/wkb51-skeezer)도 구별합니다. Skeezer는 스위치로 들어가는 Crow Mobe입니다.
+- **머리 위로 핸들을 돌리는 고유 기술**. [Whirlybird](https://www.wakeboard.com/tricks/wkb101-whirlybird)는 HS Tantrum에 앞손 Olé BS 360입니다. 같은 회전의 [Moby Dick](https://www.wakeboard.com/tricks/wkb96-moby-dick)은 공중 패스입니다. [Big Worm](https://www.wakeboard.com/tricks/wkb176-big-worm)은 TS Front Roll에 Olé FS 540입니다. [옛 심판 자료](https://jugewake.wordpress.com/wp-content/uploads/2013/03/b-trick-list-wakejudge1.pdf#page=3)의 Big Wurm도 같은 기술입니다. [Crow Mobe 540](https://www.wakeboard.com/tricks/wkb52-crow-mobe-540)과 구별하고, [Big Johnson](https://www.wakeboard.com/tricks/wkb61-big-johnson)은 FS 720입니다.
+- **다른 모브 후보**. [X-Mobe](https://www.wakeboard.com/tricks/wkb66-x-mobe)는 스위치 Pete Rose입니다. [S-Mobe](https://www.wakeboard.com/tricks/wkb148-s-mobe)는 HS Raley 계열에서 머리 위 360 뒤 핸들 패스 360을 잇습니다.
+- **게임과 분석에서 볼 점**. Scarecrow, Crow Mobe, Back Mobe는 v46의 시범·판정에 이미 있습니다. 추가 후보는 단순 각도 합산만으로 판정하기 어렵습니다. Zero의 방향 반전, Whirlybird와 Big Worm의 Olé, 랩 진입과 착지를 별도로 보고 고유 이름 하나로 표시하는 방안을 검토합니다. 동작 제작 시에는 각 기술의 실제 타이밍과 축을 다시 영상으로 대조합니다.
+
 ## Wrapped
 
 2026-12-25 보트 웨이크보드 명칭 조사. 게임은 [v46](https://github.com/jongsunP/wake-ride/commit/7ebbdd2e7e8653a25eba48e64b785c73d95f8300) 그대로입니다. 자동 시범은 14개이고 KGB·Crow Mobe·Tantrum to Blind 등을 구분합니다. 등 뒤에 미리 감고 진입하는 동작과 머리 위로 넘기는 경로는 아직 별도로 구현하지 않았습니다. 아래는 [기술 사전](https://www.wakeboard.com/)과 [보트 심판 교육용 기술표](https://jugewake.wordpress.com/wp-content/uploads/2013/03/b-trick-list-wakejudge1.pdf)에서 대조한 통용명입니다. 공식 점수표로 쓰지 않습니다.
