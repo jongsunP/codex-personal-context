@@ -4,7 +4,7 @@
 
 - ASJ 메인세션에서 이어가는 개인용 3D 웨이크보드 게임입니다. 기본 Mac의 게임 전용 폴더는
   `~/Repository/wake-ride`입니다. 코드는 [개인 GitHub 비공개 저장소](https://github.com/jongsunP/wake-ride) `main`에서 보고
-  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 최신 사용자 지시로 앞으로 모델과 자세 디테일은 개발 V2의 인체 모델 기준으로 조정하고, 마네킹도 일시정지 → 내 설정 → 성별에서 남성·여성과 함께 고르는 정식 캐릭터로 유지합니다. 상용 기준은 v63 · MPFB이고 개발 V2는 v64 · MPFB입니다. 남성·여성·마네킹이 같은 자세와 핸들 경로를 공유합니다. 외형·체격에 따른 표면과 크기 보정 및 마네킹 배경만 구별합니다. 사용자가 명시적으로 상용 전환을 요청할 때만 올립니다.
+  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 최신 사용자 지시로 앞으로 모델과 자세 디테일은 개발 V2의 인체 모델 기준으로 조정하고, 마네킹도 일시정지 → 내 설정 → 성별에서 남성·여성과 함께 고르는 정식 캐릭터로 유지합니다. 상용과 개발 V2 모두 v64 · MPFB입니다. 남성·여성·마네킹이 같은 자세와 핸들 경로를 공유합니다. 외형·체격에 따른 표면과 크기 보정 및 마네킹 배경만 구별합니다. 사용자가 명시적으로 상용 전환을 요청할 때만 올립니다.
   기본판은 `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5`, V2는 `appgprj_6b2d26f0cf7481918311bfcdce778b81`입니다.
 - **배포마다 ASJ 기록**. 개발 또는 공개 게임을 배포할 때마다, 별도 요청이 없어도 아래 관찰 기준과 해당 버전 기록에 ASJ가 활용할 동작 단서, 예외, 검증 범위와 실제 영상에서 확인할 점을 남깁니다. 새 분석 단서가 없으면 그 사실과 변경의 성격만 간단히 적습니다. 게임용 수치와 합성 검증은 실사 검증과 분리합니다.
 - 계정명은 유지합니다. 공개 주소에 포함되는 계정명은 사용자가 허용했습니다.
@@ -73,6 +73,16 @@
 1. v63과 같은 장면에서 보트 기본 배율로 기본·HS·TS·핸들 패스를 보고, 근접·측면·후면에서 헤어 경계와 표정도 봅니다. 같은 조끼와 같은 조명으로 한 요소씩 바꾸며 흑백 축소 화면에서도 팔·핸들·데크가 구분되는지 비교합니다.
 2. 우선 기존 정점색과 재질을 조정합니다. [Three.js 물리 재질 문서](https://threejs.org/docs/pages/MeshPhysicalMaterial.html)와 [Android 게임 텍스처 가이드](https://developer.android.com/games/optimize/textures)를 고려해 모든 재질을 일괄 전환하거나 전면 고해상도화하는 접근은 보류합니다. 확대해도 납작한 외곽선이 남으면 머리와 헤어만 별도 제작해 기존 머리 관절에 장착하는 방안을 검토합니다.
 3. 실제 휴대폰에서 같은 기술 반복 구간의 프레임 시간 중앙값·95백분위, 내부 렌더 해상도, 그리기 호출 횟수, 초기 다운로드 용량을 비교합니다. 현재 게임은 부하가 높으면 해상도를 낮추므로 FPS만 유지돼도 화질이 나빠질 수 있습니다. 화면에서 로프의 깜빡임, 소매·긴 머리 관통, 피부색과 흰 거품의 밝은 부분이 날아가는지도 점검합니다.
+
+## 2026-12-26 00:55 KST · 상용 v64 반영과 다음 모델 조사
+
+- 사용자 요청으로 [상용 v64](https://wake-ride.parkjongsunfrankie.chatgpt.site/?v=64) Sites 51, 소스 86909b2, 배포 appgdep_6b2e90ef92f081919c6b6a5687385132 성공. 기존 [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/?v=64)는 Sites 42, 9210357 유지. [개인 GitHub](https://github.com/jongsunP/wake-ride/commit/92a6d94e1a48365bbbb38aed89e9e9124c450b16) 92a6d94와 상용 소스 트리가 같습니다. 두 원격의 커밋 이력은 분리돼 단순 fast-forward가 되지 않으므로 별도 병합하지 않았습니다. 게임 소스 수정 없이 기존 빌드 경로를 사용했습니다. 상용은 dist/index.html 한 개만 포함하며 HTTP 200, 호스팅 플랫폼 삽입분 제외 1,122,139바이트 일치. 이전에 검증한 개발 루트와 비교해 제목·검색 노출 메타만 다릅니다. 게임 화면, 조작, 모델은 같습니다. 개발 비교 경로는 상용에서 제외합니다.
+- ASJ 재사용은 관찰 기준 10과 개발 v64 기록을 따릅니다. 새 동작이나 분석 규칙이 생기지 않았습니다. 양쪽 게임의 동일한 자세 표본을 독립적인 실사 검증 두 건으로 세지 않습니다. 앱 소스·분석·회사 업무에는 변경이 없습니다.
+- **개발 조사만 진행**. v64 장면과 카메라 행렬로 844×390 CSS 픽셀, 보트 시점에서 Crow Mobe와 Tantrum to Blind의 초기 및 팝 25틱 전을 계산했습니다. 남녀 머리 높이(얼굴·헤어, 긴 머리 끝 제외)는 기본 15.5~16.8px, 팝 25틱 전 최대 확대 45.4~49.6px입니다. 이는 화면상 정점 투영값으로 실기기 판독률이 아닙니다. 모자를 벗은 인체 모델의 머리·얼굴·눈·눈썹·머리카락에 각 시점 모두 남성 28,123개, 여성 31,777개의 삼각형을 씁니다. src/v2/human.js의 거리별 전환은 현재 조끼에 적용됩니다.
+- 다음 검토 1순위는 **기본 보트 시점의 상체**입니다. src/v2/characters.js 공통 관절과 기존 핸들 좌표를 보존하고, 어깨 회전과 팔꿈치 굽힘에 따라 겨드랑이·소매·조끼의 눌림과 주름을 몇 가지 미리 만든 형태로 섞는 안입니다. [EA 스포츠 제작진 인터뷰](https://blog.siggraph.org/2022/03/hut-hut-hike-real-time-machine-learning-cloth-simulation-in-madden-nfl-21.html/)의 옷감·보호대 접촉 관찰을 참고하되 몸에 붙는 웻슈트 특성에 맞게 주름을 작게 합니다. [Google 모바일 형상 가이드](https://developer.android.com/games/optimize/geometry?hl=en)와 [Three.js LOD](https://threejs.org/docs/pages/LOD.html)를 참고해 줌과 화면상 머리 크기에 맞춰 외곽선을 유지하고 멀리서 눈·머리 내부를 단순화합니다. 경계에서 모델이 번갈아 보이지 않게 전환 구간을 둡니다.
+- **확대 화면의 모델 후보**. [CharMorph Vitruvian](https://github.com/Upliner/CharMorph-Vitruvian)의 [CC0 표기](https://github.com/Upliner/CharMorph-Vitruvian/blob/main/config.yaml), 얼굴 조형과 표정 기능을 확인했습니다. 신규 창작 남녀 헤드를 별도로 조형하고 목·턱과 헤어라인을 기존 관절에 맞춰 보는 것이 우선입니다. 기본 피부색과 UV 제약이 있어 피부와 눈가는 별도 작업하고 4K 원본은 모바일에 그대로 넣지 않습니다. [Three.js 표정 예제](https://threejs.org/examples/webgl_morphtargets_face.html)와 [피부 요철 예제](https://threejs.org/examples/webgl_materials_normalmap.html)를 품질 참고용으로 사용합니다.
+- [Character Creator Game Base](https://www.reallusion.com/character-creator/game-pipeline.html)는 모바일 최적화 기능이 있으나 [부품별 라이선스](https://www.reallusion.com/license/content.html)와 기존 관절 연결을 확인해야 합니다. [MetaHuman](https://www.metahuman.com/license)은 다른 엔진에도 쓸 수 있지만 [Epic 모바일 사양](https://dev.epicgames.com/documentation/en-us/metahuman/platform-support-and-lod-specifications-for-metahumans)은 카드형 헤어와 LOD 3, 최대 텍스처 2048 기준입니다. Three.js 모바일 웹의 성능 보증은 아닙니다. [Human Generator 이용 조건](https://humgen3d.com/docs/faq/human-generator-asset-license)의 추출·재사용 제한도 고려해 후보에서 뒤로 둡니다.
+- 새 자산을 구입·다운로드·장착하거나 개발 사이트를 변경하지 않았습니다. 다음 구현 시 같은 스탠스와 줌에서 v64와 HS·TS·패스·도크·측면을 비교하고, 관절·그립 일치와 기존 5,406쌍 회귀, 휴대폰 프레임·입력 지연·용량·발열을 확인합니다. 이후 변경은 다시 개발판부터 검토하며 상용 전환은 별도 요청이 있을 때만 합니다.
 
 ## 2026-12-26 00:33 KST · v64 개발판 선수와 수면의 입체감, 모바일 렌더링 검증
 
