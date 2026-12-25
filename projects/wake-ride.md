@@ -34,6 +34,12 @@
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
 
+## 2026-12-25 19:51 KST · v49 모델링 전 원웨이크 물리 보정 기준점
+
+- [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/29e9a3d0096004c49cf15db700ea93827ede437a) 및 [물리 코드](https://github.com/jongsunP/wake-ride/commit/de31f88a85dc3059dc2b5312211c6c47b9e1fd05). 개발 V2 Sites 26 62fa687b, 상용 42 20cde189. 둘 다 공개 주소 HTTP 200, 호스트 삽입 스크립트 제외 빌드와 일치. 모델 변경 제외.
+- 슬라럼을 나갈 때 원웨이크 대기가 즉시 0.20초로 바뀌던 경계만 보간. 오른쪽 최대 조향 x=2.007→2.065m에서 한 틱 차이 착지점 편차 2.426→0.172m. 웨이크에 닿고 넘어가는 차이는 유지. 진자·알리·투웨이크·기본 높이·공중 조작 고정은 유지. npm test 534개, 고급 400착지 통과. 웹 이동·점프 시 방향 잠금과 버전 확인.
+- 사용자 지시로 값 보정 배포 후 모델링 개발. 콘텐츠·리워드 보류. 기존 상세판 남성 98,800 삼각형, 조끼 58,016. 실기기 미검증. 이후 모바일 부담·손발 위치와 동작을 유지하면서 모델을 개선.
+
 ## 2026-12-25 19:34 KST · v48 랩과 고급 기술
 
 - [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/) Sites 25, 배포 appgdep_6b2e4660b99c81918a0481b31b40a92f, 소스 c3b2f204. [상용](https://wake-ride.parkjongsunfrankie.chatgpt.site/) Sites 41, 배포 appgdep_6b2e4691513081919f95de04a4384ffe, 소스 e65ab05f. [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/a312263fffead807e78a2193263abd351fbef413)은 상용 소스와 같은 트리. 일반 주소 HTTP 200과 v48 표시를 확인했고 호스트 삽입 스크립트를 제외하면 각각 최종 산출물과 동일합니다. V2는 검색 차단과 탭 제목만 다릅니다. 직전 [v47](https://github.com/jongsunP/wake-ride/commit/6db309e91024613da2cb8d2446c01f7838982309)도 V2 24 및 상용 40에 배포한 다음 보강했습니다.
