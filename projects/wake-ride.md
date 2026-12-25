@@ -34,6 +34,13 @@
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
 
+## 2026-12-25 21:26 KST · v55 힐 진입 자세·팔 비율과 공통 웨이크 진입 범위 조정
+
+- [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/)만 Sites 32 82086278 배포. [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/a73ec2564738f384bb0b3700532b203446664d4a)과 로컬 main fcebaef 동일 트리. 로컬은 상용 Sites보다 5커밋 앞서므로 보존. 상용 v50(Sites 43 df8737d3) 파일 동일. ASJ 앱·회사 업무 제외.
+- 일반 강변과 훈련실, 남녀·마네킹, 기본·Lite에 동일한 판정 적용. 훈련실 점선은 원래 속도 표식이었고 이번부터 실제 진입선입니다. 각 웨이크 정점 기준 안쪽 0.92m, 바깥쪽 1.07m로 약 1.79→1.99m. 렌더링용 경사 보정과 분리한 코스 좌표로 판정합니다. 점선 안쪽에서 이륙하거나 비행 중·착지 시 닿으면 웨이크로 집계합니다. 점프 높이·관성·준비 위치 유지.
+- 준비 첫 프레임에서 진행 방향과 배 사이로 시선 회전량을 절반으로 조정. 지상 무릎 굽힘 소폭 증가. 기본 힐 어프로치는 하체 엣지를 두고 흉곽이 수면에 수직에 가깝도록 조정(기본 점프 진입·팝 표본 약 0.5~2°). 토·특수기술 고유 자세 보존. 상박·하박 각각 5% 단축, 한 팔 64.8→61.56cm. 팔꿈치 굵기와 접힘 유지, 인체 표면과 손 도달 범위 함께 수정. 게임용 튜닝이며 실제 자세 판정 수치로 쓰지 않습니다.
+- npm test 561개, 고급 기술 400착지 및 추가 로프 검사 5개 통과. 64 자동 기술 양 스탠스 마네킹·여성 각 102,756프레임에서 팔 길이 초과 없음. 수동 그랩 96개 조합 7,968프레임 손 중심과 데크·핸들 접점 확인. 인앱 브라우저에서 마네킹·인체 힐 진입과 준비 자세, 844×390 훈련실 세 시점 점선 확인. 개발 4경로와 상용 비로그인 HTTP 200 및 파일 대조 통과. 실제 휴대폰 성능과 손가락 표면의 모든 관통은 미검증. 다음은 V2 플레이 피드백 반영.
+
 ## 2026-12-25 21:01 KST · v54 마네킹 훈련실과 관절·진입 자세 조정
 
 - [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/)만 Sites 31 c2b82bcc 배포. 상용 v50(Sites 43 df8737d3)은 원본과 동일. [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/10de8c9f64b784239d4384665338d7186f3941b2)과 로컬 main e3a4a6d 동일 트리. 로컬은 상용 Sites보다 4커밋 앞서므로 보존. ASJ 앱·회사 업무 제외.
