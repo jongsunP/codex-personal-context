@@ -4,7 +4,7 @@
 
 - ASJ 메인세션에서 이어가는 개인용 3D 웨이크보드 게임입니다. 기본 Mac의 게임 전용 폴더는
   `~/Repository/wake-ride`입니다. 코드는 [개인 GitHub 비공개 저장소](https://github.com/jongsunP/wake-ride) `main`에서 보고
-  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 2026-12-25 사용자 변경 지시로 별도 요청 전까지 매번 V2에서 먼저 검증한 뒤 같은 게임 버전을 상용에도 함께 배포합니다. 두 공개 주소에서 실제 반영과 내용 일치를 확인합니다. 단, 이후 사용자 지시로 v51 관절형 마네킹 실험은 개발 V2에만 두고 상용은 v50으로 유지합니다. 마네킹의 상용 전환은 별도 요청을 기다립니다.
+  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 2026-12-25 사용자 변경 지시로 별도 요청 전까지 매번 V2에서 먼저 검증한 뒤 같은 게임 버전을 상용에도 함께 배포합니다. 두 공개 주소에서 실제 반영과 내용 일치를 확인합니다. 단, 이후 사용자 지시로 v51 관절형 마네킹과 v52 인체 모델은 개발 V2에만 두고 상용은 v50으로 유지합니다. 실험 모델의 상용 전환은 별도 요청을 기다립니다.
   기본판은 `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5`, V2는 `appgprj_6b2d26f0cf7481918311bfcdce778b81`입니다.
   계정명은 유지합니다. 공개 주소에 포함되는 계정명은 사용자가 허용했습니다.
 - [공개 게임](https://wake-ride.parkjongsunfrankie.chatgpt.site)에는 게임만 배포합니다.
@@ -33,6 +33,13 @@
 7. **다음 검증**. [세계 대회](https://www.youtube.com/watch?v=YXXwGZxmmFk)·[한국 대회](https://www.youtube.com/watch?v=Z37jTTPVIJ8)는 전체 경기의 동작 참고용입니다. ASJ 재개 시 여러 실제 영상에서 좌우 스탠스, 카메라별로 위 단서가 관찰되는지 먼저 대조합니다. 가리거나 이륙이 안 보이는 경우 불확실성을 남깁니다. 이번에는 교범 초안을 저장했고 앱 분석 엔진에는 아직 적용하지 않았습니다.
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
+
+## 2026-12-25 20:24 KST · v52 마네킹 기반 인체 모델과 세 모델 비교
+
+- [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/)에만 v52를 배포했습니다. Sites 29 b8e77b41. 상용 v50(Sites 43 df8737d3) 무변경, 상용 배포 요청 대기. [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/85d138cede0f93a131846ad7043e644d42569be6)과 로컬 main 3fc8cfd 동일 트리. 로컬은 상용 Sites보다 2커밋 앞서므로 보존합니다. ASJ 원본과 회사 프로젝트 제외.
+- v51의 관절 계산을 articulation.js로 분리해 v52가 공유합니다. 양쪽 팔다리에 하나씩 연속 표면을 입혀 팔꿈치·무릎 안쪽 접힘과 바깥 볼륨, 어깨와 조끼의 연결을 처리합니다. 골반·복부·흉곽에 조끼 모양을 맞추고 물과 햇빛에 맞춘 피부 조명을 적용합니다. 기본 외형은 민소매 조끼와 보드쇼츠. 얼굴과 헤어, 손, 데크와 부츠는 기존 자산 기반이고 물리와 조작은 유지합니다.
+- [비교](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/compare/)는 v50 선수·v51 마네킹·v52 인체 동시 재생과 2개씩 비교, 17개 기본 동작과 자동 64종, 방향·부위·스탠스·성별·프레임·회전·확대를 지원합니다. 가로 3열, 세로 3행. /mannequin/에서 v51 직접 조작, /lite/에서 v52 경량판 제공.
+- npm test 547개, 고급 기술 400착지 통과. 원본 v51 Git 4a18633과 v52를 2,812개 프레임에서 비교한 결과 16개 관절 위치 차이는 0, 회전 최대 오차 5.97e-8 rad 미만. 남성 근접/원거리 84,832/58,584 삼각형, 경량판 33,026. 인앱 브라우저 390×844, 844×390 비교와 812×375 게임에서 수동 Jump→Indy, 여성·흰 조끼, Indy Tantrum to Blind의 팝·정점·착지 확인. 공개 4개 개발 경로와 상용 모두 비로그인 200, 빌드와 일치. 실제 기기의 FPS와 발열 및 전 프레임 외형은 미확인. 다음은 동작 비교 피드백 대기.
 
 ## 2026-12-25 20:11 KST · v51 개발 전용 관절형 마네킹
 
