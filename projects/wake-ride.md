@@ -4,7 +4,7 @@
 
 - ASJ 메인세션에서 이어가는 개인용 3D 웨이크보드 게임입니다. 기본 Mac의 게임 전용 폴더는
   `~/Repository/wake-ride`입니다. 코드는 [개인 GitHub 비공개 저장소](https://github.com/jongsunP/wake-ride) `main`에서 보고
-  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 2026-12-25 사용자 변경 지시로 별도 요청 전까지 매번 V2에서 먼저 검증한 뒤 같은 게임 버전을 상용에도 함께 배포합니다. 두 공개 주소에서 실제 반영과 내용 일치를 확인합니다. 단, 이후 사용자 지시로 v51 관절형 마네킹과 v52 인체 모델은 개발 V2에만 두고 상용은 v50으로 유지합니다. 실험 모델의 상용 전환은 별도 요청을 기다립니다.
+  상용과 V2 개발판은 개인 ChatGPT Sites에서 독립적으로 배포합니다. 최신 사용자 지시로 앞으로 모델과 자세 디테일은 개발 V2의 인체 모델 기준으로 조정하고, 마네킹도 일시정지 → 내 설정 → 성별에서 남성·여성과 함께 고르는 정식 캐릭터로 유지합니다. 상용은 v50 유지. 사용자가 명시적으로 상용 전환을 요청할 때만 올립니다.
   기본판은 `appgprj_6b2cd2df79fc8191b0b1c82b131e18e5`, V2는 `appgprj_6b2d26f0cf7481918311bfcdce778b81`입니다.
   계정명은 유지합니다. 공개 주소에 포함되는 계정명은 사용자가 허용했습니다.
 - [공개 게임](https://wake-ride.parkjongsunfrankie.chatgpt.site)에는 게임만 배포합니다.
@@ -33,6 +33,13 @@
 7. **다음 검증**. [세계 대회](https://www.youtube.com/watch?v=YXXwGZxmmFk)·[한국 대회](https://www.youtube.com/watch?v=Z37jTTPVIJ8)는 전체 경기의 동작 참고용입니다. ASJ 재개 시 여러 실제 영상에서 좌우 스탠스, 카메라별로 위 단서가 관찰되는지 먼저 대조합니다. 가리거나 이륙이 안 보이는 경우 불확실성을 남깁니다. 이번에는 교범 초안을 저장했고 앱 분석 엔진에는 아직 적용하지 않았습니다.
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
+
+## 2026-12-25 20:48 KST · v53 개발판 캐릭터 선택과 어프로치 자세 개선
+
+- [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/)만 Sites 30 421bcc49로 배포. 상용 v50(Sites 43 df8737d3)은 이전 파일과 일치. [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/889b056d38fcecad694fde36967da11417946567)과 로컬 main c49775f 동일 트리. 로컬은 상용 Sites보다 3커밋 앞서므로 보존. ASJ 앱과 회사 자료는 변경하지 않았습니다.
+- V2 기본·경량판은 인체로, /mannequin/은 마네킹으로 시작합니다. 일시정지 → 내 설정 → 성별에서 남성·여성·마네킹으로 바꿔도 같은 라이딩과 장비를 이어갑니다. 마네킹에서만 조끼 항목이 숨겨집니다. [비교 화면](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/compare/)은 v50 선수와 v53 마네킹·인체, 이전 v51과 v53 마네킹을 같은 프레임에서 대조합니다. 힐·토 진입 등 기본 19개, 자동 64개.
+- 어깨 표면이 팔 방향으로 늘어나지 않도록 하고 팔꿈치 안팎과 상완 근육을 구분. 관절 길이는 유지. 기본 골반과 토 진입 하체를 노즈 쪽으로 열고 토 진입 양어깨도 살짝 엽니다. 양쪽 진입은 노즈로 쏠리지 않도록 중심을 잡고 엣지 쪽 기울기 유지. 토 바깥 슬라럼은 닫힌 어깨를 보존. 무릎은 랩 포함 진입 하중에 맞춰 접고 팝에 펴며 착지에 탄력적으로 흡수. Indy Tantrum to Blind 핸들 전환 순간의 팔 간섭도 보정. 게임 수치는 실제 영상 판정 기준으로 사용하지 않습니다.
+- npm test 557개, 고급 기술 400착지, 새 인체 로프 추가 검사 5개 통과. 양 스탠스 진입·팝·착지와 64개 기술의 표본 프레임 검사. 인앱 브라우저 가로 812×375, 780×360에서 캐릭터 전환, 보트 시점, 경량판 마네킹 Wrapped KGB 진입·정점·착지 확인. 원격 4개 개발 경로와 상용 비로그인 200 및 파일 대조 통과. 실기기 프레임과 발열, 모든 기술의 전 구간 관통 여부는 미확인. 다음은 V2 인체 기준 자세 피드백 반영.
 
 ## 2026-12-25 20:24 KST · v52 마네킹 기반 인체 모델과 세 모델 비교
 
