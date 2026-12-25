@@ -34,6 +34,12 @@
 
 참고한 글과 장비 자료는 [Bec Gange의 텐트럼](https://alliancewake.com/wake/june-2019-come-correct-indy-tantrum-to-blind-w-bec-gange/), [Gordy Bubolz의 토백롤](https://wakeboardingcamp.com/2015/01/09/toeside-backroll-ts-roll-to-revert/), [Wakeboarding의 토백롤 핸들 설명](https://www.wakeboardingmag.com/blog/how-to/higher-learning-wakeboarding/2000/04/02/the-toeside-back-roll/), [Hyperlite 핸들 구조](https://www.hyperlite.com/products/pro-t-handle)입니다.
 
+## 2026-12-25 20:00 KST · v50 라이더 모델 개선과 모바일 렌더링
+
+- [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/f7caaf1aad91bdef3af1dd9cd534d4b6cf19c924)와 동일한 소스 트리. 개발 V2 Sites 27 10403ab0, 상용 43 df8737d3. 두 공개 주소 HTTP 200, 호스트 삽입 스크립트 제외 빌드와 일치. 앞서 v49를 별도 배포하고 기준점 저장 후 반영.
+- 원본 고급 기술·IK·카메라·게임 물리 유지. 기존 웹 v2 모델 위에서 얼굴과 팔 조명 통일, 턱·귀·목선·눈·헤어·묶은 머리 변형, 둥근 소매·무릎, 허리와 허벅지 연결, 끈과 발목 스트랩·밑창이 있는 부츠를 구현. 외부 GLB 도입이나 전신 스켈레톤 교체는 하지 않음. 조끼는 봉제선에 맞춘 격자와 화면 크기·줌에 따른 두 단계 LOD. 기본 남성 98,800→근접 83,346·원거리 57,126 삼각형, 여성 86,440·60,220개. 별도 드로콜 증가 없음. 상용 단일 HTML 998,881바이트.
+- 테스트 542개, 고급 기술 400착지 통과. 인앱 브라우저 812×375, 667×320, 390×844에서 세 시점·줌·선수와 장비 선택·Indy Tantrum to Blind 자동 시범·수동 복귀 등을 나눠 검증. 실기기 FPS·발열 미확인. 근접 시 일부 조끼와 소매·골반의 경계, 랩·고회전 로프 교차가 남는지 추가 확인. 다음 우선순위는 일반 휴대폰 거리의 동작 가독성과 실제 사용자 피드백. ASJ 원본·회사 프로젝트 제외.
+
 ## 2026-12-25 19:51 KST · v49 모델링 전 원웨이크 물리 보정 기준점
 
 - [개인 GitHub main](https://github.com/jongsunP/wake-ride/commit/29e9a3d0096004c49cf15db700ea93827ede437a) 및 [물리 코드](https://github.com/jongsunP/wake-ride/commit/de31f88a85dc3059dc2b5312211c6c47b9e1fd05). 개발 V2 Sites 26 62fa687b, 상용 42 20cde189. 둘 다 공개 주소 HTTP 200, 호스트 삽입 스크립트 제외 빌드와 일치. 모델 변경 제외.
