@@ -15,6 +15,14 @@
   장비는 차분한 색으로 유지하고 물안경, 유원지 장식, 중계진은 넣지 않습니다.
   스탠스와 선수 장비는 게임에서 설정하며, 추후 장소 설정과 앱 출시를 검토합니다. 영상 분석은 별도 과제입니다.
 
+## 2026-12-25 11:25 KST · v38 공중 조향 잠금, 원웨이크 비거리·경사면 판정, 개발·상용 반영
+
+- [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/) Sites 15, 배포 appgdep_6b2dd3dae52881918f62c13aae2fd23a 확인 후 [상용](https://wake-ride.parkjongsunfrankie.chatgpt.site/) Sites 31, 배포 appgdep_6b2dd40bd60c8191a43d784e4e4cb343 성공. 비로그인 기본 주소 모두 HTTP 200 및 v38, 게임 본문·CSS·JS 동일. 개발 Lite·비교도 검증한 빌드와 일치.
+- [GitHub main](https://github.com/jongsunP/wake-ride/commit/6779a568a4e472e94b2d5a285f89cdd261a3282a)과 상용 소스 5078ba79a7cbf3f7ece245173151a580348a49fb의 트리 1cbc2e60e779fb4712fa8629fdfe3da3cf54d6a5 일치. 개발 Sites 소스 27962c4670635264103b963b4c076c986d392da0. ASJ 앱·분석 및 회사 영역 변경 없음.
+- 이륙 직전 진행 방향과 속도를 유지하고 자유 주행 공중에서는 조이스틱·A/D·방향키를 잠급니다. 기술 입력은 계속 가능하고 착수 후까지 누른 방향만 첫 수면 단계에서 적용됩니다. 고속 이동은 속도에 따라 감속하고, 준비 후 첫 정점을 이미 넘긴 점프는 횡단 보조를 끕니다. 누적 거리는 통과 시 20%만 남기고 다시 쌓습니다. 늦게 뛰어도 준비된 복합기술 입력은 유지합니다.
+- 이륙부터 착수까지 실제 웨이크 높이가 14cm(정점의 약 ¼)에 닿는 순간부터 해당 웨이크를 셉니다. 경사 위 제자리도 ONE WAKE, 방향 화살표는 이동할 때만 표시합니다. 평수면만 지난 점프는 OLLIE입니다.
+- 테스트 460개 통과. 1,692개 조건에서 공중 좌·중립·우 총 5,076회 비교, 착지점 등 차이 0건. 중립 기준 수동 복귀 원웨이크 5.55→3.76m, 첫 립을 지난 직후 7.68→3.44m, 정상 수동 투웨이크 8.27→8.26m. 내장 브라우저 844×390에서 점프 잠금·해제, 양방향 ONE WAKE 및 메뉴 v38 확인. 임시 서버 종료. 실제 휴대폰 조작감은 미확인. 별도 지시 전까지 개발 검증 후 같은 게임을 상용에도 반영합니다.
+
 ## 2026-12-25 11:07 KST · v37 원웨이크 팝 조정, 개발·상용 반영
 
 - [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/) Sites 14, 배포 appgdep_6b2dcf7b51888191b5a89e9f013fdd41 검증 후 [상용](https://wake-ride.parkjongsunfrankie.chatgpt.site/) Sites 30, 배포 appgdep_6b2dcfa370cc8191ac256baf64f7b768 성공. 두 기본 주소 비로그인 HTTP 200 및 v37, 게임 본문·CSS·JS 일치. 개발 Lite·비교 페이지도 버전 쿼리로 대조했습니다.
