@@ -15,6 +15,12 @@
   장비는 차분한 색으로 유지하고 물안경, 유원지 장식, 중계진은 넣지 않습니다.
   스탠스와 선수 장비는 게임에서 설정하며, 추후 장소 설정과 앱 출시를 검토합니다. 영상 분석은 별도 과제입니다.
 
+## 2026-12-25 13:44 KST · v41 주행 시선, 팔다리, 텐트럼 데크와 로프 개선
+
+- [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/) Sites 18, 배포 appgdep_6b2df453d69c8191aa5de61c480f401f, 소스 4288a51545759af6fad07d91ca41fa5f1499e976. [상용](https://wake-ride.parkjongsunfrankie.chatgpt.site/) Sites 34, 배포 appgdep_6b2df48b8e6c819184d2d7923cf38d9e, 소스 12f8b0f74090c9ee0b5d66b94a8cdcdf6a3bc1f1. 모두 성공. [GitHub main](https://github.com/jongsunP/wake-ride/commit/1abcacdda0265b4058eacdb17c310a83b2a453d5)과 상용 트리 8776d67610031ceb34e58bf51c820e6b2f3998d7 일치. 두 공개 주소의 비로그인 HTTP 200, v41 게임 본문·CSS·스크립트 일치 확인. 개발 일반·Lite·비교판도 검증했습니다.
+- 사용자 최신 기준은 슬라럼을 포함한 기본 주행 시선이 진행 방향을 따르는 것입니다. 배를 보는 v40 동작을 제거하고 노즈는 직진 기준 약 2.8도 위로 들었습니다. 골반은 데크와 별도로 열고 앞다리를 길게, 뒷다리를 더 굽히며 앞팔은 가깝게 뒷팔은 더 길게 뻗습니다. 반대 스탠스와 스위치에서는 역할을 바꿉니다. 기술별 전용 자세는 유지합니다. HS Tantrum에서 이륙 직전 배 쪽으로 꺾이는 노즈 각도만 수정했습니다. 자동 복귀 이륙 직전 진행 약 39.8도, 데크 25.4도에서 39.7도로 개선. 레일 전환과 가슴을 열어 골반부터 넘기는 배면뛰기 자세 유지. 로프 주황, 직선·처진 주 로프 굵기 20% 축소, 노란 그립에 주황 끝단.
+- 테스트 488개 통과. 일반 주행 2,680프레임 시선과 진행 방향의 최대 차이 0.24도, 손 이탈 0건. 시범 등 14,920자세에서 손 이탈·팔·몸통과 줄 및 바 충돌 0건(쥔 손 6.5cm 이내 제외). 내장 브라우저 844×390 세 시점에서 로프와 자세 및 준비 후 HS Tantrum 투웨이크 CLEAN 확인. 점프 물리·키 입력·카메라 설정과 ASJ 앱은 변경하지 않았습니다. 실제 휴대폰 사용감은 별도 미검증. 다음 변경도 개발 확인 후 상용에 반영합니다.
+
 ## 2026-12-25 13:20 KST · v40 점프 전환, 텐트럼과 주행 자세, 양쪽 배포
 
 - [개발 V2](https://wake-ride-v2.parkjongsunfrankie.chatgpt.site/) Sites 17, 배포 appgdep_6b2deeca09b4819193ea7cd1b5d2e4f6, 소스 1492aa8b20fc5200e890e3336059f42291d666b8. [상용](https://wake-ride.parkjongsunfrankie.chatgpt.site/) Sites 33, 배포 appgdep_6b2deefd29f08191955d3e80406f27c1, 소스 1023d8b20c433aec2e91267c084207773e730f5e. 모두 성공. [GitHub main](https://github.com/jongsunP/wake-ride/commit/aca84a28349bb465ebcc6b6a9b022ef302dea079)과 상용 소스의 트리 4e28dd5152dad4d7dc809241387374d00c66267e 일치. 두 기본 주소 비로그인 HTTP 200, v40 본문·CSS·스크립트 일치 확인. 개발 Lite·비교 페이지도 배포 내용 대조 완료. 기존 방침대로 개발 확인 후 상용에도 반영하며 ASJ 분석 앱·회사 프로젝트는 제외합니다.
